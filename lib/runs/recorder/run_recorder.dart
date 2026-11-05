@@ -1,0 +1,164 @@
+import 'dart:async';
+
+import '../analysis/splits.dart';
+import '../model/run_session.dart';
+import 'auto_pause.dart';
+import 'distance.dart';
+import 'location_source.dart';
+
+enum RecorderState { idle, waitingForFix, running, paused, stopped }
+
+class RunRecorder {
+  RunRecorder({
+    required this.location,
+    this.autoPause = false,
+    this.splitM = 1000,
+    this.name = '',
+    this.type = RunType.free,
+    this.sport = RunSport.run,
+  });
+
+  final LocationSource location;
+  final bool autoPause;
+  final double splitM;
+  final String name;
+  final RunType type;
+  final RunSport sport;
+
+  final DistanceAccumulator _distance = DistanceAccumulator();
+  final AutoPause _autoPause = AutoPause();
+  final List<RunLap> _laps = [];
+
+  StreamSubscription<GeoFix>? _subscription;
+  SplitBuilder? _splits;
+  RecorderState _state = RecorderState.idle;
+  int? _startMs;
+  int? _lastMs;
+  int? _pauseStartMs;
+  int _pausedMs = 0;
+  double _lapStartM = 0;
+  bool _manualPaused = false;
+
+  RecorderState get state => _state;
+  double get distanceM => _distance.meters;
+  List<RunSplit> get splits => _splits?.splits ?? const [];
+  List<RunLap> get laps => List.unmodifiable(_laps);
+
+  int get elapsedSec =>
+      _startMs == null || _lastMs == null ? 0 : ((_lastMs! - _startMs!) / 1000).round();
+
+  int get movingSec {
+    if (_startMs == null || _lastMs == null) return 0;
+    final moving = _lastMs! - _startMs! - _pausedMs;
+    return moving < 0 ? 0 : (moving / 1000).round();
+  }
+
+  RunSplit? get partialSplit =>
+      _splits?.partial(totalM: distanceM, ms: _lastMs ?? 0);
+
+  void start() {
+    if (_state != RecorderState.idle) return;
+    _state = RecorderState.waitingForFix;
+    _subscription = location.fixes.listen(_onFix);
+    location.start();
+  }
+
+  void pause() {
+    if (_state != RecorderState.running) return;
+    _manualPaused = true;
+    _state = RecorderState.paused;
+    _pauseStartMs ??= _lastMs;
+  }
+
+  void resume() {
+    if (_state != RecorderState.paused || !_manualPaused) return;
+    _manualPaused = false;
+    _state = RecorderState.running;
+  }
+
+  void lap() {
+    if (_state != RecorderState.running) return;
+    _laps.add(RunLap(
+      startMs: _lastMs ?? 0,
+      distM: (distanceM - _lapStartM).round(),
+      manual: true,
+    ));
+    _lapStartM = distanceM;
+  }
+
+  Future<RunSession> stop() async {
+    await _subscription?.cancel();
+    _subscription = null;
+    await location.stop();
+    _state = RecorderState.stopped;
+
+    final start = _startMs ?? 0;
+    final end = _lastMs ?? start;
+    return RunSession(
+      id: 'run-$start',
+      start: DateTime.fromMillisecondsSinceEpoch(start, isUtc: true),
+      end: DateTime.fromMillisecondsSinceEpoch(end, isUtc: true),
+      sport: sport,
+      type: type,
+      name: name,
+      elapsedSec: elapsedSec,
+      movingSec: movingSec,
+      distanceM: distanceM,
+      source: RunSource.gps,
+      splits: List.of(splits),
+      laps: List.of(_laps),
+    );
+  }
+
+  void _onFix(GeoFix fix) {
+    if (_state == RecorderState.waitingForFix) {
+      _startMs = fix.ms;
+      _lastMs = fix.ms;
+      _splits = SplitBuilder(startMs: fix.ms, splitM: splitM);
+      _distance.reset();
+      _distance.add(fix);
+      _state = RecorderState.running;
+      return;
+    }
+
+    if (_state != RecorderState.running && _state != RecorderState.paused) return;
+
+    _lastMs = fix.ms;
+
+    if (_state == RecorderState.paused) {
+      if (autoPause && !_manualPaused && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
+        _resumeAt(fix.ms);
+      }
+      return;
+    }
+
+    if (autoPause && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
+      _pauseAt(fix.ms);
+      return;
+    }
+
+    if (_pauseStartMs != null) {
+      _pausedMs += fix.ms - _pauseStartMs!;
+      _pauseStartMs = null;
+      _distance.reset();
+      _distance.add(fix);
+      return;
+    }
+
+    if (_distance.add(fix)) {
+      _splits!.add(totalM: _distance.meters, ms: fix.ms);
+    }
+  }
+
+  void _pauseAt(int ms) {
+    _state = RecorderState.paused;
+    _pauseStartMs = ms;
+  }
+
+  void _resumeAt(int ms) {
+    _pausedMs += ms - (_pauseStartMs ?? ms);
+    _pauseStartMs = null;
+    _distance.reset();
+    _state = RecorderState.running;
+  }
+}

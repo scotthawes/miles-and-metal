@@ -1,0 +1,65 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/runs/recorder/distance.dart';
+import 'package:gymmane/runs/recorder/location_source.dart';
+
+void main() {
+  const t0 = 1762349523000;
+  GeoFix at(double lat, int ms, {double lon = -0.12, double accuracy = 5}) =>
+      GeoFix(lat: lat, lon: lon, eleM: 10, ms: ms, accuracyM: accuracy);
+
+  test('a degree of latitude is about 111.2 km', () {
+    expect(haversineMeters(51.0, -0.12, 52.0, -0.12), closeTo(111195, 50));
+  });
+
+  test('consecutive fixes accumulate their true distance', () {
+    final acc = DistanceAccumulator();
+    var lat = 51.5;
+    acc.add(at(lat, t0));
+    for (var i = 1; i <= 10; i++) {
+      lat += 0.0001;
+      acc.add(at(lat, t0 + i * 1000));
+    }
+
+    expect(acc.meters, closeTo(111.19, 1));
+  });
+
+  test('movement under the jitter gate is ignored', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    for (var i = 1; i <= 20; i++) {
+      acc.add(at(51.5 + (i.isEven ? 0.000009 : -0.000009), t0 + i * 1000));
+    }
+
+    expect(acc.meters, 0);
+  });
+
+  test('a GPS gap does not become a straight line', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(51.5001, t0 + 1000));
+    final beforeGap = acc.meters;
+
+    acc.add(at(51.51, t0 + 60000));
+
+    expect(acc.meters, beforeGap);
+  });
+
+  test('distance resumes after a gap once fixes return', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(51.51, t0 + 60000));
+    acc.add(at(51.5101, t0 + 61000));
+
+    expect(acc.meters, closeTo(11.12, 0.5));
+  });
+
+  test('duplicate timestamps neither add distance nor reset the anchor', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(51.5001, t0));
+
+    expect(acc.meters, 0);
+    acc.add(at(51.5002, t0 + 1000));
+    expect(acc.meters, closeTo(22.24, 0.5));
+  });
+}
