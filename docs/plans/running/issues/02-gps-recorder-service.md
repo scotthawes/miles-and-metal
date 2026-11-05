@@ -40,6 +40,15 @@ UI beyond the notification, HR, zones, cues.
 Unit with `FakeLocationSource`: jitter rejection, GPS gap, pause/resume,
 auto-pause hysteresis, checkpoint recovery. No hardware in CI.
 
+## Known issues
+
+- **Slow movement records zero distance.** The 3 m gate moves the anchor on
+  every rejected fix, so a runner covering less than 3 m between fixes (below
+  3 m/s at 1 Hz, i.e. slower than ~5:33 min/km) is dropped permanently. Found
+  while writing lesson 0001; the fixtures all moved in 11 m steps, so the tests
+  missed it. Fix direction: filter on `accuracyM`, gate on implied speed rather
+  than raw distance, and keep a regression test at 2.5 m/s.
+
 ## Touch points
 
 New `lib/runs/recorder/`, `android/app/src/main/kotlin/.../RunService.kt`,

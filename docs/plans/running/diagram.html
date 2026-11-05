@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymMane — running feature map</title>
+<style>
+  :root {
+    --bg: #0c0b0a;
+    --card: #151311;
+    --card2: #1b1815;
+    --line: #2a2521;
+    --text: #ede7e0;
+    --muted: #9a8f85;
+    --accent: #d9a184;
+    --orange: #c2410c;
+    --green: #5c8a68;
+    --amber: #b4813c;
+    --grey: #4a423c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #1a1512 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 44px 24px 64px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 5px 10px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--muted); background: var(--card);
+  }
+  .badge b { color: var(--text); font-weight: 600; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+       margin: 44px 0 14px; font-weight: 600; }
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .step {
+    position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 13px 13px; min-height: 138px;
+  }
+  .step:after {
+    content: "›"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%);
+    color: var(--grey); font-size: 18px;
+  }
+  .step:last-child:after { display: none; }
+  .step .n { font: 600 11px/1 ui-monospace, Menlo, monospace; color: var(--grey); letter-spacing: .1em; }
+  .step h3 { margin: 8px 0 6px; font-size: 14px; font-weight: 650; }
+  .step p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .state { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 11.5px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .d-done { background: var(--green); }
+  .d-part { background: var(--amber); }
+  .d-todo { background: var(--grey); }
+  .d-done-t { color: #8fb89a; }
+  .d-part-t { color: #d0a05a; }
+  .d-todo-t { color: var(--muted); }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .states-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: stretch; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: grid; gap: 10px; align-content: start; }
+  .legend div { font-size: 12.5px; color: var(--muted); }
+  .legend b { color: var(--text); font-weight: 600; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--accent); }
+
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mod { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+  .mod .path { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--accent); }
+  .mod .what { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+  .tickets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .t { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--grey);
+       border-radius: 10px; padding: 11px 12px; }
+  .t.done { border-left-color: var(--green); }
+  .t.part { border-left-color: var(--amber); }
+  .t .id { font: 600 11px/1 ui-monospace, Menlo, monospace; color: var(--grey); }
+  .t .name { font-size: 13px; margin-top: 6px; font-weight: 550; }
+  .t .note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: repeat(2, 1fr); }
+    .step:after { display: none; }
+    .states-grid, .mods, .tickets { grid-template-columns: 1fr; }
+    .tickets { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>GymMane <span>· running &amp; riding</span></h1>
+      <div class="sub">Fork of InlitX/GymMane · branch <span class="mono">feat/running</span> · Android-only, offline, no accounts</div>
+    </div>
+    <div class="badges">
+      <span class="badge"><b>1,079</b> tests passing</span>
+      <span class="badge">no <b>INTERNET</b> permission</span>
+      <span class="badge">GPLv3 + §7(b)</span>
+    </div>
+  </header>
+
+  <h2>The run, end to end</h2>
+  <div class="flow">
+    <div class="step">
+      <div class="n">01</div>
+      <h3>Start</h3>
+      <p>Pick sport, run type and the target band it implies. Treadmill mode skips GPS.</p>
+      <div class="state"><span class="dot d-todo"></span><span class="d-todo-t">needs ticket 05</span></div>
+    </div>
+    <div class="step">
+      <div class="n">02</div>
+      <h3>Record</h3>
+      <p>Adaptive GPS, optional BLE strap, foreground service keeps it alive with the screen off.</p>
+      <div class="state"><span class="dot d-part"></span><span class="d-part-t">state machine done · service pending</span></div>
+    </div>
+    <div class="step">
+      <div class="n">03</div>
+      <h3>Measure</h3>
+      <p>Jitter-gated distance, GPS gaps not stitched, moving time, auto splits and manual laps.</p>
+      <div class="state"><span class="dot d-done"></span><span class="d-done-t">shipped</span></div>
+    </div>
+    <div class="step">
+      <div class="n">04</div>
+      <h3>Coach</h3>
+      <p>Spoken splits and zone alerts, interval prompts, auto-pause. Silence is an option.</p>
+      <div class="state"><span class="dot d-todo"></span><span class="d-todo-t">needs tickets 05–06</span></div>
+    </div>
+    <div class="step">
+      <div class="n">05</div>
+      <h3>Save</h3>
+      <p>One JSON file per run, atomic write, index for lists, covered by the zip backup.</p>
+      <div class="state"><span class="dot d-done"></span><span class="d-done-t">shipped</span></div>
+    </div>
+    <div class="step">
+      <div class="n">06</div>
+      <h3>Review</h3>
+      <p>Route drawn without tiles, splits table, zone bars, GPX/FIT out, Health Connect write.</p>
+      <div class="state"><span class="dot d-todo"></span><span class="d-todo-t">needs tickets 07–09</span></div>
+    </div>
+  </div>
+
+  <h2>Recorder state machine</h2>
+  <div class="states-grid">
+    <div class="panel">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Run recorder state machine">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b5f55"/>
+          </marker>
+        </defs>
+        <g font-family="-apple-system, system-ui, sans-serif" font-size="12">
+          <rect x="18" y="120" width="96" height="46" rx="9" fill="#1b1815" stroke="#2a2521"/>
+          <text x="66" y="148" fill="#9a8f85" text-anchor="middle">idle</text>
+
+          <rect x="160" y="120" width="132" height="46" rx="9" fill="#1b1815" stroke="#b4813c"/>
+          <text x="226" y="148" fill="#d0a05a" text-anchor="middle">waitingForFix</text>
+
+          <rect x="338" y="66" width="104" height="46" rx="9" fill="#1b1815" stroke="#5c8a68"/>
+          <text x="390" y="94" fill="#8fb89a" text-anchor="middle">running</text>
+
+          <rect x="338" y="174" width="104" height="46" rx="9" fill="#1b1815" stroke="#5c8a68"/>
+          <text x="390" y="202" fill="#8fb89a" text-anchor="middle">paused</text>
+
+          <rect x="492" y="120" width="104" height="46" rx="9" fill="#1b1815" stroke="#2a2521"/>
+          <text x="544" y="148" fill="#9a8f85" text-anchor="middle">stopped</text>
+
+          <line x1="114" y1="143" x2="154" y2="143" stroke="#6b5f55" marker-end="url(#arrow)"/>
+          <text x="134" y="134" fill="#6b5f55" font-size="10" text-anchor="middle">start</text>
+
+          <line x1="292" y1="136" x2="332" y2="102" stroke="#6b5f55" marker-end="url(#arrow)"/>
+          <text x="300" y="112" fill="#6b5f55" font-size="10" text-anchor="middle">first fix</text>
+
+          <line x1="390" y1="112" x2="390" y2="170" stroke="#6b5f55" marker-end="url(#arrow)"/>
+          <text x="414" y="146" fill="#6b5f55" font-size="10">pause / auto</text>
+
+          <line x1="380" y1="170" x2="380" y2="116" stroke="#6b5f55" marker-end="url(#arrow)"/>
+          <text x="296" y="196" fill="#6b5f55" font-size="10">resume</text>
+
+          <line x1="442" y1="86" x2="490" y2="124" stroke="#6b5f55" marker-end="url(#arrow)"/>
+          <text x="500" y="100" fill="#6b5f55" font-size="10">stop</text>
+
+          <line x1="442" y1="199" x2="490" y2="156" stroke="#6b5f55" marker-end="url(#arrow)"/>
+
+          <text x="390" y="252" fill="#6b5f55" font-size="10.5" text-anchor="middle">resume re-anchors the GPS accumulator</text>
+          <text x="390" y="268" fill="#6b5f55" font-size="10.5" text-anchor="middle">so a pause never draws a straight line</text>
+        </g>
+      </svg>
+    </div>
+    <div class="panel legend">
+      <div><b>waitingForFix</b> — the clock does not start until GPS answers, so a run never begins with a line from the sofa.</div>
+      <div><b>paused</b> — manual or auto. Both add to paused time, which is subtracted from moving time.</div>
+      <div><b>auto-pause</b> — 0.5 m/s for 5 s down, the same to come back. Off unless you ask for it.</div>
+      <div><b>stop</b> — emits a <span class="mono">RunSession</span> with distance, splits, laps and both times, ready for the store.</div>
+    </div>
+  </div>
+
+  <h2>Modules on disk</h2>
+  <div class="mods">
+    <div class="mod"><div class="path">lib/runs/model/run_session.dart</div><div class="what">Schema v1, enums with fallbacks, optional sections omitted rather than null.</div></div>
+    <div class="mod"><div class="path">lib/runs/store/run_store.dart</div><div class="what">Atomic file per run, rebuildable index, degrades when storage is unavailable.</div></div>
+    <div class="mod"><div class="path">lib/runs/migration/outdoor_cardio.dart</div><div class="what">Pure migration of logged outdoor run/ride exercises, idempotent.</div></div>
+    <div class="mod"><div class="path">lib/runs/recorder/distance.dart</div><div class="what">Haversine, 3 m jitter gate, 10 s gap rule.</div></div>
+    <div class="mod"><div class="path">lib/runs/recorder/run_recorder.dart</div><div class="what">State machine, laps, moving time, session assembly.</div></div>
+    <div class="mod"><div class="path">lib/runs/recorder/auto_pause.dart</div><div class="what">Hysteresis policy, pure and injectable.</div></div>
+    <div class="mod"><div class="path">lib/runs/analysis/splits.dart</div><div class="what">Auto km/mile splits, multi-boundary jumps, partial split.</div></div>
+    <div class="mod"><div class="path">lib/runs/analysis/zones.dart</div><div class="what">Karvonen zones, time-in-zone, per-type target bands.</div></div>
+    <div class="mod"><div class="path">lib/services/backup_zip.dart</div><div class="what">Runs added to the zip; restore merges rather than replaces.</div></div>
+  </div>
+
+  <h2>Tickets</h2>
+  <div class="tickets">
+    <div class="t done"><div class="id">01</div><div class="name">Model, store, migration</div><div class="note">done · 22 tests</div></div>
+    <div class="t part"><div class="id">02</div><div class="name">GPS recorder</div><div class="note">logic done · service pending</div></div>
+    <div class="t"><div class="id">03</div><div class="name">BLE strap</div><div class="note">not started</div></div>
+    <div class="t part"><div class="id">04</div><div class="name">Karvonen zones</div><div class="note">logic + settings done · UI pending</div></div>
+    <div class="t"><div class="id">05</div><div class="name">Live screen + cues</div><div class="note">not started</div></div>
+    <div class="t"><div class="id">06</div><div class="name">Interval builder</div><div class="note">blocked by 05</div></div>
+    <div class="t"><div class="id">07</div><div class="name">Run detail + route</div><div class="note">blocked by 01, 04</div></div>
+    <div class="t"><div class="id">08</div><div class="name">History + progress</div><div class="note">blocked by 07</div></div>
+    <div class="t"><div class="id">09</div><div class="name">GPX, FIT, Health Connect</div><div class="note">blocked by 01</div></div>
+    <div class="t"><div class="id">10</div><div class="name">Sleep card</div><div class="note">ready, independent</div></div>
+    <div class="t"><div class="id">11</div><div class="name">Permissions + onboarding</div><div class="note">blocked by 02, 03</div></div>
+  </div>
+
+  <footer>
+    Generated from <span class="mono">docs/plans/running/</span> · spec, eleven tickets and the code they describe.
+    Status reflects the branch at the last commit; nothing here needs a network to render.
+  </footer>
+</div>
+</body>
+</html>
