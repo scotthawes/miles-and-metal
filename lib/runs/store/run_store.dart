@@ -1,0 +1,169 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path_provider/path_provider.dart';
+
+import '../model/run_session.dart';
+
+class RunSummary {
+  const RunSummary({
+    required this.id,
+    required this.start,
+    required this.sport,
+    required this.type,
+    required this.name,
+    required this.distanceM,
+    required this.movingSec,
+    this.avgHr,
+  });
+
+  final String id;
+  final DateTime start;
+  final RunSport sport;
+  final RunType type;
+  final String name;
+  final double distanceM;
+  final int movingSec;
+  final int? avgHr;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'start': start.toUtc().toIso8601String(),
+        'sport': sport.name,
+        'type': type.name,
+        'name': name,
+        'distanceM': distanceM,
+        'movingSec': movingSec,
+        if (avgHr != null) 'avgHr': avgHr,
+      };
+
+  factory RunSummary.fromJson(Map<String, dynamic> json) => RunSummary(
+        id: json['id'] as String,
+        start: DateTime.parse(json['start'] as String),
+        sport: RunSport.values.firstWhere(
+          (value) => value.name == json['sport'],
+          orElse: () => RunSport.run,
+        ),
+        type: RunType.values.firstWhere(
+          (value) => value.name == json['type'],
+          orElse: () => RunType.free,
+        ),
+        name: json['name'] as String? ?? '',
+        distanceM: (json['distanceM'] as num?)?.toDouble() ?? 0,
+        movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
+        avgHr: (json['avgHr'] as num?)?.toInt(),
+      );
+
+  factory RunSummary.of(RunSession run) => RunSummary(
+        id: run.id,
+        start: run.start,
+        sport: run.sport,
+        type: run.type,
+        name: run.name,
+        distanceM: run.distanceM,
+        movingSec: run.movingSec,
+        avgHr: run.avgHr,
+      );
+}
+
+class RunStore {
+  RunStore();
+
+  RunStore.forTesting(this._dir);
+
+  static final RunStore instance = RunStore();
+
+  static const _indexName = 'index.json';
+  static const _indexVersion = 1;
+
+  Directory? _dir;
+
+  Future<void> init() async {
+    final dir = _dir ?? Directory('${(await getApplicationDocumentsDirectory()).path}/runs');
+    if (!dir.existsSync()) dir.createSync(recursive: true);
+    _dir = dir;
+  }
+
+  String _path(String name) => '${_dir!.path}/$name';
+
+  Future<void> save(RunSession run) async {
+    await init();
+    final tmp = File(_path('${run.id}.json.tmp'));
+    await tmp.writeAsString(jsonEncode(run.toJson()), flush: true);
+    await tmp.rename(_path('${run.id}.json'));
+    final runs = await list();
+    await _writeIndex([
+      RunSummary.of(run),
+      for (final summary in runs)
+        if (summary.id != run.id) summary,
+    ]);
+  }
+
+  Future<RunSession?> load(String id) async {
+    await init();
+    final file = File(_path('$id.json'));
+    if (!file.existsSync()) return null;
+    try {
+      final decoded = jsonDecode(await file.readAsString());
+      return RunSession.fromJson((decoded as Map).cast<String, dynamic>());
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<List<RunSummary>> list() async {
+    await init();
+    final index = File(_path(_indexName));
+    if (index.existsSync()) {
+      try {
+        final decoded = jsonDecode(index.readAsStringSync());
+        final runs = (decoded as Map)['runs'] as List;
+        return [for (final run in runs) RunSummary.fromJson((run as Map).cast<String, dynamic>())];
+      } catch (_) {}
+    }
+    return rebuildIndex();
+  }
+
+  Future<void> delete(String id) async {
+    await init();
+    final file = File(_path('$id.json'));
+    if (file.existsSync()) file.deleteSync();
+    final runs = await list();
+    await _writeIndex([
+      for (final summary in runs)
+        if (summary.id != id) summary,
+    ]);
+  }
+
+  Future<List<RunSummary>> rebuildIndex() async {
+    await init();
+    final summaries = <RunSummary>[];
+    for (final entry in _dir!.listSync()) {
+      if (entry is! File) continue;
+      final name = entry.uri.pathSegments.last;
+      if (!name.endsWith('.json') || name == _indexName) continue;
+      try {
+        final decoded = jsonDecode(entry.readAsStringSync());
+        summaries.add(RunSummary.of(
+          RunSession.fromJson((decoded as Map).cast<String, dynamic>()),
+        ));
+      } catch (_) {}
+    }
+    summaries.sort((a, b) => b.start.compareTo(a.start));
+    await _writeIndex(summaries);
+    return summaries;
+  }
+
+  Future<void> _writeIndex(List<RunSummary> runs) async {
+    runs.sort((a, b) => b.start.compareTo(a.start));
+    final tmp = File(_path('$_indexName.tmp'));
+    await tmp.writeAsString(
+      jsonEncode({
+        'v': _indexVersion,
+        'runs': [for (final run in runs) run.toJson()],
+      }),
+      flush: true,
+    );
+    await tmp.rename(_path(_indexName));
+  }
+}
