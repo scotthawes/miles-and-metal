@@ -1,0 +1,45 @@
+# 03 — BLE heart-rate strap
+
+**Blocked by:** 01
+**Size:** M
+
+## Outcome
+
+Pair a chest strap or armband once; every run then shows live heart rate, and a
+run without a strap still gets HR afterwards from Health Connect.
+
+## Scope
+
+- `HrSource` interface; `BleHrSource` using the standard GATT Heart Rate service
+  (`0x180D`, measurement `0x2A37`), `flutter_blue_plus` or equivalent.
+- Scan/pair screen with device name and battery level; remembered device.
+- Connection states as explicit UI states: `off`, `searching`, `connected`,
+  `reconnecting`, `failed`. Never a silent drop mid-run.
+- Reconnect automatically after a drop, with a cue when it recovers.
+- Store the HR stream on the run; compute `avgHr`/`maxHr`.
+- `HealthConnectHrSource`: when no strap was connected, backfill avg/max (and
+  samples if HC exposes them) at save time.
+- Permissions: `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` (Android 12+), legacy pair
+  on older versions.
+
+## Out of scope
+
+ANT+, other GATT services, watches.
+
+## Acceptance
+
+- Pairing survives an app restart.
+- Walking out of range shows `reconnecting` and recovers without user action.
+- A run with no strap saves with HC-derived HR when HC has data, and with
+  `avgHr: null` when it does not.
+- No BLE permission is requested before the user opens the strap screen.
+
+## Tests
+
+Unit with a fake HR source: reconnection state machine, sample gap handling,
+avg/max math, HC fallback selection. Manual test against one real strap.
+
+## Touch points
+
+New `lib/runs/recorder/hr_source.dart`, Kotlin bridge if the plugin is not
+enough, `AndroidManifest.xml`, settings screen entry.

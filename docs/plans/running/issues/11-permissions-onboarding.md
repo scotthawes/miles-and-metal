@@ -1,0 +1,45 @@
+# 11 — Permissions, onboarding and first-run flow
+
+**Blocked by:** 02, 03
+**Size:** S–M
+
+## Outcome
+
+A new user can go from install to a recorded run without hitting a dead end or
+being asked for something unexplained.
+
+## Scope
+
+- Just-in-time prompts, never at launch: location when starting the first run,
+  background location explained before the system dialog, BLE when opening the
+  strap screen, HC when enabling write-back or sleep.
+- A "Running" section in Settings: units, max HR, resting HR, auto-pause default,
+  cue verbosity, strap, export format, delete all runs.
+- Explainer screens for the two non-obvious permissions (background location,
+  BLE) with a "why" line and a path to fix a denial in system settings.
+- Degraded paths: denied background location → warn that locking the screen may
+  stop the run; denied BLE → runs still record; no HC → manual HR only.
+- About screen keeps the upstream GPLv3 + §7(b) attribution and adds the fork line.
+
+## Out of scope
+
+Account, cloud backup, watch pairing.
+
+## Acceptance
+
+- Fresh install → start a run → grant location → record → stop → save, with no
+  prompt before the first run.
+- Denying background location shows a persistent in-run warning, not a crash.
+- Denying BLE leaves the app fully usable.
+- Every setting survives backup/restore.
+- About shows both the upstream attribution and the fork notice.
+
+## Tests
+
+Widget: permission states rendered from fakes; settings persistence. Manual:
+one clean-device install pass.
+
+## Touch points
+
+`AndroidManifest.xml`, `lib/runs/ui/onboarding.dart`, settings screen,
+`lib/screens/about_screen.dart`, `l10n/*.arb`.
