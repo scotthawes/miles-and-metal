@@ -15,10 +15,19 @@ double haversineMeters(double lat1, double lon1, double lat2, double lon2) {
 double _radians(double degrees) => degrees * math.pi / 180;
 
 class DistanceAccumulator {
-  DistanceAccumulator({this.jitterM = 3, this.gapMs = 10000});
+  DistanceAccumulator({
+    this.jitterM = 3,
+    this.gapMs = 10000,
+    this.minSpeedMps = 0.5,
+    this.maxAccuracyM = 30,
+    this.minStepM = 0.5,
+  });
 
   final double jitterM;
   final int gapMs;
+  final double minSpeedMps;
+  final double maxAccuracyM;
+  final double minStepM;
 
   GeoFix? _anchor;
   double _meters = 0;
@@ -28,6 +37,8 @@ class DistanceAccumulator {
   void reset() => _anchor = null;
 
   bool add(GeoFix fix) {
+    if (fix.accuracyM > maxAccuracyM) return false;
+
     final anchor = _anchor;
     if (anchor == null) {
       _anchor = fix;
@@ -43,9 +54,18 @@ class DistanceAccumulator {
     }
 
     final moved = haversineMeters(anchor.lat, anchor.lon, fix.lat, fix.lon);
-    _anchor = fix;
-    if (moved < jitterM) return false;
+    final speed = fix.speedMps;
 
+    if (speed != null) {
+      _anchor = fix;
+      if (speed < minSpeedMps) return false;
+      if (moved < minStepM) return false;
+      _meters += moved;
+      return true;
+    }
+
+    if (moved < jitterM) return false;
+    _anchor = fix;
     _meters += moved;
     return true;
   }

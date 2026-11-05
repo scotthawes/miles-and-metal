@@ -4,8 +4,8 @@ import 'package:gymmane/runs/recorder/location_source.dart';
 
 void main() {
   const t0 = 1762349523000;
-  GeoFix at(double lat, int ms, {double lon = -0.12, double accuracy = 5}) =>
-      GeoFix(lat: lat, lon: lon, eleM: 10, ms: ms, accuracyM: accuracy);
+  GeoFix at(double lat, int ms, {double lon = -0.12, double accuracy = 5, double? speed}) =>
+      GeoFix(lat: lat, lon: lon, eleM: 10, ms: ms, accuracyM: accuracy, speedMps: speed);
 
   test('a degree of latitude is about 111.2 km', () {
     expect(haversineMeters(51.0, -0.12, 52.0, -0.12), closeTo(111195, 50));
@@ -61,5 +61,42 @@ void main() {
     expect(acc.meters, 0);
     acc.add(at(51.5002, t0 + 1000));
     expect(acc.meters, closeTo(22.24, 0.5));
+  });
+
+  test('a slow runner is not swallowed when the platform reports speed', () {
+    final acc = DistanceAccumulator();
+    for (var i = 0; i <= 10; i++) {
+      acc.add(at(51.5 + i * 0.0000225, t0 + i * 1000, speed: 2.5));
+    }
+
+    expect(acc.meters, closeTo(25.0, 0.6));
+  });
+
+  test('a slow runner is still counted when speed is missing', () {
+    final acc = DistanceAccumulator();
+    for (var i = 0; i <= 10; i++) {
+      acc.add(at(51.5 + i * 0.0000225, t0 + i * 1000));
+    }
+
+    expect(acc.meters, closeTo(25.0, 1.5));
+  });
+
+  test('the platform speed lets a stationary phone ignore large wobbles', () {
+    final acc = DistanceAccumulator();
+    for (var i = 0; i <= 10; i++) {
+      acc.add(at(51.5 + (i.isEven ? 0.00005 : -0.00005), t0 + i * 1000, speed: 0));
+    }
+
+    expect(acc.meters, 0);
+  });
+
+  test('a fix the platform admits is inaccurate is ignored', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(51.5001, t0 + 1000, accuracy: 60));
+
+    expect(acc.meters, 0);
+    acc.add(at(51.5001, t0 + 2000));
+    expect(acc.meters, closeTo(11.12, 0.5));
   });
 }

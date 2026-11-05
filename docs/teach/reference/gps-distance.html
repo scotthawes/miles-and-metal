@@ -42,7 +42,10 @@ d = 2R · atan2(√a, √(1−a))      R = 6,371,000 m</code></pre>
   <h2>Your constants</h2>
   <table>
     <tr><th>Where</th><th>Rule</th><th>Consequence</th></tr>
-    <tr><td><code>distance.dart</code></td><td>gate 3 m, anchor moves on reject</td><td>zero distance below 3 m/s</td></tr>
+    <tr><td><code>distance.dart</code></td><td>accuracy &gt; 30 m ignored</td><td>wild fixes never move the anchor</td></tr>
+    <tr><td><code>distance.dart</code></td><td>speed &lt; 0.5 m/s absorbed</td><td>a stationary phone adds nothing</td></tr>
+    <tr><td><code>distance.dart</code></td><td>speed known: count steps &ge; 0.5 m</td><td>slow runners are not swallowed</td></tr>
+    <tr><td><code>distance.dart</code></td><td>no speed: hold anchor to 3 m</td><td>fallback that still counts slow movement</td></tr>
     <tr><td><code>distance.dart</code></td><td>gap &gt; 10 s, segment dropped</td><td>no shortcuts, missing tunnelled distance</td></tr>
     <tr><td><code>auto_pause.dart</code></td><td>0.5 m/s for 5 s</td><td>paused standing still</td></tr>
   </table>

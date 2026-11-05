@@ -68,6 +68,11 @@ a = sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</code></pre>
   needs <em>time</em> — plausibility of speed, or smoothing across several fixes — not a bigger
   or smaller ruler.</p>
 
+  <p class="mono" style="font-size:0.8rem;color:#6b6259">Update after the lesson: this hole was
+  fixed — the accumulator now trusts the platform's reported speed, absorbs fixes below
+  0.5 m/s, and ignores fixes with accuracy worse than 30 m. The reasoning above is still why the
+  fix looks the way it does.</p>
+
   <h2>Check yourself</h2>
 
   <div class="quiz" data-correct="2"

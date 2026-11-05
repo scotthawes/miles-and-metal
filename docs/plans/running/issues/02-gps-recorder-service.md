@@ -42,12 +42,13 @@ auto-pause hysteresis, checkpoint recovery. No hardware in CI.
 
 ## Known issues
 
-- **Slow movement records zero distance.** The 3 m gate moves the anchor on
-  every rejected fix, so a runner covering less than 3 m between fixes (below
-  3 m/s at 1 Hz, i.e. slower than ~5:33 min/km) is dropped permanently. Found
-  while writing lesson 0001; the fixtures all moved in 11 m steps, so the tests
-  missed it. Fix direction: filter on `accuracyM`, gate on implied speed rather
-  than raw distance, and keep a regression test at 2.5 m/s.
+- **Slow movement was swallowed by the gate.** The original 3 m gate moved the
+  anchor on every rejected fix, so a runner covering less than 3 m between fixes
+  (below 3 m/s at 1 Hz) recorded zero. Fixed: the accumulator now ignores fixes
+  whose `accuracyM` exceeds 30 m, absorbs fixes below 0.5 m/s, and — when the
+  platform reports speed — counts every step above 0.5 m regardless of length.
+  Without a speed, the anchor is held until 3 m accumulates, so slow movement
+  still counts. Regression tests at 2.5 m/s, with and without speed.
 
 ## Touch points
 
