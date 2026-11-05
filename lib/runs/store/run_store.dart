@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:path_provider/path_provider.dart';
 
 import '../model/run_session.dart';
@@ -71,12 +72,13 @@ class RunStore {
 
   RunStore.forTesting(this._dir);
 
-  static final RunStore instance = RunStore();
+  static RunStore instance = RunStore();
 
   static const _indexName = 'index.json';
   static const _indexVersion = 1;
 
   Directory? _dir;
+  bool _unavailable = false;
 
   Future<void> init() async {
     final dir = _dir ?? Directory('${(await getApplicationDocumentsDirectory()).path}/runs');
@@ -84,10 +86,22 @@ class RunStore {
     _dir = dir;
   }
 
+  Future<bool> _ready() async {
+    if (_unavailable) return false;
+    try {
+      await init();
+      return true;
+    } catch (error) {
+      debugPrint('RunStore unavailable: $error');
+      _unavailable = true;
+      return false;
+    }
+  }
+
   String _path(String name) => '${_dir!.path}/$name';
 
   Future<void> save(RunSession run) async {
-    await init();
+    if (!await _ready()) return;
     final tmp = File(_path('${run.id}.json.tmp'));
     await tmp.writeAsString(jsonEncode(run.toJson()), flush: true);
     await tmp.rename(_path('${run.id}.json'));
@@ -100,7 +114,7 @@ class RunStore {
   }
 
   Future<RunSession?> load(String id) async {
-    await init();
+    if (!await _ready()) return null;
     final file = File(_path('$id.json'));
     if (!file.existsSync()) return null;
     try {
@@ -112,7 +126,7 @@ class RunStore {
   }
 
   Future<List<RunSummary>> list() async {
-    await init();
+    if (!await _ready()) return const <RunSummary>[];
     final index = File(_path(_indexName));
     if (index.existsSync()) {
       try {
@@ -125,7 +139,7 @@ class RunStore {
   }
 
   Future<void> delete(String id) async {
-    await init();
+    if (!await _ready()) return;
     final file = File(_path('$id.json'));
     if (file.existsSync()) file.deleteSync();
     final runs = await list();
@@ -136,7 +150,7 @@ class RunStore {
   }
 
   Future<List<RunSummary>> rebuildIndex() async {
-    await init();
+    if (!await _ready()) return const <RunSummary>[];
     final summaries = <RunSummary>[];
     for (final entry in _dir!.listSync()) {
       if (entry is! File) continue;

@@ -80,6 +80,38 @@ void main() {
     expect(File('${dir.path}/a1.json').existsSync(), isFalse);
   });
 
+  test('a full hour of GPS and heart rate round-trips without loss', () async {
+    final points = [
+      for (var i = 0; i < 3600; i++)
+        GeoPoint(51.5 + i * 0.00001, -0.12, 10.0 + (i % 5), 1762349523000 + i * 1000),
+    ];
+    final samples = [
+      for (var i = 0; i < 3600; i++) HrSample(1762349523000 + i * 1000, 120 + (i % 40)),
+    ];
+    await store.save(RunSession(
+      id: 'hour',
+      start: DateTime.utc(2026, 11, 5, 7),
+      end: DateTime.utc(2026, 11, 5, 8),
+      sport: RunSport.run,
+      type: RunType.base,
+      name: 'Hour',
+      elapsedSec: 3600,
+      movingSec: 3600,
+      distanceM: 12000,
+      source: RunSource.gps,
+      route: points,
+      hr: samples,
+    ));
+
+    final loaded = await store.load('hour');
+
+    expect(loaded!.route, hasLength(3600));
+    expect(loaded.route.last.ms, points.last.ms);
+    expect(loaded.route.last.eleM, closeTo(points.last.eleM!, 1e-9));
+    expect(loaded.hr, hasLength(3600));
+    expect(loaded.hr.last.bpm, samples.last.bpm);
+  });
+
   test('a corrupt index is rebuilt from the run files', () async {
     await store.save(run('a1'));
     await store.save(run('b2'));

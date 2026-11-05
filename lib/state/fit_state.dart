@@ -24,6 +24,8 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../runs/migration/outdoor_cardio.dart';
+import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
 import '../services/device_kind.dart';
@@ -661,6 +663,22 @@ class FitState extends FitCore
         s.name,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
+
+  Future<void> migrateOutdoorCardioOnce() async {
+    if (Store.instance.note('runsMigratedV1') == '1') return;
+    final result = migrateOutdoorCardio(sessions);
+    for (final run in result.runs) {
+      await RunStore.instance.save(run);
+    }
+    if (result.runs.isNotEmpty) {
+      sessions
+        ..clear()
+        ..addAll(result.sessions);
+      _persist();
+      notifyListeners();
+    }
+    Store.instance.setNote('runsMigratedV1', '1');
+  }
 
   void clearWorkouts() {
     sessions.clear();
