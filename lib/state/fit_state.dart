@@ -24,6 +24,7 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../runs/analysis/zones.dart';
 import '../runs/migration/outdoor_cardio.dart';
 import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
@@ -125,6 +126,8 @@ class FitState extends FitCore
 
       themePref = _themeFrom(data, fallback: 'dark');
       units = data['units'] as String? ?? 'kg';
+      maxHr = (data['maxHr'] as num?)?.toInt();
+      restingHr = (data['restHr'] as num?)?.toInt();
 
       _applyLanguage(data['language'] as String? ?? language);
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
@@ -534,6 +537,8 @@ class FitState extends FitCore
         'dark': dark,
         'theme': themePref,
         'units': units,
+        if (maxHr != null) 'maxHr': maxHr,
+        if (restingHr != null) 'restHr': restingHr,
         'language': language,
         'rest': restSeconds,
         'miniRest': miniRestSeconds,
@@ -664,8 +669,12 @@ class FitState extends FitCore
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
 
-  Future<void> migrateOutdoorCardioOnce() async {
-    if (Store.instance.note('runsMigratedV1') == '1') return;
+  ZoneModel get zoneModel => ZoneModel(
+        maxHr: maxHr ?? defaultMaxHr(profile.age),
+        restingHr: restingHr ?? 60,
+      );
+
+  Future<void> migrateOutdoorCardioOnce() async {    if (Store.instance.note('runsMigratedV1') == '1') return;
     final result = migrateOutdoorCardio(sessions);
     for (final run in result.runs) {
       await RunStore.instance.save(run);
@@ -809,6 +818,8 @@ class FitState extends FitCore
     trainReminderMin = null;
     smartReminder = false;
     trainAgainMin = 0;
+    maxHr = null;
+    restingHr = null;
     TrainReminder.instance.cancel();
     onboarded = false;
     strengthExerciseId = null;
@@ -871,6 +882,8 @@ class FitState extends FitCore
     profile = Profile.fromJson((map['profile'] as Map?)?.cast<String, dynamic>() ?? {});
     themePref = _themeFrom(map, fallback: themePref);
     units = map['units'] as String? ?? units;
+    maxHr = (map['maxHr'] as num?)?.toInt();
+    restingHr = (map['restHr'] as num?)?.toInt();
     _applyLanguage(map['language'] as String? ?? language);
     restSeconds = (map['rest'] as num?)?.toInt() ?? restSeconds;
     miniRestSeconds = (map['miniRest'] as num?)?.toInt() ?? miniRestSeconds;

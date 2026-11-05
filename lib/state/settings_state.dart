@@ -24,6 +24,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   String alarmStyle = 'quiet';
   int restSeconds = 90;
   int miniRestSeconds = 20;
+  int? maxHr;
+  int? restingHr;
   String? alarmSound;
   String? alarmSoundName;
 
