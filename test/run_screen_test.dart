@@ -96,4 +96,65 @@ void main() {
     expect(RunSetup.type, RunType.free);
     expect(RunSetup.autoPause, isFalse, reason: 'la autopausa está apagada por defecto');
   });
+
+  test('a treadmill run records manual distance and never auto-pauses', () {
+    RunSetup.reset();
+    RunSetup.treadmill = true;
+    RunSetup.autoPause = true;
+
+    final recorder = RunSetup.recorder(location: FakeLocation());
+
+    expect(recorder.source, RunSource.manual, reason: 'en una cinta no hay GPS');
+    expect(recorder.autoPause, isFalse, reason: 'quieto en una cinta es lo normal');
+    RunSetup.reset();
+  });
+
+  test('a GPS run keeps the auto-pause the start sheet offered', () {
+    RunSetup.reset();
+    RunSetup.autoPause = true;
+
+    final recorder = RunSetup.recorder(location: FakeLocation());
+
+    expect(recorder.source, RunSource.gps);
+    expect(recorder.autoPause, isTrue, reason: 'el interruptor de la hoja llega al grabador');
+    RunSetup.reset();
+  });
+
+  test('a restored run keeps the sport and type it was recording', () {
+    RunSetup.reset();
+    RunSetup.treadmill = true;
+    RunSetup.checkpoint = {'start': t0, 'sport': 'ride', 'type': 'threshold'};
+
+    final recorder = RunSetup.recorder(location: FakeLocation());
+
+    expect(recorder.sport, RunSport.ride);
+    expect(recorder.type, RunType.threshold);
+    RunSetup.reset();
+  });
+
+  test('the current speed is the one the phone reported, not the average', () async {
+    final location = FakeLocation();
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 1000));
+    await settle();
+
+    expect(recorder.currentSpeedMps, 3.0);
+    expect(paceText(currentPaceOf(recorder)), '5:33');
+  });
+
+  test('without a reported speed the current speed comes from the last two points', () async {
+    final location = FakeLocation();
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+
+    GeoFix bare(double lat, int offsetMs) => GeoFix(lat: lat, lon: -0.12, ms: t0 + offsetMs, accuracyM: 5);
+    location.emit(bare(51.5, 0));
+    location.emit(bare(51.5001, 10000));
+    await settle();
+
+    expect(recorder.currentSpeedMps, closeTo(1.1, 0.1));
+  });
 }

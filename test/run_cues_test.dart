@@ -36,6 +36,25 @@ void main() {
     expect(cues(runner, state: RecorderState.stopped), [RunCue.stop]);
   });
 
+  test('a restored run does not announce the splits it already ran', () {
+    const done = RunSplit(startMs: 0, distM: 1000, durSec: 300);
+    final runner = RunCueRunner(state: RecorderState.running, splits: 1, started: true);
+
+    expect(cues(runner, splits: const [done]), isEmpty);
+
+    const next = RunSplit(startMs: 300000, distM: 1000, durSec: 310);
+    final events = runner.update(
+      state: RecorderState.running,
+      splits: const [done, next],
+      ms: 610000,
+      bpm: null,
+      band: band,
+    );
+
+    expect(events.single.cue, RunCue.split);
+    expect(events.single.split, same(next));
+  });
+
   test('a split is announced with the split that closed', () {
     final runner = RunCueRunner();
     cues(runner);

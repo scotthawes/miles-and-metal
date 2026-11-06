@@ -89,3 +89,30 @@ split row, not the whole screen.
 - A real run on a phone: permission flow, locked screen, saves and appears in
   history (history itself is ticket 08).
 
+
+## Review fixes (2026-11-06)
+
+The review of `7579501..HEAD` found three things this ticket claimed but did
+not do. All three are fixed and now have tests:
+
+- **Treadmill was only manual on the resume path.** The fresh-recorder branch in
+  `run_screen.dart` passed neither `source:` nor `autoPause:`, so a first
+  treadmill run recorded as GPS — and, because the `+0.1 / +1.0 km` buttons are
+  gated on `source == manual`, it had no way to add distance at all. It saved as
+  a GPS run with no route. The construction moved onto `RunSetup.recorder(...)`,
+  which both paths share, so the switch and the source are decided in one place
+  and can be tested without a widget.
+- **The auto-pause switch only reached a resumed run.** Same cause: the fresh
+  path never passed `autoPause`, so the switch offered on the start sheet did
+  nothing on a new run.
+- **A resumed run re-announced every split it had already run.** `RunCueRunner`
+  started empty while the restored recorder already held its splits, so the
+  first update spoke "start" plus all N closed splits at once. The runner now
+  takes the state and split count it is resuming from, and speaks nothing until
+  something actually changes.
+
+Also fixed here: the ride's "current speed" tile was the average
+(`distanceM / movingSec`), not the speed the run is doing now. `RunRecorder`
+now exposes `currentSpeedMps` — the speed the platform reported for the last
+fix, or, when it reports none, the rate between the last two route points — and
+the tile uses it while the average stays its own row.

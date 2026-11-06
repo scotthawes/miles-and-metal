@@ -9,7 +9,15 @@ class AutoPause {
   int? _belowSince;
   int? _aboveSince;
 
-  bool update(double speedMps, int ms) {
+  bool update(double? speedMps, int ms) {
+    if (speedMps == null) {
+      _belowSince = null;
+      _aboveSince = null;
+      if (!paused) return false;
+      paused = false;
+      return true;
+    }
+
     if (!paused) {
       if (speedMps >= thresholdMps) {
         _belowSince = null;

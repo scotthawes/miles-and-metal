@@ -53,6 +53,12 @@ double? paceOf(RunRecorder recorder, {bool partial = false}) {
   return seconds / (meters / 1000);
 }
 
+double? currentPaceOf(RunRecorder recorder) {
+  final speed = recorder.currentSpeedMps;
+  if (speed == null || speed <= 0) return null;
+  return 1000 / speed;
+}
+
 class RunScreen extends StatefulWidget {
   const RunScreen({super.key});
 
@@ -62,7 +68,11 @@ class RunScreen extends StatefulWidget {
 
 class _RunScreenState extends State<RunScreen> {
   late final RunController _run;
-  final RunCueRunner _cues = RunCueRunner();
+  late final RunCueRunner _cues = RunCueRunner(
+    state: _run.recorder.state,
+    splits: _run.recorder.splits.length,
+    started: _run.recorder.elapsedSec > 0,
+  );
   BleHrTransport? _transport;
   HrLink? _link;
   StreamSubscription<HrLinkState>? _hrStateSub;
@@ -87,25 +97,7 @@ class _RunScreenState extends State<RunScreen> {
     }
     final treadmill = RunSetup.treadmill;
     final location = treadmill ? ManualLocation() : AndroidLocation();
-    final checkpoint = RunSetup.checkpoint;
-    final recorder = checkpoint == null
-        ? RunRecorder(
-            location: location,
-            hrSource: hr,
-            type: RunSetup.type,
-            sport: RunSetup.sport,
-          )
-        : RunRecorder.restore(
-            location: location,
-            hrSource: hr,
-            autoPause: treadmill ? false : RunSetup.autoPause,
-            source: treadmill ? RunSource.manual : RunSource.gps,
-            checkpoint: checkpoint,
-            sport: RunSport.values.firstWhere((s) => s.name == checkpoint['sport'],
-                orElse: () => RunSetup.sport),
-            type: RunType.values.firstWhere((type) => type.name == checkpoint['type'],
-                orElse: () => RunSetup.type),
-          );
+    final recorder = RunSetup.recorder(location: location, hr: hr);
     RunSetup.checkpoint = null;
     _run = RunController(
       recorder: recorder,
@@ -284,8 +276,8 @@ class _RunScreenState extends State<RunScreen> {
                         gc,
                         recorder.sport == RunSport.ride ? t.runSpeed : t.runNow,
                         recorder.sport == RunSport.ride
-                            ? '${speedText(speedOf(recorder))} ${t.runKph}'
-                            : '${paceText(paceOf(recorder, partial: true))} /${t.runKm}',
+                            ? '${speedText(recorder.currentSpeedMps)} ${t.runKph}'
+                            : '${paceText(currentPaceOf(recorder))} /${t.runKm}',
                       ),
                     ]),
                     const SizedBox(height: 12),

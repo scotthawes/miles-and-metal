@@ -161,3 +161,23 @@ One thing that looked like a spec breach and is not: the **debug** manifest carr
 `:app:processReleaseMainManifest` leaves zero occurrences of `INTERNET` and zero of
 `ACCESS_NETWORK_STATE` in the release manifest. Check the release merge, not the debug
 APK, before claiming the no-network invariant.
+
+## Review fixes (2026-11-06)
+
+Two recorder rules the tests could not see, because every fixture supplied a
+platform speed and every pause fixture resumed before asserting:
+
+- **An open pause counted as moving time.** `movingSec` subtracted only pauses
+  that had already been closed, so stopping the run while paused saved
+  `movingSec == elapsedSec` and an average pace that included the standing
+  still.
+- **Auto-pause paused a moving runner whose phone reported no speed.** The
+  recorder passed `fix.speedMps ?? 0` to the policy, which read "no speed" as
+  "standing still" — while `distance.dart` already treats a missing speed as
+  "judge by distance". A GPS fix without speed now means *unknown*, and unknown
+  proves nothing: it neither starts the below-threshold timer nor keeps the run
+  paused. `AutoPause.update` takes a nullable speed and says so.
+
+Both have regression tests: stopping while paused saves zero moving seconds,
+and eight fixes without a speed leave an auto-pause run running with its
+distance intact.

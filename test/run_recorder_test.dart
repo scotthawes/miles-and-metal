@@ -60,7 +60,7 @@ void main() {
   const t0 = 1762349523000;
   late FakeLocation location;
 
-  GeoFix fix(double lat, int offsetMs, {double speed = 3.0, double accuracy = 5}) => GeoFix(
+  GeoFix fix(double lat, int offsetMs, {double? speed = 3.0, double accuracy = 5}) => GeoFix(
         lat: lat,
         lon: -0.12,
         ms: t0 + offsetMs,
@@ -183,6 +183,36 @@ void main() {
 
     expect(recorder.state, RecorderState.running);
     expect(recorder.movingSec, lessThan(recorder.elapsedSec));
+  });
+
+  test('auto-pause leaves a runner alone when the phone reports no speed', () async {
+    final recorder = RunRecorder(location: location, autoPause: true);
+    recorder.start();
+
+    for (var i = 0; i <= 8; i++) {
+      location.emit(fix(51.5 + i * 0.0001, i * 1000, speed: null));
+      await settle();
+    }
+
+    expect(recorder.state, RecorderState.running,
+        reason: 'sin velocidad no hay prueba de que esté quieto');
+    expect(recorder.distanceM, greaterThan(50));
+  });
+
+  test('stopping while paused does not count the pause as moving time', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+
+    location.emit(fix(51.5, 0));
+    await settle();
+    recorder.pause();
+    location.emit(fix(51.5001, 30000));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.elapsedSec, 30);
+    expect(run.movingSec, 0, reason: 'la pausa sigue abierta cuando se guarda');
   });
 
   test('heart-rate samples land on the saved run with an average and a max', () async {

@@ -8,13 +8,17 @@ enum RunCue { start, pause, resume, stop, split, tooFast, tooSlow }
 typedef RunCueEvent = ({RunCue cue, RunSplit? split});
 
 class RunCueRunner {
-  RunCueRunner({CueEngine? engine}) : _engine = engine ?? CueEngine();
+  RunCueRunner({CueEngine? engine, RecorderState? state, int splits = 0, bool started = false})
+      : _engine = engine ?? CueEngine(),
+        _state = state,
+        _splits = splits,
+        _started = started;
 
   final CueEngine _engine;
 
   RecorderState? _state;
-  int _splits = 0;
-  bool _started = false;
+  int _splits;
+  bool _started;
 
   List<RunCueEvent> update({
     required RecorderState state,

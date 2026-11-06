@@ -83,6 +83,7 @@ class RunRecorder {
   int? _startMs;
   int? _lastMs;
   int? _pauseStartMs;
+  double? _fixSpeedMps;
   int _pausedMs = 0;
   double _lapStartM = 0;
   bool _manualPaused = false;
@@ -118,8 +119,21 @@ class RunRecorder {
 
   int get movingSec {
     if (_startMs == null || _lastMs == null) return 0;
-    final moving = _lastMs! - _startMs! - _pausedMs;
+    final open = _pauseStartMs == null ? 0 : _lastMs! - _pauseStartMs!;
+    final moving = _lastMs! - _startMs! - _pausedMs - open;
     return moving < 0 ? 0 : (moving / 1000).round();
+  }
+
+  double? get currentSpeedMps {
+    if (_state == RecorderState.paused || _state == RecorderState.stopped) return 0;
+    final reported = _fixSpeedMps;
+    if (reported != null) return reported;
+    if (_route.length < 2) return null;
+    final a = _route[_route.length - 2];
+    final b = _route.last;
+    final dt = b.ms - a.ms;
+    if (dt <= 0) return null;
+    return haversineMeters(a.lat, a.lon, b.lat, b.lon) / (dt / 1000);
   }
 
   RunSplit? get partialSplit =>
@@ -222,9 +236,10 @@ class RunRecorder {
     if (_state != RecorderState.running && _state != RecorderState.paused) return;
 
     _lastMs = fix.ms;
+    _fixSpeedMps = fix.speedMps;
 
     if (_state == RecorderState.paused) {
-      if (autoPause && !_manualPaused && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
+      if (autoPause && !_manualPaused && _autoPause.update(fix.speedMps, fix.ms)) {
         _resumeAt(fix.ms);
         _addRoutePoint(fix);
       }
@@ -233,7 +248,7 @@ class RunRecorder {
 
     _addRoutePoint(fix);
 
-    if (autoPause && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
+    if (autoPause && _autoPause.update(fix.speedMps, fix.ms)) {
       _pauseAt(fix.ms);
       return;
     }

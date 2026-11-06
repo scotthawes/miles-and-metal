@@ -9,6 +9,9 @@ import '../../widgets/svg_icon.dart';
 import '../../widgets/ui_kit.dart';
 import '../analysis/zones.dart';
 import '../model/run_session.dart';
+import '../recorder/hr_source.dart';
+import '../recorder/location_source.dart';
+import '../recorder/run_recorder.dart';
 import '../store/run_store.dart';
 
 class RunSetup {
@@ -17,6 +20,31 @@ class RunSetup {
   static bool autoPause = false;
   static bool treadmill = false;
   static Map<String, dynamic>? checkpoint;
+
+  static RunRecorder recorder({required LocationSource location, HrSource? hr}) {
+    final pause = treadmill ? false : autoPause;
+    final source = treadmill ? RunSource.manual : RunSource.gps;
+    final saved = checkpoint;
+    if (saved == null) {
+      return RunRecorder(
+        location: location,
+        hrSource: hr,
+        type: type,
+        sport: sport,
+        source: source,
+        autoPause: pause,
+      );
+    }
+    return RunRecorder.restore(
+      location: location,
+      hrSource: hr,
+      autoPause: pause,
+      source: source,
+      checkpoint: saved,
+      sport: RunSport.values.firstWhere((s) => s.name == saved['sport'], orElse: () => sport),
+      type: RunType.values.firstWhere((v) => v.name == saved['type'], orElse: () => type),
+    );
+  }
 
   static void reset() {
     sport = RunSport.run;
