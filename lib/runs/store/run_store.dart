@@ -180,4 +180,30 @@ class RunStore {
     );
     await tmp.rename(_path(_indexName));
   }
+
+  static const _checkpointName = 'checkpoint.json';
+
+  Future<void> saveCheckpoint(Map<String, dynamic> checkpoint) async {
+    if (!await _ready()) return;
+    final tmp = File(_path('$_checkpointName.tmp'));
+    await tmp.writeAsString(jsonEncode(checkpoint), flush: true);
+    await tmp.rename(_path(_checkpointName));
+  }
+
+  Future<Map<String, dynamic>?> readCheckpoint() async {
+    if (!await _ready()) return null;
+    final file = File(_path(_checkpointName));
+    if (!file.existsSync()) return null;
+    try {
+      return (jsonDecode(await file.readAsString()) as Map).cast<String, dynamic>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> clearCheckpoint() async {
+    if (!await _ready()) return;
+    final file = File(_path(_checkpointName));
+    if (file.existsSync()) file.deleteSync();
+  }
 }

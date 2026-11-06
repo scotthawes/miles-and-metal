@@ -34,6 +34,8 @@ class DistanceAccumulator {
 
   double get meters => _meters;
 
+  void seed(double meters) => _meters = meters;
+
   void reset() => _anchor = null;
 
   bool add(GeoFix fix) {

@@ -29,6 +29,39 @@ class RunRecorder {
   final RunType type;
   final RunSport sport;
 
+  RunRecorder.restore({
+    required this.location,
+    this.hrSource,
+    this.autoPause = false,
+    this.splitM = 1000,
+    this.name = '',
+    this.type = RunType.free,
+    this.sport = RunSport.run,
+    required Map<String, dynamic> checkpoint,
+  }) {
+    final start = (checkpoint['start'] as num?)?.toInt();
+    if (start == null) return;
+    _startMs = start;
+    _lastMs = (checkpoint['last'] as num?)?.toInt() ?? start;
+    _pausedMs = (checkpoint['pausedMs'] as num?)?.toInt() ?? 0;
+    _lapStartM = (checkpoint['lapStart'] as num?)?.toDouble() ?? 0;
+    _distance.seed((checkpoint['distance'] as num?)?.toDouble() ?? 0);
+    _splits = SplitBuilder(
+      startMs: start,
+      splitM: splitM,
+      lastMs: (checkpoint['lastSplitMs'] as num?)?.toInt() ?? start,
+      splitStartM: (checkpoint['splitStart'] as num?)?.toDouble() ?? 0,
+    )..splits.addAll([
+        for (final split in (checkpoint['splits'] as List? ?? const []))
+          RunSplit.fromJson((split as Map).cast<String, dynamic>()),
+      ]);
+    _laps.addAll([
+      for (final lap in (checkpoint['laps'] as List? ?? const []))
+        RunLap.fromJson((lap as Map).cast<String, dynamic>()),
+    ]);
+    _restored = true;
+  }
+
   final DistanceAccumulator _distance = DistanceAccumulator();
   final AutoPause _autoPause = AutoPause();
   final HrTracker _hr = HrTracker();
@@ -44,12 +77,26 @@ class RunRecorder {
   int _pausedMs = 0;
   double _lapStartM = 0;
   bool _manualPaused = false;
+  bool _restored = false;
 
   RecorderState get state => _state;
   double get distanceM => _distance.meters;
   List<RunSplit> get splits => _splits?.splits ?? const [];
   List<RunLap> get laps => List.unmodifiable(_laps);
   HrTracker get hr => _hr;
+
+  Map<String, dynamic> snapshot() => {
+        'v': 1,
+        'start': _startMs,
+        'last': _lastMs,
+        'pausedMs': _pausedMs,
+        'distance': _distance.meters,
+        'lapStart': _lapStartM,
+        'laps': [for (final lap in _laps) lap.toJson()],
+        'splits': [for (final split in splits) split.toJson()],
+        'lastSplitMs': _splits?.lastMs,
+        'splitStart': _splits?.splitStartM,
+      };
 
   int get elapsedSec =>
       _startMs == null || _lastMs == null ? 0 : ((_lastMs! - _startMs!) / 1000).round();
@@ -65,7 +112,11 @@ class RunRecorder {
 
   void start() {
     if (_state != RecorderState.idle) return;
-    _state = RecorderState.waitingForFix;
+    _state = _restored ? RecorderState.running : RecorderState.waitingForFix;
+    if (_restored) {
+      _restored = false;
+      _distance.reset();
+    }
     _subscription = location.fixes.listen(_onFix);
     location.start();
     final hr = hrSource;

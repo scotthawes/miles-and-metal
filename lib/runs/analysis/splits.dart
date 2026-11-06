@@ -1,7 +1,9 @@
 import '../model/run_session.dart';
 
 class SplitBuilder {
-  SplitBuilder({required this.startMs, this.splitM = 1000}) : _lastMs = startMs;
+  SplitBuilder({required this.startMs, this.splitM = 1000, int? lastMs, double splitStartM = 0})
+      : _lastMs = lastMs ?? startMs,
+        _splitStartM = splitStartM;
 
   final int startMs;
   final double splitM;
@@ -10,6 +12,10 @@ class SplitBuilder {
 
   int _lastMs;
   double _splitStartM = 0;
+
+  int get lastMs => _lastMs;
+
+  double get splitStartM => _splitStartM;
 
   void add({required double totalM, required int ms}) {
     while (totalM - _splitStartM >= splitM) {
