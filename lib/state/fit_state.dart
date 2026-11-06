@@ -678,7 +678,8 @@ class FitState extends FitCore
         restingHr: restingHr ?? 60,
       );
 
-  Future<void> migrateOutdoorCardioOnce() async {    if (Store.instance.note('runsMigratedV1') == '1') return;
+  Future<void> migrateOutdoorCardioOnce() async {
+    if (Store.instance.note('runsMigratedV1') == '1') return;
     final result = migrateOutdoorCardio(sessions);
     for (final run in result.runs) {
       await RunStore.instance.save(run);

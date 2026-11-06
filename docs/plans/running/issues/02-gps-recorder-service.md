@@ -50,6 +50,24 @@ auto-pause hysteresis, checkpoint recovery. No hardware in CI.
   Without a speed, the anchor is held until 3 m accumulates, so slow movement
   still counts. Regression tests at 2.5 m/s, with and without speed.
 
+## Route recording
+
+Found in review: the recorder never wrote a route, so a saved run had distance
+but no track — the spec's `"route": [[lat, lon, eleM, ms], …]`, and this
+ticket's "GPS gaps recorded as gaps", were both unmet. The fakes hid it because
+they only feed fixes and no test asserted points.
+
+The rule now:
+
+- every fix the recorder trusts becomes a point (`lat`, `lon`, `eleM`, `ms`);
+  a fix whose accuracy is worse than the accumulator's limit is not trusted;
+- fixes arriving while paused are not points, so a pause is a gap;
+- nothing is interpolated, so a dropped GPS segment stays a gap rather than a
+  straight line;
+- the checkpoint carries the track, so a resumed run keeps the points it had.
+
+Simplification stays at draw time (Douglas–Peucker), as the spec says.
+
 ## Touch points
 
 New `lib/runs/recorder/`, `android/app/src/main/kotlin/.../RunService.kt`,

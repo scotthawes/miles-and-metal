@@ -38,8 +38,10 @@ class DistanceAccumulator {
 
   void reset() => _anchor = null;
 
+  bool trusts(GeoFix fix) => fix.accuracyM <= maxAccuracyM;
+
   bool add(GeoFix fix) {
-    if (fix.accuracyM > maxAccuracyM) return false;
+    if (!trusts(fix)) return false;
 
     final anchor = _anchor;
     if (anchor == null) {

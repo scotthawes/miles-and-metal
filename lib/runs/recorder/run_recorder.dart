@@ -59,6 +59,11 @@ class RunRecorder {
       for (final lap in (checkpoint['laps'] as List? ?? const []))
         RunLap.fromJson((lap as Map).cast<String, dynamic>()),
     ]);
+    _route.addAll([
+      for (final point in (checkpoint['route'] as List? ?? const []))
+        GeoPoint.fromJson((point as List<dynamic>)),
+    ]);
+    _restoredPaused = checkpoint['paused'] == true;
     _restored = true;
   }
 
@@ -66,6 +71,7 @@ class RunRecorder {
   final AutoPause _autoPause = AutoPause();
   final HrTracker _hr = HrTracker();
   final List<RunLap> _laps = [];
+  final List<GeoPoint> _route = [];
 
   StreamSubscription<GeoFix>? _subscription;
   StreamSubscription<HrSample>? _hrSub;
@@ -78,6 +84,7 @@ class RunRecorder {
   double _lapStartM = 0;
   bool _manualPaused = false;
   bool _restored = false;
+  bool _restoredPaused = false;
 
   RecorderState get state => _state;
   double get distanceM => _distance.meters;
@@ -96,8 +103,10 @@ class RunRecorder {
         'lapStart': _lapStartM,
         'laps': [for (final lap in _laps) lap.toJson()],
         'splits': [for (final split in splits) split.toJson()],
+        'route': [for (final point in _route) point.toJson()],
         'lastSplitMs': _splits?.lastMs,
         'splitStart': _splits?.splitStartM,
+        'paused': _state == RecorderState.paused,
       };
 
   int get elapsedSec =>
@@ -118,6 +127,12 @@ class RunRecorder {
     if (_restored) {
       _restored = false;
       _distance.reset();
+      if (_restoredPaused) {
+        _restoredPaused = false;
+        _manualPaused = true;
+        _state = RecorderState.paused;
+        _pauseStartMs = _lastMs;
+      }
     }
     _subscription = location.fixes.listen(_onFix);
     location.start();
@@ -184,6 +199,7 @@ class RunRecorder {
       hr: hrSamples,
       splits: List.of(splits),
       laps: List.of(_laps),
+      route: List.of(_route),
     );
   }
 
@@ -194,6 +210,7 @@ class RunRecorder {
       _splits = SplitBuilder(startMs: fix.ms, splitM: splitM);
       _distance.reset();
       _distance.add(fix);
+      _addRoutePoint(fix);
       _state = RecorderState.running;
       return;
     }
@@ -205,9 +222,12 @@ class RunRecorder {
     if (_state == RecorderState.paused) {
       if (autoPause && !_manualPaused && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
         _resumeAt(fix.ms);
+        _addRoutePoint(fix);
       }
       return;
     }
+
+    _addRoutePoint(fix);
 
     if (autoPause && _autoPause.update(fix.speedMps ?? 0, fix.ms)) {
       _pauseAt(fix.ms);
@@ -225,6 +245,12 @@ class RunRecorder {
     if (_distance.add(fix)) {
       _splits!.add(totalM: _distance.meters, ms: fix.ms);
     }
+  }
+
+  void _addRoutePoint(GeoFix fix) {
+    if (!_distance.trusts(fix)) return;
+    if (_route.isNotEmpty && fix.ms <= _route.last.ms) return;
+    _route.add(GeoPoint(fix.lat, fix.lon, fix.eleM, fix.ms));
   }
 
   void _pauseAt(int ms) {

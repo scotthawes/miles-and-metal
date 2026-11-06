@@ -305,7 +305,12 @@ void main() {
 
     final offenders = <String>[];
 
-    final ui = [Directory('lib/screens'), Directory('lib/widgets'), Directory('lib/app')];
+    final ui = [
+      Directory('lib/screens'),
+      Directory('lib/widgets'),
+      Directory('lib/app'),
+      Directory('lib/runs'),
+    ];
     for (final f in ui.expand((d) => d.listSync(recursive: true)).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final src = f.readAsStringSync();
@@ -323,7 +328,12 @@ void main() {
 
   test('no screen keeps its own English calendar', () {
     final offenders = <String>[];
-    final ui = [Directory('lib/screens'), Directory('lib/widgets'), Directory('lib/app')];
+    final ui = [
+      Directory('lib/screens'),
+      Directory('lib/widgets'),
+      Directory('lib/app'),
+      Directory('lib/runs'),
+    ];
     for (final f in ui.expand((d) => d.listSync(recursive: true)).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final src = f.readAsStringSync();

@@ -12,7 +12,7 @@ class RunController extends ChangeNotifier {
     required this.recorder,
     required this.store,
     this.fallback,
-    this.checkpointEvery = const Duration(seconds: 5),
+    this.checkpointEvery = const Duration(seconds: 30),
   });
 
   final RunRecorder recorder;

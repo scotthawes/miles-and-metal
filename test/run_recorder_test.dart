@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/model/run_session.dart';
@@ -59,12 +60,12 @@ void main() {
   const t0 = 1762349523000;
   late FakeLocation location;
 
-  GeoFix fix(double lat, int offsetMs, {double speed = 3.0}) => GeoFix(
+  GeoFix fix(double lat, int offsetMs, {double speed = 3.0, double accuracy = 5}) => GeoFix(
         lat: lat,
         lon: -0.12,
         ms: t0 + offsetMs,
         eleM: 10,
-        accuracyM: 5,
+        accuracyM: accuracy,
         speedMps: speed,
       );
 
@@ -217,5 +218,126 @@ void main() {
     expect(run.hr, isEmpty);
     expect(run.avgHr, isNull);
     expect(run.maxHr, isNull);
+  });
+
+  test('a run keeps the points it was given', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    for (var i = 0; i <= 3; i++) {
+      location.emit(fix(51.5 + i * 0.0001, i * 1000));
+      await settle();
+    }
+
+    final run = await recorder.stop();
+
+    expect(run.route, hasLength(4));
+    expect(run.route.first.lat, 51.5);
+    expect(run.route.first.lon, -0.12);
+    expect(run.route.first.eleM, 10);
+    expect(run.route.first.ms, t0);
+    expect(run.route.last.ms, t0 + 3000);
+  });
+
+  test('a fix the platform admits is inaccurate is not a point', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.9, 1000, accuracy: 60));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.route, hasLength(1));
+  });
+
+  test('a pause leaves a gap rather than a straight line', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 1000));
+    await settle();
+    recorder.pause();
+    location.emit(fix(51.9, 2000));
+    await settle();
+    recorder.resume();
+    location.emit(fix(51.9, 3000));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.route.map((p) => p.lat), [51.5, 51.5001, 51.9]);
+  });
+
+  test('a fix at or before the last point is not another point', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 1000));
+    location.emit(fix(51.5002, 1000));
+    location.emit(fix(51.5003, 500));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.route.map((p) => p.lat), [51.5, 51.5001]);
+  });
+
+  test('the checkpoint carries the track, through JSON', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    for (var i = 0; i <= 2; i++) {
+      location.emit(fix(51.5 + i * 0.0001, i * 1000));
+      await settle();
+    }
+
+    final decoded = jsonDecode(jsonEncode(recorder.snapshot())) as Map<String, dynamic>;
+
+    expect(decoded['route'], hasLength(3));
+    final restored = RunRecorder.restore(location: location, checkpoint: decoded);
+    restored.start();
+    location.emit(fix(51.5003, 3000));
+    await settle();
+    final run = await restored.stop();
+
+    expect(run.route.map((p) => p.lat), [51.5, 51.5001, 51.5002, 51.5003]);
+  });
+
+  test('a run killed while paused comes back paused', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    await settle();
+    recorder.pause();
+    final snapshot = jsonDecode(jsonEncode(recorder.snapshot())) as Map<String, dynamic>;
+
+    final restored = RunRecorder.restore(location: location, checkpoint: snapshot);
+    restored.start();
+    location.emit(fix(51.6, 1000));
+    await settle();
+    final run = await restored.stop();
+
+    expect(run.route, hasLength(1), reason: 'still paused, so nothing new');
+    expect(run.route.single.lat, 51.5);
+  });
+
+  test('the fix that ends an auto-pause is a point', () async {
+    final recorder = RunRecorder(location: location, autoPause: true);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    await settle();
+    for (var i = 1; i <= 6; i++) {
+      location.emit(fix(51.5, i * 1000, speed: 0.2));
+      await settle();
+    }
+    expect(recorder.state, RecorderState.paused);
+
+    for (var s = 7000; s <= 12000; s += 1000) {
+      location.emit(fix(51.5001, s, speed: 3));
+      await settle();
+    }
+    final run = await recorder.stop();
+
+    expect(recorder.state, RecorderState.stopped);
+    expect(run.route.last.lat, 51.5001);
   });
 }
