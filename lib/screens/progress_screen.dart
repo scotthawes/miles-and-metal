@@ -25,10 +25,13 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/muscle_radar.dart';
 import '../runs/analysis/week_summary.dart';
+import '../runs/model/run_session.dart';
 import '../runs/store/run_store.dart';
+import '../runs/ui/run_start_sheet.dart' show runTypeName;
 import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
+import '../widgets/timer_panel.dart' show clockLabel;
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
 import 'session_photos.dart';
@@ -2126,6 +2129,7 @@ class _DaySheet extends StatelessWidget {
             const SizedBox(height: 18),
             Text(t.longDate(date),
                 style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
+            _DayRuns(date: date),
             const SizedBox(height: 14),
             if (s == null)
               Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary))
@@ -3183,8 +3187,8 @@ class _RunsCardState extends State<_RunsCard> {
 
   String _weekLine(List<RunSummary> runs) {
     final week = runsThisWeek(runs, DateTime.now());
-    return '${t.periodWeek} · ${week.km.toStringAsFixed(1)} ${t.runKm} · '
-        '${week.count} ${t.runsTitle.toLowerCase()}';
+    final count = week.count > 1 ? ' · ${week.count}×' : '';
+    return '${t.periodWeek} · ${week.km.toStringAsFixed(1)} ${t.runKm}$count';
   }
 
   @override
@@ -3223,6 +3227,74 @@ class _RunsCardState extends State<_RunsCard> {
           Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
         ]),
       ),
+    );
+  }
+}
+
+class _DayRuns extends StatefulWidget {
+  const _DayRuns({required this.date});
+
+  final DateTime date;
+
+  @override
+  State<_DayRuns> createState() => _DayRunsState();
+}
+
+class _DayRunsState extends State<_DayRuns> {
+  final Future<List<RunSummary>> _runs = RunStore.instance.list();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return FutureBuilder<List<RunSummary>>(
+      future: _runs,
+      builder: (context, snapshot) {
+        final runs = runsOnDay(snapshot.data ?? const <RunSummary>[], widget.date);
+        if (runs.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 14),
+            Text(t.runsTitle.toUpperCase(),
+                style: AppTheme.s(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            const SizedBox(height: 8),
+            for (final run in runs)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  fit.activeRunId = run.id;
+                  Navigator.of(context).pop();
+                  fit.pushRoute('run-detail');
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    Icon(
+                      run.sport == RunSport.ride
+                          ? PhosphorIconsRegular.bicycle
+                          : PhosphorIconsRegular.personSimpleRun,
+                      size: 16,
+                      color: gc.accent,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        run.name.isEmpty ? runTypeName(run.type) : run.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.s(14, weight: FontWeight.w600, color: gc.text),
+                      ),
+                    ),
+                    Text(
+                      '${(run.distanceM / 1000).toStringAsFixed(2)} ${t.runKm} · ${clockLabel(run.movingSec)}',
+                      style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+                    ),
+                  ]),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

@@ -37,6 +37,19 @@ void main() {
     expect(runsThisWeek(runs, now).km, 1.2);
   });
 
+  test('a day lists only the runs that started on it', () {
+    final runs = [
+      at(DateTime(2026, 11, 6, 7), 5000),
+      at(DateTime(2026, 11, 6, 23, 50), 3000),
+      at(DateTime(2026, 11, 7, 7), 9000),
+    ];
+
+    final day = runsOnDay(runs, DateTime(2026, 11, 6));
+
+    expect(day.length, 2);
+    expect(day.last.start.toLocal().hour, 23);
+  });
+
   test('an empty week is zero rather than a crash', () {
     expect(runsThisWeek(const [], DateTime(2026, 11, 6)).count, 0);
     expect(runsThisWeek(const [], DateTime(2026, 11, 6)).km, 0);

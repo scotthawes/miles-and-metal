@@ -29,6 +29,12 @@ that a run saved correctly and was then invisible, because nothing read
   ticket 08 — per-type distance, longest run, sport split, and runs in
   History/Today — is not in this slice.
 
+- **The day sheet lists runs.** Tapping a day on the heatmap (Home or
+  Progress) or in History now shows that day's runs above the gym work, with
+  distance and moving time, and tapping one opens the run detail. `runsOnDay`
+  is a tested pure function, so the calendar-day rule (a 23:50 run belongs to
+  that day) has one home.
+
 ## Also fixed
 
 `RunRecorder.addManualDistance` stamped splits with the last 1 Hz tick, so two

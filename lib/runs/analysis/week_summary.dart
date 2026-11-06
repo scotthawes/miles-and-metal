@@ -10,6 +10,14 @@ class RunWeekSummary {
   double get km => distanceM / 1000;
 }
 
+List<RunSummary> runsOnDay(List<RunSummary> runs, DateTime day) => [
+      for (final run in runs)
+        if (run.start.toLocal().year == day.year &&
+            run.start.toLocal().month == day.month &&
+            run.start.toLocal().day == day.day)
+          run,
+    ];
+
 RunWeekSummary runsThisWeek(List<RunSummary> runs, DateTime now) {
   final monday = DateTime(now.year, now.month, now.day)
       .subtract(Duration(days: now.weekday - 1));
