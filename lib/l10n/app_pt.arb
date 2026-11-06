@@ -1906,5 +1906,10 @@
   "runAutoPauseHint": "Pausa quando paras",
 
   "runTreadmill": "Passadeira",
-  "runTreadmillHint": "Sem GPS; adiciona a distância à medida que corres"
+  "runTreadmillHint": "Sem GPS; adiciona a distância à medida que corres",
+
+  "runsTitle": "Corridas",
+  "runsEmpty": "Ainda sem corridas",
+  "runMissing": "Não foi possível ler esta corrida",
+  "runEditTitle": "Editar corrida"
 }

@@ -7498,4 +7498,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Geen GPS; afstand onderweg toevoegen';
+
+  @override
+  String get runsTitle => 'Hardlopen';
+
+  @override
+  String get runsEmpty => 'Nog geen runs';
+
+  @override
+  String get runMissing => 'Deze run kan niet worden gelezen';
+
+  @override
+  String get runEditTitle => 'Run bewerken';
 }

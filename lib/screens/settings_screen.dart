@@ -435,6 +435,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 18),
           _linkGroup(gc, [
               (PhosphorIconsRegular.mapPin, t.placesLabel, fit.goPlaces),
+              (PhosphorIconsRegular.personSimpleRun, t.runsTitle, () => fit.pushRoute('runs')),
               (PhosphorIconsRegular.heartbeat, t.hrStrapTitle, () => fit.pushRoute('strap')),
               (PhosphorIconsRegular.gauge, t.hrTitle, () => fit.pushRoute('hr-settings')),
           ]),

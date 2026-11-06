@@ -7517,4 +7517,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Pas de GPS ; ajoutez la distance au fur et à mesure';
+
+  @override
+  String get runsTitle => 'Courses';
+
+  @override
+  String get runsEmpty => 'Aucune course pour l\'instant';
+
+  @override
+  String get runMissing => 'Cette course est illisible';
+
+  @override
+  String get runEditTitle => 'Modifier la course';
 }

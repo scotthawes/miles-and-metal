@@ -240,13 +240,17 @@ class RunSession {
         migratedFrom: migratedFrom,
       );
 
-  RunSession withName(String value) => RunSession(
+  RunSession withName(String value) => _copy(name: value);
+
+  RunSession withType(RunType value) => _copy(type: value);
+
+  RunSession _copy({String? name, RunType? type}) => RunSession(
         id: id,
         start: start,
         end: end,
         sport: sport,
-        type: type,
-        name: value,
+        type: type ?? this.type,
+        name: name ?? this.name,
         elapsedSec: elapsedSec,
         movingSec: movingSec,
         distanceM: distanceM,

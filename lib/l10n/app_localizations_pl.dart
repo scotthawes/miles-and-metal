@@ -7594,4 +7594,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Bez GPS; dodawaj dystans na bieżąco';
+
+  @override
+  String get runsTitle => 'Biegi';
+
+  @override
+  String get runsEmpty => 'Brak biegów';
+
+  @override
+  String get runMissing => 'Nie można odczytać tego biegu';
+
+  @override
+  String get runEditTitle => 'Edytuj bieg';
 }

@@ -1906,5 +1906,10 @@
   "runAutoPauseHint": "Durduğunda duraklatır",
 
   "runTreadmill": "Koşu bandı",
-  "runTreadmillHint": "GPS yok; mesafeyi sen ekle"
+  "runTreadmillHint": "GPS yok; mesafeyi sen ekle",
+
+  "runsTitle": "Koşular",
+  "runsEmpty": "Henüz koşu yok",
+  "runMissing": "Bu koşu okunamadı",
+  "runEditTitle": "Koşuyu düzenle"
 }

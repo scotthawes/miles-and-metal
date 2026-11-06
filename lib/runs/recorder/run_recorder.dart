@@ -268,8 +268,11 @@ class RunRecorder {
 
   void addManualDistance(double meters) {
     if (_state != RecorderState.running || meters <= 0) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final ms = _lastMs == null || now > _lastMs! ? now : _lastMs! + 1;
+    _lastMs = ms;
     _distance.seed(_distance.meters + meters);
-    _splits?.add(totalM: _distance.meters, ms: _lastMs ?? DateTime.now().millisecondsSinceEpoch);
+    _splits?.add(totalM: _distance.meters, ms: ms);
   }
 
   void _addRoutePoint(GeoFix fix) {

@@ -7282,4 +7282,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'GPS なし。距離は走りながら追加';
+
+  @override
+  String get runsTitle => 'ラン';
+
+  @override
+  String get runsEmpty => 'まだランがありません';
+
+  @override
+  String get runMissing => 'このランを読み込めません';
+
+  @override
+  String get runEditTitle => 'ランを編集';
 }

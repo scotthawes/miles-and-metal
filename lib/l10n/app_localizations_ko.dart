@@ -7293,4 +7293,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'GPS 없음. 거리는 직접 추가';
+
+  @override
+  String get runsTitle => '러닝';
+
+  @override
+  String get runsEmpty => '아직 러닝이 없습니다';
+
+  @override
+  String get runMissing => '이 러닝을 읽을 수 없습니다';
+
+  @override
+  String get runEditTitle => '러닝 편집';
 }

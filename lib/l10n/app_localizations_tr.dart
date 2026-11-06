@@ -7493,4 +7493,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'GPS yok; mesafeyi sen ekle';
+
+  @override
+  String get runsTitle => 'Koşular';
+
+  @override
+  String get runsEmpty => 'Henüz koşu yok';
+
+  @override
+  String get runMissing => 'Bu koşu okunamadı';
+
+  @override
+  String get runEditTitle => 'Koşuyu düzenle';
 }

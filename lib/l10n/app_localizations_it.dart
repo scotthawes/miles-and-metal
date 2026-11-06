@@ -7508,4 +7508,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Niente GPS; aggiungi la distanza mentre corri';
+
+  @override
+  String get runsTitle => 'Corse';
+
+  @override
+  String get runsEmpty => 'Nessuna corsa';
+
+  @override
+  String get runMissing => 'Impossibile leggere questa corsa';
+
+  @override
+  String get runEditTitle => 'Modifica corsa';
 }

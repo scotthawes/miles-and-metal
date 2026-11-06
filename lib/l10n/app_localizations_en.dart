@@ -7457,4 +7457,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'No GPS; add the distance as you go';
+
+  @override
+  String get runsTitle => 'Runs';
+
+  @override
+  String get runsEmpty => 'No runs yet';
+
+  @override
+  String get runMissing => 'This run could not be read';
+
+  @override
+  String get runEditTitle => 'Edit run';
 }

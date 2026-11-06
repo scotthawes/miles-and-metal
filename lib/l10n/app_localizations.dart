@@ -13107,6 +13107,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No GPS; add the distance as you go'**
   String get runTreadmillHint;
+
+  /// No description provided for @runsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs'**
+  String get runsTitle;
+
+  /// No description provided for @runsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No runs yet'**
+  String get runsEmpty;
+
+  /// No description provided for @runMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This run could not be read'**
+  String get runMissing;
+
+  /// No description provided for @runEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit run'**
+  String get runEditTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

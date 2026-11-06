@@ -1906,5 +1906,10 @@
   "runAutoPauseHint": "Si mette in pausa se ti fermi",
 
   "runTreadmill": "Tapis roulant",
-  "runTreadmillHint": "Niente GPS; aggiungi la distanza mentre corri"
+  "runTreadmillHint": "Niente GPS; aggiungi la distanza mentre corri",
+
+  "runsTitle": "Corse",
+  "runsEmpty": "Nessuna corsa",
+  "runMissing": "Impossibile leggere questa corsa",
+  "runEditTitle": "Modifica corsa"
 }
