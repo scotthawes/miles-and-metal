@@ -19,13 +19,15 @@ Spec: [`spec.md`](spec.md).
 10 sleep card ─────┘ (independent)
 ```
 
-## Ready now
+## Where it stands
 
-- **01** — model, store, migration
-- **10** — sleep card
-
-Everything else waits on 01. After 01, four tickets can run in parallel: 02, 03,
-04, 09 (and 10 if not already done).
+- **Done:** 01 model/store/migration, 02 GPS recorder, 03 heart-rate strap,
+  04 zones and HR settings.
+- **Next:** 05 live run screen and cues (02 and 04 are both in), then 06;
+  07 → 08 after 05; 09 and 11 before calling it done; 10 whenever.
+- A run recorded today already carries distance, splits, laps and heart rate
+  (strap, else Health Connect) — there is simply no screen to start one yet.
+  05 is what makes the feature usable.
 
 ## Order of work
 
