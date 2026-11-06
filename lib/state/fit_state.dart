@@ -24,6 +24,7 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
 import '../runs/migration/outdoor_cardio.dart';
@@ -69,6 +70,14 @@ part 'workout_state.dart';
 
 class FitState extends FitCore
     with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+  FitState() {
+    TrainingLog.instance = TrainingLog(
+      sessions: () => sessions,
+      isCardio: isCardio,
+      store: RunStore.instance,
+    );
+  }
+
   final Map<SoundGroup, String> notifSoundNames = {};
 
   void _loadNotifSounds(Object? raw) {

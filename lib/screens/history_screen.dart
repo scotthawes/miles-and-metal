@@ -3,12 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/activity_entry.dart';
+import '../log/training_log.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
+import '../runs/ui/run_history_card.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
 import 'progress_screen.dart';
@@ -19,8 +22,15 @@ class HistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    return AnimatedBuilder(
+      animation: TrainingLog.instance,
+      builder: (context, _) => _page(context, gc),
+    );
+  }
+
+  Widget _page(BuildContext context, GymColors gc) {
     final month = fit.historyMonth;
-    final list = fit.sessionsInMonth(month);
+    final list = TrainingLog.instance.entriesInMonth(month);
     final records = fit.recordsBySession();
     return RiseScope(
       id: 'history',
@@ -50,7 +60,7 @@ class HistoryScreen extends StatelessWidget {
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               const SizedBox(height: 10),
               for (var i = 0; i < list.length; i++) ...[
-                Rise(index: i + 1, child: WorkoutHistoryCard(session: list[i], records: records[list[i]] ?? 0)),
+                Rise(index: i + 1, child: _entryCard(list[i], records)),
                 const SizedBox(height: 10),
               ],
             ],
@@ -59,6 +69,11 @@ class HistoryScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _entryCard(ActivityEntry entry, Map<LoggedSession, int> records) => switch (entry) {
+        StrengthEntry(:final session) => WorkoutHistoryCard(session: session, records: records[session] ?? 0),
+        CardioEntry(:final run) => RunHistoryCard(run: run),
+      };
 
   Widget _empty(GymColors gc) => Container(
         padding: const EdgeInsets.symmetric(vertical: 34, horizontal: 24),
@@ -84,9 +99,9 @@ class _MonthCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = fit.monthSummary(month);
-    final before = fit.monthSummary(DateTime(month.year, month.month - 1));
-    final trained = {for (final s in fit.sessionsInMonth(month)) s.day.day};
+    final now = TrainingLog.instance.monthTotals(month);
+    final before = TrainingLog.instance.monthTotals(DateTime(month.year, month.month - 1));
+    final trained = {for (final day in TrainingLog.instance.trainedDaysInMonth(month)) day.day};
     final hours = now.seconds ~/ 3600;
     final minutes = (now.seconds % 3600) ~/ 60;
     return Container(

@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/activity_entry.dart';
+import '../log/training_log.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
 import '../services/media_store.dart';
@@ -26,7 +28,6 @@ import '../widgets/report_sheet.dart';
 import '../widgets/muscle_radar.dart';
 import '../runs/analysis/week_summary.dart';
 import '../runs/model/run_session.dart';
-import '../runs/store/run_store.dart';
 import '../runs/ui/run_start_sheet.dart' show runTypeName;
 import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
@@ -2131,9 +2132,10 @@ class _DaySheet extends StatelessWidget {
                 style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
             _DayRuns(date: date),
             const SizedBox(height: 14),
-            if (s == null)
-              Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary))
-            else ...[
+            if (s == null) ...[
+              if (TrainingLog.instance.entriesOn(date).isEmpty)
+                Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary)),
+            ] else ...[
               Row(children: [
                 Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                 const SizedBox(width: 10),
@@ -3175,18 +3177,11 @@ class _BalanceCardState extends State<_BalanceCard> {
   }
 }
 
-class _RunsCard extends StatefulWidget {
+class _RunsCard extends StatelessWidget {
   const _RunsCard();
 
-  @override
-  State<_RunsCard> createState() => _RunsCardState();
-}
-
-class _RunsCardState extends State<_RunsCard> {
-  final Future<List<RunSummary>> _runs = RunStore.instance.list();
-
-  String _weekLine(List<RunSummary> runs) {
-    final week = runsThisWeek(runs, DateTime.now());
+  String _weekLine() {
+    final week = runsThisWeek(TrainingLog.instance.runs, DateTime.now());
     final count = week.count > 1 ? ' · ${week.count}×' : '';
     return '${t.periodWeek} · ${week.km.toStringAsFixed(1)} ${t.runKm}$count';
   }
@@ -3194,62 +3189,57 @@ class _RunsCardState extends State<_RunsCard> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => fit.pushRoute('runs'),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-        child: Row(children: [
-          Icon(PhosphorIconsRegular.personSimpleRun, size: 20, color: gc.accent),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(t.runsTitle,
-                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                const SizedBox(height: 2),
-                FutureBuilder<List<RunSummary>>(
-                  future: _runs,
-                  builder: (context, snapshot) {
-                    final runs = snapshot.data ?? const <RunSummary>[];
-                    final line = runs.isEmpty ? t.runsEmpty : _weekLine(runs);
-                    return Text(line,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary));
-                  },
-                ),
-              ],
+    return AnimatedBuilder(
+      animation: TrainingLog.instance,
+      builder: (context, _) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => fit.pushRoute('runs'),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.personSimpleRun, size: 20, color: gc.accent),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t.runsTitle,
+                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(
+                    TrainingLog.instance.runs.isEmpty ? t.runsEmpty : _weekLine(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-        ]),
+            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+          ]),
+        ),
       ),
     );
   }
 }
 
-class _DayRuns extends StatefulWidget {
+class _DayRuns extends StatelessWidget {
   const _DayRuns({required this.date});
 
   final DateTime date;
 
   @override
-  State<_DayRuns> createState() => _DayRunsState();
-}
-
-class _DayRunsState extends State<_DayRuns> {
-  final Future<List<RunSummary>> _runs = RunStore.instance.list();
-
-  @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return FutureBuilder<List<RunSummary>>(
-      future: _runs,
-      builder: (context, snapshot) {
-        final runs = runsOnDay(snapshot.data ?? const <RunSummary>[], widget.date);
+    return AnimatedBuilder(
+      animation: TrainingLog.instance,
+      builder: (context, _) {
+        final runs = TrainingLog.instance
+            .entriesOn(date)
+            .whereType<CardioEntry>()
+            .map((entry) => entry.run)
+            .toList();
         if (runs.isEmpty) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
