@@ -143,3 +143,21 @@ compiler, and the only error in 2,700 lines of Kotlin was a type argument on a
 cache-clearing line — the kind of thing a reader skims and a compiler catches
 in a second. **Nothing in `android/` is "written" until `compileDebugKotlin`
 has passed.**
+
+## Packaging, same day
+
+`:app:assembleDebug` succeeded and produced `build/app/outputs/flutter-apk/app-debug.apk`
+(184 MB debug — unbundled, so expect ~30 MB per ABI in a split release build).
+What that verifies that the Kotlin compile does not:
+
+- the service declaration merges as intended — `com.gymmane.app.RunService`,
+  `android:exported="false"`, `android:foregroundServiceType="location"`;
+- `FOREGROUND_SERVICE_LOCATION` reaches the final manifest;
+- the notification icon `R.drawable.ic_stat_gymmane` links in every density.
+
+One thing that looked like a spec breach and is not: the **debug** manifest carries
+`android.permission.INTERNET`. It is Flutter's own `android/app/src/debug/AndroidManifest.xml`
+(the Dart VM service needs it), it is merged only into debug, and
+`:app:processReleaseMainManifest` leaves zero occurrences of `INTERNET` and zero of
+`ACCESS_NETWORK_STATE` in the release manifest. Check the release merge, not the debug
+APK, before claiming the no-network invariant.
