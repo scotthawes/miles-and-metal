@@ -9,8 +9,9 @@ that a run saved correctly and was then invisible, because nothing read
 - **`lib/runs/analysis/route_simplify.dart`** — Douglas–Peucker over metre
   coordinates, endpoints kept. Ticket 07 asks for simplification at draw time;
   a 1 Hz track is far denser than a 200 px box needs.
-- **`lib/runs/ui/run_list_screen.dart`** — route `runs`, reached from
-  *Settings → Runs*. Newest first, each row a sport icon, name or type, date,
+- **`lib/runs/ui/run_list_screen.dart`** — route `runs`, reached from a
+  **Runs** card at the top of the **Progress** tab (and from Settings →
+  Training, less discoverably). Newest first, each row a sport icon, name or type, date,
   distance and moving time. An empty state that is not the gym history's
   "no workouts this month".
 - **`lib/runs/ui/run_detail_screen.dart`** — route `run-detail`, keyed by
@@ -21,6 +22,12 @@ that a run saved correctly and was then invisible, because nothing read
   unreadable run reads as missing rather than crashing.
 - **`RunSession.withName` / `withType`** — edits, with type changes leaving
   `zoneSec` untouched, which is ticket 07's acceptance point.
+
+- **Progress shows runs, not just a link to them.** The card carries this
+  week's distance and count (`runsThisWeek`, Monday-based, tested), so the
+  Progress tab answers "how far did I run this week" without a tap. The rest of
+  ticket 08 — per-type distance, longest run, sport split, and runs in
+  History/Today — is not in this slice.
 
 ## Also fixed
 
