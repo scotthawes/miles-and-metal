@@ -82,13 +82,64 @@ when the run saves or the screen is left.
   5 s while stationary.
 - Auto-pause is a switch on the start sheet (off by default), passed straight to
   the recorder; the policy itself was already built and tested.
-
 - Neither the bridge nor the service has been compiled or run on a device; the
   empty `ndk/28.2.13676358` and uncached AGP artefacts block any Android build
   on this machine.
+
+## Two first-run crashes, found by reading before any device run
+
+Neither could be caught by the Dart suite, and both would have killed the very
+first run on a phone:
+
+- **No channel before `startForeground`.** The channel was created in `render`,
+  which ran *after* `startForeground` (`startForeground(ID, notification())`,
+  then `render`). On a fresh install the channel does not exist yet, so the
+  service notification is posted to a missing channel and Android throws
+  `Bad notification for startForeground: invalid channel for service
+  notification`. The channel is now created in `enterForeground` before the
+  promotion.
+- **The foreground service was started while the permission dialog was open.**
+  `RunScreen.initState` starts the recorder (whose `AndroidLocation.start()`
+  opens the permission dialog and does not return until it is answered) and
+  then calls `RunService.start` immediately. A `location`-type foreground
+  service is refused at promotion without a location permission — Android 14
+  throws `SecurityException` — so the first run crashed before the user could
+  say yes.
+
+The rule now: `start` asks for the foreground only when the permission is
+already granted, and otherwise starts a plain service with the same
+notification. Promotion is retried on every `update`, and the run screen
+updates once a second, so the service becomes a real `location` foreground
+service within a second of the grant. Nothing is a silent fallback: the
+notification is identical either way and the promotion is retried, not dropped.
+
+Known consequence: a treadmill run with the location permission denied stays a
+plain started service, so Android may stop it once the app is in the background.
+Asking for location up front on the start sheet (ticket 11) removes the case.
 
 
 ## Touch points
 
 New `lib/runs/recorder/`, `android/app/src/main/kotlin/.../RunService.kt`,
 `AndroidManifest.xml` (service + permissions), `pubspec.yaml`.
+
+## First compile, 2026-11-06
+
+`./gradlew :app:compileDebugKotlin` after installing the NDK, once the
+dependency downloads finished (27 min for the first pass, plugin modules
+included). It failed on exactly one line, and on none of the code above:
+
+```
+e: RunService.kt:70:20 Assignment type mismatch: actual type is
+   'Map<Any, Any>', but 'Map<Any?, Any?>' was expected.
+```
+
+`stop()` cleared the notification arguments with `emptyMap<Any, Any>()`. `Map`'s
+key type is invariant in Kotlin, so `Map<Any, Any>` is not a `Map<Any?, Any?>`
+and the assignment never compiled. Fixed to `emptyMap<Any?, Any?>()`.
+
+The lesson is worth keeping: three of these files had never been through a
+compiler, and the only error in 2,700 lines of Kotlin was a type argument on a
+cache-clearing line — the kind of thing a reader skims and a compiler catches
+in a second. **Nothing in `android/` is "written" until `compileDebugKotlin`
+has passed.**

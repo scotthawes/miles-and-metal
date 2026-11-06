@@ -22,12 +22,17 @@ Spec: [`spec.md`](spec.md).
 ## Where it stands
 
 - **Done:** 01 model/store/migration, 02 GPS recorder, 03 heart-rate strap,
-  04 zones and HR settings.
-- **Next:** 05 live run screen and cues (02 and 04 are both in), then 06;
-  07 → 08 after 05; 09 and 11 before calling it done; 10 whenever.
+  04 zones and HR settings, 05 live run screen and cues.
+- **Left in 05:** notification lap action, whole-screen widget test (needs a
+  controller seam on `RunScreen`); in 02, the adaptive GPS interval (fixed 1 Hz
+  today).
+- **Next:** 06 intervals, then 07 → 08; 09 and 11 before calling it done; 10
+  whenever.
 - A run recorded today already carries distance, splits, laps and heart rate
-  (strap, else Health Connect) — there is simply no screen to start one yet.
-  05 is what makes the feature usable.
+  (strap, else Health Connect).
+- **None of the Android half has executed.** `HrBridge.kt`, `LocationBridge.kt`
+  and `RunService.kt` compile nowhere yet; the first device run is the gate for
+  permissions, locked-screen recording, strap drop/recovery and a saved run.
 
 ## Order of work
 

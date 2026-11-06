@@ -72,3 +72,21 @@ enough, `AndroidManifest.xml`, settings screen entry.
   `reconnecting` recovers, confirm avg/max land on the saved run.
 - iOS has no target in this checkout, so only the Android bridge exists.
 
+
+## Found reading, before the first run
+
+`BluetoothGattCallback` fires on a binder thread, but `pendingConnect`, `gatt`
+and `suppressDrop` are touched from both that thread and the main-thread connect
+timeout with no synchronisation. Two consequences the Dart suite cannot see:
+
+- the timeout and `onServicesDiscovered`/`onConnectionStateChange` can both
+  complete the same `MethodChannel.Result`, which trips Flutter's "reply already
+  submitted" assertion in debug;
+- `suppressDrop` is cleared in a `finally` immediately after `disconnect()`, so
+  the asynchronous `STATE_DISCONNECTED` that follows a deliberate `close()` can
+  still be reported to Dart as a drop.
+
+Fix by posting the callback's state work onto `main` (as `emit` already does)
+and by clearing `suppressDrop` when the disconnect callback arrives rather than
+when `close()` returns. Not done yet: it needs a device to tell a real drop from
+the deliberate one, and the fix is worth making with that in hand.
