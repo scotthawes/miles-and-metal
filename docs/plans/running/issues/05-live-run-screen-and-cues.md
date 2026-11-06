@@ -69,16 +69,16 @@ split row, not the whole screen.
 - **`CueEngine`** — the debounce rules are built and tested (20 s breach,
   60 s cooldown, split announced once), and `RunCueRunner` now speaks them:
   start, pause, resume, stop, each closed split with its time, and a band
-  breach. The run screen respects the app's voice setting, the run's language
-  and a per-run mute.
+  breach. A split line speaks its time, pace, average HR and zone when the
+  strap gave heart rate, and falls back to time alone when it did not. The run
+  screen respects the app's voice setting, the run's language and a per-run
+  mute.
 - **Resume** — the start sheet reads `checkpoint.json`. An interrupted run is
   offered as resume or discard; resume rebuilds the recorder from the snapshot
   (including sport and type) instead of starting a new one.
 
 ## Still open on this ticket
 
-- Split cues speak number and time only; the ticket also asks for average
-  pace, HR and zone in the split line.
 - Notification actions cover pause/resume and stop but not lap.
 - Treadmill/manual mode: no GPS, manual distance.
 - Whole-screen widget test; only the pure helpers are covered.

@@ -1898,5 +1898,7 @@
   "runSpeed": "سرعت",
   "runAvgPace": "میانگین",
   "runNow": "اکنون",
-  "runKph": "کیلومتر/ساعت"
+  "runKph": "کیلومتر/ساعت",
+
+  "runCueSplitDetail": "{time} برای بخش، {pace} در کیلومتر، {hr} ضربه، ناحیه {zone}"
 }

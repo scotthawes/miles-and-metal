@@ -1898,5 +1898,7 @@
   "runSpeed": "Hız",
   "runAvgPace": "Ort.",
   "runNow": "Şimdi",
-  "runKph": "km/sa"
+  "runKph": "km/sa",
+
+  "runCueSplitDetail": "{time} bölüm için, kilometrede {pace}, {hr} atım, bölge {zone}"
 }

@@ -1898,5 +1898,7 @@
   "runSpeed": "Швидкість",
   "runAvgPace": "Сер.",
   "runNow": "Зараз",
-  "runKph": "км/год"
+  "runKph": "км/год",
+
+  "runCueSplitDetail": "{time} на відрізку, {pace} на кілометр, {hr} уд/хв, зона {zone}"
 }

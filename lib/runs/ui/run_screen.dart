@@ -14,6 +14,7 @@ import '../../widgets/entrance.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../analysis/zones.dart';
+import '../cues/run_cue_lines.dart';
 import '../cues/run_cues.dart';
 import '../model/run_session.dart';
 import '../recorder/android_location.dart';
@@ -190,7 +191,15 @@ class _RunScreenState extends State<RunScreen> {
       RunCue.pause => t.runCuePause,
       RunCue.resume => t.runCueResume,
       RunCue.stop => t.runCueStop,
-      RunCue.split => t.runCueSplit(_splitNumber(split!), clockLabel(split.durSec)),
+      RunCue.split => splitCueLine(
+          split: split!,
+          number: _splitNumber(split),
+          samples: _recorder.hr.between(split.startMs, split.startMs + split.durSec * 1000),
+          model: fit.zoneModel,
+          plain: (number, time) => t.runCueSplit(number, time),
+          detailed: (time, pace, hr, zone) => t.runCueSplitDetail(time, pace, hr, zone),
+          clock: clockLabel,
+        ),
       RunCue.tooFast => t.runCueTooFast,
       RunCue.tooSlow => t.runCueTooSlow,
     };

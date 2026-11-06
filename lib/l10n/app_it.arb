@@ -1898,5 +1898,7 @@
   "runSpeed": "Velocità",
   "runAvgPace": "Media",
   "runNow": "Ora",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "{time} sul parziale, {pace} al chilometro, {hr} bpm, zona {zone}"
 }

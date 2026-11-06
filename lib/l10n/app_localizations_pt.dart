@@ -7471,4 +7471,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runKph => 'km/h';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time no parcial, $pace por quilómetro, $hr bpm, zona $zone';
+  }
 }

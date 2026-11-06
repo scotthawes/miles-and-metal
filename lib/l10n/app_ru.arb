@@ -2008,5 +2008,7 @@
   "runSpeed": "Скорость",
   "runAvgPace": "Сред.",
   "runNow": "Сейчас",
-  "runKph": "км/ч"
+  "runKph": "км/ч",
+
+  "runCueSplitDetail": "{time} на отрезке, {pace} на километр, {hr} уд/мин, зона {zone}"
 }

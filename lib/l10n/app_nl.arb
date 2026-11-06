@@ -1898,5 +1898,7 @@
   "runSpeed": "Snelheid",
   "runAvgPace": "Gem.",
   "runNow": "Nu",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "{time} voor het segment, {pace} per kilometer, {hr} bpm, zone {zone}"
 }

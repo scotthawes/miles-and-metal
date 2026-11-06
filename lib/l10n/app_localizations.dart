@@ -13077,6 +13077,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'km/h'**
   String get runKph;
+
+  /// No description provided for @runCueSplitDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} for the split, {pace} per kilometre, {hr} bpm, zone {zone}'**
+  String runCueSplitDetail(String time, String pace, int hr, int zone);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1898,5 +1898,7 @@
   "runSpeed": "Prędkość",
   "runAvgPace": "Śred.",
   "runNow": "Teraz",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "{time} na odcinku, {pace} na kilometr, {hr} uderzeń, strefa {zone}"
 }

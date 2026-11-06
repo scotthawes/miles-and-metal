@@ -7500,4 +7500,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get runKph => 'km/h';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time sur la fraction, $pace au kilomètre, $hr bpm, zone $zone';
+  }
 }

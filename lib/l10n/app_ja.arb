@@ -1898,5 +1898,7 @@
   "runSpeed": "速度",
   "runAvgPace": "平均",
   "runNow": "現在",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "スプリット {time}、1キロ {pace}、{hr} bpm、ゾーン {zone}"
 }

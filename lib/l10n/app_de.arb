@@ -1898,5 +1898,7 @@
   "runSpeed": "Tempo",
   "runAvgPace": "Ø",
   "runNow": "Jetzt",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "{time} für den Abschnitt, {pace} pro Kilometer, {hr} bpm, Zone {zone}"
 }

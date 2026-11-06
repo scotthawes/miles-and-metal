@@ -1898,5 +1898,7 @@
   "runSpeed": "السرعة",
   "runAvgPace": "المتوسط",
   "runNow": "الآن",
-  "runKph": "كم/س"
+  "runKph": "كم/س",
+
+  "runCueSplitDetail": "{time} للمقطع، {pace} لكل كيلومتر، {hr} نبضة، النطاق {zone}"
 }

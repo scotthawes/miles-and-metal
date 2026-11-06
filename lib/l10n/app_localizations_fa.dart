@@ -7406,4 +7406,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runKph => 'کیلومتر/ساعت';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time برای بخش، $pace در کیلومتر، $hr ضربه، ناحیه $zone';
+  }
 }

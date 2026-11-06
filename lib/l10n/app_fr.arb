@@ -1898,5 +1898,7 @@
   "runSpeed": "Vitesse",
   "runAvgPace": "Moy.",
   "runNow": "Maintenant",
-  "runKph": "km/h"
+  "runKph": "km/h",
+
+  "runCueSplitDetail": "{time} sur la fraction, {pace} au kilomètre, {hr} bpm, zone {zone}"
 }

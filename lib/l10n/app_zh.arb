@@ -1898,5 +1898,7 @@
   "runSpeed": "速度",
   "runAvgPace": "平均",
   "runNow": "当前",
-  "runKph": "公里/时"
+  "runKph": "公里/时",
+
+  "runCueSplitDetail": "本段 {time}，配速 {pace} 每公里，{hr} 次/分，区间 {zone}"
 }
