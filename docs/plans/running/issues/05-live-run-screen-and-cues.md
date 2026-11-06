@@ -63,16 +63,19 @@ split row, not the whole screen.
 - **`RunRecorder.snapshot/restore`** — a dead app no longer loses the run; the
   first fix after a restore anchors the polyline instead of teleporting it.
 - **`CueEngine`** — the debounce rules are built and tested (20 s breach,
-  60 s cooldown, split announced once), but nothing speaks them yet.
+  60 s cooldown, split announced once), and `RunCueRunner` now speaks them:
+  start, pause, resume, stop, each closed split with its time, and a band
+  breach. The run screen respects the app's voice setting, the run's language
+  and a per-run mute.
+- **Resume** — the start sheet reads `checkpoint.json`. An interrupted run is
+  offered as resume or discard; resume rebuilds the recorder from the snapshot
+  (including sport and type) instead of starting a new one.
 
 ## Still open on this ticket
 
-- Wire `CueEngine` to `VoiceCoach` with translated cue lines.
 - Notification actions (pause/lap/stop) on a run notification; `LiveNotifier`
   is strength-specific today.
 - Treadmill/manual mode: no GPS, manual distance.
-- Resume prompt for a checkpoint left by a killed app (recorder and store
-  support it; nothing surfaces it).
 - Whole-screen widget test; only the pure helpers are covered.
 - A real run on a phone: permission flow, locked screen, saves and appears in
   history (history itself is ticket 08).
