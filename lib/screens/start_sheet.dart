@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../runs/ui/run_start_sheet.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -51,6 +52,24 @@ class StartSheet extends StatelessWidget {
             Text(t.logHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
           ],
           const SizedBox(height: 18),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => showRunStartSheet(context),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+              child: Row(children: [
+                Icon(PhosphorIconsRegular.personSimpleRun, size: 22, color: gc.accent),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(t.runStartTitle,
+                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                ),
+                Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 12),
           Flexible(
             child: SingleChildScrollView(
               child: Column(

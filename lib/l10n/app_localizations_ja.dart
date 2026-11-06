@@ -7100,4 +7100,78 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'まだベルトが見つかりません。ベルトを起こして近くに置いてください。';
+
+  @override
+  String get runStartTitle => 'ランを開始';
+
+  @override
+  String get runSportRun => 'ラン';
+
+  @override
+  String get runSportRide => 'ライド';
+
+  @override
+  String get runTypeTitle => '種類';
+
+  @override
+  String get runTypeBase => 'ベース';
+
+  @override
+  String get runTypeThreshold => '閾値';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '無酸素';
+
+  @override
+  String get runTypeSprint => 'スプリント';
+
+  @override
+  String get runTypeFree => 'フリー';
+
+  @override
+  String get runStart => 'スタート';
+
+  @override
+  String get runWaitingGps => 'GPS を待っています…';
+
+  @override
+  String get runDistance => '距離';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'ペース';
+
+  @override
+  String runZone(int zone) {
+    return 'ゾーン $zone';
+  }
+
+  @override
+  String get runSplits => 'スプリット';
+
+  @override
+  String get runLap => 'ラップ';
+
+  @override
+  String get runPause => '一時停止';
+
+  @override
+  String get runResume => '再開';
+
+  @override
+  String get runStopHold => '長押しで終了';
+
+  @override
+  String get runHoldHint => '保存されるまで長押し';
+
+  @override
+  String get runSaved => 'ランを保存しました';
+
+  @override
+  String get runSplitNow => '現在';
 }

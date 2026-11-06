@@ -7412,4 +7412,78 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Nie znaleziono jeszcze pasków. Obudź pasek i trzymaj go blisko.';
+
+  @override
+  String get runStartTitle => 'Rozpocznij bieg';
+
+  @override
+  String get runSportRun => 'Bieg';
+
+  @override
+  String get runSportRide => 'Rower';
+
+  @override
+  String get runTypeTitle => 'TYP';
+
+  @override
+  String get runTypeBase => 'Baza';
+
+  @override
+  String get runTypeThreshold => 'Próg';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Beztlenowy';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Dowolny';
+
+  @override
+  String get runStart => 'START';
+
+  @override
+  String get runWaitingGps => 'Czekam na GPS…';
+
+  @override
+  String get runDistance => 'DYSTANS';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Strefa $zone';
+  }
+
+  @override
+  String get runSplits => 'Odcinki';
+
+  @override
+  String get runLap => 'OKRĄŻENIE';
+
+  @override
+  String get runPause => 'PAUZA';
+
+  @override
+  String get runResume => 'WZNÓW';
+
+  @override
+  String get runStopHold => 'PRZYTRZYMAJ, BY ZATRZYMAĆ';
+
+  @override
+  String get runHoldHint => 'Przytrzymaj, aż się zapisze';
+
+  @override
+  String get runSaved => 'Bieg zapisany';
+
+  @override
+  String get runSplitNow => 'TERAZ';
 }

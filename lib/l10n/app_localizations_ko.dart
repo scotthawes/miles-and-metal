@@ -7111,4 +7111,78 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => '아직 밴드가 없습니다. 밴드를 깨우고 가까이 두세요.';
+
+  @override
+  String get runStartTitle => '러닝 시작';
+
+  @override
+  String get runSportRun => '러닝';
+
+  @override
+  String get runSportRide => '라이딩';
+
+  @override
+  String get runTypeTitle => '유형';
+
+  @override
+  String get runTypeBase => '베이스';
+
+  @override
+  String get runTypeThreshold => '역치';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '무산소';
+
+  @override
+  String get runTypeSprint => '스프린트';
+
+  @override
+  String get runTypeFree => '자유';
+
+  @override
+  String get runStart => '시작';
+
+  @override
+  String get runWaitingGps => 'GPS를 기다리는 중…';
+
+  @override
+  String get runDistance => '거리';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => '페이스';
+
+  @override
+  String runZone(int zone) {
+    return '존 $zone';
+  }
+
+  @override
+  String get runSplits => '구간';
+
+  @override
+  String get runLap => '랩';
+
+  @override
+  String get runPause => '일시정지';
+
+  @override
+  String get runResume => '재개';
+
+  @override
+  String get runStopHold => '길게 눌러 종료';
+
+  @override
+  String get runHoldHint => '저장될 때까지 누르세요';
+
+  @override
+  String get runSaved => '러닝이 저장되었습니다';
+
+  @override
+  String get runSplitNow => '현재';
 }

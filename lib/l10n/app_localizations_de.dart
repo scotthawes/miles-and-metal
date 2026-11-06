@@ -7329,4 +7329,78 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Noch keine Gurte gefunden. Wecke den Gurt und halte ihn nah.';
+
+  @override
+  String get runStartTitle => 'Lauf starten';
+
+  @override
+  String get runSportRun => 'Lauf';
+
+  @override
+  String get runSportRide => 'Rad';
+
+  @override
+  String get runTypeTitle => 'ART';
+
+  @override
+  String get runTypeBase => 'Basis';
+
+  @override
+  String get runTypeThreshold => 'Schwelle';
+
+  @override
+  String get runTypeVo2 => 'VO2max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaerob';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Frei';
+
+  @override
+  String get runStart => 'START';
+
+  @override
+  String get runWaitingGps => 'Warte auf GPS…';
+
+  @override
+  String get runDistance => 'DISTANZ';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String get runSplits => 'Abschnitte';
+
+  @override
+  String get runLap => 'RUNDE';
+
+  @override
+  String get runPause => 'PAUSE';
+
+  @override
+  String get runResume => 'WEITER';
+
+  @override
+  String get runStopHold => 'ZUM STOPPEN HALTEN';
+
+  @override
+  String get runHoldHint => 'Halten, bis gespeichert';
+
+  @override
+  String get runSaved => 'Lauf gespeichert';
+
+  @override
+  String get runSplitNow => 'JETZT';
 }

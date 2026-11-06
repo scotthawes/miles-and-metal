@@ -7241,4 +7241,78 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'هنوز بندی پیدا نشده. بند را بیدار کنید و نزدیک نگه دارید.';
+
+  @override
+  String get runStartTitle => 'شروع دویدن';
+
+  @override
+  String get runSportRun => 'دویدن';
+
+  @override
+  String get runSportRide => 'دوچرخه';
+
+  @override
+  String get runTypeTitle => 'نوع';
+
+  @override
+  String get runTypeBase => 'پایه';
+
+  @override
+  String get runTypeThreshold => 'آستانه';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'بیهوازی';
+
+  @override
+  String get runTypeSprint => 'سرعت';
+
+  @override
+  String get runTypeFree => 'آزاد';
+
+  @override
+  String get runStart => 'شروع';
+
+  @override
+  String get runWaitingGps => 'در انتظار GPS…';
+
+  @override
+  String get runDistance => 'مسافت';
+
+  @override
+  String get runKm => 'کیلومتر';
+
+  @override
+  String get runPace => 'آهنگ';
+
+  @override
+  String runZone(int zone) {
+    return 'ناحیه $zone';
+  }
+
+  @override
+  String get runSplits => 'بخش‌ها';
+
+  @override
+  String get runLap => 'دور';
+
+  @override
+  String get runPause => 'توقف';
+
+  @override
+  String get runResume => 'ادامه';
+
+  @override
+  String get runStopHold => 'برای توقف نگه دارید';
+
+  @override
+  String get runHoldHint => 'تا ذخیره شدن نگه دارید';
+
+  @override
+  String get runSaved => 'دویدن ذخیره شد';
+
+  @override
+  String get runSplitNow => 'اکنون';
 }

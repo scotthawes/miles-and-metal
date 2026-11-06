@@ -7316,4 +7316,78 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Nog geen banden gevonden. Maak de band wakker en houd hem dichtbij.';
+
+  @override
+  String get runStartTitle => 'Training starten';
+
+  @override
+  String get runSportRun => 'Hardlopen';
+
+  @override
+  String get runSportRide => 'Fietsen';
+
+  @override
+  String get runTypeTitle => 'SOORT';
+
+  @override
+  String get runTypeBase => 'Basis';
+
+  @override
+  String get runTypeThreshold => 'Drempel';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaeroob';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Vrij';
+
+  @override
+  String get runStart => 'START';
+
+  @override
+  String get runWaitingGps => 'Wachten op GPS…';
+
+  @override
+  String get runDistance => 'AFSTAND';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String get runSplits => 'Splits';
+
+  @override
+  String get runLap => 'RONDE';
+
+  @override
+  String get runPause => 'PAUZE';
+
+  @override
+  String get runResume => 'DOORGAAN';
+
+  @override
+  String get runStopHold => 'HOUD VAST OM TE STOPPEN';
+
+  @override
+  String get runHoldHint => 'Houd vast tot het opslaat';
+
+  @override
+  String get runSaved => 'Training opgeslagen';
+
+  @override
+  String get runSplitNow => 'NU';
 }

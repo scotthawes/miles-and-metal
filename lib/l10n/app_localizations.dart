@@ -12759,6 +12759,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No straps found yet. Wake the strap and keep it close.'**
   String get hrStrapEmptyScan;
+
+  /// No description provided for @runStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a run'**
+  String get runStartTitle;
+
+  /// No description provided for @runSportRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get runSportRun;
+
+  /// No description provided for @runSportRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get runSportRide;
+
+  /// No description provided for @runTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TYPE'**
+  String get runTypeTitle;
+
+  /// No description provided for @runTypeBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get runTypeBase;
+
+  /// No description provided for @runTypeThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get runTypeThreshold;
+
+  /// No description provided for @runTypeVo2.
+  ///
+  /// In en, this message translates to:
+  /// **'VO2 max'**
+  String get runTypeVo2;
+
+  /// No description provided for @runTypeAnaerobic.
+  ///
+  /// In en, this message translates to:
+  /// **'Anaerobic'**
+  String get runTypeAnaerobic;
+
+  /// No description provided for @runTypeSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get runTypeSprint;
+
+  /// No description provided for @runTypeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get runTypeFree;
+
+  /// No description provided for @runStart.
+  ///
+  /// In en, this message translates to:
+  /// **'START'**
+  String get runStart;
+
+  /// No description provided for @runWaitingGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS…'**
+  String get runWaitingGps;
+
+  /// No description provided for @runDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'DISTANCE'**
+  String get runDistance;
+
+  /// No description provided for @runKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get runKm;
+
+  /// No description provided for @runPace.
+  ///
+  /// In en, this message translates to:
+  /// **'PACE'**
+  String get runPace;
+
+  /// No description provided for @runZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone}'**
+  String runZone(int zone);
+
+  /// No description provided for @runSplits.
+  ///
+  /// In en, this message translates to:
+  /// **'Splits'**
+  String get runSplits;
+
+  /// No description provided for @runLap.
+  ///
+  /// In en, this message translates to:
+  /// **'LAP'**
+  String get runLap;
+
+  /// No description provided for @runPause.
+  ///
+  /// In en, this message translates to:
+  /// **'PAUSE'**
+  String get runPause;
+
+  /// No description provided for @runResume.
+  ///
+  /// In en, this message translates to:
+  /// **'RESUME'**
+  String get runResume;
+
+  /// No description provided for @runStopHold.
+  ///
+  /// In en, this message translates to:
+  /// **'HOLD TO STOP'**
+  String get runStopHold;
+
+  /// No description provided for @runHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold until it saves'**
+  String get runHoldHint;
+
+  /// No description provided for @runSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Run saved'**
+  String get runSaved;
+
+  /// No description provided for @runSplitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'NOW'**
+  String get runSplitNow;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

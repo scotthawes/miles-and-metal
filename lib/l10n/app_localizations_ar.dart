@@ -7308,4 +7308,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'لم يتم العثور على أحزمة بعد. أيقظ الحزام وضعه بالقرب.';
+
+  @override
+  String get runStartTitle => 'ابدأ جولة';
+
+  @override
+  String get runSportRun => 'جري';
+
+  @override
+  String get runSportRide => 'دراجة';
+
+  @override
+  String get runTypeTitle => 'النوع';
+
+  @override
+  String get runTypeBase => 'أساسي';
+
+  @override
+  String get runTypeThreshold => 'عتبة';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'لاهوائي';
+
+  @override
+  String get runTypeSprint => 'سرعة';
+
+  @override
+  String get runTypeFree => 'حر';
+
+  @override
+  String get runStart => 'ابدأ';
+
+  @override
+  String get runWaitingGps => 'في انتظار GPS…';
+
+  @override
+  String get runDistance => 'المسافة';
+
+  @override
+  String get runKm => 'كم';
+
+  @override
+  String get runPace => 'الإيقاع';
+
+  @override
+  String runZone(int zone) {
+    return 'النطاق $zone';
+  }
+
+  @override
+  String get runSplits => 'المقاطع';
+
+  @override
+  String get runLap => 'لفة';
+
+  @override
+  String get runPause => 'إيقاف مؤقت';
+
+  @override
+  String get runResume => 'متابعة';
+
+  @override
+  String get runStopHold => 'اضغط مطولًا للإيقاف';
+
+  @override
+  String get runHoldHint => 'استمر بالضغط حتى الحفظ';
+
+  @override
+  String get runSaved => 'تم حفظ الجولة';
+
+  @override
+  String get runSplitNow => 'الآن';
 }

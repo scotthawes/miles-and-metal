@@ -7326,4 +7326,78 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Nessuna fascia trovata. Riattiva la fascia e tienila vicina.';
+
+  @override
+  String get runStartTitle => 'Inizia una corsa';
+
+  @override
+  String get runSportRun => 'Corsa';
+
+  @override
+  String get runSportRide => 'Bici';
+
+  @override
+  String get runTypeTitle => 'TIPO';
+
+  @override
+  String get runTypeBase => 'Base';
+
+  @override
+  String get runTypeThreshold => 'Soglia';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaerobico';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Libero';
+
+  @override
+  String get runStart => 'INIZIA';
+
+  @override
+  String get runWaitingGps => 'In attesa del GPS…';
+
+  @override
+  String get runDistance => 'DISTANZA';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'PASSO';
+
+  @override
+  String runZone(int zone) {
+    return 'Zona $zone';
+  }
+
+  @override
+  String get runSplits => 'Parziali';
+
+  @override
+  String get runLap => 'GIRO';
+
+  @override
+  String get runPause => 'PAUSA';
+
+  @override
+  String get runResume => 'RIPRENDI';
+
+  @override
+  String get runStopHold => 'TIENI PER FERMARE';
+
+  @override
+  String get runHoldHint => 'Tieni finché non salva';
+
+  @override
+  String get runSaved => 'Corsa salvata';
+
+  @override
+  String get runSplitNow => 'ORA';
 }

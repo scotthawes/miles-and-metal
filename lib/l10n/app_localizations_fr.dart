@@ -7335,4 +7335,78 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hrStrapEmptyScan =>
       'Aucune ceinture trouvée pour l\'instant. Réveillez la ceinture et gardez-la près de vous.';
+
+  @override
+  String get runStartTitle => 'Démarrer une course';
+
+  @override
+  String get runSportRun => 'Course';
+
+  @override
+  String get runSportRide => 'Vélo';
+
+  @override
+  String get runTypeTitle => 'TYPE';
+
+  @override
+  String get runTypeBase => 'Base';
+
+  @override
+  String get runTypeThreshold => 'Seuil';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaérobie';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Libre';
+
+  @override
+  String get runStart => 'DÉMARRER';
+
+  @override
+  String get runWaitingGps => 'En attente du GPS…';
+
+  @override
+  String get runDistance => 'DISTANCE';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'ALLURE';
+
+  @override
+  String runZone(int zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String get runSplits => 'Fractions';
+
+  @override
+  String get runLap => 'TOUR';
+
+  @override
+  String get runPause => 'PAUSE';
+
+  @override
+  String get runResume => 'REPRENDRE';
+
+  @override
+  String get runStopHold => 'MAINTENIR POUR ARRÊTER';
+
+  @override
+  String get runHoldHint => 'Maintenez jusqu\'à l\'enregistrement';
+
+  @override
+  String get runSaved => 'Course enregistrée';
+
+  @override
+  String get runSplitNow => 'MAINT.';
 }

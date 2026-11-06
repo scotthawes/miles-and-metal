@@ -7408,4 +7408,78 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Ременів поки не знайдено. Розбудіть ремінь і тримайте його поруч.';
+
+  @override
+  String get runStartTitle => 'Почати забіг';
+
+  @override
+  String get runSportRun => 'Забіг';
+
+  @override
+  String get runSportRide => 'Велосипед';
+
+  @override
+  String get runTypeTitle => 'ТИП';
+
+  @override
+  String get runTypeBase => 'База';
+
+  @override
+  String get runTypeThreshold => 'Поріг';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Анаеробний';
+
+  @override
+  String get runTypeSprint => 'Спринт';
+
+  @override
+  String get runTypeFree => 'Вільний';
+
+  @override
+  String get runStart => 'СТАРТ';
+
+  @override
+  String get runWaitingGps => 'Очікування GPS…';
+
+  @override
+  String get runDistance => 'ДИСТАНЦІЯ';
+
+  @override
+  String get runKm => 'км';
+
+  @override
+  String get runPace => 'ТЕМП';
+
+  @override
+  String runZone(int zone) {
+    return 'Зона $zone';
+  }
+
+  @override
+  String get runSplits => 'Відрізки';
+
+  @override
+  String get runLap => 'КОЛО';
+
+  @override
+  String get runPause => 'ПАУЗА';
+
+  @override
+  String get runResume => 'ПРОДОВЖИТИ';
+
+  @override
+  String get runStopHold => 'УТРИМУЙТЕ ДЛЯ ЗУПИНКИ';
+
+  @override
+  String get runHoldHint => 'Тримайте, доки не збережеться';
+
+  @override
+  String get runSaved => 'Забіг збережено';
+
+  @override
+  String get runSplitNow => 'ЗАРАЗ';
 }

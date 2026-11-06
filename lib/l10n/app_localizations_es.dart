@@ -7321,4 +7321,78 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Aún no hay bandas. Activa la banda y mantenla cerca.';
+
+  @override
+  String get runStartTitle => 'Empezar una carrera';
+
+  @override
+  String get runSportRun => 'Correr';
+
+  @override
+  String get runSportRide => 'Bici';
+
+  @override
+  String get runTypeTitle => 'TIPO';
+
+  @override
+  String get runTypeBase => 'Base';
+
+  @override
+  String get runTypeThreshold => 'Umbral';
+
+  @override
+  String get runTypeVo2 => 'VO2 máx';
+
+  @override
+  String get runTypeAnaerobic => 'Anaeróbico';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Libre';
+
+  @override
+  String get runStart => 'EMPEZAR';
+
+  @override
+  String get runWaitingGps => 'Esperando GPS…';
+
+  @override
+  String get runDistance => 'DISTANCIA';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'RITMO';
+
+  @override
+  String runZone(int zone) {
+    return 'Zona $zone';
+  }
+
+  @override
+  String get runSplits => 'Parciales';
+
+  @override
+  String get runLap => 'VUELTA';
+
+  @override
+  String get runPause => 'PAUSA';
+
+  @override
+  String get runResume => 'SEGUIR';
+
+  @override
+  String get runStopHold => 'MANTÉN PARA PARAR';
+
+  @override
+  String get runHoldHint => 'Mantén hasta guardar';
+
+  @override
+  String get runSaved => 'Carrera guardada';
+
+  @override
+  String get runSplitNow => 'AHORA';
 }

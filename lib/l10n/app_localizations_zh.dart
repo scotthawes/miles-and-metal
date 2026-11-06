@@ -7038,6 +7038,80 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => '还没有发现心率带。唤醒心率带并放在身边。';
+
+  @override
+  String get runStartTitle => '开始跑步';
+
+  @override
+  String get runSportRun => '跑步';
+
+  @override
+  String get runSportRide => '骑行';
+
+  @override
+  String get runTypeTitle => '类型';
+
+  @override
+  String get runTypeBase => '基础';
+
+  @override
+  String get runTypeThreshold => '阈值';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '无氧';
+
+  @override
+  String get runTypeSprint => '冲刺';
+
+  @override
+  String get runTypeFree => '自由';
+
+  @override
+  String get runStart => '开始';
+
+  @override
+  String get runWaitingGps => '正在等待 GPS…';
+
+  @override
+  String get runDistance => '距离';
+
+  @override
+  String get runKm => '公里';
+
+  @override
+  String get runPace => '配速';
+
+  @override
+  String runZone(int zone) {
+    return '区间 $zone';
+  }
+
+  @override
+  String get runSplits => '分段';
+
+  @override
+  String get runLap => '圈';
+
+  @override
+  String get runPause => '暂停';
+
+  @override
+  String get runResume => '继续';
+
+  @override
+  String get runStopHold => '长按结束';
+
+  @override
+  String get runHoldHint => '按住直到保存';
+
+  @override
+  String get runSaved => '跑步已保存';
+
+  @override
+  String get runSplitNow => '当前';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13104,4 +13178,78 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hrStrapEmptyScan => '還沒有發現心率帶。喚醒心率帶並放在身邊。';
+
+  @override
+  String get runStartTitle => '開始跑步';
+
+  @override
+  String get runSportRun => '跑步';
+
+  @override
+  String get runSportRide => '騎行';
+
+  @override
+  String get runTypeTitle => '類型';
+
+  @override
+  String get runTypeBase => '基礎';
+
+  @override
+  String get runTypeThreshold => '閾值';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '無氧';
+
+  @override
+  String get runTypeSprint => '衝刺';
+
+  @override
+  String get runTypeFree => '自由';
+
+  @override
+  String get runStart => '開始';
+
+  @override
+  String get runWaitingGps => '正在等待 GPS…';
+
+  @override
+  String get runDistance => '距離';
+
+  @override
+  String get runKm => '公里';
+
+  @override
+  String get runPace => '配速';
+
+  @override
+  String runZone(int zone) {
+    return '區間 $zone';
+  }
+
+  @override
+  String get runSplits => '分段';
+
+  @override
+  String get runLap => '圈';
+
+  @override
+  String get runPause => '暫停';
+
+  @override
+  String get runResume => '繼續';
+
+  @override
+  String get runStopHold => '長按結束';
+
+  @override
+  String get runHoldHint => '按住直到儲存';
+
+  @override
+  String get runSaved => '跑步已儲存';
+
+  @override
+  String get runSplitNow => '目前';
 }

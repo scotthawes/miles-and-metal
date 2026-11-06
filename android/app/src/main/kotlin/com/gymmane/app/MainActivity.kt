@@ -148,6 +148,7 @@ class MainActivity : FlutterActivity() {
 
         HealthBridge.attach(this, MethodChannel(messenger, HealthBridge.CHANNEL))
         HrBridge.attach(this, MethodChannel(messenger, HrBridge.METHOD), EventChannel(messenger, HrBridge.EVENTS))
+        LocationBridge.attach(this, MethodChannel(messenger, LocationBridge.METHOD), EventChannel(messenger, LocationBridge.EVENTS))
         BackupBridge.attach(this, MethodChannel(messenger, BackupBridge.CHANNEL))
         SoundBridge.attach(this, MethodChannel(messenger, SoundBridge.CHANNEL))
         VoiceBridge.attach(this, MethodChannel(messenger, VoiceBridge.CHANNEL))
@@ -229,6 +230,7 @@ class MainActivity : FlutterActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (HealthBridge.onPermissionResult(requestCode, grantResults)) return
         if (HrBridge.onPermissionResult(requestCode, grantResults)) return
+        if (LocationBridge.onPermissionResult(requestCode, grantResults)) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 

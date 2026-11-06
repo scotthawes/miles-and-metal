@@ -1,0 +1,63 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/runs/recorder/location_source.dart';
+import 'package:gymmane/runs/recorder/run_recorder.dart';
+import 'package:gymmane/runs/ui/run_screen.dart';
+
+class FakeLocation implements LocationSource {
+  final _controller = StreamController<GeoFix>.broadcast();
+
+  @override
+  Stream<GeoFix> get fixes => _controller.stream;
+
+  @override
+  Future<void> start() async {}
+
+  @override
+  Future<void> stop() async {}
+
+  void emit(GeoFix fix) => _controller.add(fix);
+}
+
+void main() {
+  const t0 = 1762349523000;
+
+  Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  GeoFix fix(double lat, int offsetMs) =>
+      GeoFix(lat: lat, lon: -0.12, ms: t0 + offsetMs, accuracyM: 5, speedMps: 3);
+
+  test('a pace is written as minutes and seconds per kilometre', () {
+    expect(paceText(null), '—');
+    expect(paceText(0), '—');
+    expect(paceText(-1), '—');
+    expect(paceText(333), '5:33');
+    expect(paceText(300), '5:00');
+    expect(paceText(59.4), '0:59');
+  });
+
+  test('a pace longer than an hour is not a run pace', () {
+    expect(paceText(3601), '—');
+  });
+
+  test('pacing under fifty metres is unknown rather than absurd', () async {
+    final recorder = RunRecorder(location: FakeLocation());
+    recorder.start();
+
+    expect(paceOf(recorder), isNull);
+  });
+
+  test('pace comes from moving time and distance', () async {
+    final location = FakeLocation();
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    for (var i = 0; i <= 60; i++) {
+      location.emit(fix(51.5 + i * 0.000075, i * 5000));
+      await settle();
+    }
+
+    expect(paceOf(recorder), closeTo(600, 5));
+    expect(paceText(paceOf(recorder)), '10:00');
+  });
+}

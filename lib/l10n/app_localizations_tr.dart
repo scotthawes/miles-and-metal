@@ -7311,4 +7311,78 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'Henüz bant bulunamadı. Bandı uyandır ve yakında tut.';
+
+  @override
+  String get runStartTitle => 'Koşu başlat';
+
+  @override
+  String get runSportRun => 'Koşu';
+
+  @override
+  String get runSportRide => 'Bisiklet';
+
+  @override
+  String get runTypeTitle => 'TÜR';
+
+  @override
+  String get runTypeBase => 'Temel';
+
+  @override
+  String get runTypeThreshold => 'Eşik';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaerobik';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Serbest';
+
+  @override
+  String get runStart => 'BAŞLA';
+
+  @override
+  String get runWaitingGps => 'GPS bekleniyor…';
+
+  @override
+  String get runDistance => 'MESAFE';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Bölge $zone';
+  }
+
+  @override
+  String get runSplits => 'Bölümler';
+
+  @override
+  String get runLap => 'TUR';
+
+  @override
+  String get runPause => 'DURAKLAT';
+
+  @override
+  String get runResume => 'DEVAM';
+
+  @override
+  String get runStopHold => 'DURDURMAK İÇİN BASILI TUT';
+
+  @override
+  String get runHoldHint => 'Kaydedene kadar basılı tut';
+
+  @override
+  String get runSaved => 'Koşu kaydedildi';
+
+  @override
+  String get runSplitNow => 'ŞİMDİ';
 }

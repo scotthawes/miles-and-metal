@@ -7275,4 +7275,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrStrapEmptyScan => 'No straps found yet. Wake the strap and keep it close.';
+
+  @override
+  String get runStartTitle => 'Start a run';
+
+  @override
+  String get runSportRun => 'Run';
+
+  @override
+  String get runSportRide => 'Ride';
+
+  @override
+  String get runTypeTitle => 'TYPE';
+
+  @override
+  String get runTypeBase => 'Base';
+
+  @override
+  String get runTypeThreshold => 'Threshold';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaerobic';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Free';
+
+  @override
+  String get runStart => 'START';
+
+  @override
+  String get runWaitingGps => 'Waiting for GPS…';
+
+  @override
+  String get runDistance => 'DISTANCE';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runPace => 'PACE';
+
+  @override
+  String runZone(int zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String get runSplits => 'Splits';
+
+  @override
+  String get runLap => 'LAP';
+
+  @override
+  String get runPause => 'PAUSE';
+
+  @override
+  String get runResume => 'RESUME';
+
+  @override
+  String get runStopHold => 'HOLD TO STOP';
+
+  @override
+  String get runHoldHint => 'Hold until it saves';
+
+  @override
+  String get runSaved => 'Run saved';
+
+  @override
+  String get runSplitNow => 'NOW';
 }
