@@ -7365,4 +7365,51 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Pasek tętna';
+
+  @override
+  String get hrStrapHint =>
+      'Powiąż raz pasek na klatkę piersiową lub ramię. Każdy bieg będzie pokazywał tętno na żywo; bez paska bieg i tak otrzyma tętno z Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Brak paska';
+
+  @override
+  String get hrStrapSearching => 'Szukam…';
+
+  @override
+  String get hrStrapConnected => 'Połączono';
+
+  @override
+  String get hrStrapReconnecting => 'Ponowne łączenie…';
+
+  @override
+  String get hrStrapFailed => 'Brak połączenia';
+
+  @override
+  String get hrStrapScan => 'Szukaj pasków';
+
+  @override
+  String get hrStrapStopScan => 'Zatrzymaj szukanie';
+
+  @override
+  String get hrStrapForget => 'Zapomnij ten pasek';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'Bateria $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm uderzeń/min';
+  }
+
+  @override
+  String get hrStrapFound => 'Paski w pobliżu';
+
+  @override
+  String get hrStrapEmptyScan => 'Nie znaleziono jeszcze pasków. Obudź pasek i trzymaj go blisko.';
 }

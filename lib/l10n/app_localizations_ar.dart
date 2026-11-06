@@ -7261,4 +7261,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'حزام معدل النبض';
+
+  @override
+  String get hrStrapHint =>
+      'اقترن بحزام صدر أو ذراع مرة واحدة. ستعرض كل جولة النبض مباشرةً؛ وبدون حزام، ستأتي الجولة بنبضها من Health Connect.';
+
+  @override
+  String get hrStrapOff => 'لا يوجد حزام';
+
+  @override
+  String get hrStrapSearching => 'جارٍ البحث…';
+
+  @override
+  String get hrStrapConnected => 'متصل';
+
+  @override
+  String get hrStrapReconnecting => 'جارٍ إعادة الاتصال…';
+
+  @override
+  String get hrStrapFailed => 'غير متصل';
+
+  @override
+  String get hrStrapScan => 'البحث عن أحزمة';
+
+  @override
+  String get hrStrapStopScan => 'إيقاف البحث';
+
+  @override
+  String get hrStrapForget => 'تجاهل هذا الحزام';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'البطارية $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm نبضة/دقيقة';
+  }
+
+  @override
+  String get hrStrapFound => 'أحزمة قريبة';
+
+  @override
+  String get hrStrapEmptyScan => 'لم يتم العثور على أحزمة بعد. أيقظ الحزام وضعه بالقرب.';
 }

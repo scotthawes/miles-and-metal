@@ -7500,4 +7500,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Пульсометр';
+
+  @override
+  String get hrStrapHint =>
+      'Один раз подключите нагрудный ремень или браслет. Каждая пробежка будет показывать пульс в реальном времени; без ремня пробежка всё равно получит пульс из Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Нет ремня';
+
+  @override
+  String get hrStrapSearching => 'Поиск…';
+
+  @override
+  String get hrStrapConnected => 'Подключено';
+
+  @override
+  String get hrStrapReconnecting => 'Переподключение…';
+
+  @override
+  String get hrStrapFailed => 'Нет подключения';
+
+  @override
+  String get hrStrapScan => 'Искать ремни';
+
+  @override
+  String get hrStrapStopScan => 'Остановить поиск';
+
+  @override
+  String get hrStrapForget => 'Забыть этот ремень';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'Заряд $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm уд/мин';
+  }
+
+  @override
+  String get hrStrapFound => 'Ремни рядом';
+
+  @override
+  String get hrStrapEmptyScan => 'Ремни пока не найдены. Разбудите ремень и держите его рядом.';
 }

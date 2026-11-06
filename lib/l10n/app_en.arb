@@ -2497,5 +2497,22 @@
   "@voiceMinutes": { "placeholders": { "count": { "type": "int" } } },
   "voiceSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
   "@voiceSeconds": { "placeholders": { "count": { "type": "int" } } },
-  "voiceAnd": "and"
+  "voiceAnd": "and",
+
+  "hrStrapTitle": "Heart-rate strap",
+  "hrStrapHint": "Pair a chest strap or armband once. Every run then shows live heart rate; without one, the run still gets heart rate from Health Connect.",
+  "hrStrapOff": "No strap",
+  "hrStrapSearching": "Searching…",
+  "hrStrapConnected": "Connected",
+  "hrStrapReconnecting": "Reconnecting…",
+  "hrStrapFailed": "Not connected",
+  "hrStrapScan": "Scan for straps",
+  "hrStrapStopScan": "Stop scanning",
+  "hrStrapForget": "Forget this strap",
+  "hrStrapBattery": "{pct}% battery",
+  "@hrStrapBattery": {"placeholders": {"pct": {"type": "int"}}},
+  "hrStrapBpm": "{bpm} bpm",
+  "@hrStrapBpm": {"placeholders": {"bpm": {"type": "int"}}},
+  "hrStrapFound": "Straps nearby",
+  "hrStrapEmptyScan": "No straps found yet. Wake the strap and keep it close."
 }

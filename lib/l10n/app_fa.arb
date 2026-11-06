@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "هدف محقق شد",
   "recapFoodWaterLabel": "آب/روز",
   "recapFoodTimes": "{n, plural, other{{n} روز}}",
-  "recapFoodStarKicker": "غذای ماه تو"
+  "recapFoodStarKicker": "غذای ماه تو",
+
+  "hrStrapTitle": "بند ضربان قلب",
+  "hrStrapHint": "یکبار بند سینه یا بازو را جفت کنید. هر دویدن ضربان را بهصورت زنده نشان میدهد؛ بدون بند هم دویدن ضربان را از Health Connect میگیرد.",
+  "hrStrapOff": "بدون بند",
+  "hrStrapSearching": "در حال جستجو…",
+  "hrStrapConnected": "متصل",
+  "hrStrapReconnecting": "در حال اتصال دوباره…",
+  "hrStrapFailed": "متصل نیست",
+  "hrStrapScan": "جستجوی بندها",
+  "hrStrapStopScan": "توقف جستجو",
+  "hrStrapForget": "فراموش کردن این بند",
+  "hrStrapBattery": "باتری {pct}%",
+  "hrStrapBpm": "{bpm} ضربه در دقیقه",
+  "hrStrapFound": "بندهای نزدیک",
+  "hrStrapEmptyScan": "هنوز بندی پیدا نشده. بند را بیدار کنید و نزدیک نگه دارید."
 }

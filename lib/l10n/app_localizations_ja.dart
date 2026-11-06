@@ -7053,4 +7053,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => '心拍センサー';
+
+  @override
+  String get hrStrapHint =>
+      '胸部ベルトやアームバンドを一度ペアリングしてください。以後のランでは心拍がリアルタイムで表示されます。ベルトがなくても、ラン後に Health Connect から心拍を取得します。';
+
+  @override
+  String get hrStrapOff => 'ベルトなし';
+
+  @override
+  String get hrStrapSearching => '検索中…';
+
+  @override
+  String get hrStrapConnected => '接続済み';
+
+  @override
+  String get hrStrapReconnecting => '再接続中…';
+
+  @override
+  String get hrStrapFailed => '未接続';
+
+  @override
+  String get hrStrapScan => 'ベルトを探す';
+
+  @override
+  String get hrStrapStopScan => '検索を停止';
+
+  @override
+  String get hrStrapForget => 'このベルトを解除';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '電池残量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => '近くのベルト';
+
+  @override
+  String get hrStrapEmptyScan => 'まだベルトが見つかりません。ベルトを起こして近くに置いてください。';
 }

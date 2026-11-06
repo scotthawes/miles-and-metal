@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "达标",
   "recapFoodWaterLabel": "饮水/天",
   "recapFoodTimes": "{n, plural, other{{n}天}}",
-  "recapFoodStarKicker": "本月食物"
+  "recapFoodStarKicker": "本月食物",
+
+  "hrStrapTitle": "心率带",
+  "hrStrapHint": "配对一次胸带或臂带。之后每次跑步都会显示实时心率；没有心率带时，跑步结束后仍会从 Health Connect 获取心率。",
+  "hrStrapOff": "无心率带",
+  "hrStrapSearching": "正在搜索…",
+  "hrStrapConnected": "已连接",
+  "hrStrapReconnecting": "正在重新连接…",
+  "hrStrapFailed": "未连接",
+  "hrStrapScan": "搜索心率带",
+  "hrStrapStopScan": "停止搜索",
+  "hrStrapForget": "忘记此心率带",
+  "hrStrapBattery": "电量 {pct}%",
+  "hrStrapBpm": "{bpm} 次/分",
+  "hrStrapFound": "附近的心率带",
+  "hrStrapEmptyScan": "还没有发现心率带。唤醒心率带并放在身边。"
 }

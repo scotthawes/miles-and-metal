@@ -7274,4 +7274,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get voiceAnd => 'y';
+
+  @override
+  String get hrStrapTitle => 'Pulsómetro';
+
+  @override
+  String get hrStrapHint =>
+      'Empareja una banda de pecho o de brazo una vez. Cada carrera mostrará el pulso en directo; sin banda, la carrera sigue recibiendo el pulso desde Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Sin banda';
+
+  @override
+  String get hrStrapSearching => 'Buscando…';
+
+  @override
+  String get hrStrapConnected => 'Conectada';
+
+  @override
+  String get hrStrapReconnecting => 'Reconectando…';
+
+  @override
+  String get hrStrapFailed => 'Sin conexión';
+
+  @override
+  String get hrStrapScan => 'Buscar bandas';
+
+  @override
+  String get hrStrapStopScan => 'Detener búsqueda';
+
+  @override
+  String get hrStrapForget => 'Olvidar esta banda';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct% de batería';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm ppm';
+  }
+
+  @override
+  String get hrStrapFound => 'Bandas cerca';
+
+  @override
+  String get hrStrapEmptyScan => 'Aún no hay bandas. Activa la banda y mantenla cerca.';
 }

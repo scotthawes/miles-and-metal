@@ -26,6 +26,20 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int miniRestSeconds = 20;
   int? maxHr;
   int? restingHr;
+  String? hrStrapId;
+  String? hrStrapName;
+
+  void setHrStrap(String id, String name) {
+    hrStrapId = id;
+    hrStrapName = name;
+    _persist();
+  }
+
+  void clearHrStrap() {
+    hrStrapId = null;
+    hrStrapName = null;
+    _persist();
+  }
   String? alarmSound;
   String? alarmSoundName;
 

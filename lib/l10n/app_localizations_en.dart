@@ -7228,4 +7228,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Heart-rate strap';
+
+  @override
+  String get hrStrapHint =>
+      'Pair a chest strap or armband once. Every run then shows live heart rate; without one, the run still gets heart rate from Health Connect.';
+
+  @override
+  String get hrStrapOff => 'No strap';
+
+  @override
+  String get hrStrapSearching => 'Searching…';
+
+  @override
+  String get hrStrapConnected => 'Connected';
+
+  @override
+  String get hrStrapReconnecting => 'Reconnecting…';
+
+  @override
+  String get hrStrapFailed => 'Not connected';
+
+  @override
+  String get hrStrapScan => 'Scan for straps';
+
+  @override
+  String get hrStrapStopScan => 'Stop scanning';
+
+  @override
+  String get hrStrapForget => 'Forget this strap';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct% battery';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Straps nearby';
+
+  @override
+  String get hrStrapEmptyScan => 'No straps found yet. Wake the strap and keep it close.';
 }

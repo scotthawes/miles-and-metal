@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "目標達成",
   "recapFoodWaterLabel": "水/日",
   "recapFoodTimes": "{n, plural, other{{n}日}}",
-  "recapFoodStarKicker": "今月の食べ物"
+  "recapFoodStarKicker": "今月の食べ物",
+
+  "hrStrapTitle": "心拍センサー",
+  "hrStrapHint": "胸部ベルトやアームバンドを一度ペアリングしてください。以後のランでは心拍がリアルタイムで表示されます。ベルトがなくても、ラン後に Health Connect から心拍を取得します。",
+  "hrStrapOff": "ベルトなし",
+  "hrStrapSearching": "検索中…",
+  "hrStrapConnected": "接続済み",
+  "hrStrapReconnecting": "再接続中…",
+  "hrStrapFailed": "未接続",
+  "hrStrapScan": "ベルトを探す",
+  "hrStrapStopScan": "検索を停止",
+  "hrStrapForget": "このベルトを解除",
+  "hrStrapBattery": "電池残量 {pct}%",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "近くのベルト",
+  "hrStrapEmptyScan": "まだベルトが見つかりません。ベルトを起こして近くに置いてください。"
 }

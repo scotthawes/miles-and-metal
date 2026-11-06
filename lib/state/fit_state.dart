@@ -128,6 +128,9 @@ class FitState extends FitCore
       units = data['units'] as String? ?? 'kg';
       maxHr = (data['maxHr'] as num?)?.toInt();
       restingHr = (data['restHr'] as num?)?.toInt();
+      final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
+      hrStrapId = strap?['id'] as String?;
+      hrStrapName = strap?['name'] as String?;
 
       _applyLanguage(data['language'] as String? ?? language);
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
@@ -539,6 +542,7 @@ class FitState extends FitCore
         'units': units,
         if (maxHr != null) 'maxHr': maxHr,
         if (restingHr != null) 'restHr': restingHr,
+        if (hrStrapId != null) 'hrStrap': {'id': hrStrapId, 'name': hrStrapName ?? ''},
         'language': language,
         'rest': restSeconds,
         'miniRest': miniRestSeconds,
@@ -820,6 +824,8 @@ class FitState extends FitCore
     trainAgainMin = 0;
     maxHr = null;
     restingHr = null;
+    hrStrapId = null;
+    hrStrapName = null;
     TrainReminder.instance.cancel();
     onboarded = false;
     strengthExerciseId = null;

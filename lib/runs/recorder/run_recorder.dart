@@ -4,6 +4,8 @@ import '../analysis/splits.dart';
 import '../model/run_session.dart';
 import 'auto_pause.dart';
 import 'distance.dart';
+import 'hr_source.dart';
+import 'hr_tracker.dart';
 import 'location_source.dart';
 
 enum RecorderState { idle, waitingForFix, running, paused, stopped }
@@ -11,6 +13,7 @@ enum RecorderState { idle, waitingForFix, running, paused, stopped }
 class RunRecorder {
   RunRecorder({
     required this.location,
+    this.hrSource,
     this.autoPause = false,
     this.splitM = 1000,
     this.name = '',
@@ -19,6 +22,7 @@ class RunRecorder {
   });
 
   final LocationSource location;
+  final HrSource? hrSource;
   final bool autoPause;
   final double splitM;
   final String name;
@@ -27,9 +31,11 @@ class RunRecorder {
 
   final DistanceAccumulator _distance = DistanceAccumulator();
   final AutoPause _autoPause = AutoPause();
+  final HrTracker _hr = HrTracker();
   final List<RunLap> _laps = [];
 
   StreamSubscription<GeoFix>? _subscription;
+  StreamSubscription<HrSample>? _hrSub;
   SplitBuilder? _splits;
   RecorderState _state = RecorderState.idle;
   int? _startMs;
@@ -43,6 +49,7 @@ class RunRecorder {
   double get distanceM => _distance.meters;
   List<RunSplit> get splits => _splits?.splits ?? const [];
   List<RunLap> get laps => List.unmodifiable(_laps);
+  HrTracker get hr => _hr;
 
   int get elapsedSec =>
       _startMs == null || _lastMs == null ? 0 : ((_lastMs! - _startMs!) / 1000).round();
@@ -61,6 +68,12 @@ class RunRecorder {
     _state = RecorderState.waitingForFix;
     _subscription = location.fixes.listen(_onFix);
     location.start();
+    final hr = hrSource;
+    if (hr != null) {
+      _hr.clear();
+      _hrSub = hr.samples.listen(_hr.add);
+      unawaited(hr.connect());
+    }
   }
 
   void pause() {
@@ -90,10 +103,18 @@ class RunRecorder {
     await _subscription?.cancel();
     _subscription = null;
     await location.stop();
+    await _hrSub?.cancel();
+    _hrSub = null;
+    final hr = hrSource;
+    if (hr != null) {
+      await hr.disconnect().timeout(const Duration(seconds: 5), onTimeout: () {});
+    }
     _state = RecorderState.stopped;
 
     final start = _startMs ?? 0;
     final end = _lastMs ?? start;
+    final hrSamples = _hr.between(start, end);
+    final summary = HrTracker.summarise(hrSamples);
     return RunSession(
       id: 'run-$start',
       start: DateTime.fromMillisecondsSinceEpoch(start, isUtc: true),
@@ -105,6 +126,9 @@ class RunRecorder {
       movingSec: movingSec,
       distanceM: distanceM,
       source: RunSource.gps,
+      avgHr: summary.avg,
+      maxHr: summary.max,
+      hr: hrSamples,
       splits: List.of(splits),
       laps: List.of(_laps),
     );

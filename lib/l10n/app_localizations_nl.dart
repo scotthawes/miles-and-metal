@@ -7269,4 +7269,51 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Hartslagband';
+
+  @override
+  String get hrStrapHint =>
+      'Koppel één keer een borst- of armband. Elke training toont dan je hartslag live; zonder band komt je hartslag alsnog uit Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Geen band';
+
+  @override
+  String get hrStrapSearching => 'Zoeken…';
+
+  @override
+  String get hrStrapConnected => 'Verbonden';
+
+  @override
+  String get hrStrapReconnecting => 'Opnieuw verbinden…';
+
+  @override
+  String get hrStrapFailed => 'Niet verbonden';
+
+  @override
+  String get hrStrapScan => 'Naar banden zoeken';
+
+  @override
+  String get hrStrapStopScan => 'Zoeken stoppen';
+
+  @override
+  String get hrStrapForget => 'Deze band vergeten';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct% accu';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Banden in de buurt';
+
+  @override
+  String get hrStrapEmptyScan => 'Nog geen banden gevonden. Maak de band wakker en houd hem dichtbij.';
 }

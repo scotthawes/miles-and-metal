@@ -1936,5 +1936,20 @@
   "recapFoodGoalDays": "Цель выполнена",
   "recapFoodWaterLabel": "Вода/день",
   "recapFoodTimes": "{n, plural, =1{1 день} one{{n} день} few{{n} дня} many{{n} дней} other{{n} дня}}",
-  "recapFoodStarKicker": "Твоя еда месяца"
+  "recapFoodStarKicker": "Твоя еда месяца",
+
+  "hrStrapTitle": "Пульсометр",
+  "hrStrapHint": "Один раз подключите нагрудный ремень или браслет. Каждая пробежка будет показывать пульс в реальном времени; без ремня пробежка всё равно получит пульс из Health Connect.",
+  "hrStrapOff": "Нет ремня",
+  "hrStrapSearching": "Поиск…",
+  "hrStrapConnected": "Подключено",
+  "hrStrapReconnecting": "Переподключение…",
+  "hrStrapFailed": "Нет подключения",
+  "hrStrapScan": "Искать ремни",
+  "hrStrapStopScan": "Остановить поиск",
+  "hrStrapForget": "Забыть этот ремень",
+  "hrStrapBattery": "Заряд {pct}%",
+  "hrStrapBpm": "{bpm} уд/мин",
+  "hrStrapFound": "Ремни рядом",
+  "hrStrapEmptyScan": "Ремни пока не найдены. Разбудите ремень и держите его рядом."
 }

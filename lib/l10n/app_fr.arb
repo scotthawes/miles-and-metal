@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Objectif atteint",
   "recapFoodWaterLabel": "Eau/jour",
   "recapFoodTimes": "{n, plural, =1{1 jour} other{{n} jours}}",
-  "recapFoodStarKicker": "Ton aliment du mois"
+  "recapFoodStarKicker": "Ton aliment du mois",
+
+  "hrStrapTitle": "Ceinture cardio",
+  "hrStrapHint": "Associez une ceinture de poitrine ou un brassard une fois. Chaque course affiche ensuite la fréquence cardiaque en direct ; sans ceinture, la course reçoit quand même la fréquence cardiaque via Health Connect.",
+  "hrStrapOff": "Aucune ceinture",
+  "hrStrapSearching": "Recherche…",
+  "hrStrapConnected": "Connectée",
+  "hrStrapReconnecting": "Reconnexion…",
+  "hrStrapFailed": "Non connectée",
+  "hrStrapScan": "Chercher des ceintures",
+  "hrStrapStopScan": "Arrêter la recherche",
+  "hrStrapForget": "Oublier cette ceinture",
+  "hrStrapBattery": "{pct} % de batterie",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "Ceintures à proximité",
+  "hrStrapEmptyScan": "Aucune ceinture trouvée pour l'instant. Réveillez la ceinture et gardez-la près de vous."
 }

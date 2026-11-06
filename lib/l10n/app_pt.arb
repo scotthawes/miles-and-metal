@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Meta cumprida",
   "recapFoodWaterLabel": "Água/dia",
   "recapFoodTimes": "{n, plural, =1{1 dia} other{{n} dias}}",
-  "recapFoodStarKicker": "Sua comida do mês"
+  "recapFoodStarKicker": "Sua comida do mês",
+
+  "hrStrapTitle": "Cinta cardíaca",
+  "hrStrapHint": "Emparelhe uma vez uma cinta de peito ou de braço. Cada corrida passa a mostrar a frequência cardíaca ao vivo; sem cinta, a corrida recebe a frequência do Health Connect na mesma.",
+  "hrStrapOff": "Sem cinta",
+  "hrStrapSearching": "A procurar…",
+  "hrStrapConnected": "Ligada",
+  "hrStrapReconnecting": "A restabelecer…",
+  "hrStrapFailed": "Sem ligação",
+  "hrStrapScan": "Procurar cintas",
+  "hrStrapStopScan": "Parar procura",
+  "hrStrapForget": "Esquecer esta cinta",
+  "hrStrapBattery": "{pct}% de bateria",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "Cintas por perto",
+  "hrStrapEmptyScan": "Ainda não há cintas. Acorde a cinta e mantenha-a perto."
 }

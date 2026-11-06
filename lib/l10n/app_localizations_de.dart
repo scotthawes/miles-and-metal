@@ -7282,4 +7282,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Herzfrequenzgurt';
+
+  @override
+  String get hrStrapHint =>
+      'Koppel einmal einen Brust- oder Armbandgurt. Jeder Lauf zeigt dann den Puls live; ohne Gurt kommt der Puls trotzdem aus Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Kein Gurt';
+
+  @override
+  String get hrStrapSearching => 'Suche…';
+
+  @override
+  String get hrStrapConnected => 'Verbunden';
+
+  @override
+  String get hrStrapReconnecting => 'Verbinde neu…';
+
+  @override
+  String get hrStrapFailed => 'Nicht verbunden';
+
+  @override
+  String get hrStrapScan => 'Nach Gurten suchen';
+
+  @override
+  String get hrStrapStopScan => 'Suche stoppen';
+
+  @override
+  String get hrStrapForget => 'Diesen Gurt vergessen';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct % Akku';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Gurte in der Nähe';
+
+  @override
+  String get hrStrapEmptyScan => 'Noch keine Gurte gefunden. Wecke den Gurt und halte ihn nah.';
 }

@@ -7279,4 +7279,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Fascia cardio';
+
+  @override
+  String get hrStrapHint =>
+      'Abbina una volta un fascia toracico o da braccio. Ogni corsa mostrerà la frequenza cardiaca in diretta; senza fascia, la corsa riceve comunque la frequenza da Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Nessun fascia';
+
+  @override
+  String get hrStrapSearching => 'Ricerca…';
+
+  @override
+  String get hrStrapConnected => 'Connesso';
+
+  @override
+  String get hrStrapReconnecting => 'Riconnessione…';
+
+  @override
+  String get hrStrapFailed => 'Non connesso';
+
+  @override
+  String get hrStrapScan => 'Cerca fasce';
+
+  @override
+  String get hrStrapStopScan => 'Interrompi ricerca';
+
+  @override
+  String get hrStrapForget => 'Dimentica questo fascia';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct% di batteria';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Fasce nelle vicinanze';
+
+  @override
+  String get hrStrapEmptyScan => 'Nessuna fascia trovata. Riattiva la fascia e tienila vicina.';
 }

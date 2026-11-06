@@ -7264,4 +7264,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Nabız bandı';
+
+  @override
+  String get hrStrapHint =>
+      'Göğüs veya kol bandını bir kez eşleştir. Her koşu nabzı canlı gösterir; bant olmasa da koşu nabzı Health Connect\'ten alır.';
+
+  @override
+  String get hrStrapOff => 'Bant yok';
+
+  @override
+  String get hrStrapSearching => 'Aranıyor…';
+
+  @override
+  String get hrStrapConnected => 'Bağlı';
+
+  @override
+  String get hrStrapReconnecting => 'Yeniden bağlanıyor…';
+
+  @override
+  String get hrStrapFailed => 'Bağlı değil';
+
+  @override
+  String get hrStrapScan => 'Bant ara';
+
+  @override
+  String get hrStrapStopScan => 'Aramayı durdur';
+
+  @override
+  String get hrStrapForget => 'Bu bandı unut';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '%$pct pil';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm atım/dk';
+  }
+
+  @override
+  String get hrStrapFound => 'Yakındaki bantlar';
+
+  @override
+  String get hrStrapEmptyScan => 'Henüz bant bulunamadı. Bandı uyandır ve yakında tut.';
 }

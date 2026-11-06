@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Doel gehaald",
   "recapFoodWaterLabel": "Water/dag",
   "recapFoodTimes": "{n, plural, =1{1 dag} other{{n} dagen}}",
-  "recapFoodStarKicker": "Je eten van de maand"
+  "recapFoodStarKicker": "Je eten van de maand",
+
+  "hrStrapTitle": "Hartslagband",
+  "hrStrapHint": "Koppel één keer een borst- of armband. Elke training toont dan je hartslag live; zonder band komt je hartslag alsnog uit Health Connect.",
+  "hrStrapOff": "Geen band",
+  "hrStrapSearching": "Zoeken…",
+  "hrStrapConnected": "Verbonden",
+  "hrStrapReconnecting": "Opnieuw verbinden…",
+  "hrStrapFailed": "Niet verbonden",
+  "hrStrapScan": "Naar banden zoeken",
+  "hrStrapStopScan": "Zoeken stoppen",
+  "hrStrapForget": "Deze band vergeten",
+  "hrStrapBattery": "{pct}% accu",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "Banden in de buurt",
+  "hrStrapEmptyScan": "Nog geen banden gevonden. Maak de band wakker en houd hem dichtbij."
 }

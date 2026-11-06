@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Cel osiągnięty",
   "recapFoodWaterLabel": "Woda/dzień",
   "recapFoodTimes": "{n, plural, =1{1 dzień} other{{n} dni}}",
-  "recapFoodStarKicker": "Twoje jedzenie miesiąca"
+  "recapFoodStarKicker": "Twoje jedzenie miesiąca",
+
+  "hrStrapTitle": "Pasek tętna",
+  "hrStrapHint": "Powiąż raz pasek na klatkę piersiową lub ramię. Każdy bieg będzie pokazywał tętno na żywo; bez paska bieg i tak otrzyma tętno z Health Connect.",
+  "hrStrapOff": "Brak paska",
+  "hrStrapSearching": "Szukam…",
+  "hrStrapConnected": "Połączono",
+  "hrStrapReconnecting": "Ponowne łączenie…",
+  "hrStrapFailed": "Brak połączenia",
+  "hrStrapScan": "Szukaj pasków",
+  "hrStrapStopScan": "Zatrzymaj szukanie",
+  "hrStrapForget": "Zapomnij ten pasek",
+  "hrStrapBattery": "Bateria {pct}%",
+  "hrStrapBpm": "{bpm} uderzeń/min",
+  "hrStrapFound": "Paski w pobliżu",
+  "hrStrapEmptyScan": "Nie znaleziono jeszcze pasków. Obudź pasek i trzymaj go blisko."
 }

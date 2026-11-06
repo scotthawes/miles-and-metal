@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Ціль виконано",
   "recapFoodWaterLabel": "Вода/день",
   "recapFoodTimes": "{n, plural, =1{1 день} one{{n} день} few{{n} дні} many{{n} днів} other{{n} дня}}",
-  "recapFoodStarKicker": "Твоя їжа місяця"
+  "recapFoodStarKicker": "Твоя їжа місяця",
+
+  "hrStrapTitle": "Пульсометр",
+  "hrStrapHint": "Один раз підключіть нагрудний ремінь або браслет. Кожен забіг показуватиме пульс у реальному часі; без ременя забіг усе одно отримає пульс із Health Connect.",
+  "hrStrapOff": "Немає ременя",
+  "hrStrapSearching": "Пошук…",
+  "hrStrapConnected": "Підключено",
+  "hrStrapReconnecting": "Перепідключення…",
+  "hrStrapFailed": "Немає з'єднання",
+  "hrStrapScan": "Шукати ремені",
+  "hrStrapStopScan": "Зупинити пошук",
+  "hrStrapForget": "Забути цей ремінь",
+  "hrStrapBattery": "Заряд {pct}%",
+  "hrStrapBpm": "{bpm} уд/хв",
+  "hrStrapFound": "Ремені поруч",
+  "hrStrapEmptyScan": "Ременів поки не знайдено. Розбудіть ремінь і тримайте його поруч."
 }

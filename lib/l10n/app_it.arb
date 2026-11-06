@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Obiettivo raggiunto",
   "recapFoodWaterLabel": "Acqua/giorno",
   "recapFoodTimes": "{n, plural, =1{1 giorno} other{{n} giorni}}",
-  "recapFoodStarKicker": "Il tuo cibo del mese"
+  "recapFoodStarKicker": "Il tuo cibo del mese",
+
+  "hrStrapTitle": "Fascia cardio",
+  "hrStrapHint": "Abbina una volta un fascia toracico o da braccio. Ogni corsa mostrerà la frequenza cardiaca in diretta; senza fascia, la corsa riceve comunque la frequenza da Health Connect.",
+  "hrStrapOff": "Nessun fascia",
+  "hrStrapSearching": "Ricerca…",
+  "hrStrapConnected": "Connesso",
+  "hrStrapReconnecting": "Riconnessione…",
+  "hrStrapFailed": "Non connesso",
+  "hrStrapScan": "Cerca fasce",
+  "hrStrapStopScan": "Interrompi ricerca",
+  "hrStrapForget": "Dimentica questo fascia",
+  "hrStrapBattery": "{pct}% di batteria",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "Fasce nelle vicinanze",
+  "hrStrapEmptyScan": "Nessuna fascia trovata. Riattiva la fascia e tienila vicina."
 }

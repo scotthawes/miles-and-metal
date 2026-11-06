@@ -7287,4 +7287,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Ceinture cardio';
+
+  @override
+  String get hrStrapHint =>
+      'Associez une ceinture de poitrine ou un brassard une fois. Chaque course affiche ensuite la fréquence cardiaque en direct ; sans ceinture, la course reçoit quand même la fréquence cardiaque via Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Aucune ceinture';
+
+  @override
+  String get hrStrapSearching => 'Recherche…';
+
+  @override
+  String get hrStrapConnected => 'Connectée';
+
+  @override
+  String get hrStrapReconnecting => 'Reconnexion…';
+
+  @override
+  String get hrStrapFailed => 'Non connectée';
+
+  @override
+  String get hrStrapScan => 'Chercher des ceintures';
+
+  @override
+  String get hrStrapStopScan => 'Arrêter la recherche';
+
+  @override
+  String get hrStrapForget => 'Oublier cette ceinture';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct % de batterie';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Ceintures à proximité';
+
+  @override
+  String get hrStrapEmptyScan =>
+      'Aucune ceinture trouvée pour l\'instant. Réveillez la ceinture et gardez-la près de vous.';
 }

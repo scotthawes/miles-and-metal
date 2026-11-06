@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Hedef tuttu",
   "recapFoodWaterLabel": "Su/gün",
   "recapFoodTimes": "{n, plural, =1{1 gün} other{{n} gün}}",
-  "recapFoodStarKicker": "Ayın yemeği"
+  "recapFoodStarKicker": "Ayın yemeği",
+
+  "hrStrapTitle": "Nabız bandı",
+  "hrStrapHint": "Göğüs veya kol bandını bir kez eşleştir. Her koşu nabzı canlı gösterir; bant olmasa da koşu nabzı Health Connect'ten alır.",
+  "hrStrapOff": "Bant yok",
+  "hrStrapSearching": "Aranıyor…",
+  "hrStrapConnected": "Bağlı",
+  "hrStrapReconnecting": "Yeniden bağlanıyor…",
+  "hrStrapFailed": "Bağlı değil",
+  "hrStrapScan": "Bant ara",
+  "hrStrapStopScan": "Aramayı durdur",
+  "hrStrapForget": "Bu bandı unut",
+  "hrStrapBattery": "%{pct} pil",
+  "hrStrapBpm": "{bpm} atım/dk",
+  "hrStrapFound": "Yakındaki bantlar",
+  "hrStrapEmptyScan": "Henüz bant bulunamadı. Bandı uyandır ve yakında tut."
 }

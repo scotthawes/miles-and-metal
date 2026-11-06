@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "Ziel erreicht",
   "recapFoodWaterLabel": "Wasser/Tag",
   "recapFoodTimes": "{n, plural, =1{1 Tag} other{{n} Tage}}",
-  "recapFoodStarKicker": "Dein Essen des Monats"
+  "recapFoodStarKicker": "Dein Essen des Monats",
+
+  "hrStrapTitle": "Herzfrequenzgurt",
+  "hrStrapHint": "Koppel einmal einen Brust- oder Armbandgurt. Jeder Lauf zeigt dann den Puls live; ohne Gurt kommt der Puls trotzdem aus Health Connect.",
+  "hrStrapOff": "Kein Gurt",
+  "hrStrapSearching": "Suche…",
+  "hrStrapConnected": "Verbunden",
+  "hrStrapReconnecting": "Verbinde neu…",
+  "hrStrapFailed": "Nicht verbunden",
+  "hrStrapScan": "Nach Gurten suchen",
+  "hrStrapStopScan": "Suche stoppen",
+  "hrStrapForget": "Diesen Gurt vergessen",
+  "hrStrapBattery": "{pct} % Akku",
+  "hrStrapBpm": "{bpm} bpm",
+  "hrStrapFound": "Gurte in der Nähe",
+  "hrStrapEmptyScan": "Noch keine Gurte gefunden. Wecke den Gurt und halte ihn nah."
 }

@@ -157,6 +157,29 @@ void main() {
     });
   });
 
+  group('correa de pulso', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+    });
+
+    test('una correa emparejada se recuerda y se puede olvidar', () {
+      fit.setHrStrap('AA:BB:CC', 'Polar H10');
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.hrStrapId, 'AA:BB:CC');
+      expect(fit.hrStrapName, 'Polar H10');
+      expect(fit.toJson()['hrStrap'], {'id': 'AA:BB:CC', 'name': 'Polar H10'});
+
+      fit.clearHrStrap();
+      expect(fit.hrStrapId, isNull);
+      expect(fit.hrStrapName, isNull);
+    });
+  });
+
   test('el texto de Apoyo pide primero el café y luego la estrella, en todos los idiomas', () {
     for (final locale in AppLocalizations.supportedLocales) {
       final t = lookupAppLocalizations(locale);

@@ -2,8 +2,43 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/model/run_session.dart';
+import 'package:gymmane/runs/recorder/hr_source.dart';
 import 'package:gymmane/runs/recorder/location_source.dart';
 import 'package:gymmane/runs/recorder/run_recorder.dart';
+
+class FakeHr implements HrSource {
+  final _controller = StreamController<HrSample>.broadcast();
+  final _states = StreamController<HrLinkState>.broadcast();
+
+  HrLinkState _state = HrLinkState.off;
+  int connects = 0;
+
+  @override
+  Stream<HrSample> get samples => _controller.stream;
+
+  @override
+  Stream<HrLinkState> get states => _states.stream;
+
+  @override
+  HrLinkState get state => _state;
+
+  @override
+  HrDevice? get device => null;
+
+  @override
+  Future<bool> connect() async {
+    connects++;
+    _state = HrLinkState.connected;
+    return true;
+  }
+
+  @override
+  Future<void> disconnect() async {
+    _state = HrLinkState.off;
+  }
+
+  void beat(int ms, int bpm) => _controller.add(HrSample(ms, bpm));
+}
 
 class FakeLocation implements LocationSource {
   final _controller = StreamController<GeoFix>.broadcast();
@@ -147,5 +182,40 @@ void main() {
 
     expect(recorder.state, RecorderState.running);
     expect(recorder.movingSec, lessThan(recorder.elapsedSec));
+  });
+
+  test('heart-rate samples land on the saved run with an average and a max', () async {
+    final hr = FakeHr();
+    final recorder = RunRecorder(location: location, hrSource: hr);
+    recorder.start();
+
+    location.emit(fix(51.5, 0));
+    await settle();
+    expect(hr.connects, 1);
+
+    hr.beat(t0, 120);
+    hr.beat(t0 + 2000, 150);
+    location.emit(fix(51.5001, 2000));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.hr.map((s) => s.bpm), [120, 150]);
+    expect(run.avgHr, 135);
+    expect(run.maxHr, 150);
+  });
+
+  test('a run without a strap has no heart rate at all', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 2000));
+    await settle();
+
+    final run = await recorder.stop();
+
+    expect(run.hr, isEmpty);
+    expect(run.avgHr, isNull);
+    expect(run.maxHr, isNull);
   });
 }

@@ -7194,4 +7194,51 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'بند ضربان قلب';
+
+  @override
+  String get hrStrapHint =>
+      'یکبار بند سینه یا بازو را جفت کنید. هر دویدن ضربان را بهصورت زنده نشان میدهد؛ بدون بند هم دویدن ضربان را از Health Connect میگیرد.';
+
+  @override
+  String get hrStrapOff => 'بدون بند';
+
+  @override
+  String get hrStrapSearching => 'در حال جستجو…';
+
+  @override
+  String get hrStrapConnected => 'متصل';
+
+  @override
+  String get hrStrapReconnecting => 'در حال اتصال دوباره…';
+
+  @override
+  String get hrStrapFailed => 'متصل نیست';
+
+  @override
+  String get hrStrapScan => 'جستجوی بندها';
+
+  @override
+  String get hrStrapStopScan => 'توقف جستجو';
+
+  @override
+  String get hrStrapForget => 'فراموش کردن این بند';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'باتری $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm ضربه در دقیقه';
+  }
+
+  @override
+  String get hrStrapFound => 'بندهای نزدیک';
+
+  @override
+  String get hrStrapEmptyScan => 'هنوز بندی پیدا نشده. بند را بیدار کنید و نزدیک نگه دارید.';
 }

@@ -189,4 +189,29 @@ class RunSession {
         hcRecordId: json['hcRecordId'] as String?,
         migratedFrom: json['migratedFrom'] as String?,
       );
+
+  RunSession withHr({required int? avgHr, required int? maxHr, List<HrSample>? hr}) => RunSession(
+        id: id,
+        start: start,
+        end: end,
+        sport: sport,
+        type: type,
+        name: name,
+        elapsedSec: elapsedSec,
+        movingSec: movingSec,
+        distanceM: distanceM,
+        source: source,
+        avgHr: avgHr,
+        maxHr: maxHr,
+        kcal: kcal,
+        route: route,
+        hr: hr ?? this.hr,
+        splits: splits,
+        laps: laps,
+        interval: interval,
+        zoneSec: zoneSec,
+        note: note,
+        hcRecordId: hcRecordId,
+        migratedFrom: migratedFrom,
+      );
 }

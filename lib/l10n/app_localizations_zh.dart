@@ -6992,6 +6992,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => '心率带';
+
+  @override
+  String get hrStrapHint => '配对一次胸带或臂带。之后每次跑步都会显示实时心率；没有心率带时，跑步结束后仍会从 Health Connect 获取心率。';
+
+  @override
+  String get hrStrapOff => '无心率带';
+
+  @override
+  String get hrStrapSearching => '正在搜索…';
+
+  @override
+  String get hrStrapConnected => '已连接';
+
+  @override
+  String get hrStrapReconnecting => '正在重新连接…';
+
+  @override
+  String get hrStrapFailed => '未连接';
+
+  @override
+  String get hrStrapScan => '搜索心率带';
+
+  @override
+  String get hrStrapStopScan => '停止搜索';
+
+  @override
+  String get hrStrapForget => '忘记此心率带';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '电量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm 次/分';
+  }
+
+  @override
+  String get hrStrapFound => '附近的心率带';
+
+  @override
+  String get hrStrapEmptyScan => '还没有发现心率带。唤醒心率带并放在身边。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13012,4 +13058,50 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recapFoodStarKicker => '本月食物';
+
+  @override
+  String get hrStrapTitle => '心率帶';
+
+  @override
+  String get hrStrapHint => '配對一次胸帶或臂帶。之後每次跑步都會顯示即時心率；沒有心率帶時，跑步結束後仍會從 Health Connect 取得心率。';
+
+  @override
+  String get hrStrapOff => '無心率帶';
+
+  @override
+  String get hrStrapSearching => '正在搜尋…';
+
+  @override
+  String get hrStrapConnected => '已連接';
+
+  @override
+  String get hrStrapReconnecting => '正在重新連接…';
+
+  @override
+  String get hrStrapFailed => '未連接';
+
+  @override
+  String get hrStrapScan => '搜尋心率帶';
+
+  @override
+  String get hrStrapStopScan => '停止搜尋';
+
+  @override
+  String get hrStrapForget => '忘記此心率帶';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '電量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm 次/分';
+  }
+
+  @override
+  String get hrStrapFound => '附近的心率帶';
+
+  @override
+  String get hrStrapEmptyScan => '還沒有發現心率帶。喚醒心率帶並放在身邊。';
 }

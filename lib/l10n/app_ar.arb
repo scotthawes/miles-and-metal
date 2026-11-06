@@ -1826,5 +1826,20 @@
   "recapFoodGoalDays": "تحقق الهدف",
   "recapFoodWaterLabel": "الماء/يوم",
   "recapFoodTimes": "{n, plural, =1{يوم واحد} other{{n} أيام}}",
-  "recapFoodStarKicker": "طعامك لهذا الشهر"
+  "recapFoodStarKicker": "طعامك لهذا الشهر",
+
+  "hrStrapTitle": "حزام معدل النبض",
+  "hrStrapHint": "اقترن بحزام صدر أو ذراع مرة واحدة. ستعرض كل جولة النبض مباشرةً؛ وبدون حزام، ستأتي الجولة بنبضها من Health Connect.",
+  "hrStrapOff": "لا يوجد حزام",
+  "hrStrapSearching": "جارٍ البحث…",
+  "hrStrapConnected": "متصل",
+  "hrStrapReconnecting": "جارٍ إعادة الاتصال…",
+  "hrStrapFailed": "غير متصل",
+  "hrStrapScan": "البحث عن أحزمة",
+  "hrStrapStopScan": "إيقاف البحث",
+  "hrStrapForget": "تجاهل هذا الحزام",
+  "hrStrapBattery": "البطارية {pct}%",
+  "hrStrapBpm": "{bpm} نبضة/دقيقة",
+  "hrStrapFound": "أحزمة قريبة",
+  "hrStrapEmptyScan": "لم يتم العثور على أحزمة بعد. أيقظ الحزام وضعه بالقرب."
 }

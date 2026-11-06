@@ -7259,4 +7259,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Cinta cardíaca';
+
+  @override
+  String get hrStrapHint =>
+      'Emparelhe uma vez uma cinta de peito ou de braço. Cada corrida passa a mostrar a frequência cardíaca ao vivo; sem cinta, a corrida recebe a frequência do Health Connect na mesma.';
+
+  @override
+  String get hrStrapOff => 'Sem cinta';
+
+  @override
+  String get hrStrapSearching => 'A procurar…';
+
+  @override
+  String get hrStrapConnected => 'Ligada';
+
+  @override
+  String get hrStrapReconnecting => 'A restabelecer…';
+
+  @override
+  String get hrStrapFailed => 'Sem ligação';
+
+  @override
+  String get hrStrapScan => 'Procurar cintas';
+
+  @override
+  String get hrStrapStopScan => 'Parar procura';
+
+  @override
+  String get hrStrapForget => 'Esquecer esta cinta';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '$pct% de bateria';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => 'Cintas por perto';
+
+  @override
+  String get hrStrapEmptyScan => 'Ainda não há cintas. Acorde a cinta e mantenha-a perto.';
 }

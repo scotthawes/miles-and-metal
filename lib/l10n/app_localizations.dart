@@ -12675,6 +12675,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'and'**
   String get voiceAnd;
+
+  /// No description provided for @hrStrapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart-rate strap'**
+  String get hrStrapTitle;
+
+  /// No description provided for @hrStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair a chest strap or armband once. Every run then shows live heart rate; without one, the run still gets heart rate from Health Connect.'**
+  String get hrStrapHint;
+
+  /// No description provided for @hrStrapOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No strap'**
+  String get hrStrapOff;
+
+  /// No description provided for @hrStrapSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get hrStrapSearching;
+
+  /// No description provided for @hrStrapConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get hrStrapConnected;
+
+  /// No description provided for @hrStrapReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get hrStrapReconnecting;
+
+  /// No description provided for @hrStrapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hrStrapFailed;
+
+  /// No description provided for @hrStrapScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan for straps'**
+  String get hrStrapScan;
+
+  /// No description provided for @hrStrapStopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop scanning'**
+  String get hrStrapStopScan;
+
+  /// No description provided for @hrStrapForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this strap'**
+  String get hrStrapForget;
+
+  /// No description provided for @hrStrapBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% battery'**
+  String hrStrapBattery(int pct);
+
+  /// No description provided for @hrStrapBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'{bpm} bpm'**
+  String hrStrapBpm(int bpm);
+
+  /// No description provided for @hrStrapFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Straps nearby'**
+  String get hrStrapFound;
+
+  /// No description provided for @hrStrapEmptyScan.
+  ///
+  /// In en, this message translates to:
+  /// **'No straps found yet. Wake the strap and keep it close.'**
+  String get hrStrapEmptyScan;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

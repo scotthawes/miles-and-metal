@@ -7064,4 +7064,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => '심박수 밴드';
+
+  @override
+  String get hrStrapHint =>
+      '가슴 밴드나 암 밴드를 한 번 페어링하세요. 이후 모든 러닝에서 심박수가 실시간으로 표시됩니다. 밴드가 없어도 러닝 후 Health Connect에서 심박수를 가져옵니다.';
+
+  @override
+  String get hrStrapOff => '밴드 없음';
+
+  @override
+  String get hrStrapSearching => '검색 중…';
+
+  @override
+  String get hrStrapConnected => '연결됨';
+
+  @override
+  String get hrStrapReconnecting => '다시 연결 중…';
+
+  @override
+  String get hrStrapFailed => '연결 안 됨';
+
+  @override
+  String get hrStrapScan => '밴드 찾기';
+
+  @override
+  String get hrStrapStopScan => '검색 중지';
+
+  @override
+  String get hrStrapForget => '이 밴드 잊기';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '배터리 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => '근처 밴드';
+
+  @override
+  String get hrStrapEmptyScan => '아직 밴드가 없습니다. 밴드를 깨우고 가까이 두세요.';
 }

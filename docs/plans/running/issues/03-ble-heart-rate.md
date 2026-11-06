@@ -43,3 +43,32 @@ avg/max math, HC fallback selection. Manual test against one real strap.
 
 New `lib/runs/recorder/hr_source.dart`, Kotlin bridge if the plugin is not
 enough, `AndroidManifest.xml`, settings screen entry.
+
+## Built
+
+- No pub dependency. The app already bridges the platform itself (Health,
+  sound, backup), so BLE lives in `android/.../HrBridge.kt`: `BluetoothLeScanner`
+  for discovery, GATT `0x180D`/`0x2A37` with notifications, battery from
+  `0x180F`/`0x2A19`, and an EventChannel (`gymmane/hr/stream`) for beats,
+  devices and drops. Permission is requested on the strap screen's first scan,
+  never at launch.
+- `HrSource`/`HrTransport` split the state machine from the platform so it is
+  testable: `HrLink` owns searching → connected → reconnecting → failed, holds
+  the anchor sample, and retries on 2 s / 5 s / 15 s / 30 s. A drop never ends
+  in silence — it always lands on `reconnecting` or `failed`.
+- `HrTracker` rejects impossible beats and backwards timestamps, reports gaps,
+  and computes avg/max. `RunRecorder` takes an optional `HrSource`, subscribes
+  for the run, and puts `hr`, `avgHr` and `maxHr` on the saved session.
+- `HealthHrFallback` reads the existing `workoutHr` Health Connect key over the
+  run window when the session has no samples, and leaves a strap run alone.
+- Remembered device lives in settings (`hrStrap` in `FitState.toJson`), so a
+  pairing survives restart and travels in the backup.
+- Strap screen: `lib/runs/ui/strap_screen.dart`, reached from Preferences →
+  Training. Strings in all 17 ARB locales.
+
+## Still to check by hand
+
+- One real strap on a real phone: pair, walk out of range, confirm
+  `reconnecting` recovers, confirm avg/max land on the saved run.
+- iOS has no target in this checkout, so only the Android bridge exists.
+
