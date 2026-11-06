@@ -7226,4 +7226,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runResumeDrop => '버리기';
+
+  @override
+  String get hrTitle => '심박수';
+
+  @override
+  String get hrMaxHr => '최대 심박수';
+
+  @override
+  String get hrRestingHr => '안정 심박수';
+
+  @override
+  String get hrRestingFallback => 'Health Connect 데이터 없음 · 60 사용';
+
+  @override
+  String get hrUseHealth => 'Health Connect 사용';
+
+  @override
+  String get hrZones => '존';
+
+  @override
+  String get hrBands => '목표 존';
+
+  @override
+  String get hrBandReset => '초기화';
+
+  @override
+  String get hrBandDefault => '기본';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }

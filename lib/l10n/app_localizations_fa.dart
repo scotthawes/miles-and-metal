@@ -7356,4 +7356,39 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'دور انداختن';
+
+  @override
+  String get hrTitle => 'ضربان قلب';
+
+  @override
+  String get hrMaxHr => 'حداکثر ضربان';
+
+  @override
+  String get hrRestingHr => 'ضربان استراحت';
+
+  @override
+  String get hrRestingFallback => 'داده Health Connect نیست · ۶۰ استفاده می‌شود';
+
+  @override
+  String get hrUseHealth => 'استفاده از Health Connect';
+
+  @override
+  String get hrZones => 'ناحیه‌ها';
+
+  @override
+  String get hrBands => 'نواحی هدف';
+
+  @override
+  String get hrBandReset => 'بازنشانی';
+
+  @override
+  String get hrBandDefault => 'پیش‌فرض';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'ضربه/د';
 }

@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Ви залишили незавершений забіг",
   "runResumeBody": "Його перервано до збереження.",
   "runResumeGo": "ПРОДОВЖИТИ",
-  "runResumeDrop": "ВИДАЛИТИ"
+  "runResumeDrop": "ВИДАЛИТИ",
+
+  "hrTitle": "Пульс",
+  "hrMaxHr": "Макс. пульс",
+  "hrRestingHr": "Пульс спокою",
+  "hrRestingFallback": "Немає даних Health Connect · беремо 60",
+  "hrUseHealth": "ВЗЯТИ З HEALTH CONNECT",
+  "hrZones": "Зони",
+  "hrBands": "Цільові зони",
+  "hrBandReset": "СКИНУТИ",
+  "hrBandDefault": "Типова",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "уд/хв"
 }

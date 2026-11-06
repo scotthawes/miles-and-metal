@@ -436,6 +436,7 @@ class SettingsScreen extends StatelessWidget {
           _linkGroup(gc, [
               (PhosphorIconsRegular.mapPin, t.placesLabel, fit.goPlaces),
               (PhosphorIconsRegular.heartbeat, t.hrStrapTitle, () => fit.pushRoute('strap')),
+          (PhosphorIconsRegular.gauge, t.hrTitle, () => fit.pushRoute('hr-settings')),
           ]),
         ];
       case 'alerts':
@@ -756,6 +757,7 @@ class SettingsScreen extends StatelessWidget {
         (t.demoLoopTitle, PhosphorIconsRegular.repeat),
         (t.placesLabel, PhosphorIconsRegular.mapPin),
         (t.hrStrapTitle, PhosphorIconsRegular.heartbeat),
+        (t.hrTitle, PhosphorIconsRegular.gauge),
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         (t.trainReminder, PhosphorIconsRegular.bellSimple),

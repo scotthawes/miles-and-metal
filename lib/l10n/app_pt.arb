@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Deixaste uma corrida por terminar",
   "runResumeBody": "Foi interrompida antes de guardar.",
   "runResumeGo": "RETOMAR",
-  "runResumeDrop": "DESCARTAR"
+  "runResumeDrop": "DESCARTAR",
+
+  "hrTitle": "Frequência cardíaca",
+  "hrMaxHr": "FC máx.",
+  "hrRestingHr": "FC em repouso",
+  "hrRestingFallback": "Sem dados do Health Connect · a usar 60",
+  "hrUseHealth": "USAR HEALTH CONNECT",
+  "hrZones": "Zonas",
+  "hrBands": "Faixas alvo",
+  "hrBandReset": "REPOR",
+  "hrBandDefault": "Padrão",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

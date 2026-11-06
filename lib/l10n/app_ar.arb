@@ -1880,5 +1880,17 @@
   "runResumeTitle": "تركت جولة غير مكتملة",
   "runResumeBody": "توقفت قبل حفظها.",
   "runResumeGo": "متابعة",
-  "runResumeDrop": "تجاهل"
+  "runResumeDrop": "تجاهل",
+
+  "hrTitle": "معدل النبض",
+  "hrMaxHr": "أقصى نبض",
+  "hrRestingHr": "نبض الراحة",
+  "hrRestingFallback": "لا توجد بيانات Health Connect · نستخدم 60",
+  "hrUseHealth": "استخدام Health Connect",
+  "hrZones": "النطاقات",
+  "hrBands": "النطاقات المستهدفة",
+  "hrBandReset": "إعادة",
+  "hrBandDefault": "افتراضي",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "نبضة/د"
 }

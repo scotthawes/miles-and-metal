@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Yarım kalmış bir koşu bıraktın",
   "runResumeBody": "Kaydetmeden önce kesildi.",
   "runResumeGo": "DEVAM",
-  "runResumeDrop": "VAZGEÇ"
+  "runResumeDrop": "VAZGEÇ",
+
+  "hrTitle": "Nabız",
+  "hrMaxHr": "Maks. nabız",
+  "hrRestingHr": "Dinlenme nabzı",
+  "hrRestingFallback": "Health Connect verisi yok · 60 kullanılıyor",
+  "hrUseHealth": "HEALTH CONNECT KULLAN",
+  "hrZones": "Bölgeler",
+  "hrBands": "Hedef bölgeler",
+  "hrBandReset": "SIFIRLA",
+  "hrBandDefault": "Varsayılan",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "atım/dk"
 }

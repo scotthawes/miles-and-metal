@@ -2555,5 +2555,18 @@
   "runResumeTitle": "You left a run unfinished",
   "runResumeBody": "It was interrupted before you saved it.",
   "runResumeGo": "RESUME",
-  "runResumeDrop": "DISCARD"
+  "runResumeDrop": "DISCARD",
+
+  "hrTitle": "Heart rate",
+  "hrMaxHr": "Max HR",
+  "hrRestingHr": "Resting HR",
+  "hrRestingFallback": "No Health Connect data · using 60",
+  "hrUseHealth": "USE HEALTH CONNECT",
+  "hrZones": "Zones",
+  "hrBands": "Target bands",
+  "hrBandReset": "RESET",
+  "hrBandDefault": "Default",
+  "hrZoneShort": "Z{zone}",
+  "@hrZoneShort": {"placeholders": {"zone": {"type": "int"}}},
+  "hrBpm": "bpm"
 }

@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/runs/analysis/zones.dart';
+import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/recorder/hr_fallback.dart';
+import 'package:gymmane/runs/recorder/hr_source.dart';
 import 'package:gymmane/runs/recorder/location_source.dart';
 import 'package:gymmane/runs/recorder/run_recorder.dart';
 import 'package:gymmane/runs/run_controller.dart';
@@ -21,6 +24,36 @@ class FakeLocation implements LocationSource {
   Future<void> stop() async {}
 
   void emit(GeoFix fix) => _controller.add(fix);
+}
+
+class FakeHr implements HrSource {
+  final _controller = StreamController<HrSample>.broadcast();
+  HrLinkState _state = HrLinkState.off;
+
+  @override
+  Stream<HrSample> get samples => _controller.stream;
+
+  @override
+  Stream<HrLinkState> get states => const Stream.empty();
+
+  @override
+  HrLinkState get state => _state;
+
+  @override
+  HrDevice? get device => null;
+
+  @override
+  Future<bool> connect() async {
+    _state = HrLinkState.connected;
+    return true;
+  }
+
+  @override
+  Future<void> disconnect() async {
+    _state = HrLinkState.off;
+  }
+
+  void beat(int ms, int bpm) => _controller.add(HrSample(ms, bpm));
 }
 
 void main() {
@@ -45,10 +78,12 @@ void main() {
     await store.init();
   });
 
-  RunController controller({HealthHrFallback? fallback}) => RunController(
-        recorder: RunRecorder(location: location),
+  RunController controller({HealthHrFallback? fallback, ZoneModel? zoneModel, HrSource? hr}) =>
+      RunController(
+        recorder: RunRecorder(location: location, hrSource: hr),
         store: store,
         fallback: fallback,
+        zoneModel: zoneModel,
         checkpointEvery: const Duration(milliseconds: 5),
       );
 
@@ -97,6 +132,29 @@ void main() {
 
     expect(saved.avgHr, 145);
     expect(saved.maxHr, 149);
+    run.dispose();
+  });
+
+  test('a saved run keeps the zone time it was measured with', () async {
+    final hr = FakeHr();
+    final run = controller(
+      hr: hr,
+      zoneModel: const ZoneModel(maxHr: 190, restingHr: 50),
+    );
+    run.start();
+    location.emit(fix(51.5, 0));
+    await Future<void>.delayed(Duration.zero);
+    hr.beat(t0, 140);
+    hr.beat(t0 + 10000, 140);
+    location.emit(fix(51.5001, 10000));
+    await Future<void>.delayed(Duration.zero);
+
+    final saved = await run.finish();
+
+    expect(saved.zoneSec.reduce((a, b) => a + b), 10);
+    final different = const ZoneModel(maxHr: 150, restingHr: 50);
+    expect(different.zoneTime(saved.hr), [0, 0, 0, 0, 10]);
+    expect(saved.zoneSec, isNot(different.zoneTime(saved.hr)));
     run.dispose();
   });
 }

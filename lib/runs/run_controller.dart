@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'model/run_session.dart';
+import 'analysis/zones.dart';
 import 'recorder/hr_fallback.dart';
 import 'recorder/run_recorder.dart';
 import 'store/run_store.dart';
@@ -12,12 +13,14 @@ class RunController extends ChangeNotifier {
     required this.recorder,
     required this.store,
     this.fallback,
+    this.zoneModel,
     this.checkpointEvery = const Duration(seconds: 30),
   });
 
   final RunRecorder recorder;
   final RunStore store;
   final HealthHrFallback? fallback;
+  final ZoneModel? zoneModel;
   final Duration checkpointEvery;
 
   Timer? _ticker;
@@ -50,7 +53,11 @@ class RunController extends ChangeNotifier {
   Future<RunSession> finish() async {
     _ticker?.cancel();
     final stopped = await recorder.stop();
-    final run = fallback == null ? stopped : await fallback!.apply(stopped);
+    var run = fallback == null ? stopped : await fallback!.apply(stopped);
+    final zones = zoneModel;
+    if (zones != null && run.hr.isNotEmpty) {
+      run = run.withZoneSec(zones.zoneTime(run.hr));
+    }
     await store.save(run);
     await store.clearCheckpoint();
     _saved = run;

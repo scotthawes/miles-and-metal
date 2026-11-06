@@ -28,6 +28,56 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int? restingHr;
   String? hrStrapId;
   String? hrStrapName;
+  final Map<RunType, int> zoneBands = {};
+
+  void setMaxHr(int? bpm) {
+    final value = bpm?.clamp(120, 220);
+    if (value == maxHr) return;
+    maxHr = value;
+    _persist();
+    notifyListeners();
+  }
+
+  void setRestingHr(int? bpm) {
+    final value = bpm?.clamp(30, 120);
+    if (value == restingHr) return;
+    restingHr = value;
+    _persist();
+    notifyListeners();
+  }
+
+  int zoneBand(RunType type) => zoneBands[type] ?? defaultZoneByType[type] ?? 0;
+
+  void setZoneBand(RunType type, int zone) {
+    if (zone < 0 || zone > ZoneModel.zoneCount) return;
+    final fallback = defaultZoneByType[type] ?? 0;
+    if (zone == fallback) {
+      zoneBands.remove(type);
+    } else {
+      zoneBands[type] = zone;
+    }
+    _persist();
+    notifyListeners();
+  }
+
+  void resetZoneBands() {
+    zoneBands.clear();
+    _persist();
+    notifyListeners();
+  }
+
+  Future<int?> healthRestingHr() async {
+    final now = DateTime.now();
+    final rows =
+        await HealthMetrics.readKey('restingHr', now.subtract(const Duration(days: 7)), now);
+    if (rows == null) return null;
+    final values = [
+      for (final row in rows)
+        if (row.length >= 2) row[1],
+    ];
+    if (values.isEmpty) return null;
+    return (values.reduce((a, b) => a + b) / values.length).round();
+  }
 
   void setHrStrap(String id, String name) {
     hrStrapId = id;

@@ -7215,4 +7215,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runResumeDrop => '破棄';
+
+  @override
+  String get hrTitle => '心拍数';
+
+  @override
+  String get hrMaxHr => '最大心拍数';
+
+  @override
+  String get hrRestingHr => '安静時心拍数';
+
+  @override
+  String get hrRestingFallback => 'Health Connect のデータなし · 60 を使用';
+
+  @override
+  String get hrUseHealth => 'Health Connect を使う';
+
+  @override
+  String get hrZones => 'ゾーン';
+
+  @override
+  String get hrBands => '目標ゾーン';
+
+  @override
+  String get hrBandReset => 'リセット';
+
+  @override
+  String get hrBandDefault => '既定';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }

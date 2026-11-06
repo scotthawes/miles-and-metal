@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Tu as laissé une course inachevée",
   "runResumeBody": "Elle a été interrompue avant l'enregistrement.",
   "runResumeGo": "REPRENDRE",
-  "runResumeDrop": "ABANDONNER"
+  "runResumeDrop": "ABANDONNER",
+
+  "hrTitle": "Fréquence cardiaque",
+  "hrMaxHr": "FC max",
+  "hrRestingHr": "FC au repos",
+  "hrRestingFallback": "Pas de données Health Connect · 60 utilisé",
+  "hrUseHealth": "UTILISER HEALTH CONNECT",
+  "hrZones": "Zones",
+  "hrBands": "Zones cibles",
+  "hrBandReset": "RÉINITIALISER",
+  "hrBandDefault": "Défaut",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

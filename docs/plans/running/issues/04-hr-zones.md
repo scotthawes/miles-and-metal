@@ -40,3 +40,20 @@ gaps, snapshot immutability. Widget: settings validation.
 
 `lib/runs/analysis/zones.dart`, `lib/state/run_state.dart`,
 settings screen, `l10n/*.arb`.
+
+## Built
+
+- **Settings.** `HrSettingsScreen` (Preferences → Training → Heart rate): max HR
+  and resting HR with steppers and sane clamps, a five-zone preview showing each
+  bound and its upper edge, and per-run-type bands as chips with `Default` and a
+  `RESET`. The resting HR row reads Health Connect's 7-day average and shows
+  `No Health Connect data · using 60` when there is none, which is the ticket's
+  "visible hint"; tapping the value adopts it.
+- **Storage.** `zoneBands` persists with the rest of the settings and travels in
+  the backup (`applyBackup` needed the same read `loadFromStore` got — the
+  backup test caught it). Band overrides equal to the default are not stored.
+- **Per-run snapshot.** `RunController` is handed the `ZoneModel` and writes
+  `zoneSec` onto the run as it saves, so changing max HR later leaves past runs
+  alone; `bandFor` now takes `fit.zoneBands`, so an override changes what the
+  live screen alerts on.
+

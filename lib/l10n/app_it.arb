@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Hai lasciato una corsa a metà",
   "runResumeBody": "È stata interrotta prima del salvataggio.",
   "runResumeGo": "RIPRENDI",
-  "runResumeDrop": "SCARTA"
+  "runResumeDrop": "SCARTA",
+
+  "hrTitle": "Frequenza cardiaca",
+  "hrMaxHr": "FC max",
+  "hrRestingHr": "FC a riposo",
+  "hrRestingFallback": "Nessun dato Health Connect · uso 60",
+  "hrUseHealth": "USA HEALTH CONNECT",
+  "hrZones": "Zone",
+  "hrBands": "Fasce obiettivo",
+  "hrBandReset": "RIPRISTINA",
+  "hrBandDefault": "Predefinito",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

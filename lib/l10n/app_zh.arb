@@ -1880,5 +1880,17 @@
   "runResumeTitle": "有一段未完成的跑步",
   "runResumeBody": "在保存前被中断了。",
   "runResumeGo": "继续",
-  "runResumeDrop": "舍弃"
+  "runResumeDrop": "舍弃",
+
+  "hrTitle": "心率",
+  "hrMaxHr": "最大心率",
+  "hrRestingHr": "静息心率",
+  "hrRestingFallback": "没有 Health Connect 数据 · 使用 60",
+  "hrUseHealth": "使用 Health Connect",
+  "hrZones": "区间",
+  "hrBands": "目标区间",
+  "hrBandReset": "重置",
+  "hrBandDefault": "默认",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "次/分"
 }

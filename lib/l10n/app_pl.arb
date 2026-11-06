@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Zostawiłeś niedokończony bieg",
   "runResumeBody": "Przerwano go przed zapisaniem.",
   "runResumeGo": "WZNÓW",
-  "runResumeDrop": "ODRZUĆ"
+  "runResumeDrop": "ODRZUĆ",
+
+  "hrTitle": "Tętno",
+  "hrMaxHr": "Maks. tętno",
+  "hrRestingHr": "Tętno spoczynkowe",
+  "hrRestingFallback": "Brak danych Health Connect · używam 60",
+  "hrUseHealth": "UŻYJ HEALTH CONNECT",
+  "hrZones": "Strefy",
+  "hrBands": "Strefy docelowe",
+  "hrBandReset": "PRZYWRÓĆ",
+  "hrBandDefault": "Domyślna",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "uderz./min"
 }

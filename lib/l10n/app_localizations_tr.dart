@@ -7426,4 +7426,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'VAZGEÇ';
+
+  @override
+  String get hrTitle => 'Nabız';
+
+  @override
+  String get hrMaxHr => 'Maks. nabız';
+
+  @override
+  String get hrRestingHr => 'Dinlenme nabzı';
+
+  @override
+  String get hrRestingFallback => 'Health Connect verisi yok · 60 kullanılıyor';
+
+  @override
+  String get hrUseHealth => 'HEALTH CONNECT KULLAN';
+
+  @override
+  String get hrZones => 'Bölgeler';
+
+  @override
+  String get hrBands => 'Hedef bölgeler';
+
+  @override
+  String get hrBandReset => 'SIFIRLA';
+
+  @override
+  String get hrBandDefault => 'Varsayılan';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'atım/dk';
 }

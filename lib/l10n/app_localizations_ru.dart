@@ -7662,4 +7662,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'УДАЛИТЬ';
+
+  @override
+  String get hrTitle => 'Пульс';
+
+  @override
+  String get hrMaxHr => 'Макс. пульс';
+
+  @override
+  String get hrRestingHr => 'Пульс покоя';
+
+  @override
+  String get hrRestingFallback => 'Нет данных Health Connect · берём 60';
+
+  @override
+  String get hrUseHealth => 'ВЗЯТЬ ИЗ HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Зоны';
+
+  @override
+  String get hrBands => 'Целевые зоны';
+
+  @override
+  String get hrBandReset => 'СБРОСИТЬ';
+
+  @override
+  String get hrBandDefault => 'По умолчанию';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'уд/мин';
 }

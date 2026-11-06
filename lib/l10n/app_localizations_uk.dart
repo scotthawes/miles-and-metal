@@ -7523,4 +7523,39 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'ВИДАЛИТИ';
+
+  @override
+  String get hrTitle => 'Пульс';
+
+  @override
+  String get hrMaxHr => 'Макс. пульс';
+
+  @override
+  String get hrRestingHr => 'Пульс спокою';
+
+  @override
+  String get hrRestingFallback => 'Немає даних Health Connect · беремо 60';
+
+  @override
+  String get hrUseHealth => 'ВЗЯТИ З HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Зони';
+
+  @override
+  String get hrBands => 'Цільові зони';
+
+  @override
+  String get hrBandReset => 'СКИНУТИ';
+
+  @override
+  String get hrBandDefault => 'Типова';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'уд/хв';
 }

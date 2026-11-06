@@ -7431,4 +7431,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'WEGGOOIEN';
+
+  @override
+  String get hrTitle => 'Hartslag';
+
+  @override
+  String get hrMaxHr => 'Max. hartslag';
+
+  @override
+  String get hrRestingHr => 'Rusthartslag';
+
+  @override
+  String get hrRestingFallback => 'Geen Health Connect-gegevens · 60 gebruikt';
+
+  @override
+  String get hrUseHealth => 'GEBRUIK HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Zones';
+
+  @override
+  String get hrBands => 'Doelzones';
+
+  @override
+  String get hrBandReset => 'HERSTELLEN';
+
+  @override
+  String get hrBandDefault => 'Standaard';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }

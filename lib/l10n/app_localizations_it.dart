@@ -7441,4 +7441,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'SCARTA';
+
+  @override
+  String get hrTitle => 'Frequenza cardiaca';
+
+  @override
+  String get hrMaxHr => 'FC max';
+
+  @override
+  String get hrRestingHr => 'FC a riposo';
+
+  @override
+  String get hrRestingFallback => 'Nessun dato Health Connect · uso 60';
+
+  @override
+  String get hrUseHealth => 'USA HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Zone';
+
+  @override
+  String get hrBands => 'Fasce obiettivo';
+
+  @override
+  String get hrBandReset => 'RIPRISTINA';
+
+  @override
+  String get hrBandDefault => 'Predefinito';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }

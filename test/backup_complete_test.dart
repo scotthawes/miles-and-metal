@@ -7,6 +7,7 @@ import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/models/circuit.dart';
 import 'package:gymmane/models/note.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/services/backup_zip.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/media_store.dart';
@@ -206,6 +207,9 @@ void main() {
 
   test('vuelven todos los ajustes, incluidos los nuevos', () async {
     await seedTwoYears();
+    fit.setMaxHr(188);
+    fit.setRestingHr(52);
+    fit.setZoneBand(RunType.base, 3);
     final zip = await buildBackupZip();
     fit.resetAllData();
     expect(await restoreBackupZip(zip), isTrue);
@@ -228,6 +232,9 @@ void main() {
     expect(fit.hasProgress(bench.id), isTrue);
     expect(fit.warmsUp(squat.id), isTrue);
     expect(fit.checkins, isNotEmpty);
+    expect(fit.maxHr, 188);
+    expect(fit.restingHr, 52);
+    expect(fit.zoneBand(RunType.base), 3);
   });
 
   test('vuelven la identidad, las medallas y los momentos', () async {

@@ -7390,4 +7390,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'DISCARD';
+
+  @override
+  String get hrTitle => 'Heart rate';
+
+  @override
+  String get hrMaxHr => 'Max HR';
+
+  @override
+  String get hrRestingHr => 'Resting HR';
+
+  @override
+  String get hrRestingFallback => 'No Health Connect data · using 60';
+
+  @override
+  String get hrUseHealth => 'USE HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Zones';
+
+  @override
+  String get hrBands => 'Target bands';
+
+  @override
+  String get hrBandReset => 'RESET';
+
+  @override
+  String get hrBandDefault => 'Default';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }

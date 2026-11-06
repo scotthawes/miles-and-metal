@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/app_localizations.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/services/rest_alarm.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -177,6 +178,50 @@ void main() {
       fit.clearHrStrap();
       expect(fit.hrStrapId, isNull);
       expect(fit.hrStrapName, isNull);
+    });
+  });
+
+  group('heart-rate zones', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+    });
+
+    test('max and resting heart rate are clamped and remembered', () {
+      fit.setMaxHr(190);
+      fit.setRestingHr(50);
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.maxHr, 190);
+      expect(fit.restingHr, 50);
+
+      fit.setMaxHr(999);
+      expect(fit.maxHr, 220, reason: 'un máximo imposible se recorta');
+      fit.setMaxHr(20);
+      expect(fit.maxHr, 120);
+      fit.setRestingHr(5);
+      expect(fit.restingHr, 30);
+    });
+
+    test('a band override is stored, survives a restart and can be reset', () {
+      fit.setZoneBand(RunType.base, 3);
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.zoneBand(RunType.base), 3);
+      expect(fit.toJson()['zoneBands'], {'base': 3});
+
+      fit.setZoneBand(RunType.base, 2);
+      expect(fit.zoneBand(RunType.base), 2, reason: 'volver al valor por defecto quita la excepción');
+      expect(fit.toJson()['zoneBands'], isNull);
+
+      fit.setZoneBand(RunType.threshold, 5);
+      fit.resetZoneBands();
+      expect(fit.zoneBand(RunType.threshold), 4);
+      expect(fit.toJson()['zoneBands'], isNull);
     });
   });
 

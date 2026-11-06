@@ -12981,6 +12981,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DISCARD'**
   String get runResumeDrop;
+
+  /// No description provided for @hrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get hrTitle;
+
+  /// No description provided for @hrMaxHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HR'**
+  String get hrMaxHr;
+
+  /// No description provided for @hrRestingHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting HR'**
+  String get hrRestingHr;
+
+  /// No description provided for @hrRestingFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'No Health Connect data · using 60'**
+  String get hrRestingFallback;
+
+  /// No description provided for @hrUseHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'USE HEALTH CONNECT'**
+  String get hrUseHealth;
+
+  /// No description provided for @hrZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Zones'**
+  String get hrZones;
+
+  /// No description provided for @hrBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Target bands'**
+  String get hrBands;
+
+  /// No description provided for @hrBandReset.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get hrBandReset;
+
+  /// No description provided for @hrBandDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get hrBandDefault;
+
+  /// No description provided for @hrZoneShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Z{zone}'**
+  String hrZoneShort(int zone);
+
+  /// No description provided for @hrBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'bpm'**
+  String get hrBpm;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

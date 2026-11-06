@@ -31,6 +31,7 @@ import '../screens/start_sheet.dart';
 import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
+import '../runs/ui/hr_settings_screen.dart';
 import '../runs/ui/run_screen.dart';
 import '../runs/ui/strap_screen.dart';
 import '../screens/settings_screen.dart';
@@ -590,6 +591,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'health' => t.healthTitle,
         'strap' => t.hrStrapTitle,
         'run' => t.runStartTitle,
+        'hr-settings' => t.hrTitle,
         'nutrition' => t.nutrition,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
@@ -649,6 +651,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const StrapScreen();
       case 'run':
         return const RunScreen();
+      case 'hr-settings':
+        return const HrSettingsScreen();
       case 'note-edit':
         return NoteEditScreen(key: ValueKey(fit.editingNoteId ?? 'new'));
       case 'home':

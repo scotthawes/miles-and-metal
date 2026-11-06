@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Du hast einen Lauf offen gelassen",
   "runResumeBody": "Er wurde vor dem Speichern unterbrochen.",
   "runResumeGo": "FORTSETZEN",
-  "runResumeDrop": "VERWERFEN"
+  "runResumeDrop": "VERWERFEN",
+
+  "hrTitle": "Herzfrequenz",
+  "hrMaxHr": "Max. Puls",
+  "hrRestingHr": "Ruhepuls",
+  "hrRestingFallback": "Keine Health-Connect-Daten · 60 wird genutzt",
+  "hrUseHealth": "HEALTH CONNECT NUTZEN",
+  "hrZones": "Zonen",
+  "hrBands": "Zielbereiche",
+  "hrBandReset": "ZURÜCKSETZEN",
+  "hrBandDefault": "Standard",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

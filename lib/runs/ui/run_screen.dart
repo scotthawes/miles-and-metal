@@ -91,6 +91,7 @@ class _RunScreenState extends State<RunScreen> {
     _run = RunController(
       recorder: recorder,
       store: RunStore.instance,
+      zoneModel: fit.zoneModel,
       fallback: HealthHrFallback(
         read: (from, to) => HealthMetrics.readKey('workoutHr', from, to),
       ),
@@ -147,7 +148,7 @@ class _RunScreenState extends State<RunScreen> {
       splits: recorder.splits,
       ms: DateTime.now().millisecondsSinceEpoch,
       bpm: recorder.hr.samples.isEmpty ? null : recorder.hr.samples.last.bpm,
-      band: bandFor(recorder.type, fit.zoneModel),
+      band: bandFor(recorder.type, fit.zoneModel, overrides: fit.zoneBands),
     );
     if (!fit.voiceCoach || _muted) return;
     for (final event in events) {

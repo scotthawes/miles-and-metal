@@ -1880,5 +1880,17 @@
   "runResumeTitle": "یک دویدن ناتمام گذاشتید",
   "runResumeBody": "قبل از ذخیره قطع شد.",
   "runResumeGo": "ادامه",
-  "runResumeDrop": "دور انداختن"
+  "runResumeDrop": "دور انداختن",
+
+  "hrTitle": "ضربان قلب",
+  "hrMaxHr": "حداکثر ضربان",
+  "hrRestingHr": "ضربان استراحت",
+  "hrRestingFallback": "داده Health Connect نیست · ۶۰ استفاده می‌شود",
+  "hrUseHealth": "استفاده از Health Connect",
+  "hrZones": "ناحیه‌ها",
+  "hrBands": "نواحی هدف",
+  "hrBandReset": "بازنشانی",
+  "hrBandDefault": "پیش‌فرض",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "ضربه/د"
 }

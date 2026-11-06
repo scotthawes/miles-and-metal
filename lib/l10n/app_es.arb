@@ -2224,5 +2224,17 @@
   "runResumeTitle": "Dejaste una carrera sin terminar",
   "runResumeBody": "Se interrumpió antes de guardarla.",
   "runResumeGo": "SEGUIR",
-  "runResumeDrop": "DESCARTAR"
+  "runResumeDrop": "DESCARTAR",
+
+  "hrTitle": "Pulsaciones",
+  "hrMaxHr": "Pulso máximo",
+  "hrRestingHr": "Pulso en reposo",
+  "hrRestingFallback": "Sin datos de Health Connect · usando 60",
+  "hrUseHealth": "USAR HEALTH CONNECT",
+  "hrZones": "Zonas",
+  "hrBands": "Bandas objetivo",
+  "hrBandReset": "RESTABLECER",
+  "hrBandDefault": "Defecto",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "ppm"
 }

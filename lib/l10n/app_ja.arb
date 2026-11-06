@@ -1880,5 +1880,17 @@
   "runResumeTitle": "未完了のランがあります",
   "runResumeBody": "保存前に中断されました。",
   "runResumeGo": "再開",
-  "runResumeDrop": "破棄"
+  "runResumeDrop": "破棄",
+
+  "hrTitle": "心拍数",
+  "hrMaxHr": "最大心拍数",
+  "hrRestingHr": "安静時心拍数",
+  "hrRestingFallback": "Health Connect のデータなし · 60 を使用",
+  "hrUseHealth": "Health Connect を使う",
+  "hrZones": "ゾーン",
+  "hrBands": "目標ゾーン",
+  "hrBandReset": "リセット",
+  "hrBandDefault": "既定",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

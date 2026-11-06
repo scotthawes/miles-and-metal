@@ -1880,5 +1880,17 @@
   "runResumeTitle": "Je hebt een training open laten staan",
   "runResumeBody": "Hij werd onderbroken voordat je hem opsloeg.",
   "runResumeGo": "DOORGAAN",
-  "runResumeDrop": "WEGGOOIEN"
+  "runResumeDrop": "WEGGOOIEN",
+
+  "hrTitle": "Hartslag",
+  "hrMaxHr": "Max. hartslag",
+  "hrRestingHr": "Rusthartslag",
+  "hrRestingFallback": "Geen Health Connect-gegevens · 60 gebruikt",
+  "hrUseHealth": "GEBRUIK HEALTH CONNECT",
+  "hrZones": "Zones",
+  "hrBands": "Doelzones",
+  "hrBandReset": "HERSTELLEN",
+  "hrBandDefault": "Standaard",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

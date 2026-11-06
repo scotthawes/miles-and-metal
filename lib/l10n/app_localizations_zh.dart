@@ -7153,6 +7153,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runResumeDrop => '舍弃';
+
+  @override
+  String get hrTitle => '心率';
+
+  @override
+  String get hrMaxHr => '最大心率';
+
+  @override
+  String get hrRestingHr => '静息心率';
+
+  @override
+  String get hrRestingFallback => '没有 Health Connect 数据 · 使用 60';
+
+  @override
+  String get hrUseHealth => '使用 Health Connect';
+
+  @override
+  String get hrZones => '区间';
+
+  @override
+  String get hrBands => '目标区间';
+
+  @override
+  String get hrBandReset => '重置';
+
+  @override
+  String get hrBandDefault => '默认';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => '次/分';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13334,4 +13369,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runResumeDrop => '捨棄';
+
+  @override
+  String get hrTitle => '心率';
+
+  @override
+  String get hrMaxHr => '最大心率';
+
+  @override
+  String get hrRestingHr => '靜息心率';
+
+  @override
+  String get hrRestingFallback => '沒有 Health Connect 資料 · 使用 60';
+
+  @override
+  String get hrUseHealth => '使用 Health Connect';
+
+  @override
+  String get hrZones => '區間';
+
+  @override
+  String get hrBands => '目標區間';
+
+  @override
+  String get hrBandReset => '重設';
+
+  @override
+  String get hrBandDefault => '預設';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => '次/分';
 }

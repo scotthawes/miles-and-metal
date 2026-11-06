@@ -1880,5 +1880,17 @@
   "runResumeTitle": "끝내지 못한 러닝이 있습니다",
   "runResumeBody": "저장 전에 중단되었습니다.",
   "runResumeGo": "재개",
-  "runResumeDrop": "버리기"
+  "runResumeDrop": "버리기",
+
+  "hrTitle": "심박수",
+  "hrMaxHr": "최대 심박수",
+  "hrRestingHr": "안정 심박수",
+  "hrRestingFallback": "Health Connect 데이터 없음 · 60 사용",
+  "hrUseHealth": "Health Connect 사용",
+  "hrZones": "존",
+  "hrBands": "목표 존",
+  "hrBandReset": "초기화",
+  "hrBandDefault": "기본",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "bpm"
 }

@@ -7423,4 +7423,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'تجاهل';
+
+  @override
+  String get hrTitle => 'معدل النبض';
+
+  @override
+  String get hrMaxHr => 'أقصى نبض';
+
+  @override
+  String get hrRestingHr => 'نبض الراحة';
+
+  @override
+  String get hrRestingFallback => 'لا توجد بيانات Health Connect · نستخدم 60';
+
+  @override
+  String get hrUseHealth => 'استخدام Health Connect';
+
+  @override
+  String get hrZones => 'النطاقات';
+
+  @override
+  String get hrBands => 'النطاقات المستهدفة';
+
+  @override
+  String get hrBandReset => 'إعادة';
+
+  @override
+  String get hrBandDefault => 'افتراضي';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'نبضة/د';
 }

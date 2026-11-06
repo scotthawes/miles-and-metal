@@ -1990,5 +1990,17 @@
   "runResumeTitle": "Вы оставили незавершённую пробежку",
   "runResumeBody": "Она прервалась до сохранения.",
   "runResumeGo": "ПРОДОЛЖИТЬ",
-  "runResumeDrop": "УДАЛИТЬ"
+  "runResumeDrop": "УДАЛИТЬ",
+
+  "hrTitle": "Пульс",
+  "hrMaxHr": "Макс. пульс",
+  "hrRestingHr": "Пульс покоя",
+  "hrRestingFallback": "Нет данных Health Connect · берём 60",
+  "hrUseHealth": "ВЗЯТЬ ИЗ HEALTH CONNECT",
+  "hrZones": "Зоны",
+  "hrBands": "Целевые зоны",
+  "hrBandReset": "СБРОСИТЬ",
+  "hrBandDefault": "По умолчанию",
+  "hrZoneShort": "Z{zone}",
+  "hrBpm": "уд/мин"
 }

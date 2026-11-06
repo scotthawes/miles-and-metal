@@ -7527,4 +7527,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'ODRZUĆ';
+
+  @override
+  String get hrTitle => 'Tętno';
+
+  @override
+  String get hrMaxHr => 'Maks. tętno';
+
+  @override
+  String get hrRestingHr => 'Tętno spoczynkowe';
+
+  @override
+  String get hrRestingFallback => 'Brak danych Health Connect · używam 60';
+
+  @override
+  String get hrUseHealth => 'UŻYJ HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Strefy';
+
+  @override
+  String get hrBands => 'Strefy docelowe';
+
+  @override
+  String get hrBandReset => 'PRZYWRÓĆ';
+
+  @override
+  String get hrBandDefault => 'Domyślna';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'uderz./min';
 }

@@ -25,6 +25,7 @@ import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
 import '../runs/analysis/zones.dart';
+import '../runs/model/run_session.dart';
 import '../runs/migration/outdoor_cardio.dart';
 import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
@@ -128,6 +129,7 @@ class FitState extends FitCore
       units = data['units'] as String? ?? 'kg';
       maxHr = (data['maxHr'] as num?)?.toInt();
       restingHr = (data['restHr'] as num?)?.toInt();
+      _readZoneBands(data['zoneBands']);
       final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
       hrStrapId = strap?['id'] as String?;
       hrStrapName = strap?['name'] as String?;
@@ -542,6 +544,8 @@ class FitState extends FitCore
         'units': units,
         if (maxHr != null) 'maxHr': maxHr,
         if (restingHr != null) 'restHr': restingHr,
+        if (zoneBands.isNotEmpty)
+          'zoneBands': {for (final entry in zoneBands.entries) entry.key.name: entry.value},
         if (hrStrapId != null) 'hrStrap': {'id': hrStrapId, 'name': hrStrapName ?? ''},
         'language': language,
         'rest': restSeconds,
@@ -672,6 +676,21 @@ class FitState extends FitCore
         s.name,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
+
+  void _readZoneBands(Object? raw) {
+    zoneBands.clear();
+    if (raw is! Map) return;
+    for (final entry in raw.entries) {
+      RunType? type;
+      for (final value in RunType.values) {
+        if (value.name == entry.key) type = value;
+      }
+      final zone = (entry.value as num?)?.toInt();
+      if (type != null && zone != null && zone > 0 && zone <= ZoneModel.zoneCount) {
+        zoneBands[type] = zone;
+      }
+    }
+  }
 
   ZoneModel get zoneModel => ZoneModel(
         maxHr: maxHr ?? defaultMaxHr(profile.age),
@@ -825,6 +844,7 @@ class FitState extends FitCore
     trainAgainMin = 0;
     maxHr = null;
     restingHr = null;
+    zoneBands.clear();
     hrStrapId = null;
     hrStrapName = null;
     TrainReminder.instance.cancel();
@@ -891,6 +911,7 @@ class FitState extends FitCore
     units = map['units'] as String? ?? units;
     maxHr = (map['maxHr'] as num?)?.toInt();
     restingHr = (map['restHr'] as num?)?.toInt();
+    _readZoneBands(map['zoneBands']);
     _applyLanguage(map['language'] as String? ?? language);
     restSeconds = (map['rest'] as num?)?.toInt() ?? restSeconds;
     miniRestSeconds = (map['miniRest'] as num?)?.toInt() ?? miniRestSeconds;

@@ -7450,4 +7450,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get runResumeDrop => 'ABANDONNER';
+
+  @override
+  String get hrTitle => 'Fréquence cardiaque';
+
+  @override
+  String get hrMaxHr => 'FC max';
+
+  @override
+  String get hrRestingHr => 'FC au repos';
+
+  @override
+  String get hrRestingFallback => 'Pas de données Health Connect · 60 utilisé';
+
+  @override
+  String get hrUseHealth => 'UTILISER HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Zones';
+
+  @override
+  String get hrBands => 'Zones cibles';
+
+  @override
+  String get hrBandReset => 'RÉINITIALISER';
+
+  @override
+  String get hrBandDefault => 'Défaut';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
 }
