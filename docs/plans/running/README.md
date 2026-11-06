@@ -26,8 +26,11 @@ Spec: [`spec.md`](spec.md).
 - **Left in 05:** notification lap action, whole-screen widget test (needs a
   controller seam on `RunScreen`); in 02, the adaptive GPS interval (fixed 1 Hz
   today).
-- **Next:** 06 intervals, then 07 → 08; 09 and 11 before calling it done; 10
-  whenever.
+- **07 partly built:** a runs list (Settings → Runs) and a run detail screen —
+  stats, route polyline, splits, laps, rename, delete with undo. Still open in
+  07: HR chart, zone bars, elevation gain, share sticker.
+- **Next:** 06 intervals, finish 07, then 08; 09 and 11 before calling it done;
+  10 whenever.
 - A run recorded today already carries distance, splits, laps and heart rate
   (strap, else Health Connect).
 - **The Android half compiles and packages, and has still never run.**
