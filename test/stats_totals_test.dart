@@ -125,7 +125,7 @@ void main() {
     });
 
     test('the muscle split adds up to 100 and never counts a muscle twice', () {
-      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [
+      fit.sessions.add(LoggedSession(DateTime.now(), 0, [
         LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
         LoggedExercise('b', 'B', 'quads', [LoggedSet(10, 50)]),
       ]));
@@ -138,7 +138,7 @@ void main() {
     test('the weekly goal never reads over 100%', () {
       fit.profile.weeklyGoal = 1;
       for (int i = 0; i < 6; i++) {
-        fit.sessions.add(LoggedSession(DateTime.now(), 600, const []));
+        fit.sessions.add(LoggedSession(DateTime.now(), 0, const []));
       }
       expect(fit.goalPct, 100);
     });
@@ -158,7 +158,7 @@ void main() {
     });
 
     test('the heatmap lights the days that were trained and nothing else', () {
-      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [
+      fit.sessions.add(LoggedSession(DateTime.now(), 0, [
         LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
       ]));
 
