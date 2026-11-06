@@ -31,14 +31,6 @@ class RunService : Service() {
         private var running = false
         private var instance: RunService? = null
 
-        /**
-         * A `location`-type foreground service is refused at `startForeground` without a
-         * location permission (Android 14 throws SecurityException), and on a first run the
-         * permission dialog is still open when the run screen starts the service. So ask for
-         * the foreground only when the permission is already there; otherwise run as a plain
-         * started service with the same notification and promote on the first update after
-         * the grant arrives — see [update].
-         */
         private fun canForeground(ctx: Context): Boolean =
             ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
                 ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -157,7 +149,6 @@ class RunService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_START -> begin()
-            // A sticky restart arrives without an intent; pick the run back up if it is live.
             null -> if (running) begin()
             ACTION_PAUSE -> dart?.invokeMethod("action", "pause")
             ACTION_RESUME -> dart?.invokeMethod("action", "resume")
@@ -173,10 +164,6 @@ class RunService : Service() {
         render(this, last)
     }
 
-    /**
-     * Promote to a foreground service, creating the channel first: a notification posted to a
-     * channel that does not exist yet makes `startForeground` fail on a fresh install.
-     */
     private fun enterForeground(ctx: Context): Boolean {
         if (foreground) return true
         if (!canForeground(ctx)) return false
