@@ -80,8 +80,9 @@ when the run saves or the screen is left.
 
 - The GPS interval is fixed at 1 Hz; the spec asks for 1 Hz while moving and
   5 s while stationary.
-- No auto-pause switch on the live screen, so the policy is only reachable
-  from `RunRecorder(autoPause: true)`, which no screen passes.
+- Auto-pause is a switch on the start sheet (off by default), passed straight to
+  the recorder; the policy itself was already built and tested.
+
 - Neither the bridge nor the service has been compiled or run on a device; the
   empty `ndk/28.2.13676358` and uncached AGP artefacts block any Android build
   on this machine.

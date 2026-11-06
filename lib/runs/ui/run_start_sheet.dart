@@ -14,11 +14,13 @@ import '../store/run_store.dart';
 class RunSetup {
   static RunSport sport = RunSport.run;
   static RunType type = RunType.free;
+  static bool autoPause = false;
   static Map<String, dynamic>? checkpoint;
 
   static void reset() {
     sport = RunSport.run;
     type = RunType.free;
+    autoPause = false;
     checkpoint = null;
   }
 }
@@ -51,6 +53,7 @@ class _RunStartSheet extends StatefulWidget {
 class _RunStartSheetState extends State<_RunStartSheet> {
   RunSport _sport = RunSport.run;
   RunType _type = RunType.free;
+  bool _autoPause = false;
   Map<String, dynamic>? _checkpoint;
 
   @override
@@ -67,6 +70,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   void _start() {
     RunSetup.sport = _sport;
     RunSetup.type = _type;
+    RunSetup.autoPause = _autoPause;
     RunSetup.checkpoint = null;
     Navigator.of(context).pop();
     fit.pushRoute('run');
@@ -183,6 +187,26 @@ class _RunStartSheetState extends State<_RunStartSheet> {
               style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ],
+          const SizedBox(height: 12),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _autoPause = !_autoPause),
+            child: Row(children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.runAutoPause,
+                        style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+                    const SizedBox(height: 2),
+                    Text(t.runAutoPauseHint,
+                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+                  ],
+                ),
+              ),
+              TinySwitch(on: _autoPause),
+            ]),
+          ),
           const SizedBox(height: 22),
           PrimaryButton(
             label: t.runStart,

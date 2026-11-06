@@ -7478,4 +7478,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time للمقطع، $pace لكل كيلومتر، $hr نبضة، النطاق $zone';
   }
+
+  @override
+  String get runAutoPause => 'إيقاف تلقائي';
+
+  @override
+  String get runAutoPauseHint => 'يتوقف عند الوقوف';
 }

@@ -7411,4 +7411,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time برای بخش، $pace در کیلومتر، $hr ضربه، ناحیه $zone';
   }
+
+  @override
+  String get runAutoPause => 'توقف خودکار';
+
+  @override
+  String get runAutoPauseHint => 'وقتی می‌ایستید متوقف می‌شود';
 }

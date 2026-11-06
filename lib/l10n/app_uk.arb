@@ -1900,5 +1900,8 @@
   "runNow": "Зараз",
   "runKph": "км/год",
 
-  "runCueSplitDetail": "{time} на відрізку, {pace} на кілометр, {hr} уд/хв, зона {zone}"
+  "runCueSplitDetail": "{time} на відрізку, {pace} на кілометр, {hr} уд/хв, зона {zone}",
+
+  "runAutoPause": "Автопауза",
+  "runAutoPauseHint": "Пауза, коли ви стоїте"
 }

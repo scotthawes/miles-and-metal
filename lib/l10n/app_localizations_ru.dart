@@ -7717,4 +7717,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time на отрезке, $pace на километр, $hr уд/мин, зона $zone';
   }
+
+  @override
+  String get runAutoPause => 'Автопауза';
+
+  @override
+  String get runAutoPauseHint => 'Пауза, когда вы стоите';
 }

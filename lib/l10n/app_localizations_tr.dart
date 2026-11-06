@@ -7481,4 +7481,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time bölüm için, kilometrede $pace, $hr atım, bölge $zone';
   }
+
+  @override
+  String get runAutoPause => 'Oto duraklat';
+
+  @override
+  String get runAutoPauseHint => 'Durduğunda duraklatır';
 }

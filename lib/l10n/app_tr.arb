@@ -1900,5 +1900,8 @@
   "runNow": "Şimdi",
   "runKph": "km/sa",
 
-  "runCueSplitDetail": "{time} bölüm için, kilometrede {pace}, {hr} atım, bölge {zone}"
+  "runCueSplitDetail": "{time} bölüm için, kilometrede {pace}, {hr} atım, bölge {zone}",
+
+  "runAutoPause": "Oto duraklat",
+  "runAutoPauseHint": "Durduğunda duraklatır"
 }

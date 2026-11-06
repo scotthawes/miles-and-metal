@@ -1900,5 +1900,8 @@
   "runNow": "目前",
   "runKph": "公里/時",
 
-  "runCueSplitDetail": "本段 {time}，配速 {pace} 每公里，{hr} 次/分，區間 {zone}"
+  "runCueSplitDetail": "本段 {time}，配速 {pace} 每公里，{hr} 次/分，區間 {zone}",
+
+  "runAutoPause": "自動暫停",
+  "runAutoPauseHint": "停下時自動暫停"
 }

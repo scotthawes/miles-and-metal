@@ -7208,6 +7208,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '本段 $time，配速 $pace 每公里，$hr 次/分，区间 $zone';
   }
+
+  @override
+  String get runAutoPause => '自动暂停';
+
+  @override
+  String get runAutoPauseHint => '停下时自动暂停';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13444,4 +13450,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '本段 $time，配速 $pace 每公里，$hr 次/分，區間 $zone';
   }
+
+  @override
+  String get runAutoPause => '自動暫停';
+
+  @override
+  String get runAutoPauseHint => '停下時自動暫停';
 }

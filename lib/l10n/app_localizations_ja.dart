@@ -7270,4 +7270,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return 'スプリット $time、1キロ $pace、$hr bpm、ゾーン $zone';
   }
+
+  @override
+  String get runAutoPause => '自動一時停止';
+
+  @override
+  String get runAutoPauseHint => '止まると一時停止します';
 }

@@ -2244,5 +2244,8 @@
   "runNow": "Ahora",
   "runKph": "km/h",
 
-  "runCueSplitDetail": "{time} en el parcial, {pace} por kilómetro, {hr} ppm, zona {zone}"
+  "runCueSplitDetail": "{time} en el parcial, {pace} por kilómetro, {hr} ppm, zona {zone}",
+
+  "runAutoPause": "Pausa automática",
+  "runAutoPauseHint": "Se pausa si te paras"
 }

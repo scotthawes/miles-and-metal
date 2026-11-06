@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/recorder/location_source.dart';
 import 'package:gymmane/runs/recorder/run_recorder.dart';
 import 'package:gymmane/runs/ui/run_screen.dart';
+import 'package:gymmane/runs/ui/run_start_sheet.dart';
 
 class FakeLocation implements LocationSource {
   final _controller = StreamController<GeoFix>.broadcast();
@@ -79,5 +81,19 @@ void main() {
 
     expect(speedOf(recorder), closeTo(1.668, 0.02));
     expect(speedText(speedOf(recorder)), '6.0');
+  });
+
+  test('a run setup keeps the last choice until it is reset', () {
+    RunSetup.sport = RunSport.ride;
+    RunSetup.type = RunType.threshold;
+    RunSetup.autoPause = true;
+
+    expect(RunSetup.autoPause, isTrue);
+
+    RunSetup.reset();
+
+    expect(RunSetup.sport, RunSport.run);
+    expect(RunSetup.type, RunType.free);
+    expect(RunSetup.autoPause, isFalse, reason: 'la autopausa está apagada por defecto');
   });
 }

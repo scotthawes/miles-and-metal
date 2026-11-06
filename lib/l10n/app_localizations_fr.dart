@@ -7505,4 +7505,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time sur la fraction, $pace au kilomètre, $hr bpm, zone $zone';
   }
+
+  @override
+  String get runAutoPause => 'Pause auto';
+
+  @override
+  String get runAutoPauseHint => 'Se met en pause à l\'arrêt';
 }

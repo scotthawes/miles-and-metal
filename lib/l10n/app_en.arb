@@ -2577,5 +2577,8 @@
   "runKph": "km/h",
 
   "runCueSplitDetail": "{time} for the split, {pace} per kilometre, {hr} bpm, zone {zone}",
-  "@runCueSplitDetail": {"placeholders": {"time": {"type": "String"}, "pace": {"type": "String"}, "hr": {"type": "int"}, "zone": {"type": "int"}}}
+  "@runCueSplitDetail": {"placeholders": {"time": {"type": "String"}, "pace": {"type": "String"}, "hr": {"type": "int"}, "zone": {"type": "int"}}},
+
+  "runAutoPause": "Auto-pause",
+  "runAutoPauseHint": "Pauses when you stand still"
 }

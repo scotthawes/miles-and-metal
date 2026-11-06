@@ -2010,5 +2010,8 @@
   "runNow": "Сейчас",
   "runKph": "км/ч",
 
-  "runCueSplitDetail": "{time} на отрезке, {pace} на километр, {hr} уд/мин, зона {zone}"
+  "runCueSplitDetail": "{time} на отрезке, {pace} на километр, {hr} уд/мин, зона {zone}",
+
+  "runAutoPause": "Автопауза",
+  "runAutoPauseHint": "Пауза, когда вы стоите"
 }

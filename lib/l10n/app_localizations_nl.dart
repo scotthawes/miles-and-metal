@@ -7486,4 +7486,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time voor het segment, $pace per kilometer, $hr bpm, zone $zone';
   }
+
+  @override
+  String get runAutoPause => 'Automatische pauze';
+
+  @override
+  String get runAutoPauseHint => 'Pauzeert als je stilstaat';
 }

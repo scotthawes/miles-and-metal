@@ -96,6 +96,7 @@ class _RunScreenState extends State<RunScreen> {
         : RunRecorder.restore(
             location: location,
             hrSource: hr,
+            autoPause: RunSetup.autoPause,
             checkpoint: checkpoint,
             sport: RunSport.values.firstWhere((s) => s.name == checkpoint['sport'],
                 orElse: () => RunSetup.sport),

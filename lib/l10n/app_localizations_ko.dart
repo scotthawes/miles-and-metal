@@ -7281,4 +7281,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '구간 $time, 1킬로미터 $pace, $hr bpm, 존 $zone';
   }
+
+  @override
+  String get runAutoPause => '자동 일시정지';
+
+  @override
+  String get runAutoPauseHint => '멈추면 일시정지합니다';
 }

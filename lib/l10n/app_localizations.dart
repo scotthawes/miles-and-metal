@@ -13083,6 +13083,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{time} for the split, {pace} per kilometre, {hr} bpm, zone {zone}'**
   String runCueSplitDetail(String time, String pace, int hr, int zone);
+
+  /// No description provided for @runAutoPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pause'**
+  String get runAutoPause;
+
+  /// No description provided for @runAutoPauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses when you stand still'**
+  String get runAutoPauseHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
