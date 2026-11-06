@@ -7486,4 +7486,45 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runSplitNow => 'TERAZ';
+
+  @override
+  String get runCueStart => 'Bieg rozpoczęty';
+
+  @override
+  String get runCuePause => 'Pauza';
+
+  @override
+  String get runCueResume => 'Wracamy';
+
+  @override
+  String get runCueStop => 'Bieg zakończony';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km w $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Jesteś powyżej strefy';
+
+  @override
+  String get runCueTooSlow => 'Jesteś poniżej strefy';
+
+  @override
+  String get runCueMute => 'Wycisz komunikaty';
+
+  @override
+  String get runCueUnmute => 'Włącz komunikaty';
+
+  @override
+  String get runResumeTitle => 'Zostawiłeś niedokończony bieg';
+
+  @override
+  String get runResumeBody => 'Przerwano go przed zapisaniem.';
+
+  @override
+  String get runResumeGo => 'WZNÓW';
+
+  @override
+  String get runResumeDrop => 'ODRZUĆ';
 }

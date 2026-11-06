@@ -7385,4 +7385,45 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runSplitNow => 'ŞİMDİ';
+
+  @override
+  String get runCueStart => 'Koşu başladı';
+
+  @override
+  String get runCuePause => 'Duraklatıldı';
+
+  @override
+  String get runCueResume => 'Devam';
+
+  @override
+  String get runCueStop => 'Koşu bitti';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$time içinde $n km';
+  }
+
+  @override
+  String get runCueTooFast => 'Bölgenin üstündesin';
+
+  @override
+  String get runCueTooSlow => 'Bölgenin altındasın';
+
+  @override
+  String get runCueMute => 'Sesli uyarıları kapat';
+
+  @override
+  String get runCueUnmute => 'Sesli uyarıları aç';
+
+  @override
+  String get runResumeTitle => 'Yarım kalmış bir koşu bıraktın';
+
+  @override
+  String get runResumeBody => 'Kaydetmeden önce kesildi.';
+
+  @override
+  String get runResumeGo => 'DEVAM';
+
+  @override
+  String get runResumeDrop => 'VAZGEÇ';
 }

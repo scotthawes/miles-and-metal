@@ -1866,5 +1866,19 @@
   "runStopHold": "PRZYTRZYMAJ, BY ZATRZYMAĆ",
   "runHoldHint": "Przytrzymaj, aż się zapisze",
   "runSaved": "Bieg zapisany",
-  "runSplitNow": "TERAZ"
+  "runSplitNow": "TERAZ",
+
+  "runCueStart": "Bieg rozpoczęty",
+  "runCuePause": "Pauza",
+  "runCueResume": "Wracamy",
+  "runCueStop": "Bieg zakończony",
+  "runCueSplit": "{n} km w {time}",
+  "runCueTooFast": "Jesteś powyżej strefy",
+  "runCueTooSlow": "Jesteś poniżej strefy",
+  "runCueMute": "Wycisz komunikaty",
+  "runCueUnmute": "Włącz komunikaty",
+  "runResumeTitle": "Zostawiłeś niedokończony bieg",
+  "runResumeBody": "Przerwano go przed zapisaniem.",
+  "runResumeGo": "WZNÓW",
+  "runResumeDrop": "ODRZUĆ"
 }

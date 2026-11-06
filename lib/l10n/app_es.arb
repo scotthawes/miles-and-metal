@@ -2210,5 +2210,19 @@
   "runStopHold": "MANTÉN PARA PARAR",
   "runHoldHint": "Mantén hasta guardar",
   "runSaved": "Carrera guardada",
-  "runSplitNow": "AHORA"
+  "runSplitNow": "AHORA",
+
+  "runCueStart": "Empezó la carrera",
+  "runCuePause": "En pausa",
+  "runCueResume": "Continuamos",
+  "runCueStop": "Carrera terminada",
+  "runCueSplit": "{n} km en {time}",
+  "runCueTooFast": "Vas por encima de tu banda",
+  "runCueTooSlow": "Vas por debajo de tu banda",
+  "runCueMute": "Silenciar avisos",
+  "runCueUnmute": "Activar avisos",
+  "runResumeTitle": "Dejaste una carrera sin terminar",
+  "runResumeBody": "Se interrumpió antes de guardarla.",
+  "runResumeGo": "SEGUIR",
+  "runResumeDrop": "DESCARTAR"
 }

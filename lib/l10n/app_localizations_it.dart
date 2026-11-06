@@ -7400,4 +7400,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runSplitNow => 'ORA';
+
+  @override
+  String get runCueStart => 'Corsa iniziata';
+
+  @override
+  String get runCuePause => 'In pausa';
+
+  @override
+  String get runCueResume => 'Si riparte';
+
+  @override
+  String get runCueStop => 'Corsa terminata';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km in $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Sei sopra la tua fascia';
+
+  @override
+  String get runCueTooSlow => 'Sei sotto la tua fascia';
+
+  @override
+  String get runCueMute => 'Silenzia avvisi';
+
+  @override
+  String get runCueUnmute => 'Attiva avvisi';
+
+  @override
+  String get runResumeTitle => 'Hai lasciato una corsa a metà';
+
+  @override
+  String get runResumeBody => 'È stata interrotta prima del salvataggio.';
+
+  @override
+  String get runResumeGo => 'RIPRENDI';
+
+  @override
+  String get runResumeDrop => 'SCARTA';
 }

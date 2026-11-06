@@ -7185,4 +7185,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runSplitNow => '현재';
+
+  @override
+  String get runCueStart => '러닝 시작';
+
+  @override
+  String get runCuePause => '일시정지';
+
+  @override
+  String get runCueResume => '다시 시작';
+
+  @override
+  String get runCueStop => '러닝 종료';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '${n}km $time';
+  }
+
+  @override
+  String get runCueTooFast => '존보다 높습니다';
+
+  @override
+  String get runCueTooSlow => '존보다 낮습니다';
+
+  @override
+  String get runCueMute => '음성 끄기';
+
+  @override
+  String get runCueUnmute => '음성 켜기';
+
+  @override
+  String get runResumeTitle => '끝내지 못한 러닝이 있습니다';
+
+  @override
+  String get runResumeBody => '저장 전에 중단되었습니다.';
+
+  @override
+  String get runResumeGo => '재개';
+
+  @override
+  String get runResumeDrop => '버리기';
 }

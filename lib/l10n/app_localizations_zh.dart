@@ -7112,6 +7112,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runSplitNow => '当前';
+
+  @override
+  String get runCueStart => '跑步开始';
+
+  @override
+  String get runCuePause => '已暂停';
+
+  @override
+  String get runCueResume => '继续';
+
+  @override
+  String get runCueStop => '跑步结束';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n 公里，$time';
+  }
+
+  @override
+  String get runCueTooFast => '高于你的区间';
+
+  @override
+  String get runCueTooSlow => '低于你的区间';
+
+  @override
+  String get runCueMute => '关闭语音';
+
+  @override
+  String get runCueUnmute => '开启语音';
+
+  @override
+  String get runResumeTitle => '有一段未完成的跑步';
+
+  @override
+  String get runResumeBody => '在保存前被中断了。';
+
+  @override
+  String get runResumeGo => '继续';
+
+  @override
+  String get runResumeDrop => '舍弃';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13252,4 +13293,45 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runSplitNow => '目前';
+
+  @override
+  String get runCueStart => '跑步開始';
+
+  @override
+  String get runCuePause => '已暫停';
+
+  @override
+  String get runCueResume => '繼續';
+
+  @override
+  String get runCueStop => '跑步結束';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n 公里，$time';
+  }
+
+  @override
+  String get runCueTooFast => '高於你的區間';
+
+  @override
+  String get runCueTooSlow => '低於你的區間';
+
+  @override
+  String get runCueMute => '關閉語音';
+
+  @override
+  String get runCueUnmute => '開啟語音';
+
+  @override
+  String get runResumeTitle => '有一段未完成的跑步';
+
+  @override
+  String get runResumeBody => '在儲存前被中斷了。';
+
+  @override
+  String get runResumeGo => '繼續';
+
+  @override
+  String get runResumeDrop => '捨棄';
 }

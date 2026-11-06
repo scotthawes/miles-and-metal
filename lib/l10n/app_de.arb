@@ -1866,5 +1866,19 @@
   "runStopHold": "ZUM STOPPEN HALTEN",
   "runHoldHint": "Halten, bis gespeichert",
   "runSaved": "Lauf gespeichert",
-  "runSplitNow": "JETZT"
+  "runSplitNow": "JETZT",
+
+  "runCueStart": "Lauf gestartet",
+  "runCuePause": "Pausiert",
+  "runCueResume": "Weiter geht's",
+  "runCueStop": "Lauf beendet",
+  "runCueSplit": "{n} km in {time}",
+  "runCueTooFast": "Du bist über deinem Bereich",
+  "runCueTooSlow": "Du bist unter deinem Bereich",
+  "runCueMute": "Hinweise stumm",
+  "runCueUnmute": "Hinweise an",
+  "runResumeTitle": "Du hast einen Lauf offen gelassen",
+  "runResumeBody": "Er wurde vor dem Speichern unterbrochen.",
+  "runResumeGo": "FORTSETZEN",
+  "runResumeDrop": "VERWERFEN"
 }

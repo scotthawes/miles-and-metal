@@ -1866,5 +1866,19 @@
   "runStopHold": "HOUD VAST OM TE STOPPEN",
   "runHoldHint": "Houd vast tot het opslaat",
   "runSaved": "Training opgeslagen",
-  "runSplitNow": "NU"
+  "runSplitNow": "NU",
+
+  "runCueStart": "Training gestart",
+  "runCuePause": "Gepauzeerd",
+  "runCueResume": "Weer verder",
+  "runCueStop": "Training gestopt",
+  "runCueSplit": "{n} km in {time}",
+  "runCueTooFast": "Je zit boven je zone",
+  "runCueTooSlow": "Je zit onder je zone",
+  "runCueMute": "Meldingen uit",
+  "runCueUnmute": "Meldingen aan",
+  "runResumeTitle": "Je hebt een training open laten staan",
+  "runResumeBody": "Hij werd onderbroken voordat je hem opsloeg.",
+  "runResumeGo": "DOORGAAN",
+  "runResumeDrop": "WEGGOOIEN"
 }

@@ -7382,4 +7382,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runSplitNow => 'الآن';
+
+  @override
+  String get runCueStart => 'بدأت الجولة';
+
+  @override
+  String get runCuePause => 'إيقاف مؤقت';
+
+  @override
+  String get runCueResume => 'نكمل';
+
+  @override
+  String get runCueStop => 'انتهت الجولة';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n كم في $time';
+  }
+
+  @override
+  String get runCueTooFast => 'أنت فوق نطاقك';
+
+  @override
+  String get runCueTooSlow => 'أنت تحت نطاقك';
+
+  @override
+  String get runCueMute => 'كتم التنبيهات';
+
+  @override
+  String get runCueUnmute => 'تشغيل التنبيهات';
+
+  @override
+  String get runResumeTitle => 'تركت جولة غير مكتملة';
+
+  @override
+  String get runResumeBody => 'توقفت قبل حفظها.';
+
+  @override
+  String get runResumeGo => 'متابعة';
+
+  @override
+  String get runResumeDrop => 'تجاهل';
 }

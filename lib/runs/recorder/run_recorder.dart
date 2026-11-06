@@ -87,6 +87,8 @@ class RunRecorder {
 
   Map<String, dynamic> snapshot() => {
         'v': 1,
+        'sport': sport.name,
+        'type': type.name,
         'start': _startMs,
         'last': _lastMs,
         'pausedMs': _pausedMs,

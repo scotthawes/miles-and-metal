@@ -1866,5 +1866,19 @@
   "runStopHold": "MAINTENIR POUR ARRÊTER",
   "runHoldHint": "Maintenez jusqu'à l'enregistrement",
   "runSaved": "Course enregistrée",
-  "runSplitNow": "MAINT."
+  "runSplitNow": "MAINT.",
+
+  "runCueStart": "Course démarrée",
+  "runCuePause": "En pause",
+  "runCueResume": "On repart",
+  "runCueStop": "Course terminée",
+  "runCueSplit": "{n} km en {time}",
+  "runCueTooFast": "Tu es au-dessus de ta zone",
+  "runCueTooSlow": "Tu es en dessous de ta zone",
+  "runCueMute": "Couper les annonces",
+  "runCueUnmute": "Activer les annonces",
+  "runResumeTitle": "Tu as laissé une course inachevée",
+  "runResumeBody": "Elle a été interrompue avant l'enregistrement.",
+  "runResumeGo": "REPRENDRE",
+  "runResumeDrop": "ABANDONNER"
 }

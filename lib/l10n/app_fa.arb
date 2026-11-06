@@ -1866,5 +1866,19 @@
   "runStopHold": "برای توقف نگه دارید",
   "runHoldHint": "تا ذخیره شدن نگه دارید",
   "runSaved": "دویدن ذخیره شد",
-  "runSplitNow": "اکنون"
+  "runSplitNow": "اکنون",
+
+  "runCueStart": "دویدن شروع شد",
+  "runCuePause": "توقف",
+  "runCueResume": "ادامه می‌دهیم",
+  "runCueStop": "دویدن تمام شد",
+  "runCueSplit": "{n} کیلومتر در {time}",
+  "runCueTooFast": "بالاتر از ناحیه خود هستید",
+  "runCueTooSlow": "پایین‌تر از ناحیه خود هستید",
+  "runCueMute": "خاموش کردن اعلان‌ها",
+  "runCueUnmute": "روشن کردن اعلان‌ها",
+  "runResumeTitle": "یک دویدن ناتمام گذاشتید",
+  "runResumeBody": "قبل از ذخیره قطع شد.",
+  "runResumeGo": "ادامه",
+  "runResumeDrop": "دور انداختن"
 }

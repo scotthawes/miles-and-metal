@@ -7403,4 +7403,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get runSplitNow => 'JETZT';
+
+  @override
+  String get runCueStart => 'Lauf gestartet';
+
+  @override
+  String get runCuePause => 'Pausiert';
+
+  @override
+  String get runCueResume => 'Weiter geht\'s';
+
+  @override
+  String get runCueStop => 'Lauf beendet';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km in $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Du bist über deinem Bereich';
+
+  @override
+  String get runCueTooSlow => 'Du bist unter deinem Bereich';
+
+  @override
+  String get runCueMute => 'Hinweise stumm';
+
+  @override
+  String get runCueUnmute => 'Hinweise an';
+
+  @override
+  String get runResumeTitle => 'Du hast einen Lauf offen gelassen';
+
+  @override
+  String get runResumeBody => 'Er wurde vor dem Speichern unterbrochen.';
+
+  @override
+  String get runResumeGo => 'FORTSETZEN';
+
+  @override
+  String get runResumeDrop => 'VERWERFEN';
 }

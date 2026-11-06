@@ -7390,4 +7390,45 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runSplitNow => 'NU';
+
+  @override
+  String get runCueStart => 'Training gestart';
+
+  @override
+  String get runCuePause => 'Gepauzeerd';
+
+  @override
+  String get runCueResume => 'Weer verder';
+
+  @override
+  String get runCueStop => 'Training gestopt';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km in $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Je zit boven je zone';
+
+  @override
+  String get runCueTooSlow => 'Je zit onder je zone';
+
+  @override
+  String get runCueMute => 'Meldingen uit';
+
+  @override
+  String get runCueUnmute => 'Meldingen aan';
+
+  @override
+  String get runResumeTitle => 'Je hebt een training open laten staan';
+
+  @override
+  String get runResumeBody => 'Hij werd onderbroken voordat je hem opsloeg.';
+
+  @override
+  String get runResumeGo => 'DOORGAAN';
+
+  @override
+  String get runResumeDrop => 'WEGGOOIEN';
 }

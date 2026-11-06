@@ -1866,5 +1866,19 @@
   "runStopHold": "長押しで終了",
   "runHoldHint": "保存されるまで長押し",
   "runSaved": "ランを保存しました",
-  "runSplitNow": "現在"
+  "runSplitNow": "現在",
+
+  "runCueStart": "ラン開始",
+  "runCuePause": "一時停止",
+  "runCueResume": "再開します",
+  "runCueStop": "ラン終了",
+  "runCueSplit": "{n} km、{time}",
+  "runCueTooFast": "ゾーンより上です",
+  "runCueTooSlow": "ゾーンより下です",
+  "runCueMute": "音声をオフ",
+  "runCueUnmute": "音声をオン",
+  "runResumeTitle": "未完了のランがあります",
+  "runResumeBody": "保存前に中断されました。",
+  "runResumeGo": "再開",
+  "runResumeDrop": "破棄"
 }

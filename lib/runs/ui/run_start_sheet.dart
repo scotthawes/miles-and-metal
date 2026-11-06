@@ -8,14 +8,17 @@ import '../../widgets/glass.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/ui_kit.dart';
 import '../model/run_session.dart';
+import '../store/run_store.dart';
 
 class RunSetup {
   static RunSport sport = RunSport.run;
   static RunType type = RunType.free;
+  static Map<String, dynamic>? checkpoint;
 
   static void reset() {
     sport = RunSport.run;
     type = RunType.free;
+    checkpoint = null;
   }
 }
 
@@ -47,12 +50,36 @@ class _RunStartSheet extends StatefulWidget {
 class _RunStartSheetState extends State<_RunStartSheet> {
   RunSport _sport = RunSport.run;
   RunType _type = RunType.free;
+  Map<String, dynamic>? _checkpoint;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCheckpoint();
+  }
+
+  Future<void> _loadCheckpoint() async {
+    final checkpoint = await RunStore.instance.readCheckpoint();
+    if (mounted) setState(() => _checkpoint = checkpoint);
+  }
 
   void _start() {
     RunSetup.sport = _sport;
     RunSetup.type = _type;
+    RunSetup.checkpoint = null;
     Navigator.of(context).pop();
     fit.pushRoute('run');
+  }
+
+  void _resume() {
+    RunSetup.checkpoint = _checkpoint;
+    Navigator.of(context).pop();
+    fit.pushRoute('run');
+  }
+
+  Future<void> _discard() async {
+    await RunStore.instance.clearCheckpoint();
+    if (mounted) setState(() => _checkpoint = null);
   }
 
   @override
@@ -69,6 +96,52 @@ class _RunStartSheetState extends State<_RunStartSheet> {
           const SheetHandle(),
           const SizedBox(height: 16),
           Text(t.runStartTitle, style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
+          if (_checkpoint != null) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t.runResumeTitle, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 4),
+                  Text(t.runResumeBody,
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _resume,
+                        child: Container(
+                          height: 42,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: gc.accent, borderRadius: BorderRadius.circular(21)),
+                          child: Text(t.runResumeGo,
+                              style: AppTheme.f(12, weight: FontWeight.w800, color: gc.onEmber, letterSpacing: 1)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _discard,
+                        child: Container(
+                          height: 42,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: gc.bg, borderRadius: BorderRadius.circular(21)),
+                          child: Text(t.runResumeDrop,
+                              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary, letterSpacing: 1)),
+                        ),
+                      ),
+                    ),
+                  ]),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 18),
           SegToggle([
             SegOption(t.runSportRun, _sport == RunSport.run, () => setState(() => _sport = RunSport.run)),

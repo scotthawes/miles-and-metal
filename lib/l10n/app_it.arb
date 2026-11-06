@@ -1866,5 +1866,19 @@
   "runStopHold": "TIENI PER FERMARE",
   "runHoldHint": "Tieni finché non salva",
   "runSaved": "Corsa salvata",
-  "runSplitNow": "ORA"
+  "runSplitNow": "ORA",
+
+  "runCueStart": "Corsa iniziata",
+  "runCuePause": "In pausa",
+  "runCueResume": "Si riparte",
+  "runCueStop": "Corsa terminata",
+  "runCueSplit": "{n} km in {time}",
+  "runCueTooFast": "Sei sopra la tua fascia",
+  "runCueTooSlow": "Sei sotto la tua fascia",
+  "runCueMute": "Silenzia avvisi",
+  "runCueUnmute": "Attiva avvisi",
+  "runResumeTitle": "Hai lasciato una corsa a metà",
+  "runResumeBody": "È stata interrotta prima del salvataggio.",
+  "runResumeGo": "RIPRENDI",
+  "runResumeDrop": "SCARTA"
 }

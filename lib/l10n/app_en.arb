@@ -2540,5 +2540,20 @@
   "runStopHold": "HOLD TO STOP",
   "runHoldHint": "Hold until it saves",
   "runSaved": "Run saved",
-  "runSplitNow": "NOW"
+  "runSplitNow": "NOW",
+
+  "runCueStart": "Run started",
+  "runCuePause": "Paused",
+  "runCueResume": "Back to it",
+  "runCueStop": "Run stopped",
+  "runCueSplit": "{n} km in {time}",
+  "@runCueSplit": {"placeholders": {"n": {"type": "int"}, "time": {"type": "String"}}},
+  "runCueTooFast": "You are above your band",
+  "runCueTooSlow": "You are below your band",
+  "runCueMute": "Mute cues",
+  "runCueUnmute": "Unmute cues",
+  "runResumeTitle": "You left a run unfinished",
+  "runResumeBody": "It was interrupted before you saved it.",
+  "runResumeGo": "RESUME",
+  "runResumeDrop": "DISCARD"
 }

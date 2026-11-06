@@ -1866,5 +1866,19 @@
   "runStopHold": "長按結束",
   "runHoldHint": "按住直到儲存",
   "runSaved": "跑步已儲存",
-  "runSplitNow": "目前"
+  "runSplitNow": "目前",
+
+  "runCueStart": "跑步開始",
+  "runCuePause": "已暫停",
+  "runCueResume": "繼續",
+  "runCueStop": "跑步結束",
+  "runCueSplit": "{n} 公里，{time}",
+  "runCueTooFast": "高於你的區間",
+  "runCueTooSlow": "低於你的區間",
+  "runCueMute": "關閉語音",
+  "runCueUnmute": "開啟語音",
+  "runResumeTitle": "有一段未完成的跑步",
+  "runResumeBody": "在儲存前被中斷了。",
+  "runResumeGo": "繼續",
+  "runResumeDrop": "捨棄"
 }

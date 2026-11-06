@@ -1866,5 +1866,19 @@
   "runStopHold": "اضغط مطولًا للإيقاف",
   "runHoldHint": "استمر بالضغط حتى الحفظ",
   "runSaved": "تم حفظ الجولة",
-  "runSplitNow": "الآن"
+  "runSplitNow": "الآن",
+
+  "runCueStart": "بدأت الجولة",
+  "runCuePause": "إيقاف مؤقت",
+  "runCueResume": "نكمل",
+  "runCueStop": "انتهت الجولة",
+  "runCueSplit": "{n} كم في {time}",
+  "runCueTooFast": "أنت فوق نطاقك",
+  "runCueTooSlow": "أنت تحت نطاقك",
+  "runCueMute": "كتم التنبيهات",
+  "runCueUnmute": "تشغيل التنبيهات",
+  "runResumeTitle": "تركت جولة غير مكتملة",
+  "runResumeBody": "توقفت قبل حفظها.",
+  "runResumeGo": "متابعة",
+  "runResumeDrop": "تجاهل"
 }

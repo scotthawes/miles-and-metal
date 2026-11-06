@@ -1866,5 +1866,19 @@
   "runStopHold": "УТРИМУЙТЕ ДЛЯ ЗУПИНКИ",
   "runHoldHint": "Тримайте, доки не збережеться",
   "runSaved": "Забіг збережено",
-  "runSplitNow": "ЗАРАЗ"
+  "runSplitNow": "ЗАРАЗ",
+
+  "runCueStart": "Забіг розпочато",
+  "runCuePause": "Пауза",
+  "runCueResume": "Продовжуємо",
+  "runCueStop": "Забіг завершено",
+  "runCueSplit": "{n} км за {time}",
+  "runCueTooFast": "Ви вище своєї зони",
+  "runCueTooSlow": "Ви нижче своєї зони",
+  "runCueMute": "Вимкнути підказки",
+  "runCueUnmute": "Увімкнути підказки",
+  "runResumeTitle": "Ви залишили незавершений забіг",
+  "runResumeBody": "Його перервано до збереження.",
+  "runResumeGo": "ПРОДОВЖИТИ",
+  "runResumeDrop": "ВИДАЛИТИ"
 }

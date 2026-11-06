@@ -1866,5 +1866,19 @@
   "runStopHold": "DURDURMAK İÇİN BASILI TUT",
   "runHoldHint": "Kaydedene kadar basılı tut",
   "runSaved": "Koşu kaydedildi",
-  "runSplitNow": "ŞİMDİ"
+  "runSplitNow": "ŞİMDİ",
+
+  "runCueStart": "Koşu başladı",
+  "runCuePause": "Duraklatıldı",
+  "runCueResume": "Devam",
+  "runCueStop": "Koşu bitti",
+  "runCueSplit": "{time} içinde {n} km",
+  "runCueTooFast": "Bölgenin üstündesin",
+  "runCueTooSlow": "Bölgenin altındasın",
+  "runCueMute": "Sesli uyarıları kapat",
+  "runCueUnmute": "Sesli uyarıları aç",
+  "runResumeTitle": "Yarım kalmış bir koşu bıraktın",
+  "runResumeBody": "Kaydetmeden önce kesildi.",
+  "runResumeGo": "DEVAM",
+  "runResumeDrop": "VAZGEÇ"
 }

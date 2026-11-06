@@ -1866,5 +1866,19 @@
   "runStopHold": "길게 눌러 종료",
   "runHoldHint": "저장될 때까지 누르세요",
   "runSaved": "러닝이 저장되었습니다",
-  "runSplitNow": "현재"
+  "runSplitNow": "현재",
+
+  "runCueStart": "러닝 시작",
+  "runCuePause": "일시정지",
+  "runCueResume": "다시 시작",
+  "runCueStop": "러닝 종료",
+  "runCueSplit": "{n}km {time}",
+  "runCueTooFast": "존보다 높습니다",
+  "runCueTooSlow": "존보다 낮습니다",
+  "runCueMute": "음성 끄기",
+  "runCueUnmute": "음성 켜기",
+  "runResumeTitle": "끝내지 못한 러닝이 있습니다",
+  "runResumeBody": "저장 전에 중단되었습니다.",
+  "runResumeGo": "재개",
+  "runResumeDrop": "버리기"
 }

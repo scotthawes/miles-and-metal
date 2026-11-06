@@ -7174,4 +7174,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runSplitNow => '現在';
+
+  @override
+  String get runCueStart => 'ラン開始';
+
+  @override
+  String get runCuePause => '一時停止';
+
+  @override
+  String get runCueResume => '再開します';
+
+  @override
+  String get runCueStop => 'ラン終了';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km、$time';
+  }
+
+  @override
+  String get runCueTooFast => 'ゾーンより上です';
+
+  @override
+  String get runCueTooSlow => 'ゾーンより下です';
+
+  @override
+  String get runCueMute => '音声をオフ';
+
+  @override
+  String get runCueUnmute => '音声をオン';
+
+  @override
+  String get runResumeTitle => '未完了のランがあります';
+
+  @override
+  String get runResumeBody => '保存前に中断されました。';
+
+  @override
+  String get runResumeGo => '再開';
+
+  @override
+  String get runResumeDrop => '破棄';
 }

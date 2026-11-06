@@ -7621,4 +7621,45 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runSplitNow => 'СЕЙЧАС';
+
+  @override
+  String get runCueStart => 'Пробежка начата';
+
+  @override
+  String get runCuePause => 'Пауза';
+
+  @override
+  String get runCueResume => 'Продолжаем';
+
+  @override
+  String get runCueStop => 'Пробежка завершена';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n км за $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Вы выше своей зоны';
+
+  @override
+  String get runCueTooSlow => 'Вы ниже своей зоны';
+
+  @override
+  String get runCueMute => 'Выключить подсказки';
+
+  @override
+  String get runCueUnmute => 'Включить подсказки';
+
+  @override
+  String get runResumeTitle => 'Вы оставили незавершённую пробежку';
+
+  @override
+  String get runResumeBody => 'Она прервалась до сохранения.';
+
+  @override
+  String get runResumeGo => 'ПРОДОЛЖИТЬ';
+
+  @override
+  String get runResumeDrop => 'УДАЛИТЬ';
 }

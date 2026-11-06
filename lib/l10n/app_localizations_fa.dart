@@ -7315,4 +7315,45 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runSplitNow => 'اکنون';
+
+  @override
+  String get runCueStart => 'دویدن شروع شد';
+
+  @override
+  String get runCuePause => 'توقف';
+
+  @override
+  String get runCueResume => 'ادامه می‌دهیم';
+
+  @override
+  String get runCueStop => 'دویدن تمام شد';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n کیلومتر در $time';
+  }
+
+  @override
+  String get runCueTooFast => 'بالاتر از ناحیه خود هستید';
+
+  @override
+  String get runCueTooSlow => 'پایین‌تر از ناحیه خود هستید';
+
+  @override
+  String get runCueMute => 'خاموش کردن اعلان‌ها';
+
+  @override
+  String get runCueUnmute => 'روشن کردن اعلان‌ها';
+
+  @override
+  String get runResumeTitle => 'یک دویدن ناتمام گذاشتید';
+
+  @override
+  String get runResumeBody => 'قبل از ذخیره قطع شد.';
+
+  @override
+  String get runResumeGo => 'ادامه';
+
+  @override
+  String get runResumeDrop => 'دور انداختن';
 }

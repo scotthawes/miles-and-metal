@@ -1976,5 +1976,19 @@
   "runStopHold": "УДЕРЖИВАЙТЕ ДЛЯ СТОПА",
   "runHoldHint": "Держите, пока не сохранится",
   "runSaved": "Пробежка сохранена",
-  "runSplitNow": "СЕЙЧАС"
+  "runSplitNow": "СЕЙЧАС",
+
+  "runCueStart": "Пробежка начата",
+  "runCuePause": "Пауза",
+  "runCueResume": "Продолжаем",
+  "runCueStop": "Пробежка завершена",
+  "runCueSplit": "{n} км за {time}",
+  "runCueTooFast": "Вы выше своей зоны",
+  "runCueTooSlow": "Вы ниже своей зоны",
+  "runCueMute": "Выключить подсказки",
+  "runCueUnmute": "Включить подсказки",
+  "runResumeTitle": "Вы оставили незавершённую пробежку",
+  "runResumeBody": "Она прервалась до сохранения.",
+  "runResumeGo": "ПРОДОЛЖИТЬ",
+  "runResumeDrop": "УДАЛИТЬ"
 }

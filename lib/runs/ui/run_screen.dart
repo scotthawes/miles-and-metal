@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
@@ -5,12 +6,15 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
 import '../../services/health_metrics.dart';
+import '../../services/voice_coach.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
+import '../analysis/zones.dart';
+import '../cues/run_cues.dart';
 import '../model/run_session.dart';
 import '../recorder/android_location.dart';
 import '../recorder/ble_hr_transport.dart';
@@ -45,9 +49,11 @@ class RunScreen extends StatefulWidget {
 
 class _RunScreenState extends State<RunScreen> {
   late final RunController _run;
+  final RunCueRunner _cues = RunCueRunner();
   BleHrTransport? _transport;
   HrLink? _link;
   bool _finishing = false;
+  bool _muted = false;
 
   RunRecorder get _recorder => _run.recorder;
 
@@ -62,26 +68,75 @@ class _RunScreenState extends State<RunScreen> {
       _link = link;
       hr = link;
     }
+    final location = AndroidLocation();
+    final checkpoint = RunSetup.checkpoint;
+    final recorder = checkpoint == null
+        ? RunRecorder(
+            location: location,
+            hrSource: hr,
+            type: RunSetup.type,
+            sport: RunSetup.sport,
+          )
+        : RunRecorder.restore(
+            location: location,
+            hrSource: hr,
+            checkpoint: checkpoint,
+            sport: RunSport.values.firstWhere((s) => s.name == checkpoint['sport'],
+                orElse: () => RunSetup.sport),
+            type: RunType.values.firstWhere((type) => type.name == checkpoint['type'],
+                orElse: () => RunSetup.type),
+          );
+    RunSetup.checkpoint = null;
     _run = RunController(
-      recorder: RunRecorder(
-        location: AndroidLocation(),
-        hrSource: hr,
-        type: RunSetup.type,
-        sport: RunSetup.sport,
-      ),
+      recorder: recorder,
       store: RunStore.instance,
       fallback: HealthHrFallback(
         read: (from, to) => HealthMetrics.readKey('workoutHr', from, to),
       ),
     )..start();
+    _run.addListener(_speakCues);
   }
 
   @override
   void dispose() {
+    _run.removeListener(_speakCues);
     _run.dispose();
     _link?.dispose();
     _transport?.dispose();
     super.dispose();
+  }
+
+  void _speakCues() {
+    final recorder = _recorder;
+    final events = _cues.update(
+      state: recorder.state,
+      splits: recorder.splits,
+      ms: DateTime.now().millisecondsSinceEpoch,
+      bpm: recorder.hr.samples.isEmpty ? null : recorder.hr.samples.last.bpm,
+      band: bandFor(recorder.type, fit.zoneModel),
+    );
+    if (!fit.voiceCoach || _muted) return;
+    for (final event in events) {
+      unawaited(VoiceCoach.say(_cueLine(event), intlLocale));
+    }
+  }
+
+  String _cueLine(RunCueEvent event) {
+    final split = event.split;
+    return switch (event.cue) {
+      RunCue.start => t.runCueStart,
+      RunCue.pause => t.runCuePause,
+      RunCue.resume => t.runCueResume,
+      RunCue.stop => t.runCueStop,
+      RunCue.split => t.runCueSplit(_splitNumber(split!), clockLabel(split.durSec)),
+      RunCue.tooFast => t.runCueTooFast,
+      RunCue.tooSlow => t.runCueTooSlow,
+    };
+  }
+
+  int _splitNumber(RunSplit split) {
+    final index = _recorder.splits.indexOf(split);
+    return index < 0 ? _recorder.splits.length : index + 1;
   }
 
   Future<void> _finish() async {
@@ -126,6 +181,16 @@ class _RunScreenState extends State<RunScreen> {
                     const SizedBox(width: 8),
                     Text(runTypeName(recorder.type),
                         style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary)),
+                    const SizedBox(width: 8),
+                    RoundAction(
+                      label: _muted ? t.runCueUnmute : t.runCueMute,
+                      onTap: () => setState(() => _muted = !_muted),
+                      child: Icon(
+                        _muted ? PhosphorIconsBold.speakerSlash : PhosphorIconsBold.speakerHigh,
+                        size: 16,
+                        color: gc.text,
+                      ),
+                    ),
                   ]),
                   const SizedBox(height: 28),
                   if (waiting)

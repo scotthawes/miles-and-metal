@@ -12903,6 +12903,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NOW'**
   String get runSplitNow;
+
+  /// No description provided for @runCueStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Run started'**
+  String get runCueStart;
+
+  /// No description provided for @runCuePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get runCuePause;
+
+  /// No description provided for @runCueResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to it'**
+  String get runCueResume;
+
+  /// No description provided for @runCueStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Run stopped'**
+  String get runCueStop;
+
+  /// No description provided for @runCueSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km in {time}'**
+  String runCueSplit(int n, String time);
+
+  /// No description provided for @runCueTooFast.
+  ///
+  /// In en, this message translates to:
+  /// **'You are above your band'**
+  String get runCueTooFast;
+
+  /// No description provided for @runCueTooSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are below your band'**
+  String get runCueTooSlow;
+
+  /// No description provided for @runCueMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute cues'**
+  String get runCueMute;
+
+  /// No description provided for @runCueUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute cues'**
+  String get runCueUnmute;
+
+  /// No description provided for @runResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You left a run unfinished'**
+  String get runResumeTitle;
+
+  /// No description provided for @runResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was interrupted before you saved it.'**
+  String get runResumeBody;
+
+  /// No description provided for @runResumeGo.
+  ///
+  /// In en, this message translates to:
+  /// **'RESUME'**
+  String get runResumeGo;
+
+  /// No description provided for @runResumeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'DISCARD'**
+  String get runResumeDrop;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
