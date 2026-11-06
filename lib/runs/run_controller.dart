@@ -55,7 +55,7 @@ class RunController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<RunSession> finish() async {
+  Future<RunSession> stop() async {
     _ticker?.cancel();
     final stopped = await recorder.stop();
     var run = fallback == null ? stopped : await fallback!.apply(stopped);
@@ -63,10 +63,23 @@ class RunController extends ChangeNotifier {
     if (zones != null && run.hr.isNotEmpty) {
       run = run.withZoneSec(zones.zoneTime(run.hr));
     }
+    notifyListeners();
+    return run;
+  }
+
+  Future<RunSession> save(RunSession run) async {
     await store.save(run);
     await store.clearCheckpoint();
     _saved = run;
     notifyListeners();
+    return run;
+  }
+
+  Future<void> discard() => store.clearCheckpoint();
+
+  Future<RunSession> finish() async {
+    final run = await stop();
+    await save(run);
     return run;
   }
 

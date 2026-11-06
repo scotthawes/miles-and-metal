@@ -115,6 +115,40 @@ void main() {
     run.dispose();
   });
 
+  test('stopping hands back the run without saving it', () async {
+    final run = controller();
+    run.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 10000));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    final stopped = await run.stop();
+
+    expect(await store.list(), isEmpty);
+    expect(stopped.distanceM, closeTo(11.12, 0.5));
+
+    await run.save(stopped);
+
+    expect((await store.list()).single.id, stopped.id);
+    expect(await store.readCheckpoint(), isNull);
+    run.dispose();
+  });
+
+  test('a discarded run leaves nothing behind', () async {
+    final run = controller();
+    run.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 10000));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    await run.stop();
+    await run.discard();
+
+    expect(await store.list(), isEmpty);
+    expect(await store.readCheckpoint(), isNull);
+    run.dispose();
+  });
+
   test('a run with no strap takes its heart rate from the fallback', () async {
     final run = controller(
       fallback: HealthHrFallback(

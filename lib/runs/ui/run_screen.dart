@@ -28,6 +28,7 @@ import '../run_controller.dart';
 import '../run_service.dart';
 import '../store/run_store.dart';
 import 'run_start_sheet.dart';
+import 'run_summary_sheet.dart';
 
 String paceText(double? secPerKm) {
   if (secPerKm == null || !secPerKm.isFinite || secPerKm <= 0) return '—';
@@ -209,11 +210,22 @@ class _RunScreenState extends State<RunScreen> {
   Future<void> _finish() async {
     if (_finishing) return;
     setState(() => _finishing = true);
-    await _run.finish();
+    final run = await _run.stop();
     RunService.onAction = null;
     await RunService.stop();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.runSaved)));
+    final choice = await showRunSummarySheet(context, run);
+    if (!mounted) return;
+    if (choice?.discard ?? false) {
+      await _run.discard();
+    } else {
+      final name = choice?.name ?? run.name;
+      await _run.save(name == run.name ? run : run.withName(name));
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(t.runSaved)));
+      }
+    }
     fit.popRoute();
   }
 
