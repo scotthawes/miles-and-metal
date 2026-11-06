@@ -30,9 +30,11 @@ Spec: [`spec.md`](spec.md).
   whenever.
 - A run recorded today already carries distance, splits, laps and heart rate
   (strap, else Health Connect).
-- **None of the Android half has executed.** `HrBridge.kt`, `LocationBridge.kt`
-  and `RunService.kt` compile nowhere yet; the first device run is the gate for
-  permissions, locked-screen recording, strap drop/recovery and a saved run.
+- **The Android half compiles and packages, and has still never run.**
+  `HrBridge.kt`, `LocationBridge.kt` and `RunService.kt` pass
+  `:app:compileDebugKotlin`, and `:app:assembleDebug` produces an installable
+  APK. What remains unproven is behaviour: permissions, locked-screen
+  recording, strap drop/recovery and a saved run all need a phone.
 
 ## Order of work
 
