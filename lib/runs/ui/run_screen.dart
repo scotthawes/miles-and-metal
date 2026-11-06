@@ -23,6 +23,7 @@ import '../recorder/hr_link.dart';
 import '../recorder/hr_source.dart';
 import '../recorder/run_recorder.dart';
 import '../run_controller.dart';
+import '../run_service.dart';
 import '../store/run_store.dart';
 import 'run_start_sheet.dart';
 
@@ -95,15 +96,48 @@ class _RunScreenState extends State<RunScreen> {
       ),
     )..start();
     _run.addListener(_speakCues);
+    _run.addListener(_updateService);
+    RunService.onAction = _onServiceAction;
+    unawaited(RunService.start(
+      title: '${runTypeName(recorder.type)} · ${recorder.sport == RunSport.ride ? t.runSportRide : t.runSportRun}',
+      detail: _detail(),
+      pause: t.runPause,
+      resume: t.runResume,
+      stop: t.runStopHold,
+    ));
   }
 
   @override
   void dispose() {
+    RunService.onAction = null;
+    unawaited(RunService.stop());
     _run.removeListener(_speakCues);
+    _run.removeListener(_updateService);
     _run.dispose();
     _link?.dispose();
     _transport?.dispose();
     super.dispose();
+  }
+
+  String _detail() =>
+      '${(_recorder.distanceM / 1000).toStringAsFixed(2)} ${t.runKm} · ${clockLabel(_recorder.elapsedSec)}';
+
+  void _updateService() {
+    unawaited(RunService.update(
+      detail: _detail(),
+      paused: _recorder.state == RecorderState.paused,
+    ));
+  }
+
+  void _onServiceAction(String action) {
+    switch (action) {
+      case 'pause':
+        _run.pause();
+      case 'resume':
+        _run.resume();
+      case 'stop':
+        unawaited(_finish());
+    }
   }
 
   void _speakCues() {
@@ -143,6 +177,8 @@ class _RunScreenState extends State<RunScreen> {
     if (_finishing) return;
     setState(() => _finishing = true);
     await _run.finish();
+    RunService.onAction = null;
+    await RunService.stop();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.runSaved)));
     fit.popRoute();

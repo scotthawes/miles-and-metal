@@ -68,6 +68,25 @@ The rule now:
 
 Simplification stays at draw time (Douglas–Peucker), as the spec says.
 
+## Foreground service
+
+Built as `RunService.kt`, a `location`-type foreground service that holds an
+ongoing notification with distance · elapsed, pause/resume and stop actions.
+The actions travel back to Dart on `gymmane/run`; the run screen starts the
+service with already-localised labels, refreshes it every second, and stops it
+when the run saves or the screen is left.
+
+## Still open here
+
+- The GPS interval is fixed at 1 Hz; the spec asks for 1 Hz while moving and
+  5 s while stationary.
+- No auto-pause switch on the live screen, so the policy is only reachable
+  from `RunRecorder(autoPause: true)`, which no screen passes.
+- Neither the bridge nor the service has been compiled or run on a device; the
+  empty `ndk/28.2.13676358` and uncached AGP artefacts block any Android build
+  on this machine.
+
+
 ## Touch points
 
 New `lib/runs/recorder/`, `android/app/src/main/kotlin/.../RunService.kt`,

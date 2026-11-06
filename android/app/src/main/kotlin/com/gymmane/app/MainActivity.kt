@@ -149,6 +149,26 @@ class MainActivity : FlutterActivity() {
         HealthBridge.attach(this, MethodChannel(messenger, HealthBridge.CHANNEL))
         HrBridge.attach(this, MethodChannel(messenger, HrBridge.METHOD), EventChannel(messenger, HrBridge.EVENTS))
         LocationBridge.attach(this, MethodChannel(messenger, LocationBridge.METHOD), EventChannel(messenger, LocationBridge.EVENTS))
+        val run = MethodChannel(messenger, "gymmane/run")
+        run.setMethodCallHandler { call, result ->
+            val args = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
+            when (call.method) {
+                "start" -> {
+                    RunService.start(this, args)
+                    result.success(null)
+                }
+                "update" -> {
+                    RunService.update(this, args)
+                    result.success(null)
+                }
+                "stop" -> {
+                    RunService.stop(this)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+        RunService.dart = run
         BackupBridge.attach(this, MethodChannel(messenger, BackupBridge.CHANNEL))
         SoundBridge.attach(this, MethodChannel(messenger, SoundBridge.CHANNEL))
         VoiceBridge.attach(this, MethodChannel(messenger, VoiceBridge.CHANNEL))
