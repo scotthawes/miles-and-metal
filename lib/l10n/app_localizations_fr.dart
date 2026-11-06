@@ -7511,4 +7511,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Se met en pause à l\'arrêt';
+
+  @override
+  String get runTreadmill => 'Tapis de course';
+
+  @override
+  String get runTreadmillHint => 'Pas de GPS ; ajoutez la distance au fur et à mesure';
 }

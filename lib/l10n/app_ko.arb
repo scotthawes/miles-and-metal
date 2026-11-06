@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "구간 {time}, 1킬로미터 {pace}, {hr} bpm, 존 {zone}",
 
   "runAutoPause": "자동 일시정지",
-  "runAutoPauseHint": "멈추면 일시정지합니다"
+  "runAutoPauseHint": "멈추면 일시정지합니다",
+
+  "runTreadmill": "러닝머신",
+  "runTreadmillHint": "GPS 없음. 거리는 직접 추가"
 }

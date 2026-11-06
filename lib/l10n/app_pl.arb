@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} na odcinku, {pace} na kilometr, {hr} uderzeń, strefa {zone}",
 
   "runAutoPause": "Auto-pauza",
-  "runAutoPauseHint": "Pauzuje, gdy stoisz"
+  "runAutoPauseHint": "Pauzuje, gdy stoisz",
+
+  "runTreadmill": "Bieżnia",
+  "runTreadmillHint": "Bez GPS; dodawaj dystans na bieżąco"
 }

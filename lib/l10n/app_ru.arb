@@ -2013,5 +2013,8 @@
   "runCueSplitDetail": "{time} на отрезке, {pace} на километр, {hr} уд/мин, зона {zone}",
 
   "runAutoPause": "Автопауза",
-  "runAutoPauseHint": "Пауза, когда вы стоите"
+  "runAutoPauseHint": "Пауза, когда вы стоите",
+
+  "runTreadmill": "Дорожка",
+  "runTreadmillHint": "Без GPS; добавляйте дистанцию по ходу"
 }

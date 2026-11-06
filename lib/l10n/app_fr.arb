@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} sur la fraction, {pace} au kilomètre, {hr} bpm, zone {zone}",
 
   "runAutoPause": "Pause auto",
-  "runAutoPauseHint": "Se met en pause à l'arrêt"
+  "runAutoPauseHint": "Se met en pause à l'arrêt",
+
+  "runTreadmill": "Tapis de course",
+  "runTreadmillHint": "Pas de GPS ; ajoutez la distance au fur et à mesure"
 }

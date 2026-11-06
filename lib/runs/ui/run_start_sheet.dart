@@ -15,12 +15,14 @@ class RunSetup {
   static RunSport sport = RunSport.run;
   static RunType type = RunType.free;
   static bool autoPause = false;
+  static bool treadmill = false;
   static Map<String, dynamic>? checkpoint;
 
   static void reset() {
     sport = RunSport.run;
     type = RunType.free;
     autoPause = false;
+    treadmill = false;
     checkpoint = null;
   }
 }
@@ -54,6 +56,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   RunSport _sport = RunSport.run;
   RunType _type = RunType.free;
   bool _autoPause = false;
+  bool _treadmill = false;
   Map<String, dynamic>? _checkpoint;
 
   @override
@@ -71,6 +74,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     RunSetup.sport = _sport;
     RunSetup.type = _type;
     RunSetup.autoPause = _autoPause;
+    RunSetup.treadmill = _treadmill;
     RunSetup.checkpoint = null;
     Navigator.of(context).pop();
     fit.pushRoute('run');
@@ -205,6 +209,26 @@ class _RunStartSheetState extends State<_RunStartSheet> {
                 ),
               ),
               TinySwitch(on: _autoPause),
+            ]),
+          ),
+          const SizedBox(height: 10),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _treadmill = !_treadmill),
+            child: Row(children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.runTreadmill,
+                        style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+                    const SizedBox(height: 2),
+                    Text(t.runTreadmillHint,
+                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+                  ],
+                ),
+              ),
+              TinySwitch(on: _treadmill),
             ]),
           ),
           const SizedBox(height: 22),

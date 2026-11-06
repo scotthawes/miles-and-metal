@@ -7487,4 +7487,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Durduğunda duraklatır';
+
+  @override
+  String get runTreadmill => 'Koşu bandı';
+
+  @override
+  String get runTreadmillHint => 'GPS yok; mesafeyi sen ekle';
 }

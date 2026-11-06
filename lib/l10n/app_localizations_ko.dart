@@ -7287,4 +7287,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => '멈추면 일시정지합니다';
+
+  @override
+  String get runTreadmill => '러닝머신';
+
+  @override
+  String get runTreadmillHint => 'GPS 없음. 거리는 직접 추가';
 }

@@ -7584,4 +7584,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Пауза, коли ви стоїте';
+
+  @override
+  String get runTreadmill => 'Доріжка';
+
+  @override
+  String get runTreadmillHint => 'Без GPS; додавайте дистанцію по ходу';
 }

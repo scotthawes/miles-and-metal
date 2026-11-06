@@ -13095,6 +13095,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pauses when you stand still'**
   String get runAutoPauseHint;
+
+  /// No description provided for @runTreadmill.
+  ///
+  /// In en, this message translates to:
+  /// **'Treadmill'**
+  String get runTreadmill;
+
+  /// No description provided for @runTreadmillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS; add the distance as you go'**
+  String get runTreadmillHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

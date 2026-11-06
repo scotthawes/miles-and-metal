@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "スプリット {time}、1キロ {pace}、{hr} bpm、ゾーン {zone}",
 
   "runAutoPause": "自動一時停止",
-  "runAutoPauseHint": "止まると一時停止します"
+  "runAutoPauseHint": "止まると一時停止します",
+
+  "runTreadmill": "トレッドミル",
+  "runTreadmillHint": "GPS なし。距離は走りながら追加"
 }

@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} برای بخش، {pace} در کیلومتر، {hr} ضربه، ناحیه {zone}",
 
   "runAutoPause": "توقف خودکار",
-  "runAutoPauseHint": "وقتی می‌ایستید متوقف می‌شود"
+  "runAutoPauseHint": "وقتی می‌ایستید متوقف می‌شود",
+
+  "runTreadmill": "تردمیل",
+  "runTreadmillHint": "بدون GPS؛ مسافت را خودت اضافه کن"
 }

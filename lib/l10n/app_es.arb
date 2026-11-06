@@ -2247,5 +2247,8 @@
   "runCueSplitDetail": "{time} en el parcial, {pace} por kilómetro, {hr} ppm, zona {zone}",
 
   "runAutoPause": "Pausa automática",
-  "runAutoPauseHint": "Se pausa si te paras"
+  "runAutoPauseHint": "Se pausa si te paras",
+
+  "runTreadmill": "Cinta",
+  "runTreadmillHint": "Sin GPS; añade la distancia sobre la marcha"
 }

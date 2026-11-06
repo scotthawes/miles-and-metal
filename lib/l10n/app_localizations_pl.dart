@@ -7588,4 +7588,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Pauzuje, gdy stoisz';
+
+  @override
+  String get runTreadmill => 'Bieżnia';
+
+  @override
+  String get runTreadmillHint => 'Bez GPS; dodawaj dystans na bieżąco';
 }

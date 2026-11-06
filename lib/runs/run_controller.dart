@@ -50,6 +50,11 @@ class RunController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void addManualDistance(double meters) {
+    recorder.addManualDistance(meters);
+    notifyListeners();
+  }
+
   Future<RunSession> finish() async {
     _ticker?.cancel();
     final stopped = await recorder.stop();

@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} للمقطع، {pace} لكل كيلومتر، {hr} نبضة، النطاق {zone}",
 
   "runAutoPause": "إيقاف تلقائي",
-  "runAutoPauseHint": "يتوقف عند الوقوف"
+  "runAutoPauseHint": "يتوقف عند الوقوف",
+
+  "runTreadmill": "جهاز المشي",
+  "runTreadmillHint": "بدون GPS؛ أضف المسافة أثناء الجري"
 }

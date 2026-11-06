@@ -22,6 +22,7 @@ import '../recorder/ble_hr_transport.dart';
 import '../recorder/hr_fallback.dart';
 import '../recorder/hr_link.dart';
 import '../recorder/hr_source.dart';
+import '../recorder/manual_location.dart';
 import '../recorder/run_recorder.dart';
 import '../run_controller.dart';
 import '../run_service.dart';
@@ -84,7 +85,8 @@ class _RunScreenState extends State<RunScreen> {
       _hrStateSub = link.states.listen(_onHrState);
       hr = link;
     }
-    final location = AndroidLocation();
+    final treadmill = RunSetup.treadmill;
+    final location = treadmill ? ManualLocation() : AndroidLocation();
     final checkpoint = RunSetup.checkpoint;
     final recorder = checkpoint == null
         ? RunRecorder(
@@ -96,7 +98,8 @@ class _RunScreenState extends State<RunScreen> {
         : RunRecorder.restore(
             location: location,
             hrSource: hr,
-            autoPause: RunSetup.autoPause,
+            autoPause: treadmill ? false : RunSetup.autoPause,
+            source: treadmill ? RunSource.manual : RunSource.gps,
             checkpoint: checkpoint,
             sport: RunSport.values.firstWhere((s) => s.name == checkpoint['sport'],
                 orElse: () => RunSetup.sport),
@@ -342,6 +345,20 @@ class _RunScreenState extends State<RunScreen> {
                           Icon(PhosphorIconsRegular.flag, size: 14, color: gc.textTertiary),
                         ]),
                       ),
+                  ],
+                  if (recorder.source == RunSource.manual) ...[
+                    const SizedBox(height: 18),
+                    Row(children: [
+                      Expanded(
+                        child: _action(gc, '+0.1 ${t.runKm}', PhosphorIconsBold.plus,
+                            () => _run.addManualDistance(100)),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _action(gc, '+1.0 ${t.runKm}', PhosphorIconsBold.plus,
+                            () => _run.addManualDistance(1000)),
+                      ),
+                    ]),
                   ],
                   const SizedBox(height: 24),
                   if (!waiting) ...[

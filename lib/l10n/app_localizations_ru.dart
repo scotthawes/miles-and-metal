@@ -7723,4 +7723,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Пауза, когда вы стоите';
+
+  @override
+  String get runTreadmill => 'Дорожка';
+
+  @override
+  String get runTreadmillHint => 'Без GPS; добавляйте дистанцию по ходу';
 }

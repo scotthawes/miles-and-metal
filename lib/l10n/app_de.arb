@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} für den Abschnitt, {pace} pro Kilometer, {hr} bpm, Zone {zone}",
 
   "runAutoPause": "Auto-Pause",
-  "runAutoPauseHint": "Pausiert, wenn du stehst"
+  "runAutoPauseHint": "Pausiert, wenn du stehst",
+
+  "runTreadmill": "Laufband",
+  "runTreadmillHint": "Kein GPS; Distanz unterwegs hinzufügen"
 }

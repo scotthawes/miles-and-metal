@@ -7492,4 +7492,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Pauzeert als je stilstaat';
+
+  @override
+  String get runTreadmill => 'Loopband';
+
+  @override
+  String get runTreadmillHint => 'Geen GPS; afstand onderweg toevoegen';
 }

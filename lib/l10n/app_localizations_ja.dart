@@ -7276,4 +7276,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => '止まると一時停止します';
+
+  @override
+  String get runTreadmill => 'トレッドミル';
+
+  @override
+  String get runTreadmillHint => 'GPS なし。距離は走りながら追加';
 }

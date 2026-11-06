@@ -19,6 +19,7 @@ class RunRecorder {
     this.name = '',
     this.type = RunType.free,
     this.sport = RunSport.run,
+    this.source = RunSource.gps,
   });
 
   final LocationSource location;
@@ -28,6 +29,7 @@ class RunRecorder {
   final String name;
   final RunType type;
   final RunSport sport;
+  final RunSource source;
 
   RunRecorder.restore({
     required this.location,
@@ -37,6 +39,7 @@ class RunRecorder {
     this.name = '',
     this.type = RunType.free,
     this.sport = RunSport.run,
+    this.source = RunSource.gps,
     required Map<String, dynamic> checkpoint,
   }) {
     final start = (checkpoint['start'] as num?)?.toInt();
@@ -96,6 +99,7 @@ class RunRecorder {
         'v': 1,
         'sport': sport.name,
         'type': type.name,
+        'source': source.name,
         'start': _startMs,
         'last': _lastMs,
         'pausedMs': _pausedMs,
@@ -193,7 +197,7 @@ class RunRecorder {
       elapsedSec: elapsedSec,
       movingSec: movingSec,
       distanceM: distanceM,
-      source: RunSource.gps,
+      source: source,
       avgHr: summary.avg,
       maxHr: summary.max,
       hr: hrSamples,
@@ -247,7 +251,14 @@ class RunRecorder {
     }
   }
 
+  void addManualDistance(double meters) {
+    if (_state != RecorderState.running || meters <= 0) return;
+    _distance.seed(_distance.meters + meters);
+    _splits?.add(totalM: _distance.meters, ms: _lastMs ?? DateTime.now().millisecondsSinceEpoch);
+  }
+
   void _addRoutePoint(GeoFix fix) {
+    if (source == RunSource.manual) return;
     if (!_distance.trusts(fix)) return;
     if (_route.isNotEmpty && fix.ms <= _route.last.ms) return;
     _route.add(GeoPoint(fix.lat, fix.lon, fix.eleM, fix.ms));

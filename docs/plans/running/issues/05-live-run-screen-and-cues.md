@@ -60,8 +60,13 @@ split row, not the whole screen.
   number. A strap that drops shows `Reconnecting…` in the HR row instead of
   freezing on the last beat, and speaks when it recovers.
 - **`run_start_sheet.dart`** — sport (run/ride) and type, reached from the Start
-  sheet, with the selected type's target band shown under the chips;
-  `RunSetup` carries the choice to the screen.
+  sheet, with the selected type's target band shown under the chips, an
+  auto-pause switch and a treadmill switch; `RunSetup` carries the choices to
+  the screen.
+- **Treadmill mode** — no GPS: a manual source ticks the clock, `+0.1` and
+  `+1.0 km` buttons move the distance and close splits, and the run saves with
+  `source: manual` and no route. Auto-pause is forced off, since a treadmill run
+  never moves.
 - **`RunController`** — ticks the screen, writes the checkpoint every 5 s, and
   on finish applies the Health Connect heart-rate fallback before saving.
 - **`RunRecorder.snapshot/restore`** — a dead app no longer loses the run; the
@@ -80,7 +85,6 @@ split row, not the whole screen.
 ## Still open on this ticket
 
 - Notification actions cover pause/resume and stop but not lap.
-- Treadmill/manual mode: no GPS, manual distance.
 - Whole-screen widget test; only the pure helpers are covered.
 - A real run on a phone: permission flow, locked screen, saves and appears in
   history (history itself is ticket 08).

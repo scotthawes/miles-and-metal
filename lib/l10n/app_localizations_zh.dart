@@ -7214,6 +7214,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => '停下时自动暂停';
+
+  @override
+  String get runTreadmill => '跑步机';
+
+  @override
+  String get runTreadmillHint => '无 GPS；跑动时自行添加距离';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13456,4 +13462,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runAutoPauseHint => '停下時自動暫停';
+
+  @override
+  String get runTreadmill => '跑步機';
+
+  @override
+  String get runTreadmillHint => '無 GPS；跑動時自行加入距離';
 }

@@ -7484,4 +7484,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'يتوقف عند الوقوف';
+
+  @override
+  String get runTreadmill => 'جهاز المشي';
+
+  @override
+  String get runTreadmillHint => 'بدون GPS؛ أضف المسافة أثناء الجري';
 }

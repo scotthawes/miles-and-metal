@@ -7417,4 +7417,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'وقتی می‌ایستید متوقف می‌شود';
+
+  @override
+  String get runTreadmill => 'تردمیل';
+
+  @override
+  String get runTreadmillHint => 'بدون GPS؛ مسافت را خودت اضافه کن';
 }

@@ -7505,4 +7505,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Pausiert, wenn du stehst';
+
+  @override
+  String get runTreadmill => 'Laufband';
+
+  @override
+  String get runTreadmillHint => 'Kein GPS; Distanz unterwegs hinzufügen';
 }

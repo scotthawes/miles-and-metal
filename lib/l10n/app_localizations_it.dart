@@ -7502,4 +7502,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runAutoPauseHint => 'Si mette in pausa se ti fermi';
+
+  @override
+  String get runTreadmill => 'Tapis roulant';
+
+  @override
+  String get runTreadmillHint => 'Niente GPS; aggiungi la distanza mentre corri';
 }

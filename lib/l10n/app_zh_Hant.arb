@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "本段 {time}，配速 {pace} 每公里，{hr} 次/分，區間 {zone}",
 
   "runAutoPause": "自動暫停",
-  "runAutoPauseHint": "停下時自動暫停"
+  "runAutoPauseHint": "停下時自動暫停",
+
+  "runTreadmill": "跑步機",
+  "runTreadmillHint": "無 GPS；跑動時自行加入距離"
 }

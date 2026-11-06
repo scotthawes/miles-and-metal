@@ -1903,5 +1903,8 @@
   "runCueSplitDetail": "{time} bölüm için, kilometrede {pace}, {hr} atım, bölge {zone}",
 
   "runAutoPause": "Oto duraklat",
-  "runAutoPauseHint": "Durduğunda duraklatır"
+  "runAutoPauseHint": "Durduğunda duraklatır",
+
+  "runTreadmill": "Koşu bandı",
+  "runTreadmillHint": "GPS yok; mesafeyi sen ekle"
 }
