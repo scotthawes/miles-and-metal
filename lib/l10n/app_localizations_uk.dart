@@ -7558,4 +7558,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get hrBpm => 'уд/хв';
+
+  @override
+  String get runMoving => 'У русі';
+
+  @override
+  String get runSpeed => 'Швидкість';
+
+  @override
+  String get runAvgPace => 'Сер.';
+
+  @override
+  String get runNow => 'Зараз';
+
+  @override
+  String get runKph => 'км/год';
 }

@@ -1892,5 +1892,11 @@
   "hrBandReset": "بازنشانی",
   "hrBandDefault": "پیش‌فرض",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "ضربه/د"
+  "hrBpm": "ضربه/د",
+
+  "runMoving": "زمان حرکت",
+  "runSpeed": "سرعت",
+  "runAvgPace": "میانگین",
+  "runNow": "اکنون",
+  "runKph": "کیلومتر/ساعت"
 }

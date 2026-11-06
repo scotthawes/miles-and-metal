@@ -7261,4 +7261,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hrBpm => 'bpm';
+
+  @override
+  String get runMoving => '이동 시간';
+
+  @override
+  String get runSpeed => '속도';
+
+  @override
+  String get runAvgPace => '평균';
+
+  @override
+  String get runNow => '현재';
+
+  @override
+  String get runKph => 'km/h';
 }

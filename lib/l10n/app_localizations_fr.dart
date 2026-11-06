@@ -7485,4 +7485,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrBpm => 'bpm';
+
+  @override
+  String get runMoving => 'En mouvement';
+
+  @override
+  String get runSpeed => 'Vitesse';
+
+  @override
+  String get runAvgPace => 'Moy.';
+
+  @override
+  String get runNow => 'Maintenant';
+
+  @override
+  String get runKph => 'km/h';
 }

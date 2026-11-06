@@ -1892,5 +1892,11 @@
   "hrBandReset": "REPOR",
   "hrBandDefault": "Padrão",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "Em movimento",
+  "runSpeed": "Velocidade",
+  "runAvgPace": "Média",
+  "runNow": "Agora",
+  "runKph": "km/h"
 }

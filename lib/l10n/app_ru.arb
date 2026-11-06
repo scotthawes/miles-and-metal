@@ -2002,5 +2002,11 @@
   "hrBandReset": "СБРОСИТЬ",
   "hrBandDefault": "По умолчанию",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "уд/мин"
+  "hrBpm": "уд/мин",
+
+  "runMoving": "В движении",
+  "runSpeed": "Скорость",
+  "runAvgPace": "Сред.",
+  "runNow": "Сейчас",
+  "runKph": "км/ч"
 }

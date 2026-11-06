@@ -13047,6 +13047,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'bpm'**
   String get hrBpm;
+
+  /// No description provided for @runMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving'**
+  String get runMoving;
+
+  /// No description provided for @runSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get runSpeed;
+
+  /// No description provided for @runAvgPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg'**
+  String get runAvgPace;
+
+  /// No description provided for @runNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get runNow;
+
+  /// No description provided for @runKph.
+  ///
+  /// In en, this message translates to:
+  /// **'km/h'**
+  String get runKph;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

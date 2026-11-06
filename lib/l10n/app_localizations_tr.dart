@@ -7461,4 +7461,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hrBpm => 'atım/dk';
+
+  @override
+  String get runMoving => 'Hareket';
+
+  @override
+  String get runSpeed => 'Hız';
+
+  @override
+  String get runAvgPace => 'Ort.';
+
+  @override
+  String get runNow => 'Şimdi';
+
+  @override
+  String get runKph => 'km/sa';
 }

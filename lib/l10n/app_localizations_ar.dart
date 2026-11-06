@@ -7458,4 +7458,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hrBpm => 'نبضة/د';
+
+  @override
+  String get runMoving => 'وقت الحركة';
+
+  @override
+  String get runSpeed => 'السرعة';
+
+  @override
+  String get runAvgPace => 'المتوسط';
+
+  @override
+  String get runNow => 'الآن';
+
+  @override
+  String get runKph => 'كم/س';
 }

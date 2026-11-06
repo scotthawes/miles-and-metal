@@ -7466,4 +7466,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hrBpm => 'bpm';
+
+  @override
+  String get runMoving => 'In beweging';
+
+  @override
+  String get runSpeed => 'Snelheid';
+
+  @override
+  String get runAvgPace => 'Gem.';
+
+  @override
+  String get runNow => 'Nu';
+
+  @override
+  String get runKph => 'km/h';
 }

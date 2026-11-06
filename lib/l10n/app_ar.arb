@@ -1892,5 +1892,11 @@
   "hrBandReset": "إعادة",
   "hrBandDefault": "افتراضي",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "نبضة/د"
+  "hrBpm": "نبضة/د",
+
+  "runMoving": "وقت الحركة",
+  "runSpeed": "السرعة",
+  "runAvgPace": "المتوسط",
+  "runNow": "الآن",
+  "runKph": "كم/س"
 }

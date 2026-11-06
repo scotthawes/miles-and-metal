@@ -7391,4 +7391,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hrBpm => 'ضربه/د';
+
+  @override
+  String get runMoving => 'زمان حرکت';
+
+  @override
+  String get runSpeed => 'سرعت';
+
+  @override
+  String get runAvgPace => 'میانگین';
+
+  @override
+  String get runNow => 'اکنون';
+
+  @override
+  String get runKph => 'کیلومتر/ساعت';
 }

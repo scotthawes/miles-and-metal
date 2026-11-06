@@ -2236,5 +2236,11 @@
   "hrBandReset": "RESTABLECER",
   "hrBandDefault": "Defecto",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "ppm"
+  "hrBpm": "ppm",
+
+  "runMoving": "En marcha",
+  "runSpeed": "Velocidad",
+  "runAvgPace": "Media",
+  "runNow": "Ahora",
+  "runKph": "km/h"
 }

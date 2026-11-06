@@ -60,4 +60,24 @@ void main() {
     expect(paceOf(recorder), closeTo(600, 5));
     expect(paceText(paceOf(recorder)), '10:00');
   });
+
+  test('ride speed is kilometres per hour with one decimal', () {
+    expect(speedText(null), '—');
+    expect(speedText(0), '—');
+    expect(speedText(2.5), '9.0');
+    expect(speedText(2.777), '10.0');
+  });
+
+  test('speed comes from the distance covered while moving', () async {
+    final location = FakeLocation();
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    for (var i = 0; i <= 60; i++) {
+      location.emit(fix(51.5 + i * 0.000075, i * 5000));
+      await settle();
+    }
+
+    expect(speedOf(recorder), closeTo(1.668, 0.02));
+    expect(speedText(speedOf(recorder)), '6.0');
+  });
 }

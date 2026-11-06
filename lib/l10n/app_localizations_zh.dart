@@ -7188,6 +7188,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hrBpm => '次/分';
+
+  @override
+  String get runMoving => '移动时间';
+
+  @override
+  String get runSpeed => '速度';
+
+  @override
+  String get runAvgPace => '平均';
+
+  @override
+  String get runNow => '当前';
+
+  @override
+  String get runKph => '公里/时';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13404,4 +13419,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hrBpm => '次/分';
+
+  @override
+  String get runMoving => '移動時間';
+
+  @override
+  String get runSpeed => '速度';
+
+  @override
+  String get runAvgPace => '平均';
+
+  @override
+  String get runNow => '目前';
+
+  @override
+  String get runKph => '公里/時';
 }

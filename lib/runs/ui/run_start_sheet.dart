@@ -7,6 +7,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/glass.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/ui_kit.dart';
+import '../analysis/zones.dart';
 import '../model/run_session.dart';
 import '../store/run_store.dart';
 
@@ -85,6 +86,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final band = bandFor(_type, fit.zoneModel, overrides: fit.zoneBands);
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.82),
       padding: sheetPad(context),
@@ -174,6 +176,13 @@ class _RunStartSheetState extends State<_RunStartSheet> {
                 ),
             ],
           ),
+          if (band != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              '${t.hrZoneShort(fit.zoneBand(_type))} · ${band.lowBpm}–${band.highBpm} ${t.hrBpm}',
+              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
+          ],
           const SizedBox(height: 22),
           PrimaryButton(
             label: t.runStart,

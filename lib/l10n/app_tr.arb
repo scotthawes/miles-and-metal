@@ -1892,5 +1892,11 @@
   "hrBandReset": "SIFIRLA",
   "hrBandDefault": "Varsayılan",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "atım/dk"
+  "hrBpm": "atım/dk",
+
+  "runMoving": "Hareket",
+  "runSpeed": "Hız",
+  "runAvgPace": "Ort.",
+  "runNow": "Şimdi",
+  "runKph": "km/sa"
 }

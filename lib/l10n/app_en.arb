@@ -2568,5 +2568,11 @@
   "hrBandDefault": "Default",
   "hrZoneShort": "Z{zone}",
   "@hrZoneShort": {"placeholders": {"zone": {"type": "int"}}},
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "Moving",
+  "runSpeed": "Speed",
+  "runAvgPace": "Avg",
+  "runNow": "Now",
+  "runKph": "km/h"
 }

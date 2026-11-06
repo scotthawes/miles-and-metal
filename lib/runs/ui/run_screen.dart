@@ -34,6 +34,16 @@ String paceText(double? secPerKm) {
   return '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
 }
 
+String speedText(double? mps) {
+  if (mps == null || !mps.isFinite || mps <= 0) return '—';
+  return (mps * 3.6).toStringAsFixed(1);
+}
+
+double? speedOf(RunRecorder recorder) {
+  if (recorder.movingSec <= 0 || recorder.distanceM < 50) return null;
+  return recorder.distanceM / recorder.movingSec;
+}
+
 double? paceOf(RunRecorder recorder, {bool partial = false}) {
   final meters = partial ? recorder.partialSplit?.distM.toDouble() ?? 0 : recorder.distanceM;
   final seconds = partial ? recorder.partialSplit?.durSec ?? 0 : recorder.movingSec;
@@ -53,6 +63,8 @@ class _RunScreenState extends State<RunScreen> {
   final RunCueRunner _cues = RunCueRunner();
   BleHrTransport? _transport;
   HrLink? _link;
+  StreamSubscription<HrLinkState>? _hrStateSub;
+  HrLinkState _hrState = HrLinkState.off;
   bool _finishing = false;
   bool _muted = false;
 
@@ -67,6 +79,8 @@ class _RunScreenState extends State<RunScreen> {
       final link = HrLink(transport: transport, deviceId: fit.hrStrapId);
       _transport = transport;
       _link = link;
+      _hrState = link.state;
+      _hrStateSub = link.states.listen(_onHrState);
       hr = link;
     }
     final location = AndroidLocation();
@@ -110,6 +124,7 @@ class _RunScreenState extends State<RunScreen> {
 
   @override
   void dispose() {
+    _hrStateSub?.cancel();
     RunService.onAction = null;
     unawaited(RunService.stop());
     _run.removeListener(_speakCues);
@@ -141,6 +156,19 @@ class _RunScreenState extends State<RunScreen> {
     }
   }
 
+  void _onHrState(HrLinkState state) {
+    final was = _hrState;
+    if (mounted) setState(() => _hrState = state);
+    if (state == HrLinkState.connected && was == HrLinkState.reconnecting) {
+      _speak(t.hrStrapConnected);
+    }
+  }
+
+  void _speak(String text) {
+    if (!fit.voiceCoach || _muted) return;
+    unawaited(VoiceCoach.say(text, intlLocale));
+  }
+
   void _speakCues() {
     final recorder = _recorder;
     final events = _cues.update(
@@ -150,9 +178,8 @@ class _RunScreenState extends State<RunScreen> {
       bpm: recorder.hr.samples.isEmpty ? null : recorder.hr.samples.last.bpm,
       band: bandFor(recorder.type, fit.zoneModel, overrides: fit.zoneBands),
     );
-    if (!fit.voiceCoach || _muted) return;
     for (final event in events) {
-      unawaited(VoiceCoach.say(_cueLine(event), intlLocale));
+      _speak(_cueLine(event));
     }
   }
 
@@ -240,18 +267,42 @@ class _RunScreenState extends State<RunScreen> {
                     Row(children: [
                       _stat(gc, t.runDistance, '${(recorder.distanceM / 1000).toStringAsFixed(2)} ${t.runKm}'),
                       const SizedBox(width: 28),
-                      _stat(gc, t.runPace, '${paceText(paceOf(recorder))} /${t.runKm}'),
+                      _stat(
+                        gc,
+                        recorder.sport == RunSport.ride ? t.runSpeed : t.runNow,
+                        recorder.sport == RunSport.ride
+                            ? '${speedText(speedOf(recorder))} ${t.runKph}'
+                            : '${paceText(paceOf(recorder, partial: true))} /${t.runKm}',
+                      ),
                     ]),
-                    if (bpm != null) ...[
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      _stat(gc, t.runMoving, clockLabel(recorder.movingSec)),
+                      const SizedBox(width: 28),
+                      _stat(
+                        gc,
+                        t.runAvgPace,
+                        recorder.sport == RunSport.ride
+                            ? '${speedText(speedOf(recorder))} ${t.runKph}'
+                            : '${paceText(paceOf(recorder))} /${t.runKm}',
+                      ),
+                    ]),
+                    if (bpm != null || _hrState != HrLinkState.connected) ...[
                       const SizedBox(height: 14),
                       Row(children: [
                         Icon(PhosphorIconsRegular.heartbeat, size: 18, color: gc.accent),
                         const SizedBox(width: 8),
-                        Text('$bpm',
-                            style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
-                        const SizedBox(width: 8),
-                        Text(t.runZone(fit.zoneModel.zoneFor(bpm)),
-                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                        if (bpm != null) ...[
+                          Text('$bpm',
+                              style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
+                          const SizedBox(width: 8),
+                          Text(t.runZone(fit.zoneModel.zoneFor(bpm)),
+                              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                        ] else
+                          Text(
+                            _hrState == HrLinkState.reconnecting ? t.hrStrapReconnecting : t.hrStrapSearching,
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
+                          ),
                       ]),
                     ],
                   ],
@@ -260,6 +311,28 @@ class _RunScreenState extends State<RunScreen> {
                       style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                   const SizedBox(height: 8),
                   _splits(gc),
+                  if (recorder.laps.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    Text(t.runLap.toUpperCase(),
+                        style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                    const SizedBox(height: 8),
+                    for (var i = 0; i < recorder.laps.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Row(children: [
+                          SizedBox(
+                            width: 34,
+                            child: Text('${i + 1}',
+                                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
+                          ),
+                          Expanded(
+                            child: Text('${(recorder.laps[i].distM / 1000).toStringAsFixed(2)} ${t.runKm}',
+                                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+                          ),
+                          Icon(PhosphorIconsRegular.flag, size: 14, color: gc.textTertiary),
+                        ]),
+                      ),
+                  ],
                   const SizedBox(height: 24),
                   if (!waiting) ...[
                     Row(children: [

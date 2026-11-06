@@ -53,11 +53,15 @@ split row, not the whole screen.
   LocationManager, GPS and network, 1 Hz, accuracy and speed passed through,
   permission requested at run start. The manifest's fine-location permission
   is no longer capped at API 30.
-- **`run_screen.dart`** — elapsed, distance, pace, HR with zone, splits and the
-  live partial, lap, pause/resume, hold-to-stop. Back saves instead of
-  discarding. Pace reads `—` under 50 m rather than an absurd number.
+- **`run_screen.dart`** — elapsed, moving time, distance, current and average
+  pace (speed in km/h for rides), HR with zone, splits and the live partial,
+  manual laps listed under the splits, lap, pause/resume, hold-to-stop. Back
+  saves instead of discarding. Pace reads `—` under 50 m rather than an absurd
+  number. A strap that drops shows `Reconnecting…` in the HR row instead of
+  freezing on the last beat, and speaks when it recovers.
 - **`run_start_sheet.dart`** — sport (run/ride) and type, reached from the Start
-  sheet; `RunSetup` carries the choice to the screen.
+  sheet, with the selected type's target band shown under the chips;
+  `RunSetup` carries the choice to the screen.
 - **`RunController`** — ticks the screen, writes the checkpoint every 5 s, and
   on finish applies the Health Connect heart-rate fallback before saving.
 - **`RunRecorder.snapshot/restore`** — a dead app no longer loses the run; the
@@ -73,8 +77,9 @@ split row, not the whole screen.
 
 ## Still open on this ticket
 
-- Notification actions (pause/lap/stop) on a run notification; `LiveNotifier`
-  is strength-specific today.
+- Split cues speak number and time only; the ticket also asks for average
+  pace, HR and zone in the split line.
+- Notification actions cover pause/resume and stop but not lap.
 - Treadmill/manual mode: no GPS, manual distance.
 - Whole-screen widget test; only the pure helpers are covered.
 - A real run on a phone: permission flow, locked screen, saves and appears in

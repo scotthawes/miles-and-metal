@@ -7562,4 +7562,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hrBpm => 'uderz./min';
+
+  @override
+  String get runMoving => 'W ruchu';
+
+  @override
+  String get runSpeed => 'Prędkość';
+
+  @override
+  String get runAvgPace => 'Śred.';
+
+  @override
+  String get runNow => 'Teraz';
+
+  @override
+  String get runKph => 'km/h';
 }

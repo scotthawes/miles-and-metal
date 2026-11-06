@@ -1892,5 +1892,11 @@
   "hrBandReset": "重置",
   "hrBandDefault": "默认",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "次/分"
+  "hrBpm": "次/分",
+
+  "runMoving": "移动时间",
+  "runSpeed": "速度",
+  "runAvgPace": "平均",
+  "runNow": "当前",
+  "runKph": "公里/时"
 }

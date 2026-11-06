@@ -7697,4 +7697,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hrBpm => 'уд/мин';
+
+  @override
+  String get runMoving => 'В движении';
+
+  @override
+  String get runSpeed => 'Скорость';
+
+  @override
+  String get runAvgPace => 'Сред.';
+
+  @override
+  String get runNow => 'Сейчас';
+
+  @override
+  String get runKph => 'км/ч';
 }

@@ -1892,5 +1892,11 @@
   "hrBandReset": "リセット",
   "hrBandDefault": "既定",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "移動時間",
+  "runSpeed": "速度",
+  "runAvgPace": "平均",
+  "runNow": "現在",
+  "runKph": "km/h"
 }

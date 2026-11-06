@@ -1892,5 +1892,11 @@
   "hrBandReset": "RIPRISTINA",
   "hrBandDefault": "Predefinito",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "In movimento",
+  "runSpeed": "Velocità",
+  "runAvgPace": "Media",
+  "runNow": "Ora",
+  "runKph": "km/h"
 }

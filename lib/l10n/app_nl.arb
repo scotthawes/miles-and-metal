@@ -1892,5 +1892,11 @@
   "hrBandReset": "HERSTELLEN",
   "hrBandDefault": "Standaard",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "In beweging",
+  "runSpeed": "Snelheid",
+  "runAvgPace": "Gem.",
+  "runNow": "Nu",
+  "runKph": "km/h"
 }

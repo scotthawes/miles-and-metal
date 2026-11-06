@@ -1892,5 +1892,11 @@
   "hrBandReset": "초기화",
   "hrBandDefault": "기본",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "bpm"
+  "hrBpm": "bpm",
+
+  "runMoving": "이동 시간",
+  "runSpeed": "속도",
+  "runAvgPace": "평균",
+  "runNow": "현재",
+  "runKph": "km/h"
 }

@@ -1892,5 +1892,11 @@
   "hrBandReset": "СКИНУТИ",
   "hrBandDefault": "Типова",
   "hrZoneShort": "Z{zone}",
-  "hrBpm": "уд/хв"
+  "hrBpm": "уд/хв",
+
+  "runMoving": "У русі",
+  "runSpeed": "Швидкість",
+  "runAvgPace": "Сер.",
+  "runNow": "Зараз",
+  "runKph": "км/год"
 }
