@@ -31,16 +31,24 @@ void main() {
     expect(migrated.sport, RunSport.run);
     expect(migrated.source, RunSource.manual);
     expect(migrated.distanceM, closeTo(8420, 0.001));
-    expect(migrated.movingSec, 45 * 60);
-    expect(migrated.elapsedSec, 45 * 60);
+    expect(migrated.movingSec, 600, reason: 'dos series de 300 s');
+    expect(migrated.elapsedSec, 600);
     expect(migrated.avgHr, 148);
     expect(migrated.maxHr, 171);
-    expect(migrated.start, day.subtract(const Duration(minutes: 45)));
+    expect(migrated.start, day.subtract(const Duration(minutes: 10)));
     expect(migrated.end, day);
     expect(migrated.migratedFrom, isNotNull);
 
     expect(result.sessions, hasLength(1));
     expect(result.sessions.single.exercises.map((e) => e.id), ['bench-press']);
+  });
+
+  test('a cardio set with no seconds falls back to the session length', () {
+    final run = LoggedExercise('outdoor-run', 'Outdoor Run', 'quads', [LoggedSet(0, 0, km: 5)]);
+
+    final result = migrateOutdoorCardio([session([run], minutes: 30)]);
+
+    expect(result.runs.single.movingSec, 30 * 60);
   });
 
   test('a session that only held cardio is removed entirely', () {
@@ -88,6 +96,6 @@ void main() {
     final result = migrateOutdoorCardio([session([run])]);
 
     expect(result.runs.single.distanceM, 0);
-    expect(result.runs.single.movingSec, 45 * 60);
+    expect(result.runs.single.movingSec, 1200, reason: 'la serie dice cuánto duró');
   });
 }

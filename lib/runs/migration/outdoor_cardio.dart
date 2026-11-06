@@ -24,15 +24,17 @@ OutdoorCardioMigration migrateOutdoorCardio(List<LoggedSession> sessions) {
         continue;
       }
       final distanceKm = exercise.sets.fold<double>(0, (sum, set) => sum + (set.km ?? 0));
+      final setSeconds = exercise.sets.fold<int>(0, (sum, set) => sum + (set.sec ?? 0));
+      final seconds = setSeconds > 0 ? setSeconds : session.durationSec;
       runs.add(RunSession(
         id: 'migrated-${session.date.toUtc().millisecondsSinceEpoch}-$i-${exercise.id}',
-        start: session.day,
+        start: session.date.subtract(Duration(seconds: seconds)),
         end: session.date,
         sport: sport,
         type: RunType.free,
         name: exercise.name,
-        elapsedSec: session.durationSec,
-        movingSec: session.durationSec,
+        elapsedSec: seconds,
+        movingSec: seconds,
         distanceM: distanceKm * 1000,
         source: RunSource.manual,
         avgHr: session.hrAvg,

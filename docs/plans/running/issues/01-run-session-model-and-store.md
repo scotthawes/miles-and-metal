@@ -41,3 +41,11 @@ simulation; index rebuild; migration idempotency; backup/restore of a runs dir.
 
 `lib/models/`, new `lib/runs/store/run_store.dart`, `lib/services/backup_zip.dart`,
 `lib/state/fit_state.dart` (one new mixin), `test/`.
+
+## Migration duration
+
+Found in review: a migrated cardio run took its duration from the session's
+total, so a 45-minute gym session holding two 5-minute cardio sets became a
+45-minute run. The run now sums its sets' seconds, starts that much before the
+session's end, and falls back to the session length only when no set recorded a
+time — which is what older cardio entries without `sec` need.
