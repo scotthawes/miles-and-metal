@@ -30,7 +30,7 @@ class HistoryScreen extends StatelessWidget {
 
   Widget _page(BuildContext context, GymColors gc) {
     final month = fit.historyMonth;
-    final list = TrainingLog.instance.entriesInMonth(month);
+    final list = TrainingLog.instance.activitiesInMonth(month);
     final records = fit.recordsBySession();
     return RiseScope(
       id: 'history',

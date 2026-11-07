@@ -56,13 +56,13 @@ void main() {
     final log = logWith(runs: [run(DateTime(2026, 11, 7, 7))]);
 
     expect(log.trainedDaysInMonth(DateTime(2026, 11)), contains(DateTime(2026, 11, 7)));
-    expect(log.entriesOn(DateTime(2026, 11, 7)).single.kind, ActivityKind.cardio);
+    expect(log.activitiesOn(DateTime(2026, 11, 7)).single.kind, ActivityKind.cardio);
   });
 
   test('a day orders strength and cardio by when they started', () {
     final log = logWith(runs: [run(DateTime(2026, 11, 6, 7))]);
 
-    final entries = log.entriesOn(DateTime(2026, 11, 6));
+    final entries = log.activitiesOn(DateTime(2026, 11, 6));
 
     expect(entries.length, 2);
     expect(entries.first, isA<CardioEntry>());
@@ -73,9 +73,9 @@ void main() {
     final late = run(DateTime(2026, 11, 6, 23, 50));
     final log = logWith(runs: [late]);
 
-    final cardio = log.entriesOn(DateTime(2026, 11, 6)).whereType<CardioEntry>();
+    final cardio = log.activitiesOn(DateTime(2026, 11, 6)).whereType<CardioEntry>();
     expect(cardio.length, 1);
-    expect(log.entriesOn(DateTime(2026, 11, 7)), isEmpty);
+    expect(log.activitiesOn(DateTime(2026, 11, 7)), isEmpty);
   });
 
   test('month totals count runs as workouts and time, never as sets or volume', () {
@@ -104,7 +104,7 @@ void main() {
     final log = logWith(runs: [run(DateTime(2026, 10, 31, 7))]);
 
     expect(log.monthTotals(DateTime(2026, 11)).workouts, 1);
-    expect(log.entriesInMonth(DateTime(2026, 11)).length, 1);
+    expect(log.activitiesInMonth(DateTime(2026, 11)).length, 1);
   });
 
   test('the month list is newest first', () {
@@ -113,7 +113,7 @@ void main() {
       run(DateTime(2026, 11, 6, 7)),
     ]);
 
-    final starts = log.entriesInMonth(DateTime(2026, 11)).map((e) => e.start).toList();
+    final starts = log.activitiesInMonth(DateTime(2026, 11)).map((e) => e.start).toList();
 
     expect(starts, [...starts]..sort((a, b) => b.compareTo(a)));
   });
@@ -128,7 +128,7 @@ void main() {
     await log.hydrate();
 
     expect(log.degraded, isTrue);
-    expect(log.entriesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
+    expect(log.activitiesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
   });
 
   test('a failed hydrate drops cached runs and degrades to gym only', () async {
@@ -147,7 +147,7 @@ void main() {
 
     expect(log.runs, isEmpty);
     expect(log.degraded, isTrue);
-    expect(log.entriesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
+    expect(log.activitiesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
   });
 
   test('a session whose exercises are all cardio contributes no sets or volume', () {
@@ -160,7 +160,7 @@ void main() {
     );
     final log = TrainingLog(sessions: () => [treadmill], isCardio: (id) => id == 'treadmill');
 
-    final entry = log.entriesOn(DateTime(2026, 11, 6)).single;
+    final entry = log.activitiesOn(DateTime(2026, 11, 6)).single;
     final totals = log.monthTotals(DateTime(2026, 11));
 
     expect(entry.kind, ActivityKind.cardio);
@@ -168,6 +168,6 @@ void main() {
     expect(totals.seconds, 1800);
     expect(totals.sets, 0);
     expect(totals.volume, 0);
-    expect(logWith().entriesOn(DateTime(2026, 11, 6)).single.kind, ActivityKind.strength);
+    expect(logWith().activitiesOn(DateTime(2026, 11, 6)).single.kind, ActivityKind.strength);
   });
 }

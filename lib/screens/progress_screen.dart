@@ -2130,7 +2130,7 @@ class _DaySheet extends StatelessWidget {
             _DayRuns(date: date),
             const SizedBox(height: 14),
             if (s == null) ...[
-              if (TrainingLog.instance.entriesOn(date).isEmpty)
+              if (TrainingLog.instance.activitiesOn(date).isEmpty)
                 Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary)),
             ] else ...[
               Row(children: [
@@ -3186,7 +3186,7 @@ class _DayRuns extends StatelessWidget {
       animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) {
         final runs = TrainingLog.instance
-            .entriesOn(date)
+            .activitiesOn(date)
             .whereType<CardioEntry>()
             .map((entry) => entry.run)
             .toList();

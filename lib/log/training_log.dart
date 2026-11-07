@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../models/workout.dart';
 import '../runs/store/run_store.dart';
 import 'activity_entry.dart';
+import 'metrics.dart';
 
 class MonthTotals {
   const MonthTotals({
@@ -65,8 +66,8 @@ class TrainingLog extends ChangeNotifier {
           ? ActivityKind.cardio
           : ActivityKind.strength;
 
-  List<ActivityEntry> entriesOn(DateTime day) {
-    final key = DateTime(day.year, day.month, day.day);
+  List<ActivityEntry> activitiesOn(DateTime day) {
+    final key = _day(day);
     final entries = <ActivityEntry>[
       for (final session in _sessions())
         if (_sameDay(session.day, key))
@@ -77,7 +78,7 @@ class TrainingLog extends ChangeNotifier {
     return entries;
   }
 
-  List<ActivityEntry> entriesInMonth(DateTime month) {
+  List<ActivityEntry> activitiesInMonth(DateTime month) {
     final entries = <ActivityEntry>[
       for (final session in _sessions())
         if (_inMonth(session.day, month))
@@ -88,16 +89,62 @@ class TrainingLog extends ChangeNotifier {
     return entries;
   }
 
-  Set<DateTime> trainedDaysInMonth(DateTime month) => {
-        for (final entry in entriesInMonth(month)) entry.day,
+  List<ActivityEntry> activitiesInRange(DateTime from, DateTime to) {
+    final start = _day(from);
+    final end = _day(to);
+    final entries = <ActivityEntry>[
+      for (final session in _sessions())
+        if (!_day(session.day).isBefore(start) && _day(session.day).isBefore(end))
+          StrengthEntry(session, kind: kindOfSession(session)),
+      for (final run in _runs)
+        if (!_day(run.start.toLocal()).isBefore(start) &&
+            _day(run.start.toLocal()).isBefore(end))
+          CardioEntry(run),
+    ]..sort(_newestFirst);
+    return entries;
+  }
+
+  List<ActivityEntry> activitiesInWeek(DateTime day, {int weekStartDay = DateTime.monday}) {
+    final key = _day(day);
+    final start = key.subtract(Duration(days: (key.weekday - weekStartDay + 7) % 7));
+    return activitiesInRange(start, start.add(const Duration(days: 7)));
+  }
+
+  ActivityEntry? activityById(String id) {
+    final separator = id.indexOf(':');
+    if (separator < 0) return null;
+    final ms = int.tryParse(id.substring(separator + 1));
+    if (ms == null) return null;
+    final start = DateTime.fromMillisecondsSinceEpoch(ms);
+    for (final entry in activitiesOn(start)) {
+      if (entry.id == id) return entry;
+    }
+    return null;
+  }
+
+  Set<DateTime> get activityDays => {
+        for (final session in _sessions()) _day(session.day),
+        for (final run in _runs) _day(run.start.toLocal()),
       };
+
+  Set<DateTime> trainedDaysInMonth(DateTime month) => {
+        for (final entry in activitiesInMonth(month)) entry.day,
+      };
+
+  SummaryMetrics metricsOn(DateTime day) => SummaryMetrics.of(activitiesOn(day));
+
+  SummaryMetrics metricsInMonth(DateTime month) =>
+      SummaryMetrics.of(activitiesInMonth(month));
+
+  SummaryMetrics metricsInRange(DateTime from, DateTime to) =>
+      SummaryMetrics.of(activitiesInRange(from, to));
 
   MonthTotals monthTotals(DateTime month) {
     var workouts = 0;
     var seconds = 0;
     var sets = 0;
     var volume = 0.0;
-    for (final entry in entriesInMonth(month)) {
+    for (final entry in activitiesInMonth(month)) {
       workouts++;
       seconds += entry.durationSec;
       if (entry is StrengthEntry && entry.kind == ActivityKind.strength) {
@@ -107,6 +154,8 @@ class TrainingLog extends ChangeNotifier {
     }
     return MonthTotals(workouts: workouts, seconds: seconds, sets: sets, volume: volume);
   }
+
+  static DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
 
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;

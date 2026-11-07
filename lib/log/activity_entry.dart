@@ -12,6 +12,10 @@ sealed class ActivityEntry {
 
   int get durationSec;
 
+  Object get payload;
+
+  String get id => '${kind.name}:${start.millisecondsSinceEpoch}';
+
   DateTime get day => DateTime(start.year, start.month, start.day);
 }
 
@@ -24,6 +28,9 @@ final class StrengthEntry extends ActivityEntry {
   final ActivityKind kind;
 
   @override
+  Object get payload => session;
+
+  @override
   DateTime get start => session.day;
 
   @override
@@ -34,6 +41,9 @@ final class CardioEntry extends ActivityEntry {
   const CardioEntry(this.run);
 
   final RunSummary run;
+
+  @override
+  Object get payload => run;
 
   @override
   DateTime get start => run.start.toLocal();
