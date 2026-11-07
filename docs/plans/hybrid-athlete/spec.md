@@ -1,0 +1,236 @@
+---
+id: hybrid-athlete-one-activity-model
+title: "Hybrid athlete: one activity model behind every summary"
+state: open
+labels: [ready-for-agent]
+created: 2026-11-07
+---
+
+# Hybrid athlete: one activity model behind every summary
+
+## Problem Statement
+
+GymMane is a strength-training app that has had cardio bolted onto it. Runs and
+rides record well, but they live in their own store and their own screens. The
+summary surfaces — Home's Today and week stats, History, Progress, Profile,
+share cards, export — compute everything from gym sessions, so a run is only
+visible where a bespoke widget was written for it. A run does not count as a
+session, does not colour the consistency heatmap, and does not extend a streak
+until special-case code is added getter by getter.
+
+Folding a run into the gym log as a session is not the answer either: a session
+contributes sets, tonnage, muscle load and distance "PRs", so a run would inflate
+numbers the athlete never lifted. The result is two training logs, two day
+rules, two heart-rate readers, two lifecycle behaviours, and a summary layer
+that cannot honestly call itself one app.
+
+A hybrid athlete — lifting and running in the same week — needs one answer to
+"what did I do", with strength and cardio as peers that each keep their own
+detail.
+
+## Solution
+
+Introduce one `Activity` domain: a kind (strength or cardio) with a kind-specific
+payload, a shared identity and shared metrics that mean the same thing for both.
+Put one repository behind it, deepening the existing `TrainingLog` seam, over
+two storage adapters that keep the current on-disk formats. Build one summary
+component parameterised by kind, and move the summary surfaces onto the
+repository one stage at a time.
+
+Runs count as sessions and duration and distance; they never count as sets or
+tonnage. Strength keeps its volume; cardio keeps its distance. No cross-kind
+"load" number is invented in this work.
+
+Existing data migrates once, idempotently, with the old stores readable for a
+release and a backup taken first.
+
+## User Stories
+
+1. As a hybrid athlete, I want a run and a lift to appear in the same day, so
+   that I can see what I actually did without opening two parts of the app.
+2. As a hybrid athlete, I want a run to count as a training session, so that my
+   session count, streak and weekly goal reflect the training I did.
+3. As a hybrid athlete, I want a day with only a run to colour my consistency
+   heatmap, so that rest days and cardio days look different.
+4. As a hybrid athlete, I want a run never to add tonnage, sets or muscle load,
+   so that my lifting numbers stay honest.
+5. As a hybrid athlete, I want History to show runs and workouts in one
+   chronological list, so that the month reads as a month of training.
+6. As a hybrid athlete, I want to open a run or a workout from that list, so that
+   each kind keeps its own detail.
+7. As a hybrid athlete, I want Home's Today to lead with what I did or plan to
+   do today regardless of kind, so that the first screen is about today, not
+   about lifting.
+8. As a hybrid athlete, I want the week's summary to show sessions, time and
+   distance for both kinds, so that a week of running is not invisible.
+9. As a hybrid athlete, I want Progress to keep volume for lifting and add
+   duration and distance for cardio rather than mixing units, so that the charts
+   remain truthful.
+10. As a hybrid athlete, I want to filter Progress by kind, so that I can read
+    the strength story and the cardio story separately.
+11. As a hybrid athlete, I want my heart-rate time to be shared between kinds
+    where I recorded it, so that intensity is comparable even when tonnage is
+    not.
+12. As a hybrid athlete, I want to correct a run's name or type and see the
+    change in every summary, so that editing does not require visiting two
+    screens.
+13. As a hybrid athlete, I want to delete an activity and have every summary
+    update, so that stale numbers do not survive a delete.
+14. As a hybrid athlete, I want the app to migrate my existing workouts and runs
+    once, without losing any, so that upgrading does not cost me history.
+15. As a hybrid athlete, I want the migration to be reversible for a release, so
+    that a bad upgrade does not destroy data I cannot recreate.
+16. As a hybrid athlete, I want backups to include both kinds and restore to
+    replace rather than accumulate, so that restoring a backup gives me exactly
+    that backup.
+17. As a hybrid athlete, I want "reset all data" to clear runs as well as
+    workouts, so that the promise on the label is true.
+18. As a hybrid athlete, I want a saved run to trigger a backup, so that cardio
+    is protected like lifting.
+19. As a hybrid athlete, I want the app to keep working with no network, so that
+    recording and reviewing stay offline as they are today.
+20. As a hybrid athlete, I want a run I recorded before this change to keep its
+    route, splits and heart-rate samples, so that migration is not a downgrade.
+21. As a hybrid athlete, I want a workout that contains only cardio exercises to
+    be treated as cardio in summaries, so that a treadmill session is not
+    counted as lifting volume.
+22. As a hybrid athlete, I want a day that crosses midnight to be attributed to
+    the day it started for both kinds, so that a late run and a late workout
+    agree.
+23. As a hybrid athlete, I want the summary component to look the same whichever
+    kind it shows, so that the app reads as one product.
+24. As a hybrid athlete, I want a run's detail screen to keep its route, splits,
+    laps and zones, so that unifying summaries does not flatten cardio detail.
+25. As a hybrid athlete, I want the app to say when an activity store cannot be
+    read instead of showing wrong totals, so that I can trust the numbers I see.
+26. As a developer, I want one repository seam to test against, so that summary
+    behaviour is tested once rather than per screen.
+27. As a developer, I want the on-disk formats to stay as they are through the
+    migration, so that the change is reversible and upstreamable.
+28. As a developer, I want the fork's upstream boundary respected, so that the
+    feature can still be proposed upstream.
+
+## Implementation Decisions
+
+### Domain
+
+- `Activity` is one entity with `kind: strength | cardio` and a sealed payload.
+  `LoggedSession` becomes the strength payload; `RunSession` becomes the cardio
+  payload. The entity carries identity, start, duration, name, note and heart
+  rate where present.
+- `duration` means the whole session for strength and **moving** time for cardio;
+  elapsed time remains available on a cardio payload for detail, never used in
+  summaries.
+- Day attribution is start-based for both kinds (a session's start is its date
+  minus its duration). This matches today's behaviour and the running spec.
+- Classification: a run is cardio by type; a gym session is cardio when all its
+  exercises are cardio by the existing catalogue check, strength otherwise.
+- Shared metrics are duration, session count, heart-rate time and — cardio only —
+  distance. Volume, sets and muscle load are strength-only and must never be
+  computed from a cardio entry.
+
+### Repository (the single seam)
+
+- Deepen `TrainingLog` into the repository: it is the one interface callers and
+  tests use. It gains writes (`save`, `delete`) and lifecycle methods (`digest`,
+  `clear`, `replaceAll`, `hydrate`), all synchronous to callers over an
+  in-memory cache of summaries, with full run detail loaded lazily by id.
+- It remains read cheap and write explicit: saving an activity updates the cache
+  and notifies once. It is a `ChangeNotifier`; widgets subscribe through
+  `Listenable.merge([fit, TrainingLog.instance])`. **The repository must not
+  forward another notifier's notifications synchronously** — that path already
+  rebuilt a deactivating sheet and tripped Flutter's `dependents is empty`
+  assertion on device.
+- Failure mode: if a store cannot be read the repository degrades to the other
+  kind, records the degradation, and never renders wrong totals. A corrupt
+  record is skipped, not fatal.
+
+### Storage adapters
+
+- Two adapters behind the repository: gym sessions keep the preferences blob and
+  its schema; cardio keeps one JSON file per run plus a rebuildable index. Spec
+  invariant 3 holds — runs never enter the gym blob.
+- The repository is the only place that knows there are two stores.
+- The persistence formats do not change in this work; the migration moves data
+  between in-memory models, not between schemas, which is what makes rollback
+  cheap.
+
+### Migration
+
+- One-shot, idempotent, guarded by a stored version marker; it runs after the
+  session store loads and after the existing `migrateOutdoorCardioOnce`.
+- A zip backup is written before it runs; the old stores remain readable for one
+  release; the migrated activity keeps `migratedFrom` so provenance survives.
+- Cardio exercises currently inside gym sessions (treadmill, walk, hike, swim,
+  sport) are **not** extracted in this migration. They become cardio entries by
+  classification, not by moving data. Only `outdoor-run`/`outdoor-cycling`
+  migration already in place stays as it is.
+
+### Summary layer
+
+- One summary component parameterised by kind, with per-kind adapters returning
+  metric descriptors (label, value, unit). Strength and cardio share layout,
+  ordering and density rules; only the numbers and detail route differ.
+- Surfaces move in stages, each landing green:
+  1. Repository deepened, `History` and the day sheet on it (already partly
+     true), summaries reading it.
+  2. Home's Today and week stats.
+  3. Progress: volume stays strength-only; duration/distance/time-by-kind added;
+     kind filter.
+  4. Profile, share cards, sticker, report and export.
+- Charts never mix units in one series. A kind filter is the way to read either
+  story.
+
+### Lifecycle
+
+- Backup includes both kinds; restore replaces rather than accumulates; reset and
+  clear-workouts clear both; the auto-backup digest covers the repository, so a
+  saved run triggers a backup.
+
+### Upstreamability
+
+- New domain and repository code lives in its own folder; shared screens
+  (`fit_state`, `stats_state`, `home_screen`, `progress_screen`,
+  `history_screen`, `models/workout`) are edited minimally through delegation to
+  the summary component and repository.
+
+## Testing Decisions
+
+- Good tests here assert external behaviour at the repository seam: what a day
+  contains, what a month totals, which days count as trained, what happens when
+  a store is unreadable. They must not assert private helpers or widget internals.
+- The repository is tested directly for: day/month queries across both kinds;
+  runs adding count and duration but never sets or volume; classification of an
+  all-cardio session; start-based day attribution across midnight; degrading to
+  one kind when the other store fails; migration idempotency and provenance.
+- The summary component is tested as a widget with fixtures fed through the
+  repository: a strength-only day, a cardio-only day, a mixed day, and a month
+  card with both.
+- Prior art to follow: the current repository tests (`training_log_test`,
+  `training_log_stats_test`), the run detail widget tests, and `history_test`
+  for a screen on real state.
+- No golden tests. Device verification is a separate manual pass for recording
+  behaviour that tests cannot reach.
+
+## Out of Scope
+
+- A cross-kind training-load metric (TRIMP, sRPE) — deliberately deferred.
+- Health Connect write-back for runs and FIT/Strava export of cardio.
+- Intervals as an Activity-level concept.
+- Sleep and readiness at the activity level.
+- Multi-sport activities.
+- Live map, tiles, segments, matched activities, social.
+- Watch recording and always-on screen.
+- Changing the on-disk formats.
+
+## Further Notes
+
+- Domain vocabulary lives in `GLOSSARY.md`; the storage rationale in
+  `docs/adr/0001-two-stores-one-seam.md`; the running feature's constraints in
+  `docs/plans/running/spec.md` (invariants 3 and 4).
+- The wayfinder map `docs/wayfinder/hybrid-athlete.md` carries the open decisions
+  this spec does not settle (the exact Activity contract, repository interface,
+  migration details), and the fog it defers.
+- Device evidence behind the problem: a run saved at 17:50 on 6 Nov 2026 was
+  invisible outside History until the aggregates were patched, and folding it in
+  as a session would have added sets, quad heat and a distance "PR".

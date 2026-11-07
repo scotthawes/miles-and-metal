@@ -13,6 +13,9 @@ and cardio as peers — behind every summary surface, with the fork's
 upstreamability intact. Reaching the end means a spec and a plan another session
 can execute: nothing left to decide.
 
+Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-athlete/spec.md)
+(`ready-for-agent`). The tickets below settle the decisions it defers.
+
 ## Notes
 
 - **Planning only.** Tickets resolve decisions. Implementation is a separate
