@@ -67,10 +67,6 @@ class TrainingLog extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Listeners of the gym store call this so the log rebuilds when a session
-  /// is added, edited or deleted.
-  void sessionsChanged() => notifyListeners();
-
   ActivityKind kindOfSession(LoggedSession session) =>
       session.exercises.isNotEmpty && session.exercises.every((e) => _isCardio(e.id))
           ? ActivityKind.cardio

@@ -35,11 +35,30 @@ interface to ask "what did I do".
 - **Progress runs card** — reads the hydrated log instead of capturing a future
   once, so a run saved while the tab is open appears.
 
+## Aggregates
+
+The second pass, after the device showed a run in History but not in the
+consistency table:
+
+- `stats_state` gains `_activityDays` (gym days ∪ run days). The heatmap's
+  active set, `currentStreak`, `weekMask`, `isDayDone` and `_hasSessionOn`
+  read it, so a run-only day is a training day and colours the heatmap at
+  level 1 — active without load.
+- `hasData`, `totalSessions`, `totalTime`, `averageSession`, `trainedSpan`,
+  `sessionsThisWeek` and `sessionsByMonth` count runs. `totalSets`,
+  `totalVolumeKg`, `volumeThisWeekKg` and `weekSetCount` do not.
+- `_remember`'s stamp includes the run list, so a run invalidates the streaks
+  and heat memo instead of waiting for a gym session.
+- Consumers rebuild on `Listenable.merge([fit, TrainingLog.instance])`. The log
+  does **not** forward fit notifications: doing so rebuilt a sheet's subtree
+  while it was being deactivated, which tripped `InheritedElement`'s
+  `dependents is empty` assertion.
+
 ## Out of scope
 
-Heatmap, streak, Progress totals, Profile, share cards, sticker, report and
-Health Connect still read `fit.sessions`. Backup/restore/reset remain per store
-(candidate 3 in the review). Writes never cross the seam.
+Share cards, sticker, report, Strava export and Health Connect still read
+`fit.sessions`. Backup/restore/reset remain per store (candidate 3 in the
+review). Writes never cross the seam.
 
 ## Tests
 
@@ -47,4 +66,7 @@ Health Connect still read `fit.sessions`. Backup/restore/reset remain per store
 stays on its day; month totals count runs as workouts and time only; a gym-only
 month matches the store; runs outside the month excluded; newest-first month
 list; unreadable index degrades to gym-only; an all-cardio session classifies as
-cardio. Plus the existing detail and week-summary tests.
+cardio. `test/training_log_stats_test.dart`: a run counts as a session, streak day and
+done day; adds time but no sets or tonnage; is active on the heatmap; counts in
+the year grid; leaves gym numbers untouched. Plus the existing detail and
+week-summary tests.

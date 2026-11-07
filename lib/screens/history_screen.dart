@@ -23,7 +23,7 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AnimatedBuilder(
-      animation: TrainingLog.instance,
+      animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) => _page(context, gc),
     );
   }

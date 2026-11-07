@@ -3190,7 +3190,7 @@ class _RunsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AnimatedBuilder(
-      animation: TrainingLog.instance,
+      animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => fit.pushRoute('runs'),
@@ -3233,7 +3233,7 @@ class _DayRuns extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AnimatedBuilder(
-      animation: TrainingLog.instance,
+      animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) {
         final runs = TrainingLog.instance
             .entriesOn(date)
