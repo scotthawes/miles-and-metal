@@ -116,15 +116,23 @@ release and a backup taken first.
 
 - `Activity` is one entity with `kind: strength | cardio` and a sealed payload.
   `LoggedSession` becomes the strength payload; `RunSession` becomes the cardio
-  payload. The entity carries identity, start, duration, name, note and heart
-  rate where present.
+  payload.
+- Identity is derived, not stored: `kind:startMs` (ADR 0002). No id is written to
+  either store, which keeps both formats unchanged; a run's stored id stays on
+  its payload for file access.
+- Shared fields on every activity: start, duration, name, note, average and max
+  heart rate. Name and note are optional and shared; a strength session simply
+  carries no note until one is written. Samples and zone time stay in the cardio
+  payload.
 - `duration` means the whole session for strength and **moving** time for cardio;
   elapsed time remains available on a cardio payload for detail, never used in
   summaries.
 - Day attribution is start-based for both kinds (a session's start is its date
   minus its duration). This matches today's behaviour and the running spec.
 - Classification: a run is cardio by type; a gym session is cardio when all its
-  exercises are cardio by the existing catalogue check, strength otherwise.
+  exercises are cardio by the existing catalogue check, strength otherwise. A
+  mixed session is strength; an empty session is strength, counts as a session
+  and as time, and adds no sets or volume.
 - Shared metrics are duration, session count, heart-rate time and — cardio only —
   distance. Volume, sets and muscle load are strength-only and must never be
   computed from a cardio entry.

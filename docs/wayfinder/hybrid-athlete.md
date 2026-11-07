@@ -51,6 +51,10 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   per-kind detail adapters. Settled 2026-11-07.
 - **First surfaces** — Home's Today and week stats, then History, then
   Progress, then Profile/share/export. Settled 2026-11-07.
+- [Activity model: identity, kind and payload contract](tickets/01-activity-model-contract.md):
+  identity is derived `kind:startMs` (ADR 0002), so no store schema changes;
+  shared fields are start, duration, name, note and HR scalars; payload keeps
+  kind-only detail; all-cardio is cardio, mixed and empty are strength.
 
 ## Not yet specified
 

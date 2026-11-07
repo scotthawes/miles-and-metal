@@ -5,27 +5,42 @@ if code disagrees with a term, the code is what should change.
 
 ## Training
 
-**Training log** — everything the app knows the user did, addressed by day: gym
-sessions and cardio. The app has one training log. It is answered by the
-`TrainingLog` module (`lib/log/`), not by a store.
+**Training log** — everything the app knows the user did, addressed by day.
+There is one training log. It is answered by the repository (`TrainingLog`), not
+by a store.
 
-**Activity entry** — one thing the user did, as the training log sees it.
-Sealed into a **strength entry** (a gym session) and a **cardio entry** (a run
-or ride). An entry knows its start, its day, and its kind; it does not expose
-which store it came from.
+**Activity** — one thing the user did. It has a **kind**, a **payload**, and the
+fields every activity shares: a start, a duration, a name, a note, and heart
+rate when recorded. It is identified by its kind and start, not by a stored id:
+`strength:<startMs>` or `cardio:<startMs>`.
 
-**Strength entry** — an activity entry backed by a `LoggedSession`. It carries
-sets and volume, and contributes to tonnage, muscle load and set counts.
+**Strength activity** — an activity whose payload is a set of exercise sets. It
+carries volume and muscle load, and contributes to tonnage and set counts.
 
-**Cardio entry** — an activity entry backed by a `RunSummary`. It carries
-distance, moving time and heart rate, and contributes to distance, duration and
-zones, never to tonnage or sets.
+**Cardio activity** — an activity whose payload is a route, splits, laps and
+heart-rate samples. It carries distance, and contributes to distance and
+intensity measures, never to tonnage or sets.
 
-**Kind** — strength or cardio. Derived once, at the seam: a run is cardio by
-type, a gym session by its exercises (`isCardio(id)`).
+**Kind** — strength or cardio. Derived once: a run is cardio by type; a gym
+session is cardio when all of its exercises are cardio, strength otherwise
+(including an empty session and a mixed one).
 
-**Day key** — the local calendar day an entry belongs to. Derived from an
-entry's start; one rule for both kinds.
+**Payload** — everything that is true only of one kind. The payload is what the
+kind's adapter reads; summaries never switch on payload fields directly.
+
+**Shared metric** — a number that means the same thing for both kinds: duration,
+session count and heart-rate time. **Volume** is not shared; **distance** is
+cardio's own.
+
+**Moving time** — the duration of a cardio activity, excluding pauses. An
+activity's duration is this for cardio and the whole session for strength;
+elapsed time belongs to the cardio payload alone.
+
+**Day key** — the local calendar day an activity belongs to, derived from its
+start. One rule for both kinds.
+
+**Heart rate** — average and max belong to every activity; samples and zone time
+belong to the cardio payload.
 
 ## Gym store
 
@@ -33,8 +48,8 @@ entry's start; one rule for both kinds.
 with exercises, sets and reps. Its `date` is the end of the session; the day it
 belongs to is that date minus its duration. Unchanged by the runs feature.
 
-**Gym session** — a `LoggedSession`, as the training log sees it. Synonymous
-with strength entry.
+**Gym session** — a `LoggedSession`, as the training log sees it: the record
+behind a strength activity (or a cardio one, when every exercise is cardio).
 
 ## Runs
 
