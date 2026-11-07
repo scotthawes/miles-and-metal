@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/log/activity_entry.dart';
 import 'package:gymmane/log/training_log.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/store/run_store.dart';
 
@@ -91,5 +92,28 @@ void main() {
 
     expect(await bare.saveRun(run()), isFalse);
     expect(await bare.deleteRun('run-1'), isFalse);
+  });
+
+  test('session writes are delegated to the session adapter', () {
+    final saved = <LoggedSession>[];
+    final deleted = <LoggedSession>[];
+    final delegate = TrainingLog(
+      sessions: () => const [],
+      saveSession: saved.add,
+      deleteSession: deleted.add,
+    );
+    final entry = LoggedSession(
+      DateTime(2026, 11, 6, 18),
+      1800,
+      [
+        LoggedExercise('bench', 'Bench', 'chest', [LoggedSet(8, 60)]),
+      ],
+    );
+
+    delegate.saveSession(entry);
+    delegate.deleteSession(entry);
+
+    expect(saved, [entry]);
+    expect(deleted, [entry]);
   });
 }

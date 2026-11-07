@@ -75,6 +75,8 @@ class FitState extends FitCore
       sessions: () => sessions,
       isCardio: isCardio,
       store: RunStore.instance,
+      saveSession: fileSession,
+      deleteSession: removeSessionEntry,
     );
   }
 

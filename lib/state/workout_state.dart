@@ -1686,24 +1686,33 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         }
       }
       final entry = LoggedSession(s.loggedAt ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
-      sessions.add(entry);
-      sessions.sort((a, b) => a.date.compareTo(b.date));
-      _rotationBefore = (rotationNextId, rotationRestDay);
-      _advanceRotation(entry.routineId, entry.date);
-      _filed = entry;
-      final photos = _photosFrom;
-      if (photos != null) _moveMoments(photos, entry.date);
-      _photosFrom = null;
-      _computeSummaryHighlights(entry);
-      _offerLevelUp(entry);
-      healthSave(entry);
+      TrainingLog.instance.saveSession(entry);
     } else {
       _filed = null;
       summaryPrs = 0;
       summaryVsLast = null;
       summaryFirstTime = false;
       summaryLevelUp = null;
+      _finishSessionTail();
     }
+  }
+
+  void fileSession(LoggedSession entry) {
+    sessions.add(entry);
+    sessions.sort((a, b) => a.date.compareTo(b.date));
+    _rotationBefore = (rotationNextId, rotationRestDay);
+    _advanceRotation(entry.routineId, entry.date);
+    _filed = entry;
+    final photos = _photosFrom;
+    if (photos != null) _moveMoments(photos, entry.date);
+    _photosFrom = null;
+    _computeSummaryHighlights(entry);
+    _offerLevelUp(entry);
+    healthSave(entry);
+    _finishSessionTail();
+  }
+
+  void _finishSessionTail() {
     persistNow();
     _refreshWidgets();
     syncTrainReminder();

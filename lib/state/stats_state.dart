@@ -413,7 +413,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return out.join('\n');
   }
 
-  void deleteSession(LoggedSession s) {
+  void deleteSession(LoggedSession s) => TrainingLog.instance.deleteSession(s);
+
+  void removeSessionEntry(LoggedSession s) {
     sessions.remove(s);
     healthForget(s);
     _releaseLevel(s, s.exercises.map((e) => e.id));

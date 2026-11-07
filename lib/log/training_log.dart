@@ -30,16 +30,22 @@ class TrainingLog extends ChangeNotifier {
     bool Function(String id)? isCardio,
     RunStore? store,
     List<RunSummary> runs = const [],
+    void Function(LoggedSession session)? saveSession,
+    void Function(LoggedSession session)? deleteSession,
   })  : _sessions = sessions ?? _noSessions,
         _isCardio = isCardio ?? _nothingIsCardio,
         _store = store,
-        _runs = List.unmodifiable(runs);
+        _runs = List.unmodifiable(runs),
+        _saveSession = saveSession,
+        _deleteSession = deleteSession;
 
   static TrainingLog instance = TrainingLog();
 
   final List<LoggedSession> Function() _sessions;
   final bool Function(String id) _isCardio;
   final RunStore? _store;
+  final void Function(LoggedSession session)? _saveSession;
+  final void Function(LoggedSession session)? _deleteSession;
 
   List<RunSummary> _runs;
   bool _degraded = false;
@@ -89,6 +95,10 @@ class TrainingLog extends ChangeNotifier {
     notifyListeners();
     return true;
   }
+
+  void saveSession(LoggedSession session) => _saveSession?.call(session);
+
+  void deleteSession(LoggedSession session) => _deleteSession?.call(session);
 
   ActivityKind kindOfSession(LoggedSession session) =>
       session.exercises.isNotEmpty && session.exercises.every((e) => _isCardio(e.id))
