@@ -48,7 +48,7 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pumpAndSettle();
 
-    final volume = await yOf(tester, t.tileVolume30.toUpperCase());
+    final volume = await yOf(tester, t.timeCaps);
     final heat = await yOf(tester, t.consistency.toUpperCase());
     final body = await yOf(tester, t.muscleMap);
 
@@ -86,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final setup = await yOf(tester, t.setupTitle);
-    final volume = await yOf(tester, t.tileVolume30.toUpperCase());
+    final volume = await yOf(tester, t.timeCaps);
 
     expect(setup, lessThan(volume));
     expect(find.text(t.consistency.toUpperCase()), findsOneWidget,

@@ -2019,6 +2019,9 @@
   "runTreadmillHint": "Без GPS; добавляйте дистанцию по ходу",
 
   "runsTitle": "Пробежки",
+  "kindAll": "Все",
+  "kindStrength": "Сила",
+  "kindCardio": "Кардио",
   "runDeleted": "Пробежка удалена",
   "runsEmpty": "Пробежек пока нет",
   "runMissing": "Не удалось прочитать пробежку",

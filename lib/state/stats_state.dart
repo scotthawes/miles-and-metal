@@ -65,10 +65,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         for (final e in _byDay.entries) e.key: e.value.fold(0.0, (a, s) => a + s.volume),
       });
 
-  Set<DateTime> get _activityDays => {
-        ..._byDay.keys,
-        for (final run in TrainingLog.instance.runs) _dayKey(run.start.toLocal()),
-      };
+  Set<DateTime> get _activityDays => TrainingLog.instance.activityDays;
 
   Iterable<LoggedSession> get _thisWeekSessions {
     final start = _weekStart;
@@ -111,6 +108,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   int get totalSets => sessions.fold(0, (n, s) => n + s.setCount);
 
   double get totalVolumeKg => sessions.fold(0.0, (a, s) => a + s.volume);
+
+  double? get totalDistanceM => TrainingLog.instance.totalDistanceM;
+
+  double? get distanceThisYearM => TrainingLog.instance.distanceInYear(statsYear);
 
   Duration get totalTime => Duration(
       seconds: sessions.fold(0, (n, s) => n + s.durationSec) +
@@ -416,7 +417,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return out.join('\n');
   }
 
-  void deleteSession(LoggedSession s) {
+  void deleteSession(LoggedSession s) => TrainingLog.instance.deleteSession(s);
+
+  void removeSessionEntry(LoggedSession s) {
     sessions.remove(s);
     healthForget(s);
     _releaseLevel(s, s.exercises.map((e) => e.id));

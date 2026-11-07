@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../log/training_log.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -44,19 +45,19 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
   Future<void> _edit(RunSession run) async {
     final edited = await showRunEditSheet(context, run);
     if (edited == null || !mounted) return;
-    await RunStore.instance.save(edited);
+    await TrainingLog.instance.saveRun(edited);
     if (mounted) setState(() => _run = Future.value(edited));
   }
 
   Future<void> _delete(RunSession run) async {
     final messenger = ScaffoldMessenger.of(context);
-    await RunStore.instance.delete(run.id);
+    await TrainingLog.instance.deleteRun(run.id);
     if (!mounted) return;
     fit.popRoute();
     messenger.showSnackBar(SnackBar(
       content: Text(t.runDeleted),
       duration: const Duration(seconds: 5),
-      action: SnackBarAction(label: t.undo, onPressed: () => RunStore.instance.save(run)),
+      action: SnackBarAction(label: t.undo, onPressed: () => TrainingLog.instance.saveRun(run)),
     ));
   }
 

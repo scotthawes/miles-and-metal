@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../log/training_log.dart';
 import 'model/run_session.dart';
 import 'analysis/zones.dart';
 import 'recorder/hr_fallback.dart';
@@ -75,7 +76,7 @@ class RunController extends ChangeNotifier {
   }
 
   Future<RunSession> save(RunSession run) async {
-    await store.save(run);
+    await TrainingLog.instance.saveRun(run);
     await store.clearCheckpoint();
     _saved = run;
     notifyListeners();

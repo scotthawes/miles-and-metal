@@ -601,7 +601,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kindLabel => 'TÜR';
 
   @override
-  String get kindStrength => 'Kuvvet';
+  String get kindStrength => 'Güç';
 
   @override
   String get kindCalisthenics => 'Kalistenik';
@@ -7496,6 +7496,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runsTitle => 'Koşular';
+
+  @override
+  String get kindAll => 'Tümü';
 
   @override
   String get runDeleted => 'Koşu silindi';

@@ -216,8 +216,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                       index: 4,
                       child: _box(gc,
                           title: t.historyTitle,
-                          count: fit.sessions.isEmpty ? null : '${fit.sessions.length}',
-                          onMore: fit.sessions.isEmpty ? null : fit.goHistory,
+                          count: fit.hasData ? '${fit.totalSessions}' : null,
+                          onMore: fit.hasData ? fit.goHistory : null,
                           child: _year(gc)),
                     ),
                   ],
@@ -337,7 +337,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     final peak = months.fold(1, math.max);
     final thisMonth = DateTime.now().month;
     final best = fit.bestMonthThisYear;
-    final lifted = fit.liftedSpanOf(fit.volumeThisYearKg);
+    final lifted = fit.volumeThisYearKg > 0 ? fit.liftedSpanOf(fit.volumeThisYearKg) : ('—', '');
+    final covered = fit.distanceThisYearM;
 
     return SizedBox(
       child: Column(
@@ -348,6 +349,14 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             children: [
               Expanded(child: _yearStat(gc, '${fit.sessionsThisYear}', '', t.statWorkouts)),
               Expanded(child: _yearStat(gc, lifted.$1, lifted.$2, t.statLifted)),
+              Expanded(
+                child: _yearStat(
+                  gc,
+                  covered == null ? '—' : fit.distanceValue(covered / 1000),
+                  covered == null ? '' : fit.distanceUnit,
+                  t.runDistance,
+                ),
+              ),
               Expanded(
                 child: _yearStat(gc, '${fit.monthsTrainedThisYear}', '/12', t.yearMonths),
               ),
@@ -529,7 +538,17 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     final cells = [
       (PhosphorIconsRegular.barbell, '${fit.totalSessions}', t.statWorkouts),
       (PhosphorIconsRegular.timer, '${fit.trainedSpan.$1} ${fit.trainedSpan.$2}', ''),
-      (PhosphorIconsRegular.trendUp, '${fit.liftedSpan.$1} ${fit.liftedSpan.$2}', ''),
+      if (fit.totalDistanceM != null)
+        (
+          PhosphorIconsRegular.personSimpleRun,
+          '${fit.distanceValue(fit.totalDistanceM! / 1000)} ${fit.distanceUnit}',
+          '',
+        ),
+      (
+        PhosphorIconsRegular.trendUp,
+        fit.totalVolumeKg > 0 ? '${fit.liftedSpan.$1} ${fit.liftedSpan.$2}' : '—',
+        '',
+      ),
       if (fit.gamification) (PhosphorIconsRegular.medal, t.levelShort(fit.athleteLevel), ''),
       (PhosphorIconsRegular.scales, fit.weightLabel(fit.profile.weightKg), ''),
     ];

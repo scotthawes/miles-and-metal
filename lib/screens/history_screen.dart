@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../log/activity_entry.dart';
+import '../log/metrics.dart';
 import '../log/training_log.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
@@ -30,7 +31,7 @@ class HistoryScreen extends StatelessWidget {
 
   Widget _page(BuildContext context, GymColors gc) {
     final month = fit.historyMonth;
-    final list = TrainingLog.instance.entriesInMonth(month);
+    final list = TrainingLog.instance.activitiesInMonth(month);
     final records = fit.recordsBySession();
     return RiseScope(
       id: 'history',
@@ -99,11 +100,16 @@ class _MonthCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = TrainingLog.instance.monthTotals(month);
-    final before = TrainingLog.instance.monthTotals(DateTime(month.year, month.month - 1));
+    final now = TrainingLog.instance.metricsInMonth(month);
+    final before = TrainingLog.instance.metricsInMonth(DateTime(month.year, month.month - 1));
     final trained = {for (final day in TrainingLog.instance.trainedDaysInMonth(month)) day.day};
-    final hours = now.seconds ~/ 3600;
-    final minutes = (now.seconds % 3600) ~/ 60;
+    final activities = (now[ActivityMetric.activityCount] ?? 0).toInt();
+    final previous = (before[ActivityMetric.activityCount] ?? 0).toInt();
+    final seconds = (now[ActivityMetric.duration] ?? 0).toInt();
+    final distance = now[ActivityMetric.distance];
+    final volume = now[ActivityMetric.volume];
+    final hours = seconds ~/ 3600;
+    final minutes = (seconds % 3600) ~/ 60;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
@@ -119,10 +125,10 @@ class _MonthCard extends StatelessWidget {
         ]),
         const SizedBox(height: 16),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _stat(gc, '${now.workouts}', t.statWorkouts.toUpperCase(), now.workouts - before.workouts),
+          _stat(gc, '$activities', t.statWorkouts.toUpperCase(), activities - previous),
           _stat(gc, hours > 0 ? '${hours}h ${minutes.toString().padLeft(2, '0')}' : '${minutes}m', t.timeCaps, null),
-          _stat(gc, '${now.sets}', t.setsCaps, null),
-          _stat(gc, fit.volumeLabel(now.volume), t.volume, null),
+          _stat(gc, distance == null ? '—' : fit.distanceLabel(distance.toDouble() / 1000), t.runDistance, null),
+          _stat(gc, volume == null ? '—' : fit.volumeLabel(volume.toDouble()), t.volume, null),
         ]),
         const SizedBox(height: 16),
         Container(height: 1, color: gc.border),

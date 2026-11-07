@@ -7298,6 +7298,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runsTitle => '러닝';
 
   @override
+  String get kindAll => '전체';
+
+  @override
   String get runDeleted => '러닝이 삭제되었습니다';
 
   @override

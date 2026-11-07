@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/runs/ui/run_detail_screen.dart';
@@ -28,6 +29,11 @@ void main() {
     store = RunStore.forTesting(dir);
     await store.init();
     RunStore.instance = store;
+    TrainingLog.instance = TrainingLog(
+      store: store,
+      sessions: () => fit.sessions,
+      isCardio: fit.isCardio,
+    );
     fit.activeRunId = null;
   });
 

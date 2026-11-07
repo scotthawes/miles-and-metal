@@ -596,7 +596,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get kindLabel => 'نوع';
 
   @override
-  String get kindStrength => 'قدرتی';
+  String get kindStrength => 'قدرت';
 
   @override
   String get kindCalisthenics => 'کالیستنیکس';
@@ -7426,6 +7426,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runsTitle => 'دویدن';
+
+  @override
+  String get kindAll => 'همه';
 
   @override
   String get runDeleted => 'دویدن حذف شد';

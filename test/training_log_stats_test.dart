@@ -94,4 +94,18 @@ void main() {
 
     expect(fit.sessionsThisWeek, 0);
   });
+
+  test('a run distance is available to the profile', () {
+    useRuns([runToday()]);
+
+    expect(fit.totalDistanceM, 5000);
+    expect(fit.distanceThisYearM, 5000);
+  });
+
+  test('no runs means no distance rather than zero', () {
+    useRuns(const []);
+
+    expect(fit.totalDistanceM, isNull);
+    expect(fit.distanceThisYearM, isNull);
+  });
 }

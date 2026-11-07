@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
+import '../log/training_log.dart';
 import '../models/exercise.dart';
 import '../models/nutrition.dart';
 import '../models/note.dart';
@@ -289,6 +290,7 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
     } catch (_) {}
   }
   await RunStore.instance.rebuildIndex();
+  await TrainingLog.instance.hydrate();
   return true;
 }
 

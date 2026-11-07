@@ -16,6 +16,7 @@ class RunSummary {
     required this.distanceM,
     required this.movingSec,
     this.avgHr,
+    this.maxHr,
   });
 
   final String id;
@@ -26,6 +27,7 @@ class RunSummary {
   final double distanceM;
   final int movingSec;
   final int? avgHr;
+  final int? maxHr;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -36,6 +38,7 @@ class RunSummary {
         'distanceM': distanceM,
         'movingSec': movingSec,
         if (avgHr != null) 'avgHr': avgHr,
+        if (maxHr != null) 'maxHr': maxHr,
       };
 
   factory RunSummary.fromJson(Map<String, dynamic> json) => RunSummary(
@@ -53,6 +56,7 @@ class RunSummary {
         distanceM: (json['distanceM'] as num?)?.toDouble() ?? 0,
         movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
         avgHr: (json['avgHr'] as num?)?.toInt(),
+        maxHr: (json['maxHr'] as num?)?.toInt(),
       );
 
   factory RunSummary.of(RunSession run) => RunSummary(
@@ -64,6 +68,7 @@ class RunSummary {
         distanceM: run.distanceM,
         movingSec: run.movingSec,
         avgHr: run.avgHr,
+        maxHr: run.maxHr,
       );
 }
 
@@ -73,8 +78,6 @@ class RunStore {
   RunStore.forTesting(this._dir);
 
   static RunStore instance = RunStore();
-
-  static void Function()? onChanged;
 
   static const _indexName = 'index.json';
   static const _indexVersion = 1;
@@ -113,7 +116,6 @@ class RunStore {
       for (final summary in runs)
         if (summary.id != run.id) summary,
     ]);
-    onChanged?.call();
   }
 
   Future<RunSession?> load(String id) async {
@@ -150,7 +152,6 @@ class RunStore {
       for (final summary in runs)
         if (summary.id != id) summary,
     ]);
-    onChanged?.call();
   }
 
   Future<List<RunSummary>> rebuildIndex() async {

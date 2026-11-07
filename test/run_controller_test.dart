@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/runs/analysis/zones.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/recorder/hr_fallback.dart';
@@ -90,6 +91,11 @@ void main() {
     dir = await Directory.systemTemp.createTemp('run_controller');
     store = RunStore.forTesting(dir);
     await store.init();
+    TrainingLog.instance = TrainingLog(
+      store: store,
+      sessions: () => const [],
+      isCardio: (_) => false,
+    );
   });
 
   RunController controller({HealthHrFallback? fallback, ZoneModel? zoneModel, HrSource? hr}) =>
