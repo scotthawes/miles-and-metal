@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "GPS なし。距離は走りながら追加",
 
   "runsTitle": "ラン",
+  "runDeleted": "ランを削除しました",
   "runsEmpty": "まだランがありません",
   "runMissing": "このランを読み込めません",
   "runEditTitle": "ランを編集"

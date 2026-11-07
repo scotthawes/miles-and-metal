@@ -7508,6 +7508,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get runsTitle => 'Carreras';
 
   @override
+  String get runDeleted => 'Carrera borrada';
+
+  @override
   String get runsEmpty => 'Aún no hay carreras';
 
   @override

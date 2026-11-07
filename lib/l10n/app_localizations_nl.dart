@@ -7503,6 +7503,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runsTitle => 'Hardlopen';
 
   @override
+  String get runDeleted => 'Loop verwijderd';
+
+  @override
   String get runsEmpty => 'Nog geen runs';
 
   @override

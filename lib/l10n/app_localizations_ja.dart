@@ -7287,6 +7287,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runsTitle => 'ラン';
 
   @override
+  String get runDeleted => 'ランを削除しました';
+
+  @override
   String get runsEmpty => 'まだランがありません';
 
   @override

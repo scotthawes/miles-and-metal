@@ -15,11 +15,11 @@ void main() {
       );
 
   test('the week starts on Monday and counts only runs inside it', () {
-    final now = DateTime(2026, 11, 6, 18); // Friday
+    final now = DateTime(2026, 11, 6, 18);
     final runs = [
       at(DateTime(2026, 11, 6, 7), 5000),
-      at(DateTime(2026, 11, 2, 7), 3000), // Monday
-      at(DateTime(2026, 11, 1, 7), 9000), // Sunday before
+      at(DateTime(2026, 11, 2, 7), 3000),
+      at(DateTime(2026, 11, 1, 7), 9000),
       at(DateTime(2026, 10, 30, 7), 4000),
     ];
 
@@ -30,7 +30,7 @@ void main() {
   });
 
   test('a run late on Sunday still belongs to the week that just ended', () {
-    final now = DateTime(2026, 11, 8, 23, 50); // Sunday
+    final now = DateTime(2026, 11, 8, 23, 50);
     final runs = [at(DateTime(2026, 11, 8, 23, 50), 1200)];
 
     expect(runsThisWeek(runs, now).count, 1);

@@ -22,7 +22,6 @@ import 'run_start_sheet.dart' show runTypeName;
 class RunDetailScreen extends StatefulWidget {
   const RunDetailScreen({super.key, this.seed});
 
-  /// Loaded run for tests; production reads [fit.activeRunId] from the store.
   final RunSession? seed;
 
   @override
@@ -55,7 +54,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
     if (!mounted) return;
     fit.popRoute();
     messenger.showSnackBar(SnackBar(
-      content: Text(t.deleteWorkout),
+      content: Text(t.runDeleted),
       duration: const Duration(seconds: 5),
       action: SnackBarAction(label: t.undo, onPressed: () => RunStore.instance.save(run)),
     ));
@@ -208,7 +207,11 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                   child: Text('${(run.laps[i].distM / 1000).toStringAsFixed(2)} ${t.runKm}',
                       style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
                 ),
-                Icon(PhosphorIconsRegular.flag, size: 14, color: gc.textTertiary),
+                Icon(
+                  run.laps[i].manual ? PhosphorIconsRegular.handPointing : PhosphorIconsRegular.flag,
+                  size: 14,
+                  color: run.laps[i].manual ? gc.accent : gc.textTertiary,
+                ),
               ]),
             ),
         ],
@@ -326,11 +329,11 @@ class _RunEditSheetState extends State<_RunEditSheet> {
 }
 
 class _RoutePainter extends CustomPainter {
-  _RoutePainter(this.points, this.line, this.mark);
+  _RoutePainter(this.points, this.routeColor, this.startColor);
 
   final List<GeoPoint> points;
-  final Color line;
-  final Color mark;
+  final Color routeColor;
+  final Color startColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -343,15 +346,17 @@ class _RoutePainter extends CustomPainter {
       minLon = math.min(minLon, p.lon);
       maxLon = math.max(maxLon, p.lon);
     }
+    final midLat = (minLat + maxLat) / 2;
+    final lonScale = math.cos(midLat * math.pi / 180).abs();
     final spanLat = math.max(maxLat - minLat, 1e-9);
-    final spanLon = math.max(maxLon - minLon, 1e-9);
+    final spanLon = math.max((maxLon - minLon) * lonScale, 1e-9);
     const pad = 18.0;
     final scale = math.min((size.width - pad * 2) / spanLon, (size.height - pad * 2) / spanLat);
     final dx = (size.width - spanLon * scale) / 2;
     final dy = (size.height - spanLat * scale) / 2;
 
     Offset at(GeoPoint p) => Offset(
-          dx + (p.lon - minLon) * scale,
+          dx + (p.lon - minLon) * lonScale * scale,
           size.height - dy - (p.lat - minLat) * scale,
         );
 
@@ -363,17 +368,17 @@ class _RoutePainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = line
+        ..color = routeColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );
-    canvas.drawCircle(at(points.first), 5, Paint()..color = mark);
-    canvas.drawCircle(at(points.last), 5, Paint()..color = line);
+    canvas.drawCircle(at(points.first), 5, Paint()..color = startColor);
+    canvas.drawCircle(at(points.last), 5, Paint()..color = routeColor);
   }
 
   @override
   bool shouldRepaint(_RoutePainter old) =>
-      old.points != points || old.line != line || old.mark != mark;
+      old.points != points || old.routeColor != routeColor || old.startColor != startColor;
 }

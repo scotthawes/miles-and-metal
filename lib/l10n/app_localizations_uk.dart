@@ -7595,6 +7595,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get runsTitle => 'Пробіжки';
 
   @override
+  String get runDeleted => 'Пробіжку видалено';
+
+  @override
   String get runsEmpty => 'Пробіжок ще немає';
 
   @override

@@ -7734,6 +7734,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runsTitle => 'Пробежки';
 
   @override
+  String get runDeleted => 'Пробежка удалена';
+
+  @override
   String get runsEmpty => 'Пробежек пока нет';
 
   @override

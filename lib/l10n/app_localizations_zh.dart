@@ -7225,6 +7225,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runsTitle => '跑步';
 
   @override
+  String get runDeleted => '跑步已删除';
+
+  @override
   String get runsEmpty => '暂无跑步';
 
   @override
@@ -13483,6 +13486,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runsTitle => '跑步';
+
+  @override
+  String get runDeleted => '跑步已刪除';
 
   @override
   String get runsEmpty => '尚無跑步';

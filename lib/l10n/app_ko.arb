@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "GPS 없음. 거리는 직접 추가",
 
   "runsTitle": "러닝",
+  "runDeleted": "러닝이 삭제되었습니다",
   "runsEmpty": "아직 러닝이 없습니다",
   "runMissing": "이 러닝을 읽을 수 없습니다",
   "runEditTitle": "러닝 편집"

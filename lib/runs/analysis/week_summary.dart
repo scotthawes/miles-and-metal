@@ -1,6 +1,5 @@
 import '../store/run_store.dart';
 
-/// Runs since Monday of the week [now] falls in, and how far they went.
 class RunWeekSummary {
   const RunWeekSummary(this.count, this.distanceM);
 

@@ -7516,6 +7516,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runsTitle => 'Läufe';
 
   @override
+  String get runDeleted => 'Lauf gelöscht';
+
+  @override
   String get runsEmpty => 'Noch keine Läufe';
 
   @override
