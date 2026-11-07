@@ -1,6 +1,6 @@
 ---
 label: wayfinder:map
-state: open
+state: closed
 created: 2026-11-07
 ---
 
@@ -15,6 +15,10 @@ can execute: nothing left to decide.
 
 Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-athlete/spec.md)
 (`ready-for-agent`). The tickets below settle the decisions it defers.
+
+Reached 2026-11-07: all nine tickets are closed and the spec is the destination
+— nothing left to decide. Implementation is a separate effort, starting at the
+staged migration in the spec.
 
 ## Notes
 
@@ -100,6 +104,11 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   prototype verdict is variant B, a stat-grid card with a fixed three-slot
   strip; one layout serves both kinds with per-kind slots and absent slots
   collapse.
+
+- [Home and Today for a hybrid athlete](tickets/06-home-today-layout.md):
+  Today-first hero; the remaining kind becomes the primary start after one is
+  done; a rest day offers two equal optional starts; the week card keeps separate
+  tiles and a time-by-kind stack.
 
 ## Not yet specified
 

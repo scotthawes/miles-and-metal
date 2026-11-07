@@ -64,4 +64,7 @@ Today is **Friday 6 November**. The week is 2–8 November.
 
 ## Verdict
 
-Pending owner review. Record it in the ticket, then close it.
+Recorded 2026-11-07: **variant A (Today-first hero)**. Today leads with what was
+done or planned, whichever kind; the remaining kind is primary after one is
+done; rest offers two equal optional starts; the week card keeps separate tiles
+and a time-by-kind stack. The ticket carries the full resolution.

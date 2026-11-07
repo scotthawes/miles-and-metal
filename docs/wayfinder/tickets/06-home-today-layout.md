@@ -2,7 +2,7 @@
 id: 06-home-today-layout
 title: "Home and Today for a hybrid athlete"
 type: prototype
-state: open
+state: closed
 assignee:
 blocked_by: [05]
 ---
@@ -29,4 +29,20 @@ the pictures.
 
 ## Verdict
 
-Pending owner review.
+Settled 2026-11-07 after reviewing the seven shots.
+
+- **Variant A — Today-first hero.** Today leads with what was done or planned,
+  whichever kind. The single hero survives; the strength-first default does not.
+- **After one kind is done, the remaining kind becomes the primary action**;
+  logging another of the completed kind is secondary. Before anything is done,
+  both starts are available.
+- **Rest is permission**: two equal optional actions (light lift / easy run), no
+  primary, and copy that says skipping is fine.
+- **Week card**: four separate tiles (activities, time, distance, volume), one
+  stacked bar of time by kind, and a 7-day goal ring. Distance and volume never
+  share a series.
+- The shared B card carries the completed activity inside the hero; the week
+  card is shared by Home and the day sheet.
+
+Recorded in `docs/plans/hybrid-athlete/spec.md` (Summary layer, Testing) and the
+map.

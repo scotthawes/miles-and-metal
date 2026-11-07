@@ -238,7 +238,11 @@ release and a backup taken first.
 - Surfaces move in stages, each landing green:
   1. Repository deepened, `History` and the day sheet on it (already partly
      true), summaries reading it.
-  2. Home's Today and week stats.
+  2. Home's Today and week stats: a Today-first hero that leads with what was
+     done or planned, whichever kind; the remaining kind is the primary start
+     after one is done; a rest day offers two equal optional starts; the week
+     card keeps four separate tiles and a time-by-kind stack, with distance and
+     volume never sharing a series.
   3. Progress: an All / Strength / Cardio filter; the hero follows the filter
      (time / volume / distance); time-by-kind in All; cardio distance, pace and
      average-HR trends; strength cards hidden in Cardio; volume, sets and PRs
@@ -321,6 +325,9 @@ release and a backup taken first.
   backup; a run-only change alters the digest; a run-aware zip restores and
   prunes runs, an old zip keeps them; reset clears both stores and the markers;
   clear-workouts clears both kinds and keeps the checkpoint.
+- Home is tested for the Today rule: the hero leads with the done or planned
+  activity whichever kind; after a lift the run action is primary; a rest day has
+  two optional starts and no primary; the week card has no mixed-unit series.
 - Prior art to follow: the current repository tests (`training_log_test`,
   `training_log_stats_test`), the run detail widget tests, and `history_test`
   for a screen on real state.
