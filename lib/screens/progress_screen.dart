@@ -26,7 +26,6 @@ import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/muscle_radar.dart';
-import '../runs/analysis/week_summary.dart';
 import '../runs/model/run_session.dart';
 import '../runs/ui/run_start_sheet.dart' show runTypeName;
 import '../widgets/nutrition_art.dart' show ValueLineChart;
@@ -73,8 +72,6 @@ class ProgressScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            const _RunsCard(),
-            const SizedBox(height: 12),
             if (fit.sessions.isEmpty) ...[
               _setupCard(context, gc),
               const SizedBox(height: 12),
@@ -3173,53 +3170,6 @@ class _BalanceCardState extends State<_BalanceCard> {
           );
         }),
       ]),
-    );
-  }
-}
-
-class _RunsCard extends StatelessWidget {
-  const _RunsCard();
-
-  String _weekLine() {
-    final week = runsThisWeek(TrainingLog.instance.runs, DateTime.now());
-    final count = week.count > 1 ? ' · ${week.count}×' : '';
-    return '${t.periodWeek} · ${week.km.toStringAsFixed(1)} ${t.runKm}$count';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    return AnimatedBuilder(
-      animation: Listenable.merge([fit, TrainingLog.instance]),
-      builder: (context, _) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => fit.pushRoute('runs'),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-          child: Row(children: [
-            Icon(PhosphorIconsRegular.personSimpleRun, size: 20, color: gc.accent),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.runsTitle,
-                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                  const SizedBox(height: 2),
-                  Text(
-                    TrainingLog.instance.runs.isEmpty ? t.runsEmpty : _weekLine(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
-                  ),
-                ],
-              ),
-            ),
-            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-          ]),
-        ),
-      ),
     );
   }
 }

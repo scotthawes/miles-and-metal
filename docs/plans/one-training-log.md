@@ -32,8 +32,11 @@ interface to ask "what did I do".
   volume). Day dots come from `trainedDaysInMonth`, so a run-only day counts.
 - **Day sheet** — cardio rows come from the seam; `runsOnDay` is deleted with
   its test, and a run-only day no longer says "rest day".
-- **Progress runs card** — reads the hydrated log instead of capturing a future
-  once, so a run saved while the tab is open appears.
+- **Progress runs card** — removed. It was a patch from when runs had no home;
+  History now answers the same question, so the card (and `week_summary.dart`)
+  were deleted by the deletion test rather than kept as a second summary. The
+  runs-only list stays reachable from Settings → Training until History grows
+  the Runs filter ticket 08 asks for.
 
 ## Aggregates
 
