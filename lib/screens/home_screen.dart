@@ -3,7 +3,11 @@ import '../widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/training_log.dart';
+import '../log/ui/today_summary.dart';
+import '../log/ui/week_summary.dart';
 import '../models/exercise.dart';
+import '../runs/ui/run_start_sheet.dart' show showRunStartSheet;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -30,6 +34,7 @@ class HomeScreen extends StatelessWidget {
     final gc = context.gc;
     final recommended = fit.recommendedExercises(8);
     final routines = fit.routinesByLastDone;
+    final today = TrainingLog.instance.activitiesOn(DateTime.now());
 
     return RiseScope(
       id: 'home',
@@ -44,8 +49,15 @@ class HomeScreen extends StatelessWidget {
           children: riseAll([
             _topBar(gc),
             const SizedBox(height: 20),
-            if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-              ScrollAway(radius: 26, child: _hero(context, gc)),
+            if (today.isNotEmpty ||
+                fit.showFocus ||
+                fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
+              ScrollAway(
+                radius: 26,
+                child: today.isNotEmpty
+                    ? TodaySummaryCard(entries: today)
+                    : _hero(context, gc),
+              ),
               const SizedBox(height: 14),
             ],
             _away(_weekCard(context, gc)),
@@ -59,7 +71,7 @@ class HomeScreen extends StatelessWidget {
             ],
             if (fit.showWeekStats) ...[
               const SizedBox(height: 30),
-              _section(gc, t.thisWeek, null, _weekStats(context, gc)),
+              _section(gc, t.thisWeek, null, const WeekSummaryCard()),
             ],
             if (fit.showRoutineRow && routines.isNotEmpty) ...[
               const SizedBox(height: 30),
@@ -400,6 +412,16 @@ class HomeScreen extends StatelessWidget {
                                 : fit.startFocusWorkout,
                       ),
                     ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: PrimaryButton(
+                        label: t.runStartTitle,
+                        height: 52,
+                        bg: gc.bgRaised2,
+                        fg: gc.text,
+                        onTap: () => showRunStartSheet(context),
+                      ),
+                    ),
                     if (isRoutine && !done && rest == null) ...[
                       const SizedBox(width: 10),
                       RoundAction(
@@ -479,76 +501,6 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _weekStats(BuildContext context, GymColors gc) {
-    return SoftCard(
-      radius: 22,
-      borderColor: Colors.transparent,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg),
-                      unit: fit.volumeUnit),
-                ),
-                Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
-                Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),
-              ],
-            ),
-          ),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => showWeeklyGoalSheet(context),
-            child: Column(
-              children: [
-                GoalRing(pct: fit.goalPct.toDouble(), size: 44),
-                const SizedBox(height: 7),
-                Text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
-                    style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _stat(GymColors gc, String label, String value, {String unit = ''}) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        FitText(label.toUpperCase(),
-            style: AppTheme.f(9.5,
-                weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
-        const SizedBox(height: 6),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: RollIn(value, style: AppTheme.f(23, weight: FontWeight.w800, color: gc.text)),
-              ),
-            ),
-            if (unit.isNotEmpty) ...[
-              const SizedBox(width: 3),
-              Text(unit,
-                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary)),
-            ],
-          ],
-        ),
-      ],
       ),
     );
   }
