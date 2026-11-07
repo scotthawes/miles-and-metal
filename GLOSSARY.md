@@ -14,33 +14,50 @@ fields every activity shares: a start, a duration, a name, a note, and heart
 rate when recorded. It is identified by its kind and start, not by a stored id:
 `strength:<startMs>` or `cardio:<startMs>`.
 
-**Strength activity** — an activity whose payload is a set of exercise sets. It
-carries volume and muscle load, and contributes to tonnage and set counts.
+**Strength activity** — an activity whose kind is strength. It carries volume
+and muscle load, and contributes to tonnage and set counts. A mixed session and
+an empty session are strength.
 
-**Cardio activity** — an activity whose payload is a route, splits, laps and
-heart-rate samples. It carries distance, and contributes to distance and
-intensity measures, never to tonnage or sets.
+**Cardio activity** — an activity whose kind is cardio: a recorded run or ride,
+or a gym session whose every exercise is cardio. It contributes distance when
+its payload carries it, and never contributes sets or volume.
 
 **Kind** — strength or cardio. Derived once: a run is cardio by type; a gym
 session is cardio when all of its exercises are cardio, strength otherwise
 (including an empty session and a mixed one).
 
-**Payload** — everything that is true only of one kind. The payload is what the
-kind's adapter reads; summaries never switch on payload fields directly.
+**Payload** — the stored record behind an activity. Its shape decides what
+detail is available; the activity's kind decides which metrics count. A
+cardio-classified gym session keeps a set-shaped payload and may contribute
+distance from its set `km`, but never sets or volume. Summaries read the
+adapter, never payload fields directly.
 
-**Shared metric** — a number that means the same thing for both kinds: duration,
-session count and heart-rate time. **Volume** is not shared; **distance** is
-cardio's own.
+**Metric** — a number a summary may total from activities. Its scope is shared,
+strength-only or cardio-only; its canonical unit is seconds, metres, kilograms,
+count or bpm. A metric that no activity in the range supplies is absent, not
+zero.
 
-**Moving time** — the duration of a cardio activity, excluding pauses. An
-activity's duration is this for cardio and the whole session for strength;
-elapsed time belongs to the cardio payload alone.
+**Shared metric** — a metric that means the same thing for both kinds: duration,
+activity count, trained days, and average and max heart rate as fields.
+**Volume** and **sets** are strength's own; **distance** is cardio's own. Zone
+time is not a metric.
+
+**Activity count** — the number of activities in a range; each activity counts
+once, whichever kind.
+
+**Trained day** — a day with at least one activity of either kind. Two
+activities on one day are one trained day.
+
+**Moving time** — the duration of a recorded cardio activity, excluding pauses.
+An activity's duration is this for a run or ride and the whole session
+otherwise; elapsed time belongs to the cardio payload alone. A cardio-classified
+gym session has no moving/elapsed split, so its whole-session duration stands.
 
 **Day key** — the local calendar day an activity belongs to, derived from its
 start. One rule for both kinds.
 
 **Heart rate** — average and max belong to every activity; samples and zone time
-belong to the cardio payload.
+belong to the cardio payload. Zone time is never a summary metric.
 
 ## Gym store
 

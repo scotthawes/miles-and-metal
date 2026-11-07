@@ -68,9 +68,9 @@ release and a backup taken first.
    remain truthful.
 10. As a hybrid athlete, I want to filter Progress by kind, so that I can read
     the strength story and the cardio story separately.
-11. As a hybrid athlete, I want my heart-rate time to be shared between kinds
-    where I recorded it, so that intensity is comparable even when tonnage is
-    not.
+11. As a hybrid athlete, I want my average and maximum heart rate visible for
+    both kinds where I recorded it, so that intensity is comparable even when
+    tonnage is not.
 12. As a hybrid athlete, I want to correct a run's name or type and see the
     change in every summary, so that editing does not require visiting two
     screens.
@@ -131,11 +131,34 @@ release and a backup taken first.
   minus its duration). This matches today's behaviour and the running spec.
 - Classification: a run is cardio by type; a gym session is cardio when all its
   exercises are cardio by the existing catalogue check, strength otherwise. A
-  mixed session is strength; an empty session is strength, counts as a session
-  and as time, and adds no sets or volume.
-- Shared metrics are duration, session count, heart-rate time and — cardio only —
-  distance. Volume, sets and muscle load are strength-only and must never be
-  computed from a cardio entry.
+  mixed session is strength; an empty session is strength, counts as an
+  activity and as time, and adds no sets or volume.
+- Shared metrics are duration, activity count, trained days and the heart-rate
+  fields (average and max). Distance is cardio-only; volume, sets and muscle
+  load are strength-only and must never be computed from a cardio entry. Zone
+  time is payload detail, not a summary metric.
+
+### Metrics
+
+- A summary totals a closed vocabulary, one entry per metric, each declaring a
+  scope (shared | strength-only | cardio-only), a canonical unit (seconds,
+  metres, kilograms, count, bpm) and an aggregation rule (sum, maximum, mean,
+  entry count, distinct days): duration, distance, volume, sets, average and max
+  heart rate, activity count, trained days.
+- Per-kind adapters supply readings for what an activity can truthfully supply;
+  `SummaryMetrics.of(activities)` applies the aggregation once. Surfaces own
+  labels, display units and formatting; the domain never produces display
+  strings.
+- Absent is not zero: a metric is present only if at least one activity supplied
+  it; an empty range reports count and duration as zero and everything else
+  absent. A cardio-only range has no volume, not 0 kg.
+- A chart series names exactly one metric; a kind-specific metric requires a
+  kind filter, so volume and distance can never share a series.
+- Pace, speed, e1RM and other per-activity formulas are computed by the surface,
+  not the vocabulary. Average and max HR are shared fields; zone time stays in
+  the cardio payload and is never aggregated.
+- A cardio-classified gym session supplies distance from its set `km` when
+  present, and no sets or volume. The cardio adapter reads both payload shapes.
 
 ### Repository (the single seam)
 
@@ -188,9 +211,10 @@ release and a backup taken first.
 
 ### Summary layer
 
-- One summary component parameterised by kind, with per-kind adapters returning
-  metric descriptors (label, value, unit). Strength and cardio share layout,
-  ordering and density rules; only the numbers and detail route differ.
+- One summary component parameterised by kind, with per-kind adapters supplying
+  readings of the metric vocabulary. Strength and cardio share layout, ordering
+  and density rules; the adapter's readings fill the slots a kind can supply,
+  and only the numbers and detail route differ.
 - Surfaces move in stages, each landing green:
   1. Repository deepened, `History` and the day sheet on it (already partly
      true), summaries reading it.
@@ -226,6 +250,11 @@ release and a backup taken first.
 - The summary component is tested as a widget with fixtures fed through the
   repository: a strength-only day, a cardio-only day, a mixed day, and a month
   card with both.
+- The metric fold is tested directly: a cardio-only range reports no volume and
+  a strength-only range no distance; an empty range reports zero count and
+  duration with every other metric absent; two activities on one day are two
+  activities and one trained day; an all-cardio session contributes distance and
+  no sets or volume.
 - Prior art to follow: the current repository tests (`training_log_test`,
   `training_log_stats_test`), the run detail widget tests, and `history_test`
   for a screen on real state.
@@ -246,11 +275,11 @@ release and a backup taken first.
 ## Further Notes
 
 - Domain vocabulary lives in `GLOSSARY.md`; the storage rationale in
-  `docs/adr/0001-two-stores-one-seam.md`; the running feature's constraints in
-  `docs/plans/running/spec.md` (invariants 3 and 4).
-- The wayfinder map `docs/wayfinder/hybrid-athlete.md` carries the open decisions
-  this spec does not settle (the exact Activity contract, repository interface,
-  migration details), and the fog it defers.
+  `docs/adr/0001-two-stores-one-seam.md`; the metric contract's rationale in
+  `docs/adr/0003-activity-metrics-are-a-closed-vocabulary.md`; the running
+  feature's constraints in `docs/plans/running/spec.md` (invariants 3 and 4).
+- The wayfinder map `docs/wayfinder/hybrid-athlete.md` records how each decision
+  this spec defers was settled and the fog it still defers.
 - Device evidence behind the problem: a run saved at 17:50 on 6 Nov 2026 was
   invisible outside History until the aggregates were patched, and folding it in
   as a session would have added sets, quad heat and a distance "PR".

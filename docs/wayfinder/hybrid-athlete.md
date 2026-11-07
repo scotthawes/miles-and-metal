@@ -42,9 +42,10 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
 - **Persistence** — one repository interface over two storage adapters:
   strength in the preferences blob, cardio in files. Spec invariant 3 holds;
   the domain sees one store. Settled 2026-11-07.
-- **Shared metric** — share duration and session count, keep volume (kg) for
-  strength and distance for cardio. No cross-kind load metric in this effort.
-  Settled 2026-11-07.
+- **Shared metrics** — duration, activity count, trained days and average/max
+  heart-rate fields; volume and sets are strength's, distance is cardio's, and
+  absence is never rendered as zero. No cross-kind load metric and no
+  time-in-zone aggregate. Settled 2026-11-07.
 - **Migration** — one-shot idempotent migration with the old stores kept
   read-only for one release and a backup taken first. Settled 2026-11-07.
 - **Summary composition** — one summary component parameterised by kind, with
@@ -60,6 +61,12 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   day/month/week/range reads plus `save`/`delete` and lifecycle methods; gym
   sessions live, run summaries cached; the repository owns every write and
   notifies once after persisting; a same-kind same-start save is rejected.
+
+- [Shared metrics contract for summaries](tickets/04-shared-metrics-contract.md):
+  a closed metric vocabulary with a scope, canonical unit and aggregation rule;
+  per-kind adapters supply readings and one fold totals them; absent is not
+  zero; a series names one metric; heart-rate time is not a metric; an
+  all-cardio session contributes distance from set `km`.
 
 ## Not yet specified
 
