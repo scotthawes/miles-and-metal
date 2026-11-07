@@ -29,6 +29,8 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
 - Every session reads `GLOSSARY.md` (TrainingLog, activity entry, strength
   entry, cardio entry) and `docs/adr/0001-two-stores-one-seam.md`. The seam
   exists; this map decides whether it stays or becomes a real domain model.
+  Metric work also reads ADR 0003; implementation reads ADR 0004 for the
+  shared-file boundary.
 - Skills to consult when resolving: `grilling`, `domain-modeling`,
   `codebase-design`; `prototype` for the two prototype tickets.
 - The fork is `InlitX/GymMane`; spec invariant 4 keeps new work in its own
@@ -74,6 +76,12 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   strength cards hide in Cardio; cardio gains distance, pace and average-HR
   trends; no run PRs and no load number in this effort.
 
+- [Upstream boundary and the shared-file edit budget](tickets/09-upstream-boundary.md):
+  hybrid logic in `lib/log/`; shared files import, wire, route or delegate one
+  expression; `models/workout.dart` and the on-disk formats frozen; Progress
+  replaced after a mechanical card extraction; the shared-file diff is reported
+  and reviewed, with no line cap.
+
 ## Not yet specified
 
 <!-- fog: in scope, not sharp enough to ticket -->
@@ -98,5 +106,6 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   the running spec's non-goals and not part of a summary architecture.
 - Watch recording and always-on screen.
 - Rewriting the upstream-shared screens wholesale: upstreamability is a
-  constraint on this map, so the plan must work through adapters.
+  constraint on this map, so the plan works through adapters, with Progress as
+  the single routed replacement after its cards are extracted.
 - Implementation. This map produces decisions, not code.

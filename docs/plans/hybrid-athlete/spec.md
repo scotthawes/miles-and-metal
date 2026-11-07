@@ -235,10 +235,30 @@ release and a backup taken first.
 
 ### Upstreamability
 
-- New domain and repository code lives in its own folder; shared screens
-  (`fit_state`, `stats_state`, `home_screen`, `progress_screen`,
-  `history_screen`, `models/workout`) are edited minimally through delegation to
-  the summary component and repository.
+- Hybrid logic lives in `lib/log/`; `lib/widgets/progress/` holds the current
+  Progress cards moved unchanged. A shared file may gain an import, a wiring
+  line, a route entry or a one-expression delegation — never a kind switch, an
+  aggregation, a formatter or new state. If it needs more, the code moves to
+  `lib/log/` and the file calls it.
+- Frozen: `models/workout.dart` (`LoggedSession` and the blob schema,
+  invariant 3), `runs/model/run_session.dart` and both on-disk formats.
+  `lib/runs/**` is fork-local otherwise.
+- Delegation files: `fit_state` (session adapter and repository wiring),
+  `stats_state` (hybrid getters read `SummaryMetrics`), `home_screen`,
+  `history_screen`, the write call sites, and the settings/profile/share/report
+  call sites. `main` and `app_shell` are wiring only.
+- One replacement: Progress. Its private cards move to `lib/widgets/progress/`
+  in a mechanical commit; the hybrid screen lives in `lib/log/ui/progress/` and
+  is routed from `app_shell`; `progress_screen.dart` keeps only the sheets other
+  screens import.
+- Writes: `FitState` and `RunStore` stay the storage adapters; the repository
+  calls them, persists, then notifies once. Neither learns about the other kind.
+- Grandfathered seam code — `_activityDays` in `stats_state` and the
+  `TrainingLog` construction in `fit_state` — moves behind the repository and
+  metrics in stage 1.
+- The boundary is checked by review: each shared-file hunk is an import, a
+  wiring line, a route entry or a one-expression delegation, and the PR records
+  `git diff --stat` for those files. New tests live under `test/log/`.
 
 ## Testing Decisions
 
