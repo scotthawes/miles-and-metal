@@ -140,9 +140,21 @@ release and a backup taken first.
 ### Repository (the single seam)
 
 - Deepen `TrainingLog` into the repository: it is the one interface callers and
-  tests use. It gains writes (`save`, `delete`) and lifecycle methods (`digest`,
-  `clear`, `replaceAll`, `hydrate`), all synchronous to callers over an
-  in-memory cache of summaries, with full run detail loaded lazily by id.
+  tests use. Reads are `activitiesOn(day)`, `activitiesInMonth`,
+  `activitiesInWeek`, `activitiesInRange` and `activityById`; writes are `save`
+  and `delete`; lifecycle is `digest`, `clear`, `replaceAll`, `hydrate`. No
+  query object: summaries filter what they are given.
+- The repository **owns every write for both kinds**, delegating to the session
+  store and the run store. Callers stop touching either store, so every write
+  refreshes the cache and notifies once. Writes persist first, then notify; a
+  failed save never leaves a summary showing a value the store does not hold.
+- In-memory state is asymmetric on purpose: gym sessions are read live from the
+  session list that is already the source of truth, and run summaries are cached
+  by the repository because they come from files. Nothing is duplicated, and
+  only the run cache needs refreshing.
+- `save` rejects a second activity of the same kind with the same start (ADR
+  0002) and returns the failure; import paths merge explicitly, because they
+  know the provenance.
 - It remains read cheap and write explicit: saving an activity updates the cache
   and notifies once. It is a `ChangeNotifier`; widgets subscribe through
   `Listenable.merge([fit, TrainingLog.instance])`. **The repository must not

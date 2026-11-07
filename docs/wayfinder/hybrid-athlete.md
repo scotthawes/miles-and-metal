@@ -56,6 +56,11 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   shared fields are start, duration, name, note and HR scalars; payload keeps
   kind-only detail; all-cardio is cardio, mixed and empty are strength.
 
+- [Repository interface and storage adapters](tickets/02-repository-and-storage-adapters.md):
+  day/month/week/range reads plus `save`/`delete` and lifecycle methods; gym
+  sessions live, run summaries cached; the repository owns every write and
+  notifies once after persisting; a same-kind same-start save is rejected.
+
 ## Not yet specified
 
 <!-- fog: in scope, not sharp enough to ticket -->
