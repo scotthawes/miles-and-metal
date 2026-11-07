@@ -74,7 +74,6 @@ class RunStore {
 
   static RunStore instance = RunStore();
 
-  /// Called after a write, so the training log can refresh its summaries.
   static void Function()? onChanged;
 
   static const _indexName = 'index.json';

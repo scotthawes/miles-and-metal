@@ -3,10 +3,6 @@ import '../runs/store/run_store.dart';
 
 enum ActivityKind { strength, cardio }
 
-/// One thing the user did, as the training log sees it.
-///
-/// Sealed: a caller switches once instead of asking which store answered. It
-/// deliberately exposes nothing about where the entry is stored.
 sealed class ActivityEntry {
   const ActivityEntry();
 
@@ -20,15 +16,15 @@ sealed class ActivityEntry {
 }
 
 final class StrengthEntry extends ActivityEntry {
-  const StrengthEntry(this.session);
+  const StrengthEntry(this.session, {this.kind = ActivityKind.strength});
 
   final LoggedSession session;
 
   @override
-  DateTime get start => session.day;
+  final ActivityKind kind;
 
   @override
-  ActivityKind get kind => ActivityKind.strength;
+  DateTime get start => session.day;
 
   @override
   int get durationSec => session.durationSec;

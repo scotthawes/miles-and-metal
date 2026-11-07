@@ -10,6 +10,19 @@ class _BrokenStore extends RunStore {
   Future<List<RunSummary>> list() async => throw StateError('broken index');
 }
 
+class _FlakyStore extends RunStore {
+  _FlakyStore(this.summaries);
+
+  final List<RunSummary> summaries;
+  bool ok = true;
+
+  @override
+  Future<List<RunSummary>> list() async {
+    if (!ok) throw StateError('broken index');
+    return summaries;
+  }
+}
+
 void main() {
   final gym = LoggedSession(
     DateTime(2026, 11, 6, 19, 0),
@@ -36,7 +49,8 @@ void main() {
   TrainingLog logWith({List<RunSummary> runs = const []}) => TrainingLog(
         sessions: () => [gym],
         isCardio: (id) => id == 'treadmill',
-      )..replaceRuns(runs);
+        runs: runs,
+      );
 
   test('a run-only day is a training day', () {
     final log = logWith(runs: [run(DateTime(2026, 11, 7, 7))]);
@@ -117,7 +131,26 @@ void main() {
     expect(log.entriesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
   });
 
-  test('a session whose exercises are all cardio is a cardio entry', () {
+  test('a failed hydrate drops cached runs and degrades to gym only', () async {
+    final store = _FlakyStore([run(DateTime(2026, 11, 6, 7))]);
+    final log = TrainingLog(
+      sessions: () => [gym],
+      isCardio: (id) => false,
+      store: store,
+    );
+
+    await log.hydrate();
+    expect(log.runs, hasLength(1));
+
+    store.ok = false;
+    await log.hydrate();
+
+    expect(log.runs, isEmpty);
+    expect(log.degraded, isTrue);
+    expect(log.entriesOn(DateTime(2026, 11, 6)).single, isA<StrengthEntry>());
+  });
+
+  test('a session whose exercises are all cardio contributes no sets or volume', () {
     final treadmill = LoggedSession(
       DateTime(2026, 11, 6, 18),
       1800,
@@ -127,7 +160,14 @@ void main() {
     );
     final log = TrainingLog(sessions: () => [treadmill], isCardio: (id) => id == 'treadmill');
 
-    expect(log.kindOfSession(treadmill), ActivityKind.cardio);
-    expect(log.kindOfSession(gym), ActivityKind.strength);
+    final entry = log.entriesOn(DateTime(2026, 11, 6)).single;
+    final totals = log.monthTotals(DateTime(2026, 11));
+
+    expect(entry.kind, ActivityKind.cardio);
+    expect(totals.workouts, 1);
+    expect(totals.seconds, 1800);
+    expect(totals.sets, 0);
+    expect(totals.volume, 0);
+    expect(logWith().entriesOn(DateTime(2026, 11, 6)).single.kind, ActivityKind.strength);
   });
 }

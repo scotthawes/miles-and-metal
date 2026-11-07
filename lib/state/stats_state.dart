@@ -733,9 +733,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   int get sessionsThisWeek =>
       _thisWeekSessions.length +
-      TrainingLog.instance.runs
-          .where((r) => !r.start.toLocal().isBefore(_weekStart))
-          .length;
+      TrainingLog.instance.runs.where((r) {
+        final start = r.start.toLocal();
+        return !start.isBefore(_weekStart) && start.isBefore(shiftDays(_weekStart, 7));
+      }).length;
 
   double get volumeThisWeekKg => _thisWeekSessions.fold(0.0, (a, s) => a + s.volume);
 

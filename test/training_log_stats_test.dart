@@ -11,9 +11,9 @@ void main() {
 
   final now = DateTime.now();
 
-  RunSummary runToday() => RunSummary(
-        id: 'run-today',
-        start: DateTime(now.year, now.month, now.day, 7),
+  RunSummary runAt(DateTime start) => RunSummary(
+        id: 'run-${start.millisecondsSinceEpoch}',
+        start: start,
         sport: RunSport.run,
         type: RunType.free,
         name: 'Morning run',
@@ -21,19 +21,29 @@ void main() {
         movingSec: 1800,
       );
 
+  RunSummary runToday() => runAt(DateTime(now.year, now.month, now.day, 7));
+
+  void useRuns(List<RunSummary> runs) {
+    TrainingLog.instance = TrainingLog(
+      sessions: () => fit.sessions,
+      isCardio: fit.isCardio,
+      runs: runs,
+    );
+  }
+
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.resetAllData();
-    TrainingLog.instance.replaceRuns(const []);
+    useRuns(const []);
   });
 
-  tearDown(() => TrainingLog.instance.replaceRuns(const []));
+  tearDown(() => useRuns(const []));
 
   test('a run counts as a session, a streak day and a done day', () {
     expect(fit.hasData, isFalse);
 
-    TrainingLog.instance.replaceRuns([runToday()]);
+    useRuns([runToday()]);
 
     expect(fit.hasData, isTrue);
     expect(fit.totalSessions, 1);
@@ -44,7 +54,7 @@ void main() {
   });
 
   test('a run adds time but never sets or tonnage', () {
-    TrainingLog.instance.replaceRuns([runToday()]);
+    useRuns([runToday()]);
 
     expect(fit.totalTime.inSeconds, 1800);
     expect(fit.totalSets, 0);
@@ -52,7 +62,7 @@ void main() {
   });
 
   test('a run-only day is active on the heatmap without load', () {
-    TrainingLog.instance.replaceRuns([runToday()]);
+    useRuns([runToday()]);
 
     final levels = fit.heatmapLevels;
 
@@ -60,16 +70,28 @@ void main() {
   });
 
   test('a run counts in the year grid', () {
-    TrainingLog.instance.replaceRuns([runToday()]);
+    useRuns([runToday()]);
 
     expect(fit.sessionsByMonth[now.month - 1], 1);
   });
 
   test('gym numbers are untouched by a run', () {
-    TrainingLog.instance.replaceRuns([runToday()]);
+    useRuns([runToday()]);
 
     expect(fit.sessions, isEmpty);
     expect(fit.volumeThisWeekKg, 0);
     expect(fit.weekSetCount, 0);
+  });
+
+  test('a run at the start of this week counts', () {
+    useRuns([runAt(fit.weekStartDate)]);
+
+    expect(fit.sessionsThisWeek, 1);
+  });
+
+  test('a run next week is not counted this week', () {
+    useRuns([runAt(fit.weekStartDate.add(const Duration(days: 7, hours: 7)))]);
+
+    expect(fit.sessionsThisWeek, 0);
   });
 }

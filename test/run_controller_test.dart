@@ -56,6 +56,20 @@ class FakeHr implements HrSource {
   void beat(int ms, int bpm) => _controller.add(HrSample(ms, bpm));
 }
 
+class _BlockingStore extends RunStore {
+  _BlockingStore(super.dir) : super.forTesting();
+
+  final started = Completer<void>();
+  final release = Completer<void>();
+
+  @override
+  Future<void> saveCheckpoint(Map<String, dynamic> checkpoint) async {
+    if (!started.isCompleted) started.complete();
+    await release.future;
+    return super.saveCheckpoint(checkpoint);
+  }
+}
+
 void main() {
   const t0 = 1762349523000;
   late FakeLocation location;
@@ -131,6 +145,31 @@ void main() {
 
     expect((await store.list()).single.id, stopped.id);
     expect(await store.readCheckpoint(), isNull);
+    run.dispose();
+  });
+
+  test('stopping waits for an in-flight checkpoint before returning', () async {
+    final blocking = _BlockingStore(dir);
+    await blocking.init();
+    final run = RunController(
+      recorder: RunRecorder(location: location),
+      store: blocking,
+      checkpointEvery: const Duration(milliseconds: 5),
+    );
+    run.start();
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 10000));
+
+    await blocking.started.future;
+    var stopped = false;
+    final stopFuture = run.stop().then((_) => stopped = true);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(stopped, isFalse);
+
+    blocking.release.complete();
+    await stopFuture;
+
+    expect(stopped, isTrue);
     run.dispose();
   });
 
