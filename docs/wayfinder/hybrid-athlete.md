@@ -1,0 +1,74 @@
+---
+label: wayfinder:map
+state: open
+created: 2026-11-07
+---
+
+# Hybrid athlete: one activity model behind every summary
+
+## Destination
+
+An architecture spec and staged migration plan for one activity model — strength
+and cardio as peers — behind every summary surface, with the fork's
+upstreamability intact. Reaching the end means a spec and a plan another session
+can execute: nothing left to decide.
+
+## Notes
+
+- **Planning only.** Tickets resolve decisions. Implementation is a separate
+  effort once the route is clear; no ticket in this map lands production code.
+- Tracker is local markdown (GitHub issues are disabled on the fork):
+  this file is the map, tickets live in `tickets/`, blocking is `blocked_by`
+  in front-matter, a claim is `assignee` in front-matter.
+- Refer to tickets by name, never by number.
+- Frontier query: a ticket is takeable when its front-matter has `state: open`,
+  no `assignee`, and every `blocked_by` ticket is `state: closed`.
+- Every session reads `GLOSSARY.md` (TrainingLog, activity entry, strength
+  entry, cardio entry) and `docs/adr/0001-two-stores-one-seam.md`. The seam
+  exists; this map decides whether it stays or becomes a real domain model.
+- Skills to consult when resolving: `grilling`, `domain-modeling`,
+  `codebase-design`; `prototype` for the two prototype tickets.
+- The fork is `InlitX/GymMane`; spec invariant 4 keeps new work in its own
+  folders with minimal edits to shared files.
+
+## Decisions so far
+
+- **Domain shape** — one `Activity` with a kind (strength | cardio) and a
+  payload; `LoggedSession` becomes the strength payload, `RunSession` the
+  cardio one. Settled 2026-11-07.
+- **Persistence** — one repository interface over two storage adapters:
+  strength in the preferences blob, cardio in files. Spec invariant 3 holds;
+  the domain sees one store. Settled 2026-11-07.
+- **Shared metric** — share duration and session count, keep volume (kg) for
+  strength and distance for cardio. No cross-kind load metric in this effort.
+  Settled 2026-11-07.
+- **Migration** — one-shot idempotent migration with the old stores kept
+  read-only for one release and a backup taken first. Settled 2026-11-07.
+- **Summary composition** — one summary component parameterised by kind, with
+  per-kind detail adapters. Settled 2026-11-07.
+- **First surfaces** — Home's Today and week stats, then History, then
+  Progress, then Profile/share/export. Settled 2026-11-07.
+
+## Not yet specified
+
+<!-- fog: in scope, not sharp enough to ticket -->
+
+- A cross-kind **load** metric (TRIMP, sRPE) — deliberately deferred by the
+  shared-metric decision; revisit once duration and HR coverage are real.
+- **Export and Health Connect per kind** — today runs never reach HC and only
+  strength exports to FIT; what a hybrid export writes is not sharp yet.
+- **Intervals across kinds** — ticket 06 of the running feature is built on
+  cardio only; whether intervals become an Activity-level concept is unclear.
+- **Sleep, readiness and recovery** — the app records sleep beside strength;
+  a hybrid model may want it at the activity level.
+- **Multi-sport activities** (a brick session) — undecided whether one Activity
+  can carry several kinds or must be several Activities.
+
+## Out of scope
+
+- Live map, tiles, segments, matched activities, social anything — ruled out by
+  the running spec's non-goals and not part of a summary architecture.
+- Watch recording and always-on screen.
+- Rewriting the upstream-shared screens wholesale: upstreamability is a
+  constraint on this map, so the plan must work through adapters.
+- Implementation. This map produces decisions, not code.
