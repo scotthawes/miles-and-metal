@@ -29,7 +29,13 @@ Spec: [`spec.md`](spec.md).
 - **07 partly built:** a runs list (Settings → Runs) and a run detail screen —
   stats, route polyline, splits, laps, rename, delete with undo. Still open in
   07: HR chart, zone bars, elevation gain, share sticker.
-- **Next:** 06 intervals, finish 07, then 08; 09 and 11 before calling it done;
+- **The app now has one training log.** `TrainingLog` (`lib/log/`, ADR 0001)
+  answers day and month questions over gym sessions and run summaries, and runs
+  count as workouts and moving time, never as sets or tonnage. History is one
+  interleaved month list; a run-only day is a training day.
+- **Next:** 06 intervals, finish 07 (HR chart, zone bars, elevation, sticker),
+  then the rest of 08 (heatmap, streak, Progress totals, Timeline, share and
+  Health Connect still read `fit.sessions`); 09 and 11 before calling it done;
   10 whenever.
 - A run recorded today already carries distance, splits, laps and heart rate
   (strap, else Health Connect).

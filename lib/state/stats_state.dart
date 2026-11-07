@@ -65,6 +65,11 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         for (final e in _byDay.entries) e.key: e.value.fold(0.0, (a, s) => a + s.volume),
       });
 
+  Set<DateTime> get _activityDays => {
+        ..._byDay.keys,
+        for (final run in TrainingLog.instance.runs) _dayKey(run.start.toLocal()),
+      };
+
   Iterable<LoggedSession> get _thisWeekSessions {
     final start = _weekStart;
     final byDay = _byDay;
@@ -84,11 +89,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       .where((s) => s.day.isAfter(start) && !s.day.isAfter(end))
       .fold(0.0, (a, s) => a + s.volume);
 
-  bool get hasData => sessions.isNotEmpty;
-  int get totalSessions => sessions.length;
+  bool get hasData => _activityDays.isNotEmpty;
+  int get totalSessions => sessions.length + TrainingLog.instance.runs.length;
 
   (String, String) get trainedSpan {
-    final secs = sessions.fold<int>(0, (n, s) => n + s.durationSec);
+    final secs = sessions.fold<int>(0, (n, s) => n + s.durationSec) +
+        TrainingLog.instance.runs.fold<int>(0, (n, r) => n + r.movingSec);
     final hours = secs ~/ 3600;
     if (hours < 48) return ('$hours', t.unitHours);
     return ('${hours ~/ 24}', t.unitDays);
@@ -106,11 +112,13 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   double get totalVolumeKg => sessions.fold(0.0, (a, s) => a + s.volume);
 
-  Duration get totalTime => Duration(seconds: sessions.fold(0, (n, s) => n + s.durationSec));
+  Duration get totalTime => Duration(
+      seconds: sessions.fold(0, (n, s) => n + s.durationSec) +
+          TrainingLog.instance.runs.fold(0, (n, r) => n + r.movingSec));
 
-  Duration get averageSession => sessions.isEmpty
+  Duration get averageSession => totalSessions == 0
       ? Duration.zero
-      : Duration(seconds: totalTime.inSeconds ~/ sessions.length);
+      : Duration(seconds: totalTime.inSeconds ~/ totalSessions);
 
   int get statsYear => DateTime.now().year;
 
@@ -118,6 +126,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final out = List.filled(12, 0);
     for (final s in sessions) {
       if (s.day.year == statsYear) out[s.day.month - 1]++;
+    }
+    for (final r in TrainingLog.instance.runs) {
+      final day = r.start.toLocal();
+      if (day.year == statsYear) out[day.month - 1]++;
     }
     return out;
   }
@@ -192,7 +204,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   List<int> _heatLevels(int days, DateTime today) {
-    final active = <DateTime>{..._checkinDays, ..._byDay.keys};
+    final active = <DateTime>{..._checkinDays, ..._activityDays};
     final load = _loadByDay;
     final keys = List.generate(days, (i) => shiftDays(today, i - (days - 1)));
     final lifted = [for (final k in keys) if ((load[k] ?? 0) > 0) load[k]!]..sort();
@@ -620,7 +632,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   static const looseRestDays = 2;
 
   int _streak() {
-    final days = {..._byDay.keys, ..._checkinDays};
+    final days = {..._activityDays, ..._checkinDays};
     if (days.isEmpty) return 0;
     final first = days.reduce((a, b) => a.isBefore(b) ? a : b);
     final loose = rotating;
@@ -681,8 +693,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   List<bool> get weekMask {
     final start = _weekStart;
-    final days = _byDay;
-    return List.generate(7, (i) => days.containsKey(shiftDays(start, i)));
+    final days = _activityDays;
+    return List.generate(7, (i) => days.contains(shiftDays(start, i)));
   }
 
   String _dayId(DateTime d) => '${d.year}-${d.month}-${d.day}';
@@ -691,7 +703,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   DateTime dateForWeekday(int i) => _dateForWeekday(i);
 
-  bool _hasSessionOn(DateTime day) => _byDay.containsKey(_dayKey(day));
+  bool _hasSessionOn(DateTime day) => _activityDays.contains(_dayKey(day));
 
   bool isDayDone(int i) {
     final d = _dateForWeekday(i);
@@ -719,7 +731,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     notifyListeners();
   }
 
-  int get sessionsThisWeek => _thisWeekSessions.length;
+  int get sessionsThisWeek =>
+      _thisWeekSessions.length +
+      TrainingLog.instance.runs.where((r) {
+        final start = r.start.toLocal();
+        return !start.isBefore(_weekStart) && start.isBefore(shiftDays(_weekStart, 7));
+      }).length;
 
   double get volumeThisWeekKg => _thisWeekSessions.fold(0.0, (a, s) => a + s.volume);
 

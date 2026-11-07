@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/training_log.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/compare_screen.dart';
@@ -349,7 +350,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: fit,
+      animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) {
         if (!fit.onboarded) return const OnboardingScreen();
         final parked = fit.sessionParked && fit.showNav;

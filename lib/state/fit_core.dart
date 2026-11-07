@@ -197,6 +197,8 @@ abstract class FitCore extends ChangeNotifier {
       sessions.isEmpty ? 0 : identityHashCode(sessions.last),
       checkins.length,
       daysOff.length,
+      TrainingLog.instance.runs.length,
+      TrainingLog.instance.runs.isEmpty ? 0 : identityHashCode(TrainingLog.instance.runs),
       extra,
     );
     final hit = _memo[key];

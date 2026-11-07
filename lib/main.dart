@@ -13,6 +13,8 @@ import 'services/local_store.dart';
 import 'services/media_store.dart';
 import 'services/rest_alarm.dart';
 import 'services/screen_awake.dart';
+import 'log/training_log.dart';
+import 'runs/store/run_store.dart';
 import 'state/fit_state.dart';
 import 'wear/wear_app.dart';
 
@@ -34,6 +36,9 @@ Future<void> main() async {
   await RestAlarm.instance.init();
   fit.loadFromStore();
   await fit.migrateOutdoorCardioOnce();
+
+  RunStore.onChanged = TrainingLog.instance.hydrate;
+  await TrainingLog.instance.hydrate();
   fit.syncPhotoReminder();
   fit.syncMeasureReminder();
   fit.syncTrainReminder();

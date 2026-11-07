@@ -26,13 +26,17 @@ class RunController extends ChangeNotifier {
   Timer? _ticker;
   bool _disposed = false;
   RunSession? _saved;
+  Completer<void>? _stopSignal;
+  Future<void>? _checkpointing;
 
   RunSession? get saved => _saved;
 
   void start() {
     recorder.start();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => notifyListeners());
-    unawaited(_checkpointLoop());
+    final signal = _stopSignal = Completer<void>();
+    _checkpointing = _checkpointLoop(signal);
+    unawaited(_checkpointing!);
   }
 
   void pause() {
@@ -58,6 +62,9 @@ class RunController extends ChangeNotifier {
   Future<RunSession> stop() async {
     _ticker?.cancel();
     final stopped = await recorder.stop();
+    final signal = _stopSignal;
+    if (signal != null && !signal.isCompleted) signal.complete();
+    await _checkpointing;
     var run = fallback == null ? stopped : await fallback!.apply(stopped);
     final zones = zoneModel;
     if (zones != null && run.hr.isNotEmpty) {
@@ -90,9 +97,9 @@ class RunController extends ChangeNotifier {
     super.dispose();
   }
 
-  Future<void> _checkpointLoop() async {
+  Future<void> _checkpointLoop(Completer<void> signal) async {
     while (!_disposed && recorder.state != RecorderState.stopped) {
-      await Future<void>.delayed(checkpointEvery);
+      await Future.any([Future<void>.delayed(checkpointEvery), signal.future]);
       if (_disposed || recorder.state == RecorderState.stopped) return;
       await store.saveCheckpoint(recorder.snapshot());
     }

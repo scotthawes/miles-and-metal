@@ -113,7 +113,17 @@ lib/runs/
   intervals/interval_model.dart      templates and steps
   ui/…                               start sheet, live screen, detail, settings
   run_state.dart                     mixin on FitCore, `fit` exposes it
+
+lib/log/
+  activity_entry.dart                sealed entry: strength (LoggedSession) | cardio (RunSummary)
+  training_log.dart                  the seam: day/month queries, kind, day key
 ```
+
+The app has one training log. `TrainingLog` answers what happened on a day or
+in a month, over two adapters: gym sessions from `fit.sessions` and run
+summaries from `RunStore`. It is read-only; writes stay with `FitState` and
+`RunStore`. Runs count as sessions, duration and distance, never as sets or
+tonnage. See `docs/adr/0001-two-stores-one-seam.md` and `GLOSSARY.md`.
 
 `LocationSource` and `HrSource` are interfaces so every test runs without
 hardware. `RunRecorder` is pure Dart with an injectable clock, so the state

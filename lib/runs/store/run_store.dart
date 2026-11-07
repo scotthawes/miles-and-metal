@@ -74,6 +74,8 @@ class RunStore {
 
   static RunStore instance = RunStore();
 
+  static void Function()? onChanged;
+
   static const _indexName = 'index.json';
   static const _indexVersion = 1;
 
@@ -111,6 +113,7 @@ class RunStore {
       for (final summary in runs)
         if (summary.id != run.id) summary,
     ]);
+    onChanged?.call();
   }
 
   Future<RunSession?> load(String id) async {
@@ -147,6 +150,7 @@ class RunStore {
       for (final summary in runs)
         if (summary.id != id) summary,
     ]);
+    onChanged?.call();
   }
 
   Future<List<RunSummary>> rebuildIndex() async {
