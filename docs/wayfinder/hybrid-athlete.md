@@ -96,6 +96,11 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   clear-workouts clear both kinds and their markers; the recording checkpoint
   survives a restore.
 
+- [Summary component API and kind adapters](tickets/05-summary-component-api.md):
+  prototype verdict is variant B, a stat-grid card with a fixed three-slot
+  strip; one layout serves both kinds with per-kind slots and absent slots
+  collapse.
+
 ## Not yet specified
 
 <!-- fog: in scope, not sharp enough to ticket -->

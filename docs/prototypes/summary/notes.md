@@ -65,4 +65,7 @@ Invented but realistic, not read from the store:
 
 ## Verdict
 
-Pending owner review. Record it in the ticket, then close it.
+Recorded 2026-11-07: variant **B (stat grid)**, one layout with per-kind slots.
+Strength fills time / sets / volume; cardio fills moving / distance / pace; an
+absent metric collapses rather than rendering zero. The ticket carries the full
+resolution.

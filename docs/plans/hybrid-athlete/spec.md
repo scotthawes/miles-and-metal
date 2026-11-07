@@ -230,6 +230,11 @@ release and a backup taken first.
   readings of the metric vocabulary. Strength and cardio share layout, ordering
   and density rules; the adapter's readings fill the slots a kind can supply,
   and only the numbers and detail route differ.
+- The prototype settled the shape: a card with a fixed three-slot stat strip.
+  Strength fills time / sets / volume; cardio fills moving / distance / pace; an
+  absent metric collapses rather than rendering zero. The month card keeps four
+  tiles and swaps the kind-specific pair under a filter. One layout is enough;
+  there is no separate cardio card and no lighter cardio density.
 - Surfaces move in stages, each landing green:
   1. Repository deepened, `History` and the day sheet on it (already partly
      true), summaries reading it.
