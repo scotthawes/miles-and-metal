@@ -2250,5 +2250,11 @@
   "runAutoPauseHint": "Se pausa si te paras",
 
   "runTreadmill": "Cinta",
-  "runTreadmillHint": "Sin GPS; añade la distancia sobre la marcha"
+  "runTreadmillHint": "Sin GPS; añade la distancia sobre la marcha",
+
+  "runsTitle": "Carreras",
+  "runDeleted": "Carrera borrada",
+  "runsEmpty": "Aún no hay carreras",
+  "runMissing": "No se pudo leer esta carrera",
+  "runEditTitle": "Editar carrera"
 }

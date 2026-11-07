@@ -2583,5 +2583,11 @@
   "runAutoPauseHint": "Pauses when you stand still",
 
   "runTreadmill": "Treadmill",
-  "runTreadmillHint": "No GPS; add the distance as you go"
+  "runTreadmillHint": "No GPS; add the distance as you go",
+
+  "runsTitle": "Runs",
+  "runDeleted": "Run deleted",
+  "runsEmpty": "No runs yet",
+  "runMissing": "This run could not be read",
+  "runEditTitle": "Edit run"
 }

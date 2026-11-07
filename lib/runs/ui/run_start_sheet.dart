@@ -104,13 +104,13 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     RunSetup.autoPause = _autoPause;
     RunSetup.treadmill = _treadmill;
     RunSetup.checkpoint = null;
-    Navigator.of(context).pop();
+    Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }
 
   void _resume() {
     RunSetup.checkpoint = _checkpoint;
-    Navigator.of(context).pop();
+    Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }
 

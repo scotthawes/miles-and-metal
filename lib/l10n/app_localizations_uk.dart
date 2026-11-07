@@ -7590,4 +7590,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Без GPS; додавайте дистанцію по ходу';
+
+  @override
+  String get runsTitle => 'Пробіжки';
+
+  @override
+  String get runDeleted => 'Пробіжку видалено';
+
+  @override
+  String get runsEmpty => 'Пробіжок ще немає';
+
+  @override
+  String get runMissing => 'Не вдалося прочитати пробіжку';
+
+  @override
+  String get runEditTitle => 'Змінити пробіжку';
 }

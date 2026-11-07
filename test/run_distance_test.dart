@@ -99,4 +99,23 @@ void main() {
     acc.add(at(51.5001, t0 + 2000));
     expect(acc.meters, closeTo(11.12, 0.5));
   });
+
+  test('a fix with no accuracy is not trusted', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0, accuracy: 0));
+    acc.add(at(51.5001, t0 + 1000, accuracy: 0));
+
+    expect(acc.meters, 0);
+  });
+
+  test('a provider with no position says 0,0 and is not trusted', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(0, t0 + 1000, lon: 0, accuracy: 0));
+    acc.add(at(0, t0 + 2000, lon: 0, accuracy: 0));
+
+    expect(acc.meters, 0);
+    acc.add(at(51.5001, t0 + 3000));
+    expect(acc.meters, closeTo(11.12, 0.5));
+  });
 }

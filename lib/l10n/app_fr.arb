@@ -1906,5 +1906,11 @@
   "runAutoPauseHint": "Se met en pause à l'arrêt",
 
   "runTreadmill": "Tapis de course",
-  "runTreadmillHint": "Pas de GPS ; ajoutez la distance au fur et à mesure"
+  "runTreadmillHint": "Pas de GPS ; ajoutez la distance au fur et à mesure",
+
+  "runsTitle": "Courses",
+  "runDeleted": "Course supprimée",
+  "runsEmpty": "Aucune course pour l'instant",
+  "runMissing": "Cette course est illisible",
+  "runEditTitle": "Modifier la course"
 }

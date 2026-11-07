@@ -7490,4 +7490,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'بدون GPS؛ أضف المسافة أثناء الجري';
+
+  @override
+  String get runsTitle => 'الجري';
+
+  @override
+  String get runDeleted => 'تم حذف الجري';
+
+  @override
+  String get runsEmpty => 'لا توجد جولات بعد';
+
+  @override
+  String get runMissing => 'تعذر قراءة هذه الجولة';
+
+  @override
+  String get runEditTitle => 'تعديل الجولة';
 }

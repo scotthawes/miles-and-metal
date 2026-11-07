@@ -41,3 +41,31 @@ fixed route and HR fixture; corrupt-file state.
 
 `lib/runs/ui/run_detail.dart`, `lib/runs/analysis/route_simplify.dart`,
 `l10n/*.arb`.
+
+## Built
+
+Driven by the first device run: a saved run existed and no screen could show
+it, because nothing called `RunStore.list()`.
+
+- **`route_simplify.dart`** — Douglas–Peucker on a local metre projection,
+  endpoints always kept. Five unit tests: a straight line collapses to two
+  points, a corner survives, tolerance brackets small and large wobbles, short
+  routes are returned untouched, kept points are originals in order.
+- **Runs list** (`lib/runs/ui/run_list_screen.dart`) — route `runs`, reached
+  from Settings → Runs. Newest first; sport icon, name or type, date, distance,
+  moving time. It has its own empty state rather than the gym history's
+  "no workouts this month".
+- **Detail** (`lib/runs/ui/run_detail_screen.dart`) — route `run-detail`, keyed
+  by `fit.activeRunId`. Stats, the route as a `CustomPainter` polyline when
+  there is one, splits with per-split pace, manual laps. Name and type are
+  editable; a type edit leaves `zoneSec` untouched (acceptance point). Delete
+  offers a 5 s undo. A treadmill run shows stats and splits with **no empty
+  route box**, and a missing or unreadable run reads as missing instead of
+  crashing.
+- **Manual split stamps** — `addManualDistance` used the last 1 Hz tick, so two
+  +1.0 km taps inside a second produced two splits with the same `ms` and a
+  `0 s` duration. It now uses a strictly increasing wall clock.
+
+Not built: the HR chart with zone bands, time-in-zone bars, elevation gain, the
+share sticker, and the "10 km in under 100 ms" measurement (no 10 km fixture on
+hardware yet). Folding runs into History/Today/Progress remains ticket 08.

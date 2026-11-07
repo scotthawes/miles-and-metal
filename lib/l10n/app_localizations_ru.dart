@@ -7729,4 +7729,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Без GPS; добавляйте дистанцию по ходу';
+
+  @override
+  String get runsTitle => 'Пробежки';
+
+  @override
+  String get runDeleted => 'Пробежка удалена';
+
+  @override
+  String get runsEmpty => 'Пробежек пока нет';
+
+  @override
+  String get runMissing => 'Не удалось прочитать пробежку';
+
+  @override
+  String get runEditTitle => 'Изменить пробежку';
 }

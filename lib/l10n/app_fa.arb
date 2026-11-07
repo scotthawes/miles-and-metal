@@ -1906,5 +1906,11 @@
   "runAutoPauseHint": "وقتی می‌ایستید متوقف می‌شود",
 
   "runTreadmill": "تردمیل",
-  "runTreadmillHint": "بدون GPS؛ مسافت را خودت اضافه کن"
+  "runTreadmillHint": "بدون GPS؛ مسافت را خودت اضافه کن",
+
+  "runsTitle": "دویدن",
+  "runDeleted": "دویدن حذف شد",
+  "runsEmpty": "هنوز دویدنی ثبت نشده",
+  "runMissing": "این دویدن خوانده نشد",
+  "runEditTitle": "ویرایش دویدن"
 }

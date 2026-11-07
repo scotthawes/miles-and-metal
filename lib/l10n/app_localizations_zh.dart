@@ -7220,6 +7220,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runTreadmillHint => '无 GPS；跑动时自行添加距离';
+
+  @override
+  String get runsTitle => '跑步';
+
+  @override
+  String get runDeleted => '跑步已删除';
+
+  @override
+  String get runsEmpty => '暂无跑步';
+
+  @override
+  String get runMissing => '无法读取此跑步';
+
+  @override
+  String get runEditTitle => '编辑跑步';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13468,4 +13483,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runTreadmillHint => '無 GPS；跑動時自行加入距離';
+
+  @override
+  String get runsTitle => '跑步';
+
+  @override
+  String get runDeleted => '跑步已刪除';
+
+  @override
+  String get runsEmpty => '尚無跑步';
+
+  @override
+  String get runMissing => '無法讀取此跑步';
+
+  @override
+  String get runEditTitle => '編輯跑步';
 }

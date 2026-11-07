@@ -7488,4 +7488,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Sem GPS; adiciona a distância à medida que corres';
+
+  @override
+  String get runsTitle => 'Corridas';
+
+  @override
+  String get runDeleted => 'Corrida eliminada';
+
+  @override
+  String get runsEmpty => 'Ainda sem corridas';
+
+  @override
+  String get runMissing => 'Não foi possível ler esta corrida';
+
+  @override
+  String get runEditTitle => 'Editar corrida';
 }

@@ -7503,4 +7503,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'Sin GPS; añade la distancia sobre la marcha';
+
+  @override
+  String get runsTitle => 'Carreras';
+
+  @override
+  String get runDeleted => 'Carrera borrada';
+
+  @override
+  String get runsEmpty => 'Aún no hay carreras';
+
+  @override
+  String get runMissing => 'No se pudo leer esta carrera';
+
+  @override
+  String get runEditTitle => 'Editar carrera';
 }

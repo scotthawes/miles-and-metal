@@ -7423,4 +7423,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runTreadmillHint => 'بدون GPS؛ مسافت را خودت اضافه کن';
+
+  @override
+  String get runsTitle => 'دویدن';
+
+  @override
+  String get runDeleted => 'دویدن حذف شد';
+
+  @override
+  String get runsEmpty => 'هنوز دویدنی ثبت نشده';
+
+  @override
+  String get runMissing => 'این دویدن خوانده نشد';
+
+  @override
+  String get runEditTitle => 'ویرایش دویدن';
 }

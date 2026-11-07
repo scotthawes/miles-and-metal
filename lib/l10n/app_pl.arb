@@ -1906,5 +1906,11 @@
   "runAutoPauseHint": "Pauzuje, gdy stoisz",
 
   "runTreadmill": "Bieżnia",
-  "runTreadmillHint": "Bez GPS; dodawaj dystans na bieżąco"
+  "runTreadmillHint": "Bez GPS; dodawaj dystans na bieżąco",
+
+  "runsTitle": "Biegi",
+  "runDeleted": "Bieg usunięty",
+  "runsEmpty": "Brak biegów",
+  "runMissing": "Nie można odczytać tego biegu",
+  "runEditTitle": "Edytuj bieg"
 }

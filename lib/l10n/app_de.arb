@@ -1906,5 +1906,11 @@
   "runAutoPauseHint": "Pausiert, wenn du stehst",
 
   "runTreadmill": "Laufband",
-  "runTreadmillHint": "Kein GPS; Distanz unterwegs hinzufügen"
+  "runTreadmillHint": "Kein GPS; Distanz unterwegs hinzufügen",
+
+  "runsTitle": "Läufe",
+  "runDeleted": "Lauf gelöscht",
+  "runsEmpty": "Noch keine Läufe",
+  "runMissing": "Dieser Lauf lässt sich nicht lesen",
+  "runEditTitle": "Lauf bearbeiten"
 }

@@ -1906,5 +1906,11 @@
   "runAutoPauseHint": "Пауза, коли ви стоїте",
 
   "runTreadmill": "Доріжка",
-  "runTreadmillHint": "Без GPS; додавайте дистанцію по ходу"
+  "runTreadmillHint": "Без GPS; додавайте дистанцію по ходу",
+
+  "runsTitle": "Пробіжки",
+  "runDeleted": "Пробіжку видалено",
+  "runsEmpty": "Пробіжок ще немає",
+  "runMissing": "Не вдалося прочитати пробіжку",
+  "runEditTitle": "Змінити пробіжку"
 }

@@ -239,4 +239,33 @@ class RunSession {
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
       );
+
+  RunSession withName(String value) => _copy(name: value);
+
+  RunSession withType(RunType value) => _copy(type: value);
+
+  RunSession _copy({String? name, RunType? type}) => RunSession(
+        id: id,
+        start: start,
+        end: end,
+        sport: sport,
+        type: type ?? this.type,
+        name: name ?? this.name,
+        elapsedSec: elapsedSec,
+        movingSec: movingSec,
+        distanceM: distanceM,
+        source: source,
+        avgHr: avgHr,
+        maxHr: maxHr,
+        kcal: kcal,
+        route: route,
+        hr: hr,
+        splits: splits,
+        laps: laps,
+        interval: interval,
+        zoneSec: zoneSec,
+        note: note,
+        hcRecordId: hcRecordId,
+        migratedFrom: migratedFrom,
+      );
 }

@@ -2016,5 +2016,11 @@
   "runAutoPauseHint": "Пауза, когда вы стоите",
 
   "runTreadmill": "Дорожка",
-  "runTreadmillHint": "Без GPS; добавляйте дистанцию по ходу"
+  "runTreadmillHint": "Без GPS; добавляйте дистанцию по ходу",
+
+  "runsTitle": "Пробежки",
+  "runDeleted": "Пробежка удалена",
+  "runsEmpty": "Пробежек пока нет",
+  "runMissing": "Не удалось прочитать пробежку",
+  "runEditTitle": "Изменить пробежку"
 }
