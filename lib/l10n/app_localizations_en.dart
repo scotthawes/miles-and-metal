@@ -7462,6 +7462,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get runsTitle => 'Runs';
 
   @override
+  String get kindAll => 'All';
+
+  @override
   String get runDeleted => 'Run deleted';
 
   @override

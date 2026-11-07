@@ -7513,6 +7513,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get runsTitle => 'Corse';
 
   @override
+  String get kindAll => 'Tutto';
+
+  @override
   String get runDeleted => 'Corsa eliminata';
 
   @override

@@ -601,7 +601,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get kindLabel => 'ТИП';
 
   @override
-  String get kindStrength => 'Силові';
+  String get kindStrength => 'Сила';
 
   @override
   String get kindCalisthenics => 'Калістеніка';
@@ -7593,6 +7593,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runsTitle => 'Пробіжки';
+
+  @override
+  String get kindAll => 'Усі';
 
   @override
   String get runDeleted => 'Пробіжку видалено';

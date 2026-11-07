@@ -7599,6 +7599,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get runsTitle => 'Biegi';
 
   @override
+  String get kindAll => 'Wszystko';
+
+  @override
   String get runDeleted => 'Bieg usunięty';
 
   @override

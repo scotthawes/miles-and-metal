@@ -1909,6 +1909,9 @@
   "runTreadmillHint": "Sem GPS; adiciona a distância à medida que corres",
 
   "runsTitle": "Corridas",
+  "kindAll": "Tudo",
+  "kindStrength": "Força",
+  "kindCardio": "Cardio",
   "runDeleted": "Corrida eliminada",
   "runsEmpty": "Ainda sem corridas",
   "runMissing": "Não foi possível ler esta corrida",

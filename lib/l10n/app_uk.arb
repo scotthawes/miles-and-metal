@@ -1909,6 +1909,9 @@
   "runTreadmillHint": "Без GPS; додавайте дистанцію по ходу",
 
   "runsTitle": "Пробіжки",
+  "kindAll": "Усі",
+  "kindStrength": "Сила",
+  "kindCardio": "Кардіо",
   "runDeleted": "Пробіжку видалено",
   "runsEmpty": "Пробіжок ще немає",
   "runMissing": "Не вдалося прочитати пробіжку",

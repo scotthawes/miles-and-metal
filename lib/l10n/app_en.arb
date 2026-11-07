@@ -2586,6 +2586,9 @@
   "runTreadmillHint": "No GPS; add the distance as you go",
 
   "runsTitle": "Runs",
+  "kindAll": "All",
+  "kindStrength": "Strength",
+  "kindCardio": "Cardio",
   "runDeleted": "Run deleted",
   "runsEmpty": "No runs yet",
   "runMissing": "This run could not be read",

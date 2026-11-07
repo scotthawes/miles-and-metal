@@ -7493,6 +7493,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get runsTitle => 'Corridas';
 
   @override
+  String get kindAll => 'Tudo';
+
+  @override
   String get runDeleted => 'Corrida eliminada';
 
   @override

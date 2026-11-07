@@ -623,7 +623,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kindLabel => 'ТИП';
 
   @override
-  String get kindStrength => 'Силовые';
+  String get kindStrength => 'Сила';
 
   @override
   String get kindCalisthenics => 'Калистеника';
@@ -7732,6 +7732,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runsTitle => 'Пробежки';
+
+  @override
+  String get kindAll => 'Все';
 
   @override
   String get runDeleted => 'Пробежка удалена';

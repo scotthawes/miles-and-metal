@@ -1909,6 +1909,9 @@
   "runTreadmillHint": "无 GPS；跑动时自行添加距离",
 
   "runsTitle": "跑步",
+  "kindAll": "全部",
+  "kindStrength": "力量",
+  "kindCardio": "有氧",
   "runDeleted": "跑步已删除",
   "runsEmpty": "暂无跑步",
   "runMissing": "无法读取此跑步",

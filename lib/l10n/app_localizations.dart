@@ -13114,6 +13114,12 @@ abstract class AppLocalizations {
   /// **'Runs'**
   String get runsTitle;
 
+  /// No description provided for @kindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get kindAll;
+
   /// No description provided for @runDeleted.
   ///
   /// In en, this message translates to:
