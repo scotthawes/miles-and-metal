@@ -2,11 +2,6 @@ import 'dart:math' as math;
 
 import '../model/run_session.dart';
 
-/// Douglas–Peucker, measured in metres on a local flat projection.
-///
-/// A route drawn on a phone does not need every 1 Hz fix: a straight kilometre
-/// collapses to its two ends, while a corner survives. The endpoints are
-/// always kept, so the shape starts and stops where the run did.
 List<GeoPoint> simplifyRoute(List<GeoPoint> points, {double toleranceM = 4}) {
   if (points.length <= 2) return points;
 
@@ -45,10 +40,10 @@ List<GeoPoint> simplifyRoute(List<GeoPoint> points, {double toleranceM = 4}) {
         final py = y(points[i]) - ay;
         distance = math.sqrt(px * px + py * py);
       } else {
-        var t = ((x(points[i]) - ax) * dx + (y(points[i]) - ay) * dy) / lengthSq;
-        t = t.clamp(0.0, 1.0);
-        final px = x(points[i]) - (ax + t * dx);
-        final py = y(points[i]) - (ay + t * dy);
+        var fraction = ((x(points[i]) - ax) * dx + (y(points[i]) - ay) * dy) / lengthSq;
+        fraction = fraction.clamp(0.0, 1.0);
+        final px = x(points[i]) - (ax + fraction * dx);
+        final py = y(points[i]) - (ay + fraction * dy);
         distance = math.sqrt(px * px + py * py);
       }
       if (distance > bestDistance) {

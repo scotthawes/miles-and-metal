@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "بدون GPS؛ أضف المسافة أثناء الجري",
 
   "runsTitle": "الجري",
+  "runDeleted": "تم حذف الجري",
   "runsEmpty": "لا توجد جولات بعد",
   "runMissing": "تعذر قراءة هذه الجولة",
   "runEditTitle": "تعديل الجولة"

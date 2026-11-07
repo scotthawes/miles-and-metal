@@ -136,6 +136,7 @@ void main() {
   test('a corrupt run file does not break the list', () async {
     await store.save(treadmill());
     File('${dir.path}/broken.json').writeAsStringSync('{ this is not json');
+    File('${dir.path}/index.json').deleteSync();
 
     final runs = await store.list();
 

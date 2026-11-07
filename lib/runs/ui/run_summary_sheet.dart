@@ -25,6 +25,8 @@ Future<RunSummaryChoice?> showRunSummarySheet(BuildContext context, RunSession r
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
       builder: (_) => RunSummarySheet(run: run),
     );
 
@@ -50,7 +52,9 @@ class _RunSummarySheetState extends State<RunSummarySheet> {
   void _save() => Navigator.of(context).pop(RunSummaryChoice.save(_name.text.trim()));
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope(canPop: false, child: _content(context));
+
+  Widget _content(BuildContext context) {
     final gc = context.gc;
     final run = widget.run;
     return Container(

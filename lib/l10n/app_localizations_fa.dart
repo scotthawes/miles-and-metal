@@ -7428,6 +7428,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runsTitle => 'دویدن';
 
   @override
+  String get runDeleted => 'دویدن حذف شد';
+
+  @override
   String get runsEmpty => 'هنوز دویدنی ثبت نشده';
 
   @override

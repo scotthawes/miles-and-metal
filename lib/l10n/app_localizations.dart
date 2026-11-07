@@ -13114,6 +13114,12 @@ abstract class AppLocalizations {
   /// **'Runs'**
   String get runsTitle;
 
+  /// No description provided for @runDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Run deleted'**
+  String get runDeleted;
+
   /// No description provided for @runsEmpty.
   ///
   /// In en, this message translates to:

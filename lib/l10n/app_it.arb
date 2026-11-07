@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "Niente GPS; aggiungi la distanza mentre corri",
 
   "runsTitle": "Corse",
+  "runDeleted": "Corsa eliminata",
   "runsEmpty": "Nessuna corsa",
   "runMissing": "Impossibile leggere questa corsa",
   "runEditTitle": "Modifica corsa"

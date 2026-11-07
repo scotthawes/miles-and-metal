@@ -7522,6 +7522,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get runsTitle => 'Courses';
 
   @override
+  String get runDeleted => 'Course supprimée';
+
+  @override
   String get runsEmpty => 'Aucune course pour l\'instant';
 
   @override

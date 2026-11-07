@@ -7495,6 +7495,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runsTitle => 'الجري';
 
   @override
+  String get runDeleted => 'تم حذف الجري';
+
+  @override
   String get runsEmpty => 'لا توجد جولات بعد';
 
   @override

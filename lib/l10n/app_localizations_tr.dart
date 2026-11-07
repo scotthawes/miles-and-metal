@@ -7498,6 +7498,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get runsTitle => 'Koşular';
 
   @override
+  String get runDeleted => 'Koşu silindi';
+
+  @override
   String get runsEmpty => 'Henüz koşu yok';
 
   @override

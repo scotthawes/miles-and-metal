@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "无 GPS；跑动时自行添加距离",
 
   "runsTitle": "跑步",
+  "runDeleted": "跑步已删除",
   "runsEmpty": "暂无跑步",
   "runMissing": "无法读取此跑步",
   "runEditTitle": "编辑跑步"

@@ -1909,6 +1909,7 @@
   "runTreadmillHint": "Geen GPS; afstand onderweg toevoegen",
 
   "runsTitle": "Hardlopen",
+  "runDeleted": "Loop verwijderd",
   "runsEmpty": "Nog geen runs",
   "runMissing": "Deze run kan niet worden gelezen",
   "runEditTitle": "Run bewerken"

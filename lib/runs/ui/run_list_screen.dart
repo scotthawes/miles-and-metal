@@ -15,7 +15,6 @@ import 'run_start_sheet.dart' show runTypeName;
 class RunListScreen extends StatefulWidget {
   const RunListScreen({super.key, this.seed});
 
-  /// Pre-loaded summary list for tests; production reads the store.
   final List<RunSummary>? seed;
 
   @override
@@ -34,7 +33,7 @@ class _RunListScreenState extends State<RunListScreen> {
       once: false,
       child: SheetPage(
         title: t.runsTitle,
-        eyebrow: t.runStartTitle,
+        eyebrow: t.history,
         onBack: fit.popRoute,
         children: [
           FutureBuilder<List<RunSummary>>(
