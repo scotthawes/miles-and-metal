@@ -16,3 +16,17 @@ card, so the shape can be judged on screen rather than in prose.
 The question it answers: does one component with adapters actually fit both
 kinds, or do strength and cardio need different density and ordering? Link the
 prototype as the ticket's asset and record the verdict in the resolution.
+
+## Asset
+
+- `docs/prototypes/summary/` — `index.html` (three variants), `prototype.js`,
+  `rasterise.sh`, `notes.md`, `shots/`.
+- Switch with `?variant=A|B|C` and filter with `?kind=all|strength|cardio`.
+- Shots: `a-all.png` (shared row), `b-all.png` (stat grid), `c-all.png`
+  (ledger), `b-strength.png`, `b-cardio.png` — 390×844 at 2×.
+- Fixtures are realistic but invented: one strength activity, one run, a mixed
+  November. The prototype is hosted in History and is throwaway.
+
+## Verdict
+
+Pending owner review.
