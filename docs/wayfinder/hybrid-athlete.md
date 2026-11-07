@@ -48,8 +48,10 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   heart-rate fields; volume and sets are strength's, distance is cardio's, and
   absence is never rendered as zero. No cross-kind load metric and no
   time-in-zone aggregate. Settled 2026-11-07.
-- **Migration** — one-shot idempotent migration with the old stores kept
-  read-only for one release and a backup taken first. Settled 2026-11-07.
+- **Migration** — no data migration: the model is a read-time projection, and a
+  guarded activation takes a backup, validates the run index and records a
+  marker. Both stores stay writable and unchanged, so rollback is installing the
+  previous build. Settled 2026-11-07.
 - **Summary composition** — one summary component parameterised by kind, with
   per-kind detail adapters. Settled 2026-11-07.
 - **First surfaces** — Home's Today and week stats, then History, then
@@ -81,6 +83,12 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   expression; `models/workout.dart` and the on-disk formats frozen; Progress
   replaced after a mechanical card extraction; the shared-file diff is reported
   and reviewed, with no line cap.
+
+- [Migration and rollback into the unified model](tickets/03-migration-and-rollback.md):
+  there is no data migration — Activities are derived on read; the one-shot step
+  is an activation that backs up, validates the run index and records a marker;
+  cardio inside sessions is classified, not extracted; rollback is the previous
+  build.
 
 ## Not yet specified
 

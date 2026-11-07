@@ -198,16 +198,31 @@ release and a backup taken first.
   between in-memory models, not between schemas, which is what makes rollback
   cheap.
 
-### Migration
+### Migration and rollback
 
-- One-shot, idempotent, guarded by a stored version marker; it runs after the
-  session store loads and after the existing `migrateOutdoorCardioOnce`.
-- A zip backup is written before it runs; the old stores remain readable for one
-  release; the migrated activity keeps `migratedFrom` so provenance survives.
-- Cardio exercises currently inside gym sessions (treadmill, walk, hike, swim,
-  sport) are **not** extracted in this migration. They become cardio entries by
-  classification, not by moving data. Only `outdoor-run`/`outdoor-cycling`
-  migration already in place stays as it is.
+- **There is no data migration.** Activities are derived on read from the two
+  unchanged stores; the one-shot step is a guarded **activation**. It takes a
+  backup, validates or rebuilds the run index, and records `hybridModelV1`. It
+  writes no session, no run and no new store.
+- It runs after `loadFromStore()` and after `migrateOutdoorCardioOnce()`, before
+  first paint, under its own marker. A fresh install records the marker without
+  a backup; an upgrade backs up first. The gate never blocks the hybrid model: a
+  missing marker means "retry next launch", not "run the old UI".
+- The backup is the existing `buildBackupZip()` — `gymmane.json`,
+  `runs/<id>.json` and media — taken immediately before. If it fails, the step
+  does not run and the marker stays unset. It participates in the existing
+  auto-backup rotation and is a belt-and-braces check, not the only copy.
+- Cardio exercises inside gym sessions are classified, never extracted: an
+  all-cardio session is cardio at read time and its sets stay in the blob; mixed
+  and empty sessions are strength. `migrateOutdoorCardioOnce` remains the only
+  data-moving migration.
+- `migratedFrom` stays on the run payload, visible in run detail; the Activity
+  adds no provenance field.
+- Rollback is installing the previous build: the stores are byte-identical and
+  it reads them as before. Deleting the marker re-runs the activation on a later
+  build; there is no downgrade migration and no restore-on-rollback.
+- Failure degrades: a corrupt store is skipped, the other kind still renders,
+  the marker stays unset and the step retries; it never rewrites good data.
 
 ### Summary layer
 
@@ -268,7 +283,8 @@ release and a backup taken first.
 - The repository is tested directly for: day/month queries across both kinds;
   runs adding count and duration but never sets or volume; classification of an
   all-cardio session; start-based day attribution across midnight; degrading to
-  one kind when the other store fails; migration idempotency and provenance.
+  one kind when the other store fails; activation idempotency (a set marker makes
+  the second run a no-op, and the step writes neither store).
 - The summary component is tested as a widget with fixtures fed through the
   repository: a strength-only day, a cardio-only day, a mixed day, and a month
   card with both.
