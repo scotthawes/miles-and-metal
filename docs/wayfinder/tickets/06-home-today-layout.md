@@ -16,3 +16,17 @@ previous ticket.
 The question: what does a hybrid athlete need at a glance first thing, and does
 the current strength-first arrangement survive it? Record the verdict, not just
 the pictures.
+
+## Asset
+
+- `docs/prototypes/home/` — `index.html`, `prototype.js`, `rasterise.sh`,
+  `notes.md`, `shots/`.
+- Switch with `?variant=A|B|C` and the day state with `?day=strength|run|mixed|rest`.
+- Shots: `a-strength`, `a-run`, `a-mixed`, `a-rest`, `b-mixed`, `b-strength`,
+  `c-mixed` — 390×844 at 2×.
+- Variants: A Today-first hero, B two peer cards, C day agenda. The week card is
+  shared so the Today question is isolated.
+
+## Verdict
+
+Pending owner review.
