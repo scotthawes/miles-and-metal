@@ -90,6 +90,12 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   cardio inside sessions is classified, not extracted; rollback is the previous
   build.
 
+- [Lifecycle: backup, restore, reset and auto-backup](tickets/08-lifecycle-unification.md):
+  a new activity of either kind triggers a backup; the digest covers both; a
+  run-aware zip restores as a snapshot while an old zip keeps runs; reset and
+  clear-workouts clear both kinds and their markers; the recording checkpoint
+  survives a restore.
+
 ## Not yet specified
 
 <!-- fog: in scope, not sharp enough to ticket -->

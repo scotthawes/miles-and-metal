@@ -244,9 +244,24 @@ release and a backup taken first.
 
 ### Lifecycle
 
-- Backup includes both kinds; restore replaces rather than accumulates; reset and
-  clear-workouts clear both; the auto-backup digest covers the repository, so a
-  saved run triggers a backup.
+- **Trigger is parity.** A new activity of either kind, debounced like a workout,
+  triggers the workout-mode backup. Edits and deletes do not trigger, so a
+  delete cannot rotate a post-delete snapshot over the pre-delete copy.
+- **Digest covers both kinds.** The repository digest drives the CRC, so a
+  run-only change produces a new zip in the daily and weekly modes too.
+- **Restore replaces.** A run-aware zip is a snapshot: runs are pruned to its
+  set and the index is rebuilt. Gym data applies as replace today.
+- **Zips are versioned.** New backups record that they are run-aware. An old zip
+  without the marker restores gym data and keeps runs, with a visible note; a
+  run-aware zip, even with zero runs, replaces runs.
+- **Reset and clear-workouts cover both kinds.** Reset also clears the run
+  directory, checkpoints and the activation and outdoor markers; clear-workouts
+  clears both and its confirmation names both. Bodyweight, measures and settings
+  stay.
+- The recording checkpoint is not an activity: restore keeps it, reset clears
+  it, and the index rebuilds either way.
+- Activities created before this work are activities on read (ADR 0005) and need
+  no special lifecycle case.
 
 ### Upstreamability
 
@@ -297,6 +312,10 @@ release and a backup taken first.
   time-by-kind series; Cardio omits the strength cards and shows distance, pace
   and average HR; Strength omits the cardio cards; an empty kind hides its cards
   rather than rendering zeros.
+- Lifecycle is tested at the seam: a new activity of either kind triggers one
+  backup; a run-only change alters the digest; a run-aware zip restores and
+  prunes runs, an old zip keeps them; reset clears both stores and the markers;
+  clear-workouts clears both kinds and keeps the checkpoint.
 - Prior art to follow: the current repository tests (`training_log_test`,
   `training_log_stats_test`), the run detail widget tests, and `history_test`
   for a screen on real state.
