@@ -68,6 +68,12 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   zero; a series names one metric; heart-rate time is not a metric; an
   all-cardio session contributes distance from set `km`.
 
+- [Progress charts without mixed units](tickets/07-progress-charts-without-mixed-units.md):
+  one All / Strength / Cardio filter; the hero metric follows the filter;
+  time-by-kind is the only stacked series; the heatmap stays kind-neutral;
+  strength cards hide in Cardio; cardio gains distance, pace and average-HR
+  trends; no run PRs and no load number in this effort.
+
 ## Not yet specified
 
 <!-- fog: in scope, not sharp enough to ticket -->
@@ -82,6 +88,9 @@ Spec: [Hybrid athlete: one activity model behind every summary](../plans/hybrid-
   a hybrid model may want it at the activity level.
 - **Multi-sport activities** (a brick session) — undecided whether one Activity
   can carry several kinds or must be several Activities.
+- **Run bests as PRs** — longest distance and best average pace could join the
+  PR card; fastest efforts need splits and a run-PR model, so this effort keeps
+  PRs exercise-based.
 
 ## Out of scope
 

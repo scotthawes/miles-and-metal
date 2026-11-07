@@ -48,6 +48,10 @@ once, whichever kind.
 **Trained day** — a day with at least one activity of either kind. Two
 activities on one day are one trained day.
 
+**Load** — a single number for how hard training was, comparable across kinds.
+The app has none: volume is strength's, distance is cardio's, duration is time,
+and the consistency heatmap's shade is gym volume, not a hybrid load.
+
 **Moving time** — the duration of a recorded cardio activity, excluding pauses.
 An activity's duration is this for a run or ride and the whole session
 otherwise; elapsed time belongs to the cardio payload alone. A cardio-classified

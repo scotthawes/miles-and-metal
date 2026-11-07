@@ -219,8 +219,10 @@ release and a backup taken first.
   1. Repository deepened, `History` and the day sheet on it (already partly
      true), summaries reading it.
   2. Home's Today and week stats.
-  3. Progress: volume stays strength-only; duration/distance/time-by-kind added;
-     kind filter.
+  3. Progress: an All / Strength / Cardio filter; the hero follows the filter
+     (time / volume / distance); time-by-kind in All; cardio distance, pace and
+     average-HR trends; strength cards hidden in Cardio; volume, sets and PRs
+     stay strength-only; no cross-kind load number.
   4. Profile, share cards, sticker, report and export.
 - Charts never mix units in one series. A kind filter is the way to read either
   story.
@@ -255,6 +257,10 @@ release and a backup taken first.
   duration with every other metric absent; two activities on one day are two
   activities and one trained day; an all-cardio session contributes distance and
   no sets or volume.
+- Progress is tested per view: All exposes no volume or distance series and one
+  time-by-kind series; Cardio omits the strength cards and shows distance, pace
+  and average HR; Strength omits the cardio cards; an empty kind hides its cards
+  rather than rendering zeros.
 - Prior art to follow: the current repository tests (`training_log_test`,
   `training_log_stats_test`), the run detail widget tests, and `history_test`
   for a screen on real state.
