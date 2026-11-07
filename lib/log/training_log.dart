@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/workout.dart';
+import '../runs/model/run_session.dart';
 import '../runs/store/run_store.dart';
 import 'activity_entry.dart';
 import 'metrics.dart';
@@ -59,6 +60,34 @@ class TrainingLog extends ChangeNotifier {
       debugPrint('TrainingLog: run index unavailable: $error');
     }
     notifyListeners();
+  }
+
+  Future<bool> saveRun(RunSession run) async {
+    final store = _store;
+    if (store == null) return false;
+    final startMs = run.start.millisecondsSinceEpoch;
+    for (final existing in _runs) {
+      if (existing.start.millisecondsSinceEpoch == startMs && existing.id != run.id) {
+        return false;
+      }
+    }
+    await store.save(run);
+    final summary = RunSummary.of(run);
+    _runs = List.unmodifiable(
+      [summary, for (final existing in _runs) if (existing.id != summary.id) existing]
+        ..sort((a, b) => b.start.compareTo(a.start)),
+    );
+    notifyListeners();
+    return true;
+  }
+
+  Future<bool> deleteRun(String id) async {
+    final store = _store;
+    if (store == null) return false;
+    await store.delete(id);
+    _runs = List.unmodifiable(_runs.where((run) => run.id != id));
+    notifyListeners();
+    return true;
   }
 
   ActivityKind kindOfSession(LoggedSession session) =>
