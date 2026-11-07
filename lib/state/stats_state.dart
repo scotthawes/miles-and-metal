@@ -109,6 +109,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   double get totalVolumeKg => sessions.fold(0.0, (a, s) => a + s.volume);
 
+  double? get totalDistanceM => TrainingLog.instance.totalDistanceM;
+
+  double? get distanceThisYearM => TrainingLog.instance.distanceInYear(statsYear);
+
   Duration get totalTime => Duration(
       seconds: sessions.fold(0, (n, s) => n + s.durationSec) +
           TrainingLog.instance.runs.fold(0, (n, r) => n + r.movingSec));

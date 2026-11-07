@@ -178,6 +178,18 @@ class TrainingLog extends ChangeNotifier {
   SummaryMetrics metricsInRange(DateTime from, DateTime to) =>
       SummaryMetrics.of(activitiesInRange(from, to));
 
+  double? get totalDistanceM {
+    final metrics = SummaryMetrics.of(
+      activitiesInRange(DateTime(2000), DateTime.now().add(const Duration(days: 1))),
+    );
+    return metrics[ActivityMetric.distance]?.toDouble();
+  }
+
+  double? distanceInYear(int year) {
+    final metrics = SummaryMetrics.of(activitiesInRange(DateTime(year), DateTime(year + 1)));
+    return metrics[ActivityMetric.distance]?.toDouble();
+  }
+
   MonthTotals monthTotals(DateTime month) {
     var workouts = 0;
     var seconds = 0;
