@@ -17,12 +17,15 @@ object LocationBridge {
 
     private const val REQUEST_CODE = 4273
     private const val INTERVAL_MS = 1000L
+    private const val MAX_INTERVAL_MS = 10000L
 
     private val main = Handler(Looper.getMainLooper())
     private var activity: Activity? = null
     private var sink: EventChannel.EventSink? = null
     private var pendingStart: MethodChannel.Result? = null
     private var listening = false
+    private var intervalMs = INTERVAL_MS
+    private var activeProviders: List<String> = emptyList()
 
     private val manager: LocationManager?
         get() = activity?.getSystemService(LocationManager::class.java)
@@ -46,6 +49,11 @@ object LocationBridge {
                 "stop" -> {
                     stop()
                     result.success(null)
+                }
+                "interval" -> {
+                    val ms = ((call.arguments as? Map<*, *>)?.get("ms") as? Number)?.toLong() ?: INTERVAL_MS
+                    intervalMs = ms.coerceIn(INTERVAL_MS, MAX_INTERVAL_MS)
+                    result.success(applyInterval())
                 }
                 else -> result.notImplemented()
             }
@@ -91,9 +99,10 @@ object LocationBridge {
             return
         }
         listening = true
+        activeProviders = providers
         for (provider in providers) {
             try {
-                manager.requestLocationUpdates(provider, INTERVAL_MS, 0f, listener, Looper.getMainLooper())
+                register(manager, provider)
             } catch (e: SecurityException) {
                 listening = false
                 result.success(false)
@@ -108,8 +117,26 @@ object LocationBridge {
         result.success(true)
     }
 
+    private fun register(manager: LocationManager, provider: String) {
+        manager.requestLocationUpdates(provider, intervalMs, 0f, listener, Looper.getMainLooper())
+    }
+
+    private fun applyInterval(): Boolean {
+        if (!listening) return false
+        val manager = this.manager ?: return false
+        for (provider in activeProviders) {
+            try {
+                register(manager, provider)
+            } catch (e: SecurityException) {
+                return false
+            }
+        }
+        return true
+    }
+
     private fun stop() {
         listening = false
+        activeProviders = emptyList()
         val manager = this.manager ?: return
         try {
             manager.removeUpdates(listener)

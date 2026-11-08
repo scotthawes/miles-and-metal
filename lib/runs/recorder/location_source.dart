@@ -25,4 +25,6 @@ abstract class LocationSource {
   Future<void> start();
 
   Future<void> stop();
+
+  void setInterval(Duration interval);
 }

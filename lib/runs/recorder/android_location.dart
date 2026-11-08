@@ -51,6 +51,21 @@ class AndroidLocation implements LocationSource {
   }
 
   @override
+  void setInterval(Duration interval) {
+    unawaited(_sendInterval(interval));
+  }
+
+  Future<void> _sendInterval(Duration interval) async {
+    try {
+      await _methods.invokeMethod<void>('interval', {'ms': interval.inMilliseconds});
+    } on PlatformException {
+      return;
+    } on MissingPluginException {
+      return;
+    }
+  }
+
+  @override
   Future<void> stop() async {
     await _sub?.cancel();
     _sub = null;

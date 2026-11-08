@@ -24,6 +24,9 @@ class FakeLocation implements LocationSource {
   @override
   Future<void> stop() async {}
 
+  @override
+  void setInterval(Duration interval) {}
+
   void emit(GeoFix fix) => _controller.add(fix);
 }
 
