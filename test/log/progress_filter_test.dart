@@ -5,7 +5,7 @@ import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/store/run_store.dart';
-import 'package:gymmane/screens/progress_screen.dart' show ProgressView, progressKind;
+import 'package:gymmane/log/ui/progress/progress_page.dart' show ProgressView, progressKind;
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/services/train_reminder.dart';
