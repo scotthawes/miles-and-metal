@@ -11,6 +11,8 @@ import '../../../log/training_log.dart';
 import '../../../log/ui/cardio_progress.dart';
 import '../../../models/progress_shot.dart';
 import '../../../models/workout.dart';
+import '../../../screens/progress_screen.dart' show showBodyweightSheet, showDaySheet;
+import '../../../screens/share_sheet.dart';
 import '../../../services/media_store.dart';
 import '../../../state/fit_state.dart';
 import '../../../theme/app_colors.dart';
@@ -21,18 +23,16 @@ import '../../../widgets/entrance.dart';
 import '../../../widgets/file_thumb.dart';
 import '../../../widgets/glass.dart';
 import '../../../widgets/health_cards.dart';
-import '../../../widgets/report_sheet.dart';
 import '../../../widgets/muscle_radar.dart';
-import '../../../widgets/timer_panel.dart' show clockLabel;
-import '../../../widgets/ui_kit.dart';
 import '../../../widgets/progress/balance_card.dart';
+import '../../../widgets/progress/log_bodyweight_sheet.dart';
 import '../../../widgets/progress/muscle_map_card.dart';
 import '../../../widgets/progress/pr_card.dart';
 import '../../../widgets/progress/readiness_card.dart';
 import '../../../widgets/progress/strength_card.dart';
-import '../../../screens/progress_screen.dart'
-    show showBodyweightSheet, showDaySheet, showLogBodyweightSheet;
-import '../../../screens/share_sheet.dart';
+import '../../../widgets/report_sheet.dart';
+import '../../../widgets/timer_panel.dart' show clockLabel;
+import '../../../widgets/ui_kit.dart';
 
 enum ProgressView { all, strength, cardio }
 
@@ -348,7 +348,7 @@ class ProgressScreen extends StatelessWidget {
               const Spacer(),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showHeatToneSheet(context),
+                onTap: () => _showHeatToneSheet(context),
                 child: Semantics(
                   button: true,
                   label: t.heatToneTitle,
@@ -978,8 +978,7 @@ class ProgressScreen extends StatelessWidget {
   void _logBodyweight(BuildContext context) => showLogBodyweightSheet(context);
 }
 
-
-void showHeatToneSheet(BuildContext context) {
+void _showHeatToneSheet(BuildContext context) {
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,

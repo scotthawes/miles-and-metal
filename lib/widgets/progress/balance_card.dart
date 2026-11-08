@@ -11,10 +11,10 @@ class BalanceCard extends StatefulWidget {
   const BalanceCard({super.key});
 
   @override
-  State<BalanceCard> createState() => BalanceCardState();
+  State<BalanceCard> createState() => _BalanceCardState();
 }
 
-class BalanceCardState extends State<BalanceCard> {
+class _BalanceCardState extends State<BalanceCard> {
   bool _why = false;
 
   String _name(String id) {

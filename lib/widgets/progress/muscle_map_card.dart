@@ -12,10 +12,10 @@ class MuscleMapCard extends StatefulWidget {
   const MuscleMapCard({super.key});
 
   @override
-  State<MuscleMapCard> createState() => MuscleMapCardState();
+  State<MuscleMapCard> createState() => _MuscleMapCardState();
 }
 
-class MuscleMapCardState extends State<MuscleMapCard> {
+class _MuscleMapCardState extends State<MuscleMapCard> {
   int _days = 7;
   String? _focus;
   bool _list = false;

@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../log/training_log.dart';
+import '../log/ui/progress/progress_page.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/compare_screen.dart';
@@ -24,7 +25,6 @@ import '../screens/nutrition_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
 import '../screens/plan_import_sheet.dart';
-import '../log/ui/progress/progress_page.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
 import '../screens/session_screen.dart';

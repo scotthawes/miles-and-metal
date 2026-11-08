@@ -36,9 +36,14 @@ screen's remaining file imports them and the test suite is the proof.
   timeline/measures pieces, the track painter and the heat-tone sheet.
 - `lib/app/app_shell.dart` imports the hybrid screen from `lib/log/ui/progress/`
   — a route entry, the one shared-file change this step needs.
+- `lib/widgets/progress/log_bodyweight_sheet.dart` receives
+  `showLogBodyweightSheet` and its sheet — two callers (the bodyweight sheet and
+  the hybrid page), no screen-imported entry point — so the upstream screen does
+  not keep fork-only code.
 - `lib/screens/progress_screen.dart` keeps what other screens import:
   `showDaySheet` (with its day sheet, logged-row editing and `showEditLoggedSheet`)
-  and `showBodyweightSheet` (with the bodyweight sheets).
+  and `showBodyweightSheet` (the bodyweight sheet, which imports the log sheet).
+  The hybrid page imports those two entry points by name.
 - `lib/log/ui/progress/` is the only place that composes the cards, and the old
   screen class leaves the route.
 
@@ -48,18 +53,24 @@ screen's remaining file imports them and the test suite is the proof.
   the cards and the sheets are unchanged. The device pass later walks the same
   screen.
 - **Names go public where they cross files.** The cards keep their bodies
-  verbatim; only the widget names lose the underscore.
-- **`showHeatToneSheet` moves with the screen** because the screen's
-  consistency card opens it; the day sheet's `showEditLoggedSheet` stays with
-  the day sheet.
-- **The sheets stay in `lib/screens/`** because Home, History and Nutrition
-  import them, and moving them would turn one route entry into three shared-file
-  edits.
+  verbatim; the widget names lose the underscore, the state classes stay
+  private, and each public constructor gains a `super.key`.
+- **The heat-tone sheet moves with the screen** because the screen's
+  consistency card opens it, and it is private there; the day sheet's
+  `showEditLoggedSheet` stays with the day sheet.
+- **The sheets imported elsewhere stay in `lib/screens/`** because Home, History
+  and Nutrition import them, and moving them would turn one route entry into
+  three shared-file edits. The log bodyweight sheet has no such caller and moves
+  to `lib/widgets/progress/`, so the screen keeps only the two public entry
+  points.
+- **`_DayRuns` in the remaining screen still folds `TrainingLog.activitiesOn`
+  inline.** It is pre-existing stage-3 hybrid logic carried through untouched;
+  routing it through `lib/log/` is a follow-up, not part of this move.
 
 ## Tests
 
 No new behaviour, so the existing suite is the gate:
-`test/progress_filter_test.dart` for the filter, `test/history_test.dart` for
+`test/log/progress_filter_test.dart` for the filter, `test/history_test.dart` for
 the day sheet, `test/nutrition_test.dart` for the bodyweight sheet, and the full
 `flutter test` after each step. Any test file that imports a moved card is
 updated with the import only.

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../models/workout.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
-import '../ui_kit.dart';
-import '../../models/workout.dart';
 import '../exercise_media.dart';
+import '../ui_kit.dart';
 
 class PrThumb extends StatelessWidget {
   const PrThumb({required this.id, this.size = 44, super.key});
@@ -38,10 +38,10 @@ class PrCard extends StatefulWidget {
   final List<PersonalRecord> prs;
 
   @override
-  State<PrCard> createState() => PrCardState();
+  State<PrCard> createState() => _PrCardState();
 }
 
-class PrCardState extends State<PrCard> {
+class _PrCardState extends State<PrCard> {
   static const _shown = 5;
   bool _all = false;
 
