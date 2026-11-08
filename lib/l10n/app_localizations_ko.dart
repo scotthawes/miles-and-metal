@@ -7155,6 +7155,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runKm => 'km';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => '페이스';
 
   @override

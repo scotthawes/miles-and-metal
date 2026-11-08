@@ -1857,6 +1857,7 @@
   "runWaitingGps": "في انتظار GPS…",
   "runDistance": "المسافة",
   "runKm": "كم",
+  "runM": "m",
   "runPace": "الإيقاع",
   "runZone": "النطاق {zone}",
   "runSplits": "المقاطع",

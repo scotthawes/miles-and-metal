@@ -7456,6 +7456,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get runKm => 'km';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

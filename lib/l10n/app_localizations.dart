@@ -12844,6 +12844,12 @@ abstract class AppLocalizations {
   /// **'km'**
   String get runKm;
 
+  /// No description provided for @runM.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get runM;
+
   /// No description provided for @runPace.
   ///
   /// In en, this message translates to:

@@ -7285,6 +7285,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runKm => 'کیلومتر';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => 'آهنگ';
 
   @override

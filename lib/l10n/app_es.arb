@@ -2201,6 +2201,7 @@
   "runWaitingGps": "Esperando GPS…",
   "runDistance": "DISTANCIA",
   "runKm": "km",
+  "runM": "m",
   "runPace": "RITMO",
   "runZone": "Zona {zone}",
   "runSplits": "Parciales",

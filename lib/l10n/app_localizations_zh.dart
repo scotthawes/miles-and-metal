@@ -7082,6 +7082,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runKm => '公里';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => '配速';
 
   @override
@@ -13346,6 +13349,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runKm => '公里';
+
+  @override
+  String get runM => 'm';
 
   @override
   String get runPace => '配速';

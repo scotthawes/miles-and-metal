@@ -1857,6 +1857,7 @@
   "runWaitingGps": "正在等待 GPS…",
   "runDistance": "距離",
   "runKm": "公里",
+  "runM": "m",
   "runPace": "配速",
   "runZone": "區間 {zone}",
   "runSplits": "分段",
