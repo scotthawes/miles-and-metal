@@ -1,0 +1,147 @@
+import 'interval_model.dart';
+
+class IntervalEntered {
+  const IntervalEntered(this.index, this.step);
+
+  final int index;
+  final IntervalStep step;
+}
+
+class IntervalUpdate {
+  const IntervalUpdate({required this.entered, required this.countdowns, required this.finished});
+
+  final List<IntervalEntered> entered;
+  final List<int> countdowns;
+  final bool finished;
+}
+
+class IntervalRecord {
+  IntervalRecord(this.step);
+
+  final IntervalStep step;
+  int actualSec = 0;
+  double actualM = 0;
+
+  Map<String, dynamic> toJson() => {
+        'kind': step.kind.name,
+        if (step.seconds != null) 'plannedSec': step.seconds,
+        if (step.meters != null) 'plannedM': step.meters,
+        if (step.zone != null) 'zone': step.zone,
+        'actualSec': actualSec,
+        'actualM': actualM.round(),
+      };
+}
+
+class IntervalProgress {
+  const IntervalProgress({
+    required this.index,
+    required this.step,
+    required this.elapsedSec,
+    required this.remainingSec,
+    required this.remainingM,
+    required this.last,
+    required this.next,
+  });
+
+  final int index;
+  final IntervalStep step;
+  final int elapsedSec;
+  final int? remainingSec;
+  final double? remainingM;
+  final bool last;
+  final IntervalStep? next;
+}
+
+class IntervalRunner {
+  IntervalRunner(Iterable<IntervalStep> steps)
+      : _steps = List.of(steps),
+        _records = [for (final step in steps) IntervalRecord(step)] {
+    _finished = _steps.isEmpty;
+  }
+
+  final List<IntervalStep> _steps;
+  final List<IntervalRecord> _records;
+
+  int _index = 0;
+  int _lastSec = 0;
+  double _lastM = 0;
+  int _startSec = 0;
+  double _startM = 0;
+  int _countdown = -1;
+  bool _started = false;
+  bool _finished = false;
+
+  List<IntervalRecord> get records => List.unmodifiable(_records);
+
+  bool get finished => _finished;
+
+  IntervalStep? get current => _finished || _steps.isEmpty ? null : _steps[_index];
+
+  IntervalProgress? get progress {
+    final step = current;
+    if (step == null) return null;
+    final elapsed = _lastSec - _startSec;
+    final moved = _lastM - _startM;
+    return IntervalProgress(
+      index: _index,
+      step: step,
+      elapsedSec: elapsed,
+      remainingSec: step.seconds == null ? null : (step.seconds! - elapsed).clamp(0, 1 << 30),
+      remainingM: step.meters == null ? null : (step.meters! - moved).clamp(0, double.infinity).toDouble(),
+      last: _index == _steps.length - 1,
+      next: _index + 1 < _steps.length ? _steps[_index + 1] : null,
+    );
+  }
+
+  IntervalUpdate update({required int movingSec, required double distanceM}) {
+    final entered = <IntervalEntered>[];
+    final countdowns = <int>[];
+    if (_finished || _steps.isEmpty) {
+      return IntervalUpdate(entered: entered, countdowns: countdowns, finished: _finished);
+    }
+    if (!_started) {
+      _started = true;
+      _startSec = movingSec;
+      _startM = distanceM;
+    }
+    _lastSec = movingSec;
+    _lastM = distanceM;
+
+    var guard = _steps.length + 1;
+    while (guard-- > 0) {
+      final step = _steps[_index];
+      final elapsed = movingSec - _startSec;
+      final moved = distanceM - _startM;
+      final done = (step.seconds != null && elapsed >= step.seconds!) ||
+          (step.meters != null && moved >= step.meters!);
+      if (!done) break;
+      _records[_index]
+        ..actualSec = elapsed.clamp(0, 1 << 30)
+        ..actualM = moved;
+      _index++;
+      _startSec = movingSec;
+      _startM = distanceM;
+      _countdown = -1;
+      if (_index >= _steps.length) {
+        _finished = true;
+        return IntervalUpdate(entered: entered, countdowns: countdowns, finished: true);
+      }
+      entered.add(IntervalEntered(_index, _steps[_index]));
+    }
+
+    final step = _steps[_index];
+    if (step.seconds != null) {
+      final remaining = step.seconds! - (movingSec - _startSec);
+      if (remaining >= 1 && remaining <= 3 && remaining != _countdown) {
+        _countdown = remaining;
+        countdowns.add(remaining);
+      }
+    }
+    return IntervalUpdate(entered: entered, countdowns: countdowns, finished: false);
+  }
+
+  Map<String, dynamic> snapshot({String? templateId}) => {
+        'templateId': ?templateId,
+        'steps': [for (final record in _records) record.toJson()],
+      };
+}
