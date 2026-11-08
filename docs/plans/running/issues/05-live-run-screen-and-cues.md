@@ -84,7 +84,6 @@ split row, not the whole screen.
 
 ## Still open on this ticket
 
-- Notification actions cover pause/resume and stop but not lap.
 - Whole-screen widget test; only the pure helpers are covered.
 - A real run on a phone: permission flow, locked screen, saves and appears in
   history (history itself is ticket 08).

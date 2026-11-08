@@ -43,7 +43,7 @@ route matching, segments, personal heatmap, always-on screen, social anything.
 | Cues | TTS: split, avg pace, HR/zone; start/pause/resume/stop; band breach |
 | Intervals | in-app builder, saved templates, executed by the cue engine |
 | Auto-pause | off by default, toggle per run |
-| Tracking UI | foreground service + ongoing notification (pause/stop) |
+| Tracking UI | foreground service + ongoing notification (pause, lap, stop) |
 | History | runs in History/Timeline with a Runs filter |
 | Stats | sessions, streaks and distance count; volume/tonnage does not |
 | Export | GPX, FIT share, Health Connect write-back with distance and duration |

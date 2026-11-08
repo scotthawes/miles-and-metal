@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import '../log/training_log.dart';
 import 'model/run_session.dart';
@@ -52,6 +53,7 @@ class RunController extends ChangeNotifier {
 
   void lap() {
     recorder.lap();
+    unawaited(HapticFeedback.selectionClick());
     notifyListeners();
   }
 

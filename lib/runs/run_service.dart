@@ -14,6 +14,7 @@ class RunService {
     required String detail,
     required String pause,
     required String resume,
+    required String lap,
     required String stop,
     bool paused = false,
   }) async {
@@ -24,6 +25,7 @@ class RunService {
         'detail': detail,
         'pause': pause,
         'resume': resume,
+        'lap': lap,
         'stop': stop,
         'paused': paused,
       });
@@ -34,9 +36,9 @@ class RunService {
     }
   }
 
-  static Future<void> update({required String detail, required bool paused}) async {
+  static Future<void> update({required String detail, required bool paused, required String lap}) async {
     try {
-      await _channel.invokeMethod<void>('update', {'detail': detail, 'paused': paused});
+      await _channel.invokeMethod<void>('update', {'detail': detail, 'paused': paused, 'lap': lap});
     } on PlatformException {
       return;
     } on MissingPluginException {
