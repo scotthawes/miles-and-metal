@@ -7376,6 +7376,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'Intervalle';
+
+  @override
+  String get intervalWork => 'Belastung';
+
+  @override
+  String get intervalRecover => 'Erholung';
+
+  @override
+  String get intervalCooldown => 'Auslaufen';
+
+  @override
+  String get intervalAddStep => 'Schritt hinzufügen';
+
+  @override
+  String get intervalRepeat => 'Wiederholen';
+
+  @override
+  String intervalStep(int n) {
+    return 'Schritt $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Noch keine Intervallvorlagen';
+
+  @override
+  String get intervalAddBlock => 'Block hinzufügen';
+
+  @override
+  String get intervalNew => 'Neu';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

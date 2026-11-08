@@ -7358,6 +7358,38 @@ class AppLocalizationsTr extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'İntervallar';
+
+  @override
+  String get intervalWork => 'Çalışma';
+
+  @override
+  String get intervalRecover => 'Toparlanma';
+
+  @override
+  String get intervalCooldown => 'Soğuma';
+
+  @override
+  String get intervalAddStep => 'Adım ekle';
+
+  @override
+  String get intervalRepeat => 'Tekrarla';
+
+  @override
+  String intervalStep(int n) {
+    return 'Adım $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Henüz interval şablonu yok';
+
+  @override
+  String get intervalAddBlock => 'Blok ekle';
+
+  @override
+  String get intervalNew => 'Yeni';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

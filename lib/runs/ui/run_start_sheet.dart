@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/fit_state.dart';
@@ -13,6 +14,7 @@ import '../recorder/hr_source.dart';
 import '../recorder/location_source.dart';
 import '../recorder/run_recorder.dart';
 import '../store/run_store.dart';
+import 'interval_builder_screen.dart';
 
 class RunSetup {
   static RunSport sport = RunSport.run;
@@ -258,6 +260,12 @@ class _RunStartSheetState extends State<_RunStartSheet> {
               ),
               TinySwitch(on: _treadmill),
             ]),
+          ),
+          const SizedBox(height: 10),
+          GhostButton(
+            label: t.intervalTitle,
+            icon: PhosphorIconsRegular.timer,
+            onTap: () => showIntervalBuilder(context),
           ),
           const SizedBox(height: 22),
           PrimaryButton(

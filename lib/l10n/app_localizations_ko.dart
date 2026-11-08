@@ -7158,6 +7158,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => '인터벌';
+
+  @override
+  String get intervalWork => '운동';
+
+  @override
+  String get intervalRecover => '회복';
+
+  @override
+  String get intervalCooldown => '쿨다운';
+
+  @override
+  String get intervalAddStep => '단계 추가';
+
+  @override
+  String get intervalRepeat => '반복';
+
+  @override
+  String intervalStep(int n) {
+    return '단계 $n';
+  }
+
+  @override
+  String get intervalEmpty => '아직 인터벌 템플릿이 없습니다';
+
+  @override
+  String get intervalAddBlock => '블록 추가';
+
+  @override
+  String get intervalNew => '새로 만들기';
+
+  @override
   String get runPace => '페이스';
 
   @override

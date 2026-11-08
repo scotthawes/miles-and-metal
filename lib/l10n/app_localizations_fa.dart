@@ -7288,6 +7288,38 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'اینتروال‌ها';
+
+  @override
+  String get intervalWork => 'کار';
+
+  @override
+  String get intervalRecover => 'بازیابی';
+
+  @override
+  String get intervalCooldown => 'خنک‌سازی';
+
+  @override
+  String get intervalAddStep => 'افزودن مرحله';
+
+  @override
+  String get intervalRepeat => 'تکرار';
+
+  @override
+  String intervalStep(int n) {
+    return 'مرحله $n';
+  }
+
+  @override
+  String get intervalEmpty => 'هنوز قالبی برای اینتروال نیست';
+
+  @override
+  String get intervalAddBlock => 'افزودن بلوک';
+
+  @override
+  String get intervalNew => 'جدید';
+
+  @override
   String get runPace => 'آهنگ';
 
   @override
