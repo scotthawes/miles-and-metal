@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/models/circuit.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -89,5 +91,35 @@ void main() {
     final c = navySeal();
     expect(fit.logCircuit(c, const [], DateTime.now(), DateTime.now()), isNull);
     expect(fit.sessions, isEmpty);
+  });
+
+  test('el circuito se guarda a través del training log', () {
+    final original = TrainingLog.instance;
+    addTearDown(() => TrainingLog.instance = original);
+    final saved = <LoggedSession>[];
+    TrainingLog.instance = TrainingLog(
+      sessions: () => fit.sessions,
+      saveSession: saved.add,
+    );
+    final now = DateTime.now();
+    final entry = fit.logCircuit(navySeal(), [(step: 0, seconds: 60)], now.subtract(const Duration(minutes: 1)), now);
+
+    expect(saved.single, same(entry));
+    expect(fit.sessions, isEmpty, reason: 'the adapter owns the write, not the circuit');
+  });
+
+  test('el circuito se guarda de verdad y vuelve al reabrir', () {
+    final now = DateTime.now();
+    final entry = fit.logCircuit(navySeal(), [(step: 0, seconds: 60)], now.subtract(const Duration(minutes: 1)), now)!;
+    expect(fit.sessions.single, same(entry));
+    fit.loadFromStore();
+    expect(fit.sessions.single.name, 'Navy Seal');
+  });
+
+  test('un circuito no consume el resumen de la sesión en vivo', () {
+    final now = DateTime.now();
+    fit.logCircuit(navySeal(), [(step: 0, seconds: 60)], now.subtract(const Duration(minutes: 1)), now);
+    expect(fit.filedSession, isNull);
+    expect(fit.summaryPrs, 0);
   });
 }
