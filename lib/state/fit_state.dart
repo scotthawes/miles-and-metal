@@ -25,6 +25,7 @@ import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
 import '../log/metrics.dart';
+import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
@@ -53,6 +54,7 @@ part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'fit_core.dart';
 part 'gym_pass_state.dart';
+part 'interval_state.dart';
 part 'health_state.dart';
 part 'library_state.dart';
 part 'measures_state.dart';
@@ -70,7 +72,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     TrainingLog.instance = TrainingLog(
       sessions: () => sessions,
@@ -142,6 +144,7 @@ class FitState extends FitCore
       maxHr = (data['maxHr'] as num?)?.toInt();
       restingHr = (data['restHr'] as num?)?.toInt();
       _readZoneBands(data['zoneBands']);
+      _loadIntervalTemplates(data['intervalTemplates']);
       final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
       hrStrapId = strap?['id'] as String?;
       hrStrapName = strap?['name'] as String?;
@@ -558,6 +561,7 @@ class FitState extends FitCore
         if (restingHr != null) 'restHr': restingHr,
         if (zoneBands.isNotEmpty)
           'zoneBands': {for (final entry in zoneBands.entries) entry.key.name: entry.value},
+        if (intervalTemplates.isNotEmpty) 'intervalTemplates': intervalTemplatesJson(),
         if (hrStrapId != null) 'hrStrap': {'id': hrStrapId, 'name': hrStrapName ?? ''},
         'language': language,
         'rest': restSeconds,
@@ -769,6 +773,7 @@ class FitState extends FitCore
     loadSteps(null);
     loadHealth(null);
     circuits.clear();
+    intervalTemplates.clear();
     healthGranted = {};
     awards.clear();
     awardsSeen.clear();
