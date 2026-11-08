@@ -23,6 +23,7 @@ class RunService : Service() {
         private const val ACTION_STOP = "com.gymmane.app.RUN_STOP"
         private const val ACTION_PAUSE = "com.gymmane.app.RUN_PAUSE"
         private const val ACTION_RESUME = "com.gymmane.app.RUN_RESUME"
+        private const val ACTION_LAP = "com.gymmane.app.RUN_LAP"
         private const val ACTION_FINISH = "com.gymmane.app.RUN_FINISH"
 
         var dart: MethodChannel? = null
@@ -73,6 +74,7 @@ class RunService : Service() {
             val detail = a["detail"] as? String ?: ""
             val paused = a["paused"] as? Boolean ?: false
             val actionLabel = (if (paused) a["resume"] else a["pause"]) as? String ?: ""
+            val lapLabel = a["lap"] as? String ?: ""
             val stopLabel = a["stop"] as? String ?: ""
 
             val open = PendingIntent.getActivity(
@@ -104,6 +106,15 @@ class RunService : Service() {
                         Icon.createWithResource(ctx, R.drawable.ic_stat_gymmane),
                         actionLabel,
                         action(ctx, if (paused) ACTION_RESUME else ACTION_PAUSE, 1),
+                    ).build(),
+                )
+            }
+            if (lapLabel.isNotEmpty()) {
+                builder.addAction(
+                    Notification.Action.Builder(
+                        Icon.createWithResource(ctx, R.drawable.ic_stat_gymmane),
+                        lapLabel,
+                        action(ctx, ACTION_LAP, 3),
                     ).build(),
                 )
             }
@@ -152,6 +163,7 @@ class RunService : Service() {
             null -> if (running) begin()
             ACTION_PAUSE -> dart?.invokeMethod("action", "pause")
             ACTION_RESUME -> dart?.invokeMethod("action", "resume")
+            ACTION_LAP -> dart?.invokeMethod("action", "lap")
             ACTION_FINISH -> dart?.invokeMethod("action", "stop")
             ACTION_STOP -> stopSelf()
         }

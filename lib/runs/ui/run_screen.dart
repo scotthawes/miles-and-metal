@@ -116,6 +116,7 @@ class _RunScreenState extends State<RunScreen> {
       detail: _detail(),
       pause: t.runPause,
       resume: t.runResume,
+      lap: _lapLabel,
       stop: t.runStopHold,
     ));
   }
@@ -136,10 +137,13 @@ class _RunScreenState extends State<RunScreen> {
   String _detail() =>
       '${(_recorder.distanceM / 1000).toStringAsFixed(2)} ${t.runKm} · ${clockLabel(_recorder.elapsedSec)}';
 
+  String get _lapLabel => _recorder.state == RecorderState.running ? t.runLap : '';
+
   void _updateService() {
     unawaited(RunService.update(
       detail: _detail(),
       paused: _recorder.state == RecorderState.paused,
+      lap: _lapLabel,
     ));
   }
 
@@ -149,6 +153,8 @@ class _RunScreenState extends State<RunScreen> {
         _run.pause();
       case 'resume':
         _run.resume();
+      case 'lap':
+        _run.lap();
       case 'stop':
         unawaited(_finish());
     }

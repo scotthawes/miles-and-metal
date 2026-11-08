@@ -162,6 +162,16 @@ void main() {
     expect(run.laps.every((lap) => lap.manual), isTrue);
   });
 
+  test('a lap is ignored before the run is running', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.lap();
+    expect(recorder.laps, isEmpty);
+
+    recorder.start();
+    recorder.lap();
+    expect(recorder.laps, isEmpty, reason: 'no fix yet: the run is waiting to start');
+  });
+
   test('auto-pause triggers after five seconds below the speed threshold', () async {
     final recorder = RunRecorder(location: location, autoPause: true);
     recorder.start();
