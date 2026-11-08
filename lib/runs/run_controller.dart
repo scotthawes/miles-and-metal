@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import '../log/training_log.dart';
 import 'model/run_session.dart';
 import 'analysis/zones.dart';
+import 'intervals/interval_model.dart';
+import 'intervals/interval_runner.dart';
 import 'recorder/hr_fallback.dart';
 import 'recorder/run_recorder.dart';
 import 'store/run_store.dart';
@@ -16,14 +18,33 @@ class RunController extends ChangeNotifier {
     required this.store,
     this.fallback,
     this.zoneModel,
+    this.template,
     this.checkpointEvery = const Duration(seconds: 30),
-  });
+  }) : _interval = template == null ? null : IntervalRunner(template.steps);
 
   final RunRecorder recorder;
   final RunStore store;
   final HealthHrFallback? fallback;
   final ZoneModel? zoneModel;
+  final IntervalTemplate? template;
   final Duration checkpointEvery;
+
+  final IntervalRunner? _interval;
+  final List<IntervalEntered> _entered = [];
+  final List<int> _countdowns = [];
+
+  IntervalProgress? get intervalProgress => _interval?.progress;
+
+  IntervalUpdate drainIntervalEvents() {
+    final update = IntervalUpdate(
+      entered: List.of(_entered),
+      countdowns: List.of(_countdowns),
+      finished: _interval?.finished ?? false,
+    );
+    _entered.clear();
+    _countdowns.clear();
+    return update;
+  }
 
   Timer? _ticker;
   bool _disposed = false;
@@ -35,7 +56,7 @@ class RunController extends ChangeNotifier {
 
   void start() {
     recorder.start();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => notifyListeners());
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     final signal = _stopSignal = Completer<void>();
     _checkpointing = _checkpointLoop(signal);
     unawaited(_checkpointing!);
@@ -62,9 +83,23 @@ class RunController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _tick() {
+    final runner = _interval;
+    if (runner != null) {
+      final update = runner.update(movingSec: recorder.movingSec, distanceM: recorder.distanceM);
+      _entered.addAll(update.entered);
+      _countdowns.addAll(update.countdowns);
+    }
+    notifyListeners();
+  }
+
   Future<RunSession> stop() async {
     _ticker?.cancel();
     final stopped = await recorder.stop();
+    final intervals = _interval;
+    if (intervals != null) {
+      intervals.update(movingSec: stopped.movingSec, distanceM: stopped.distanceM);
+    }
     final signal = _stopSignal;
     if (signal != null && !signal.isCompleted) signal.complete();
     await _checkpointing;
@@ -72,6 +107,9 @@ class RunController extends ChangeNotifier {
     final zones = zoneModel;
     if (zones != null && run.hr.isNotEmpty) {
       run = run.withZoneSec(zones.zoneTime(run.hr));
+    }
+    if (intervals != null) {
+      run = run.withInterval(intervals.snapshot(templateId: template?.id));
     }
     notifyListeners();
     return run;

@@ -9,17 +9,11 @@ import '../../widgets/sheet_page.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../intervals/interval_model.dart';
+import '../intervals/interval_names.dart';
 
 void showIntervalBuilder(BuildContext context) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const IntervalBuilderScreen()));
 }
-
-String intervalKindName(IntervalKind kind) => switch (kind) {
-      IntervalKind.warmup => t.setTypeWarmup,
-      IntervalKind.work => t.intervalWork,
-      IntervalKind.recover => t.intervalRecover,
-      IntervalKind.cooldown => t.intervalCooldown,
-    };
 
 class IntervalBuilderScreen extends StatefulWidget {
   const IntervalBuilderScreen({super.key});

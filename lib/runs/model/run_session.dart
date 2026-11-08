@@ -244,7 +244,9 @@ class RunSession {
 
   RunSession withType(RunType value) => _copy(type: value);
 
-  RunSession _copy({String? name, RunType? type}) => RunSession(
+  RunSession withInterval(Map<String, dynamic> value) => _copy(newInterval: value);
+
+  RunSession _copy({String? name, RunType? type, Map<String, dynamic>? newInterval}) => RunSession(
         id: id,
         start: start,
         end: end,
@@ -262,7 +264,7 @@ class RunSession {
         hr: hr,
         splits: splits,
         laps: laps,
-        interval: interval,
+        interval: newInterval ?? interval,
         zoneSec: zoneSec,
         note: note,
         hcRecordId: hcRecordId,

@@ -9,6 +9,7 @@ import '../../widgets/glass.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/ui_kit.dart';
 import '../analysis/zones.dart';
+import '../intervals/interval_model.dart';
 import '../model/run_session.dart';
 import '../recorder/hr_source.dart';
 import '../recorder/location_source.dart';
@@ -21,6 +22,7 @@ class RunSetup {
   static RunType type = RunType.free;
   static bool autoPause = false;
   static bool treadmill = false;
+  static IntervalTemplate? interval;
   static Map<String, dynamic>? checkpoint;
 
   static RunRecorder recorder({required LocationSource location, HrSource? hr}) {
@@ -53,6 +55,7 @@ class RunSetup {
     type = RunType.free;
     autoPause = false;
     treadmill = false;
+    interval = null;
     checkpoint = null;
   }
 }
@@ -88,6 +91,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   bool _autoPause = false;
   bool _treadmill = false;
   Map<String, dynamic>? _checkpoint;
+  IntervalTemplate? _interval;
 
   @override
   void initState() {
@@ -105,12 +109,14 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     RunSetup.type = _type;
     RunSetup.autoPause = _autoPause;
     RunSetup.treadmill = _treadmill;
+    RunSetup.interval = _interval;
     RunSetup.checkpoint = null;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }
 
   void _resume() {
+    RunSetup.interval = null;
     RunSetup.checkpoint = _checkpoint;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
@@ -261,6 +267,25 @@ class _RunStartSheetState extends State<_RunStartSheet> {
               TinySwitch(on: _treadmill),
             ]),
           ),
+          if (fit.intervalTemplates.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(t.intervalTitle.toUpperCase(),
+                style: AppTheme.f(10.5,
+                    weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final template in fit.intervalTemplates)
+                Pill(
+                  label: template.name,
+                  bg: _interval?.id == template.id ? gc.emberSoft : gc.bgRaised,
+                  fg: _interval?.id == template.id ? gc.text : gc.textSecondary,
+                  fontSize: 12,
+                  hPad: 12,
+                  vPad: 7,
+                  onTap: () => setState(() => _interval = _interval?.id == template.id ? null : template),
+                ),
+            ]),
+          ],
           const SizedBox(height: 10),
           GhostButton(
             label: t.intervalTitle,

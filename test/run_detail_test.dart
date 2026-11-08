@@ -155,6 +155,35 @@ void main() {
     expect(find.text(t.hrZones.toUpperCase()), findsNothing);
   });
 
+  testWidgets('a run with an interval shows planned and actual per step', (tester) async {
+    final intervalRun = RunSession(
+      id: 'run-interval',
+      start: DateTime.utc(2026, 11, 6, 7),
+      end: DateTime.utc(2026, 11, 6, 7, 30),
+      sport: RunSport.run,
+      type: RunType.free,
+      name: '4 x 4',
+      elapsedSec: 1800,
+      movingSec: 1800,
+      distanceM: 5000,
+      source: RunSource.gps,
+      interval: const {
+        'templateId': 'tpl',
+        'steps': [
+          {'kind': 'warmup', 'plannedSec': 600, 'actualSec': 600},
+          {'kind': 'work', 'plannedSec': 300, 'actualSec': 280, 'zone': 4},
+        ],
+      },
+    );
+
+    await tester.pumpWidget(page(RunDetailScreen(seed: intervalRun)));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text(t.intervalTitle.toUpperCase()), findsOneWidget);
+    expect(find.text('4:40'), findsOneWidget);
+    expect(find.text(t.intervalWork), findsOneWidget);
+  });
+
   testWidgets('deleting a run removes it from the store', (tester) async {
     await tester.runAsync(() => store.save(treadmill()));
     await tester.pumpWidget(page(RunDetailScreen(seed: treadmill())));

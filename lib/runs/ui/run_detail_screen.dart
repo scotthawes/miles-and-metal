@@ -17,6 +17,8 @@ import '../../widgets/ui_kit.dart';
 import '../analysis/elevation.dart';
 import '../analysis/route_simplify.dart';
 import '../analysis/zones.dart';
+import '../intervals/interval_model.dart';
+import '../intervals/interval_names.dart';
 import '../model/run_session.dart';
 import '../store/run_store.dart';
 import 'run_hr_chart.dart';
@@ -113,6 +115,10 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                 const SizedBox(height: 18),
                 Rise(index: 3, child: _laps(gc, run)),
               ],
+              if (run.interval case final snapshot?) ...[
+                const SizedBox(height: 22),
+                Rise(index: 6, child: _intervals(gc, snapshot)),
+              ],
               if (run.hr.length > 1) ...[
                 const SizedBox(height: 22),
                 Rise(
@@ -194,6 +200,51 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
           ),
         ),
       );
+
+  Widget _intervals(GymColors gc, Map<String, dynamic> snapshot) {
+    final steps = [...(snapshot['steps'] as List? ?? const []).whereType<Map>()];
+    if (steps.isEmpty) return const SizedBox.shrink();
+    Widget cell(IntervalStep? step, Map<dynamic, dynamic> row) {
+      final kind = step?.kind ??
+          IntervalKind.values.firstWhere(
+            (value) => value.name == row['kind'],
+            orElse: () => IntervalKind.work,
+          );
+      final planned = row['plannedSec'] != null
+          ? clockLabel((row['plannedSec'] as num).toInt())
+          : '${(row['plannedM'] as num?)?.toInt() ?? 0} ${t.runM}';
+      final actual = row['plannedSec'] != null
+          ? clockLabel((row['actualSec'] as num?)?.toInt() ?? 0)
+          : '${(row['actualM'] as num?)?.toInt() ?? 0} ${t.runM}';
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(children: [
+          SizedBox(
+            width: 110,
+            child: Text(intervalKindName(kind),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+          ),
+          Expanded(
+            child: Text(planned, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
+          ),
+          Text(actual, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+        ]),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(t.intervalTitle.toUpperCase(),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        const SizedBox(height: 8),
+        for (final row in steps) cell(null, row),
+      ],
+    );
+  }
 
   Widget _splits(GymColors gc, RunSession run) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
