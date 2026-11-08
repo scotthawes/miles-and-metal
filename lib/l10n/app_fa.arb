@@ -1857,6 +1857,7 @@
   "runWaitingGps": "در انتظار GPS…",
   "runDistance": "مسافت",
   "runKm": "کیلومتر",
+  "runM": "m",
   "runPace": "آهنگ",
   "runZone": "ناحیه {zone}",
   "runSplits": "بخش‌ها",

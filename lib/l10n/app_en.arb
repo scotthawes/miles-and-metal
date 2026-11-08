@@ -2530,6 +2530,7 @@
   "runWaitingGps": "Waiting for GPS…",
   "runDistance": "DISTANCE",
   "runKm": "km",
+  "runM": "m",
   "runPace": "PACE",
   "runZone": "Zone {zone}",
   "@runZone": {"placeholders": {"zone": {"type": "int"}}},

@@ -76,4 +76,39 @@ void main() {
     expect(defaultMaxHr(10), 210);
     expect(defaultMaxHr(120), 120);
   });
+  RunSession run({List<int> zoneSec = const [], List<HrSample> hr = const []}) => RunSession(
+        id: 'run-1',
+        start: DateTime.utc(2026, 11, 6, 7),
+        end: DateTime.utc(2026, 11, 6, 7, 30),
+        sport: RunSport.run,
+        type: RunType.free,
+        name: '',
+        elapsedSec: 1800,
+        movingSec: 1800,
+        distanceM: 5000,
+        source: RunSource.gps,
+        zoneSec: zoneSec,
+        hr: hr,
+      );
+
+  test('the zone time recorded with the run wins', () {
+    final recorded = run(zoneSec: const [10, 20, 30, 40, 50]);
+    expect(zoneTimeOf(recorded, model), const [10, 20, 30, 40, 50]);
+  });
+
+  test('samples fill in when no zone time was stored', () {
+    final sampled = run(hr: [for (var i = 0; i < 6; i++) HrSample(i * 5000, 130 + i * 8)]);
+    final zones = zoneTimeOf(sampled, model);
+
+    expect(zones.fold<int>(0, (sum, value) => sum + value), 25);
+  });
+
+  test('a split averages only the samples inside it', () {
+    final samples = [for (var i = 0; i < 6; i++) HrSample(i * 5000, 100 + i * 10)];
+
+    expect(averageHrIn(samples, 0, 10), 105);
+    expect(averageHrIn(samples, 10000, 10), 125);
+    expect(averageHrIn(samples, 60000, 10), isNull);
+  });
+
 }

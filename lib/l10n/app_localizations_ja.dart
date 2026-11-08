@@ -7144,6 +7144,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runKm => 'km';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => 'ペース';
 
   @override

@@ -7591,6 +7591,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runKm => 'км';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => 'ТЕМП';
 
   @override

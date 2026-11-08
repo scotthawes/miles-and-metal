@@ -60,3 +60,21 @@ TargetBand? bandFor(RunType type, ZoneModel model, {Map<RunType, int> overrides 
 }
 
 int defaultMaxHr(int age) => (220 - age).clamp(120, 210);
+
+List<int> zoneTimeOf(RunSession run, ZoneModel model) {
+  final stored = run.zoneSec;
+  if (stored.length == ZoneModel.zoneCount && stored.any((value) => value > 0)) return stored;
+  return model.zoneTime(run.hr);
+}
+
+int? averageHrIn(List<HrSample> samples, int startMs, int durSec) {
+  final end = startMs + durSec * 1000;
+  var sum = 0;
+  var count = 0;
+  for (final sample in samples) {
+    if (sample.ms < startMs || sample.ms >= end) continue;
+    sum += sample.bpm;
+    count++;
+  }
+  return count == 0 ? null : (sum / count).round();
+}

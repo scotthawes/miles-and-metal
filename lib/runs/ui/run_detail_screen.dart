@@ -14,9 +14,12 @@ import '../../widgets/sheet_page.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
+import '../analysis/elevation.dart';
 import '../analysis/route_simplify.dart';
+import '../analysis/zones.dart';
 import '../model/run_session.dart';
 import '../store/run_store.dart';
+import 'run_hr_chart.dart';
 import 'run_screen.dart' show paceText;
 import 'run_start_sheet.dart' show runTypeName;
 
@@ -81,6 +84,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             ],
           );
         }
+        final zones = zoneTimeOf(run, fit.zoneModel);
         return RiseScope(
           id: 'run-detail',
           child: SheetPage(
@@ -109,6 +113,17 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                 const SizedBox(height: 18),
                 Rise(index: 3, child: _laps(gc, run)),
               ],
+              if (run.hr.length > 1) ...[
+                const SizedBox(height: 22),
+                Rise(
+                  index: 4,
+                  child: RunHrChart(samples: run.hr, model: fit.zoneModel),
+                ),
+              ],
+              if (run.hr.length > 1 && zones.any((value) => value > 0)) ...[
+                const SizedBox(height: 16),
+                Rise(index: 5, child: RunZoneBars(seconds: zones)),
+              ],
             ],
           ),
         );
@@ -120,20 +135,53 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
     final km = run.distanceM / 1000;
     final pace = run.movingSec <= 0 || km <= 0 ? null : (run.movingSec / km).round();
     final speed = run.movingSec <= 0 ? null : (km / run.movingSec * 3600);
+    final gain = elevationGainM(run.route);
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-      child: Row(children: [
-        Expanded(child: _stat(gc, t.runDistance, '${km.toStringAsFixed(2)} ${t.runKm}')),
-        Expanded(child: _stat(gc, t.runMoving, clockLabel(run.movingSec))),
-        Expanded(
-          child: run.sport == RunSport.ride
-              ? _stat(gc, t.runSpeed, speed == null ? '—' : '${speed.toStringAsFixed(1)} ${t.runKph}')
-              : _stat(gc, t.runPace, pace == null ? '—' : paceText(pace.toDouble())),
-        ),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(children: [
+            Expanded(child: _stat(gc, t.runDistance, '${km.toStringAsFixed(2)} ${t.runKm}')),
+            Expanded(child: _stat(gc, t.runMoving, clockLabel(run.movingSec))),
+            Expanded(
+              child: run.sport == RunSport.ride
+                  ? _stat(gc, t.runSpeed, speed == null ? '—' : '${speed.toStringAsFixed(1)} ${t.runKph}')
+                  : _stat(gc, t.runPace, pace == null ? '—' : paceText(pace.toDouble())),
+            ),
+          ]),
+          if (run.avgHr != null || run.maxHr != null) ...[
+            const SizedBox(height: 14),
+            _line(
+              gc,
+              PhosphorIconsRegular.heartbeat,
+              [
+                t.hrTitle,
+                if (run.avgHr != null) '${run.avgHr} ${t.hrBpm}',
+                if (run.maxHr != null) t.hrMaxShort(run.maxHr!),
+              ].join(' · '),
+            ),
+          ],
+          if (gain != null) ...[
+            const SizedBox(height: 8),
+            _line(gc, PhosphorIconsRegular.mountains, '${t.healthElevation} · $gain ${t.runM}'),
+          ],
+        ],
+      ),
     );
   }
+
+  Widget _line(GymColors gc, IconData icon, String text) => Row(children: [
+        Icon(icon, size: 15, color: gc.textSecondary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+        ),
+      ]);
 
   Widget _route(GymColors gc, RunSession run) => ClipRRect(
         borderRadius: BorderRadius.circular(22),
@@ -154,13 +202,20 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
               style: AppTheme.f(10.5,
                   weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           const SizedBox(height: 8),
-          for (var i = 0; i < run.splits.length; i++) _splitRow(gc, '${i + 1}', run.splits[i]),
+          for (var i = 0; i < run.splits.length; i++)
+            _splitRow(
+              gc,
+              '${i + 1}',
+              run.splits[i],
+              averageHrIn(run.hr, run.splits[i].startMs, run.splits[i].durSec),
+            ),
         ],
       );
 
-  Widget _splitRow(GymColors gc, String number, RunSplit split) {
+  Widget _splitRow(GymColors gc, String number, RunSplit split, int? avgHr) {
     final km = split.distM / 1000;
     final pace = split.durSec <= 0 || km <= 0 ? null : (split.durSec / km).round();
+    final distance = '${km.toStringAsFixed(2)} ${t.runKm}${avgHr == null ? '' : ' · $avgHr ${t.hrBpm}'}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(children: [
@@ -169,7 +224,9 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
           child: Text(number, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
         Expanded(
-          child: Text('${km.toStringAsFixed(2)} ${t.runKm}',
+          child: Text(distance,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
         ),
         SizedBox(

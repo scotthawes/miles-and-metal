@@ -7352,6 +7352,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runKm => 'كم';
 
   @override
+  String get runM => 'm';
+
+  @override
   String get runPace => 'الإيقاع';
 
   @override

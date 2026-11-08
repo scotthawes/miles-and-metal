@@ -1857,6 +1857,7 @@
   "runWaitingGps": "GPS를 기다리는 중…",
   "runDistance": "거리",
   "runKm": "km",
+  "runM": "m",
   "runPace": "페이스",
   "runZone": "존 {zone}",
   "runSplits": "구간",

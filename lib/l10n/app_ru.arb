@@ -1967,6 +1967,7 @@
   "runWaitingGps": "Ожидание GPS…",
   "runDistance": "ДИСТАНЦИЯ",
   "runKm": "км",
+  "runM": "m",
   "runPace": "ТЕМП",
   "runZone": "Зона {zone}",
   "runSplits": "Отрезки",

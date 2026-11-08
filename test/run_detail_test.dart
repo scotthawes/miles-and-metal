@@ -7,6 +7,7 @@ import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/runs/ui/run_detail_screen.dart';
+import 'package:gymmane/runs/ui/run_hr_chart.dart';
 import 'package:gymmane/runs/ui/run_list_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -61,6 +62,31 @@ void main() {
         laps: const [RunLap(startMs: 400000, distM: 1200, manual: true)],
       );
 
+  RunSession heartRun({bool storedZones = true}) => RunSession(
+        id: 'run-hr',
+        start: DateTime.utc(2026, 11, 6, 7),
+        end: DateTime.utc(2026, 11, 6, 7, 30),
+        sport: RunSport.run,
+        type: RunType.free,
+        name: 'Hills',
+        elapsedSec: 1800,
+        movingSec: 1800,
+        distanceM: 5000,
+        source: RunSource.gps,
+        avgHr: 150,
+        maxHr: 178,
+        route: [
+          for (var i = 0; i < 6; i++)
+            GeoPoint(51.5 + i * 0.0001, -0.12, 10.0 + i * 4, i * 60000),
+        ],
+        hr: [for (var i = 0; i < 6; i++) HrSample(i * 5000, 130 + i * 8)],
+        splits: const [
+          RunSplit(startMs: 0, distM: 1000, durSec: 600),
+          RunSplit(startMs: 600000, distM: 1000, durSec: 600),
+        ],
+        zoneSec: storedZones ? const [60, 300, 600, 500, 240] : const [],
+      );
+
   Widget page(Widget child) => MaterialApp(theme: AppTheme.dark, home: Scaffold(body: child));
 
   testWidgets('a treadmill run shows its stats, splits and laps', (tester) async {
@@ -96,6 +122,37 @@ void main() {
 
     expect(find.byType(CustomPaint), findsWidgets);
     expect(find.text('5.00 km'), findsOneWidget);
+  });
+
+  testWidgets('a run with heart rate shows the chart, the zones and the climb', (tester) async {
+    await tester.pumpWidget(page(RunDetailScreen(seed: heartRun())));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(RunHrChart), findsOneWidget);
+    expect(find.text(t.hrZones.toUpperCase()), findsOneWidget);
+    for (var zone = 1; zone <= 5; zone++) {
+      expect(find.text(t.hrZoneShort(zone)), findsOneWidget);
+    }
+    expect(find.text('${t.hrTitle} · 150 ${t.hrBpm} · ${t.hrMaxShort(178)}'), findsOneWidget);
+    expect(find.text('${t.healthElevation} · 20 ${t.runM}'), findsOneWidget);
+    expect(find.text('1.00 ${t.runKm} · 150 ${t.hrBpm}'), findsOneWidget);
+  });
+
+  testWidgets('samples without stored zone time still draw the bars', (tester) async {
+    await tester.pumpWidget(page(RunDetailScreen(seed: heartRun(storedZones: false))));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(RunZoneBars), findsOneWidget);
+    expect(find.text(t.hrZoneShort(1)), findsOneWidget);
+  });
+
+  testWidgets('a run without heart rate shows none of the heart-rate sections', (tester) async {
+    await tester.pumpWidget(page(RunDetailScreen(seed: treadmill())));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(RunHrChart), findsNothing);
+    expect(find.byType(RunZoneBars), findsNothing);
+    expect(find.text(t.hrZones.toUpperCase()), findsNothing);
   });
 
   testWidgets('deleting a run removes it from the store', (tester) async {
