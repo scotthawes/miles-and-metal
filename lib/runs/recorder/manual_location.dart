@@ -31,4 +31,7 @@ class ManualLocation implements LocationSource {
     _timer?.cancel();
     _timer = null;
   }
+
+  @override
+  void setInterval(Duration interval) {}
 }

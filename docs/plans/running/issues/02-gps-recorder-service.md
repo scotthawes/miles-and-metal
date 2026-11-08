@@ -10,8 +10,10 @@ track with distance, moving time and splits — with the screen locked.
 
 ## Scope
 
-- `LocationSource` interface; Android implementation via `geolocator`
-  (high accuracy, 1 Hz moving, 5 s stationary, distance filter 3 m).
+- `LocationSource` interface; Android implementation on the framework
+  `LocationManager` (high accuracy, 1 Hz moving, 5 s stationary). No distance
+  filter: it suppresses the stationary fixes that auto-pause and resume need,
+  and `minTime` already throttles.
 - Foreground service of type `location`; ongoing notification with elapsed
   time, distance, pace and pause/resume/stop actions.
 - `RunRecorder` state machine: `idle → waitingForFix → running ⇄ paused → stopped`.
@@ -78,8 +80,6 @@ when the run saves or the screen is left.
 
 ## Still open here
 
-- The GPS interval is fixed at 1 Hz; the spec asks for 1 Hz while moving and
-  5 s while stationary.
 - Auto-pause is a switch on the start sheet (off by default), passed straight to
   the recorder; the policy itself was already built and tested.
 - Neither the bridge nor the service has been compiled or run on a device; the

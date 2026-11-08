@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../analysis/splits.dart';
 import '../model/run_session.dart';
+import 'adaptive_interval.dart';
 import 'auto_pause.dart';
 import 'distance.dart';
 import 'hr_source.dart';
@@ -84,6 +85,9 @@ class RunRecorder {
   int? _lastMs;
   int? _pauseStartMs;
   double? _fixSpeedMps;
+  Duration? _sample;
+  int _stillFixes = 0;
+  bool _still = false;
   int _pausedMs = 0;
   double _lapStartM = 0;
   bool _manualPaused = false;
@@ -153,6 +157,11 @@ class RunRecorder {
       }
     }
     _subscription = location.fixes.listen(_onFix);
+    _fixSpeedMps = null;
+    _stillFixes = 0;
+    _still = false;
+    _sample = null;
+    _syncSample();
     location.start();
     final hr = hrSource;
     if (hr != null) {
@@ -167,12 +176,14 @@ class RunRecorder {
     _manualPaused = true;
     _state = RecorderState.paused;
     _pauseStartMs ??= _lastMs;
+    _syncSample();
   }
 
   void resume() {
     if (_state != RecorderState.paused || !_manualPaused) return;
     _manualPaused = false;
     _state = RecorderState.running;
+    _syncSample();
   }
 
   void lap() {
@@ -221,6 +232,28 @@ class RunRecorder {
     );
   }
 
+  void _syncSample() {
+    final wanted = _sampleFor();
+    if (wanted == _sample) return;
+    _sample = wanted;
+    location.setInterval(wanted);
+  }
+
+  Duration _sampleFor() {
+    if (_state == RecorderState.paused) return kStillSample;
+    if (autoPause && _state == RecorderState.running && !_autoPause.paused) return kMovingSample;
+    return _still ? kStillSample : kMovingSample;
+  }
+
+  void _readStillness(double? speedMps) {
+    if (speedMps == null || speedMps > kMovingSpeedMps) {
+      _stillFixes = 0;
+      _still = false;
+    } else if (++_stillFixes >= 2) {
+      _still = true;
+    }
+  }
+
   void _onFix(GeoFix fix) {
     if (_state == RecorderState.waitingForFix) {
       _startMs = fix.ms;
@@ -237,6 +270,8 @@ class RunRecorder {
 
     _lastMs = fix.ms;
     _fixSpeedMps = fix.speedMps;
+    _readStillness(fix.speedMps);
+    _syncSample();
 
     if (_state == RecorderState.paused) {
       if (autoPause && !_manualPaused && _autoPause.update(fix.speedMps, fix.ms)) {
@@ -285,6 +320,7 @@ class RunRecorder {
   void _pauseAt(int ms) {
     _state = RecorderState.paused;
     _pauseStartMs = ms;
+    _syncSample();
   }
 
   void _resumeAt(int ms) {
@@ -292,5 +328,6 @@ class RunRecorder {
     _pauseStartMs = null;
     _distance.reset();
     _state = RecorderState.running;
+    _syncSample();
   }
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/model/run_session.dart';
+import 'package:gymmane/runs/recorder/adaptive_interval.dart';
 import 'package:gymmane/runs/recorder/hr_source.dart';
 import 'package:gymmane/runs/recorder/location_source.dart';
 import 'package:gymmane/runs/recorder/run_recorder.dart';
@@ -43,6 +44,7 @@ class FakeHr implements HrSource {
 
 class FakeLocation implements LocationSource {
   final _controller = StreamController<GeoFix>.broadcast();
+  final intervals = <Duration>[];
 
   @override
   Stream<GeoFix> get fixes => _controller.stream;
@@ -52,6 +54,9 @@ class FakeLocation implements LocationSource {
 
   @override
   Future<void> stop() async {}
+
+  @override
+  void setInterval(Duration interval) => intervals.add(interval);
 
   void emit(GeoFix fix) => _controller.add(fix);
 }
@@ -102,6 +107,7 @@ void main() {
   test('pausing holds the distance and resuming does not draw a straight line', () async {
     final recorder = RunRecorder(location: location);
     recorder.start();
+    expect(location.intervals, [kMovingSample], reason: 'a new run starts sampling fast');
 
     location.emit(fix(51.5, 0));
     location.emit(fix(51.5001, 10000));
@@ -142,9 +148,28 @@ void main() {
     expect(run.end.difference(run.start).inSeconds, 110);
   });
 
+  test('the sampling interval follows the speed', () async {
+    final recorder = RunRecorder(location: location);
+    recorder.start();
+    expect(location.intervals, [kMovingSample], reason: 'a new run starts sampling fast');
+
+    location.emit(fix(51.5, 0));
+    location.emit(fix(51.5001, 1000));
+    await settle();
+    expect(location.intervals, [kMovingSample], reason: 'one slow fix is not stillness');
+    location.emit(fix(51.5001, 2000, speed: 0));
+    location.emit(fix(51.5001, 3000, speed: 0));
+    await settle();
+    location.emit(fix(51.5002, 4000));
+    await settle();
+
+    expect(location.intervals, [kMovingSample, kStillSample, kMovingSample]);
+  });
+
   test('a manual lap records the distance since the previous one', () async {
     final recorder = RunRecorder(location: location);
     recorder.start();
+    expect(location.intervals, [kMovingSample], reason: 'a new run starts sampling fast');
 
     location.emit(fix(51.5, 0));
     location.emit(fix(51.5010, 10000));
@@ -212,6 +237,7 @@ void main() {
   test('stopping while paused does not count the pause as moving time', () async {
     final recorder = RunRecorder(location: location);
     recorder.start();
+    expect(location.intervals, [kMovingSample], reason: 'a new run starts sampling fast');
 
     location.emit(fix(51.5, 0));
     await settle();

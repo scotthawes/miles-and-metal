@@ -64,6 +64,26 @@ void main() {
     expect(calls, ['start', 'stop']);
   });
 
+  test('the wanted sampling interval reaches the platform', () async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      methods,
+      (call) async {
+        calls.add(call);
+        return null;
+      },
+    );
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(methods, null));
+    final source = AndroidLocation();
+
+    source.setInterval(const Duration(seconds: 2));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(calls.single.method, 'interval');
+    expect(calls.single.arguments, {'ms': 2000});
+  });
+
   test('a streamed location reaches the fixes stream', () async {
     platform();
     final source = AndroidLocation();
