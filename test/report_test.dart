@@ -31,7 +31,7 @@ void main() {
     log(3, 105);
     final r = fit.rangeReport(today.subtract(const Duration(days: 13)), today);
     expect(r.days, 14);
-    expect(r.sessions, 2);
+    expect(r.activities, 2);
     expect(r.sets, 4);
     expect(r.volume, closeTo(2 * 500 + 2 * 525, 0.01));
     expect(r.minutes, 120);

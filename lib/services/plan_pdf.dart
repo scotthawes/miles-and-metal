@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
+import '../log/ui/activity_readings.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';

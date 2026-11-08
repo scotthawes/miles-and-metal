@@ -8,7 +8,8 @@ class RangeReport {
   RangeReport({
     required this.from,
     required this.to,
-    required this.sessions,
+    required this.activities,
+    required this.hasStrength,
     required this.sets,
     required this.volume,
     required this.minutes,
@@ -16,6 +17,7 @@ class RangeReport {
     required this.lifts,
     required this.records,
     required this.muscles,
+    this.distanceM,
     this.weightFrom,
     this.weightTo,
     this.food,
@@ -26,11 +28,13 @@ class RangeReport {
 
   final DateTime from;
   final DateTime to;
-  final int sessions;
+  final int activities;
+  final bool hasStrength;
   final int sets;
   final double volume;
   final int minutes;
   final int activeDays;
+  final double? distanceM;
   final List<ReportLift> lifts;
   final List<ReportRecord> records;
   final List<({String muscle, double sets})> muscles;
@@ -39,11 +43,11 @@ class RangeReport {
   final ReportFood? food;
   final double? sleep;
   final double? energy;
-  final ({int sessions, int sets, double volume})? prev;
+  final ({int activities, int sets, double volume})? prev;
 
   int get days => to.difference(from).inDays + 1;
-  double get perWeek => sessions / math.max(1, days) * 7;
-  bool get empty => sessions == 0 && food == null && weightFrom == null;
+  double get perWeek => activities / math.max(1, days) * 7;
+  bool get empty => activities == 0 && food == null && weightFrom == null;
 }
 
 mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState, StatsState, NutritionState {
@@ -52,16 +56,15 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
     final end = shiftDays(b, 1);
     bool inside(DateTime d) => !d.isBefore(a) && d.isBefore(end);
     final picked = [for (final s in sessions) if (inside(s.day)) s];
+    final strength = TrainingLog.instance.strengthSessionsInRange(a, end);
+    final totals = TrainingLog.instance.strengthTotalsInRange(a, end);
+    final metrics = TrainingLog.instance.metricsInRange(a, end);
+    final activities = (metrics[ActivityMetric.activityCount] ?? 0).toInt();
+    final seconds = (metrics[ActivityMetric.duration] ?? 0).toInt();
+    final distance = metrics[ActivityMetric.distance]?.toDouble();
 
-    var sets = 0, seconds = 0;
-    var volume = 0.0;
-    final days = <DateTime>{};
     final perLift = <String, List<(DateTime, LoggedExercise)>>{};
-    for (final s in picked) {
-      sets += s.setCount;
-      volume += s.volume;
-      seconds += s.durationSec;
-      days.add(_dayKey(s.day));
+    for (final s in strength) {
       for (final e in s.exercises) {
         if (e.workingSets.isEmpty) continue;
         (perLift[e.id] ??= []).add((s.date, e));
@@ -143,16 +146,20 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
 
     final span = b.difference(a).inDays + 1;
     final pa = shiftDays(a, -span);
-    final previous = [for (final s in sessions) if (!s.day.isBefore(pa) && s.day.isBefore(a)) s];
+    final previous = TrainingLog.instance.strengthTotalsInRange(pa, a);
+    final previousMetrics = TrainingLog.instance.metricsInRange(pa, a);
+    final previousActivities = (previousMetrics[ActivityMetric.activityCount] ?? 0).toInt();
 
     return RangeReport(
       from: a,
       to: b,
-      sessions: picked.length,
-      sets: sets,
-      volume: volume,
+      activities: activities,
+      hasStrength: totals.present,
+      sets: totals.sets,
+      volume: totals.volume,
       minutes: seconds ~/ 60,
-      activeDays: days.length,
+      activeDays: (metrics[ActivityMetric.trainedDays] ?? 0).toInt(),
+      distanceM: distance,
       lifts: lifts,
       records: records,
       muscles: muscles,
@@ -161,20 +168,19 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       food: food,
       sleep: avg(picked.map((s) => s.sleep)),
       energy: avg(picked.map((s) => s.energy)),
-      prev: previous.isEmpty
+      prev: previousActivities == 0
           ? null
           : (
-              sessions: previous.length,
-              sets: previous.fold(0, (n, s) => n + s.setCount),
-              volume: previous.fold(0.0, (v, s) => v + s.volume),
+              activities: previousActivities,
+              sets: previous.sets,
+              volume: previous.volume,
             ),
     );
   }
 
   String reportWorkoutsCsv(RangeReport r) {
     final end = shiftDays(r.to, 1);
-    return Store.instance
-        .exportCsv([for (final s in sessions) if (!s.day.isBefore(r.from) && s.day.isBefore(end)) s]);
+    return Store.instance.exportCsv(TrainingLog.instance.strengthSessionsInRange(r.from, end));
   }
 
   String reportNutritionCsv(RangeReport r) {

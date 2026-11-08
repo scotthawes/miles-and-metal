@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/training_log.dart';
+import '../log/ui/activity_readings.dart';
 import '../services/plan_pdf.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -46,7 +48,7 @@ class _ReportSheetState extends State<ReportSheet> {
 
   Future<void> _pickRange() async {
     final now = DateTime.now();
-    final first = fit.sessions.isEmpty ? DateTime(now.year - 1) : fit.sessions.first.day;
+    final first = TrainingLog.instance.earliestActivityDay ?? DateTime(now.year - 1);
     final picked = await showDateRangePicker(
       context: context,
       firstDate: DateTime(first.year, first.month, first.day).subtract(const Duration(days: 365)),
@@ -152,12 +154,14 @@ class _ReportSheetState extends State<ReportSheet> {
             )
           else ...[
             Row(children: [
-              stat(t.reportWorkouts, '${r.sessions}'),
+              stat(t.shareSessionsLabel, '${r.activities}'),
               const SizedBox(width: 8),
-              stat(t.setsCaps, '${r.sets}'),
+              stat(t.setsCaps, r.hasStrength ? '${r.sets}' : absentValue),
               const SizedBox(width: 8),
-              stat(t.volume, fit.volumeLabel(r.volume)),
+              stat(t.volume, r.hasStrength ? fit.volumeLabel(r.volume) : absentValue),
             ]),
+            if (r.distanceM case final metres?)
+              line(PhosphorIconsRegular.path, '${t.runDistance} · ${distanceText(metres)}'),
             if (r.records.isNotEmpty) line(PhosphorIconsRegular.trophy, t.reportRecordsLine(r.records.length)),
             if (r.lifts.isNotEmpty) line(PhosphorIconsRegular.barbell, t.reportLiftsLine(r.lifts.length)),
             if (r.weightFrom != null && r.weightTo != null)
@@ -176,12 +180,14 @@ class _ReportSheetState extends State<ReportSheet> {
               opacity: _busy ? 0.5 : 1,
               child: PrimaryButton(label: t.reportSharePdf, height: 52, onTap: () => _share(pdf: true)),
             ),
-            const SizedBox(height: 10),
-            GhostButton(
-              label: food != null && r.sessions > 0 ? t.reportShareCsvBoth : t.reportShareCsv,
-              icon: PhosphorIconsRegular.fileCsv,
-              onTap: () => _share(pdf: false),
-            ),
+            if (r.hasStrength || food != null) ...[
+              const SizedBox(height: 10),
+              GhostButton(
+                label: food != null && r.hasStrength ? t.reportShareCsvBoth : t.reportShareCsv,
+                icon: PhosphorIconsRegular.fileCsv,
+                onTap: () => _share(pdf: false),
+              ),
+            ],
           ],
           const SizedBox(height: 4),
         ]),
