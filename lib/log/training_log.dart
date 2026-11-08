@@ -20,6 +20,16 @@ class MonthTotals {
   final double volume;
 }
 
+class StrengthTotals {
+  const StrengthTotals({required this.sessions, required this.sets, required this.volume});
+
+  final int sessions;
+  final int sets;
+  final double volume;
+
+  bool get present => sessions > 0;
+}
+
 List<LoggedSession> _noSessions() => const [];
 
 bool _nothingIsCardio(String id) => false;
@@ -169,6 +179,36 @@ class TrainingLog extends ChangeNotifier {
   Set<DateTime> trainedDaysInMonth(DateTime month) => {
         for (final entry in activitiesInMonth(month)) entry.day,
       };
+
+  List<LoggedSession> strengthSessionsInRange(DateTime from, DateTime to) {
+    final start = _day(from);
+    final end = _day(to);
+    return [
+      for (final session in _sessions())
+        if (!_day(session.day).isBefore(start) &&
+            _day(session.day).isBefore(end) &&
+            kindOfSession(session) == ActivityKind.strength)
+          session,
+    ];
+  }
+
+  StrengthTotals strengthTotalsInRange(DateTime from, DateTime to) {
+    var sessions = 0;
+    var sets = 0;
+    var volume = 0.0;
+    for (final session in strengthSessionsInRange(from, to)) {
+      sessions++;
+      sets += session.setCount;
+      volume += session.volume;
+    }
+    return StrengthTotals(sessions: sessions, sets: sets, volume: volume);
+  }
+
+  DateTime? get earliestActivityDay {
+    final days = activityDays;
+    if (days.isEmpty) return null;
+    return days.reduce((a, b) => a.isBefore(b) ? a : b);
+  }
 
   SummaryMetrics metricsOn(DateTime day) => SummaryMetrics.of(activitiesOn(day));
 

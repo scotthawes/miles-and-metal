@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
-import '../../runs/ui/run_screen.dart' show paceText;
 import '../../runs/ui/run_start_sheet.dart' show runTypeName, showRunStartSheet;
 import '../../screens/start_sheet.dart' show showStartSheet;
 import '../../state/fit_state.dart';
@@ -13,6 +12,7 @@ import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../activity_entry.dart';
 import '../metrics.dart';
+import 'activity_readings.dart';
 
 class TodaySummaryCard extends StatelessWidget {
   const TodaySummaryCard({super.key, required this.entries});
@@ -129,9 +129,7 @@ class _Entry extends StatelessWidget {
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
     final distance = metrics[ActivityMetric.distance];
-    final pace = distance == null || distance == 0 || seconds == 0
-        ? null
-        : seconds / (distance.toDouble() / 1000);
+    final moving = entry is CardioEntry ? t.runMoving : t.timeCaps;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -158,23 +156,13 @@ class _Entry extends StatelessWidget {
             const SizedBox(width: 8),
             _cell(gc, t.setsCaps, '${(metrics[ActivityMetric.sets] ?? 0).toInt()}'),
             const SizedBox(width: 8),
-            _cell(
-              gc,
-              t.volume,
-              metrics[ActivityMetric.volume] == null
-                  ? '—'
-                  : fit.volumeLabel(metrics[ActivityMetric.volume]!.toDouble()),
-            ),
+            _cell(gc, t.volume, volumeText(metrics[ActivityMetric.volume])),
           ] else ...[
-            _cell(gc, t.runMoving, clockLabel(seconds)),
+            _cell(gc, moving, clockLabel(seconds)),
             const SizedBox(width: 8),
-            _cell(
-              gc,
-              t.runDistance,
-              distance == null ? '—' : fit.distanceLabel(distance.toDouble() / 1000),
-            ),
+            _cell(gc, t.runDistance, distanceText(distance)),
             const SizedBox(width: 8),
-            _cell(gc, t.runPace, paceText(pace)),
+            _cell(gc, t.runPace, paceTextOf(distance, seconds)),
           ],
         ]),
       ],

@@ -24,6 +24,7 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../log/metrics.dart';
 import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';

@@ -25,7 +25,7 @@ Future<void> shareReport(RangeReport r, {required bool pdf, required bool csv}) 
       files.add(XFile(file.path, mimeType: 'application/pdf'));
     }
     if (csv) {
-      if (r.sessions > 0) {
+      if (r.hasStrength) {
         final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
         await file.writeAsString(fit.reportWorkoutsCsv(r));
         files.add(XFile(file.path, mimeType: 'text/csv'));
@@ -69,9 +69,11 @@ class _ReportDoc extends _PlanDoc {
 
     final prev = r.prev;
     _stats([
-      ('${r.sessions}', t.reportWorkouts, prev == null ? '' : pct(r.sessions, prev.sessions)),
-      ('${r.sets}', t.setsCaps, prev == null ? '' : pct(r.sets, prev.sets)),
-      (fit.volumeLabel(r.volume), t.volume, prev == null ? '' : pct(r.volume, prev.volume)),
+      ('${r.activities}', t.shareSessionsLabel, prev == null ? '' : pct(r.activities, prev.activities)),
+      (r.hasStrength ? '${r.sets}' : absentValue, t.setsCaps,
+          !r.hasStrength || prev == null ? '' : pct(r.sets, prev.sets)),
+      (r.hasStrength ? fit.volumeLabel(r.volume) : absentValue, t.volume,
+          !r.hasStrength || prev == null ? '' : pct(r.volume, prev.volume)),
       (decimalText(r.perWeek.toStringAsFixed(1)), t.reportPerWeek, ''),
       if (r.minutes > 0) (decimalText((r.minutes / 60).toStringAsFixed(r.minutes < 600 ? 1 : 0)), t.reportHours, ''),
     ]);
