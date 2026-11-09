@@ -1138,6 +1138,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shareFailed => 'La scheda non si è potuta creare';
 
   @override
+  String get runExportFailed => 'La corsa non è stata esportata';
+
+  @override
   String get shareWeekOf => 'ULTIMI 7 GIORNI';
 
   @override

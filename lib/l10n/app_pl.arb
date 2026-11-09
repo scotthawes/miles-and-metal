@@ -269,6 +269,7 @@
   "shareCompare": "Przed / po",
   "shareHint": "Karta powstaje na telefonie. Nic go nie opuszcza, dopóki nie wybierzesz, gdzie ją wysłać.",
   "shareFailed": "Nie udało się utworzyć karty",
+  "runExportFailed": "Nie udało się wyeksportować biegu",
   "shareWeekOf": "OSTATNIE 7 DNI",
   "shareStreakLabel": "DNI Z RZĘDU",
   "shareSessionsLabel": "TRENINGI",

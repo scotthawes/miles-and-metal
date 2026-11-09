@@ -1086,6 +1086,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareFailed => '卡片生成失败';
 
   @override
+  String get runExportFailed => '无法导出跑步记录';
+
+  @override
   String get shareWeekOf => '近 7 天';
 
   @override
@@ -8352,6 +8355,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareFailed => '無法建立卡片';
+
+  @override
+  String get runExportFailed => '無法匯出跑步紀錄';
 
   @override
   String get shareWeekOf => '最近 7 天';

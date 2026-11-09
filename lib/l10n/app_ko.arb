@@ -269,6 +269,7 @@
   "shareCompare": "전 / 후",
   "shareHint": "카드는 휴대전화에서 생성됩니다. 공유할 곳을 선택하기 전까지 아무것도 밖으로 나가지 않습니다.",
   "shareFailed": "카드를 만들 수 없습니다",
+  "runExportFailed": "러닝을 내보내지 못했습니다",
   "shareWeekOf": "최근 7일",
   "shareStreakLabel": "연속 일수",
   "shareSessionsLabel": "운동",

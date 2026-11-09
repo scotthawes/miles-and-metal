@@ -1131,6 +1131,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareFailed => 'تعذر إنشاء البطاقة';
 
   @override
+  String get runExportFailed => 'تعذر تصدير الجري';
+
+  @override
   String get shareWeekOf => 'آخر 7 أيام';
 
   @override

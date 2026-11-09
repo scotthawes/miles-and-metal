@@ -61,7 +61,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
       await shareRunGpx(run);
     } catch (_) {
       if (mounted) {
-        showNotchToast(context, t.shareFailed,
+        showNotchToast(context, t.runExportFailed,
             icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
       }
     }
@@ -100,6 +100,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
           );
         }
         final zones = zoneTimeOf(run, fit.zoneModel);
+        final hasRoute = run.route.length > 1;
         return RiseScope(
           id: 'run-detail',
           child: SheetPage(
@@ -107,7 +108,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             eyebrow: '${runTypeName(run.type)} · ${t.longDate(run.start.toLocal())}',
             onBack: fit.popRoute,
             actions: [
-              if (run.route.length > 1)
+              if (hasRoute)
                 IconButton(
                   onPressed: () => _share(run),
                   icon: Icon(PhosphorIconsRegular.shareNetwork, size: 18, color: gc.textSecondary),
@@ -123,7 +124,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             ],
             children: [
               Rise(index: 0, child: _stats(gc, run)),
-              if (run.route.length > 1) ...[
+              if (hasRoute) ...[
                 const SizedBox(height: 16),
                 Rise(index: 1, child: _route(gc, run)),
               ],

@@ -269,6 +269,7 @@
   "shareCompare": "قبل / بعد",
   "shareHint": "يتم إنشاء البطاقة على هاتفك. لا يغادر شيء الهاتف حتى تختار وجهة الإرسال.",
   "shareFailed": "تعذر إنشاء البطاقة",
+  "runExportFailed": "تعذر تصدير الجري",
   "shareWeekOf": "آخر 7 أيام",
   "shareStreakLabel": "أيام متتالية",
   "shareSessionsLabel": "التمارين",

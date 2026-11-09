@@ -1141,6 +1141,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shareFailed => 'Kon de kaart niet maken';
 
   @override
+  String get runExportFailed => 'De loop kon niet worden geëxporteerd';
+
+  @override
   String get shareWeekOf => 'LAATSTE 7 DAGEN';
 
   @override

@@ -269,6 +269,7 @@
   "shareCompare": "قبل و بعد",
   "shareHint": "کارت روی گوشی‌ات ساخته می‌شود. تا جایی را انتخاب نکنی چیزی بیرون نمی‌رود.",
   "shareFailed": "کارت ساخته نشد",
+  "runExportFailed": "اجرا صادر نشد",
   "shareWeekOf": "۷ روز اخیر",
   "shareStreakLabel": "استریک روزانه",
   "shareSessionsLabel": "جلسه‌های تمرین",

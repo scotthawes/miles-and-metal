@@ -1091,6 +1091,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareFailed => 'カードを作成できませんでした';
 
   @override
+  String get runExportFailed => 'ランをエクスポートできませんでした';
+
+  @override
   String get shareWeekOf => '過去7日間';
 
   @override

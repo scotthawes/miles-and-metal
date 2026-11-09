@@ -269,6 +269,7 @@
   "shareCompare": "Antes e depois",
   "shareHint": "O cartão é criado no seu celular. Nada sai de lá até que você escolha para onde vai.",
   "shareFailed": "O cartão não pôde ser construído.",
+  "runExportFailed": "A corrida não foi exportada",
   "shareWeekOf": "ÚLTIMOS 7 DIAS",
   "shareStreakLabel": "SEQUÊNCIA DE DIAS",
   "shareSessionsLabel": "SESSÕES",

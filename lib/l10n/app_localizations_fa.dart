@@ -1132,6 +1132,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareFailed => 'کارت ساخته نشد';
 
   @override
+  String get runExportFailed => 'اجرا صادر نشد';
+
+  @override
   String get shareWeekOf => '۷ روز اخیر';
 
   @override

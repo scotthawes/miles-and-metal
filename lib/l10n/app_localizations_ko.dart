@@ -1109,6 +1109,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareFailed => '카드를 만들 수 없습니다';
 
   @override
+  String get runExportFailed => '러닝을 내보내지 못했습니다';
+
+  @override
   String get shareWeekOf => '최근 7일';
 
   @override

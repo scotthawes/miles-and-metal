@@ -1143,6 +1143,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareFailed => 'O cartão não pôde ser construído.';
 
   @override
+  String get runExportFailed => 'A corrida não foi exportada';
+
+  @override
   String get shareWeekOf => 'ÚLTIMOS 7 DIAS';
 
   @override

@@ -29,15 +29,21 @@ nothing but the route the app already stores.
   shipping none. FIT stays open on the ticket with that reason.
 - **Health Connect write-back is its own slice.** It needs the platform channel,
   the exercise permission, and a device pass; it is not a share-sheet call.
-- **No route means no export.** A treadmill run has no track to share, so the
-  action is hidden rather than producing an empty file.
-- **The name is escaped.** A run called `A & B` must not break the XML.
+- **Fewer than two points means no route, so no export.** A treadmill run has
+  no track to share; the action and the route box use the same gate.
+- **The name is escaped, and the file name is sanitised.** A run called
+  `A & B` must not break the XML, and `5k / 10k` must not become a path. Letters,
+  digits, spaces and `._-` survive; the rest is dropped and the stem is capped.
+  An unnamed run exports as `GymMane`.
+- **Coordinates are fixed decimal.** `double.toString()` emits exponent form for
+  values below 1e-6, which GPX's `xsd:decimal` forbids; points are written with
+  seven decimals.
 
 ## Tests
 
 - `test/run_gpx_test.dart`: the declaration, one point per route point, lat/lon,
-  elevation present and absent, times, the type for a run and a ride, and
-  escaping.
+  elevation present and absent, times, the type for a run and a ride, escaping,
+  the unnamed fallback, a sub-1e-6 coordinate, and the shared file name.
 - Full `flutter test` and `flutter analyze`.
 
 ## Left open on ticket 09

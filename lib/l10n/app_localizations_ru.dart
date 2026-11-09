@@ -1176,6 +1176,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareFailed => 'Не удалось собрать карточку';
 
   @override
+  String get runExportFailed => 'Не удалось экспортировать пробежку';
+
+  @override
   String get shareWeekOf => 'ПОСЛЕДНИЕ 7 ДНЕЙ';
 
   @override

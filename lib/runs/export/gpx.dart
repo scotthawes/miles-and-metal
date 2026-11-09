@@ -1,7 +1,7 @@
 import '../model/run_session.dart';
 
 String runGpx(RunSession run) {
-  final name = _escape(run.name.trim().isEmpty ? 'GymMane run' : run.name.trim());
+  final name = _escape(run.name.trim().isEmpty ? 'GymMane' : run.name.trim());
   final type = run.sport == RunSport.ride ? 'cycling' : 'running';
   final buffer = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
@@ -9,7 +9,7 @@ String runGpx(RunSession run) {
     ..writeln('  <metadata><name>$name</name><time>${_time(run.start)}</time></metadata>')
     ..writeln('  <trk><name>$name</name><type>$type</type><trkseg>');
   for (final point in run.route) {
-    buffer.write('    <trkpt lat="${point.lat}" lon="${point.lon}">');
+    buffer.write('    <trkpt lat="${point.lat.toStringAsFixed(7)}" lon="${point.lon.toStringAsFixed(7)}">');
     final elevation = point.eleM;
     if (elevation != null) buffer.write('<ele>${elevation.toStringAsFixed(1)}</ele>');
     buffer.write('<time>${_time(DateTime.fromMillisecondsSinceEpoch(point.ms, isUtc: true))}</time>');

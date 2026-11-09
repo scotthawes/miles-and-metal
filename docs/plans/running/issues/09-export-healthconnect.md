@@ -20,6 +20,14 @@ Connect session other apps can see.
 - Never write a run that was itself imported/backfilled from HC (guard on
   `source`/`hcRecordId`).
 
+## Status (2026-11-09)
+
+GPX share is in: `lib/runs/export/`, plan `docs/plans/running/run-export.md`.
+FIT share and Health Connect write-back remain open. FIT needs a run message set
+(record, lap, session, event) and a validator or device to trust the binary; HC
+needs the bridge, the exercise permission and a device pass. A treadmill run has
+no route, so the deferred HC write-back is its only export path.
+
 ## Out of scope
 
 TCX, Strava upload, GPX import, route following.

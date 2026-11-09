@@ -386,6 +386,7 @@
   "shareCompare": "Before and after",
   "shareHint": "The card is built on your phone. Nothing leaves until you pick where it goes.",
   "shareFailed": "The card could not be built",
+  "runExportFailed": "The run could not be exported",
   "shareWeekOf": "LAST 7 DAYS",
   "shareStreakLabel": "DAY STREAK",
   "shareSessionsLabel": "SESSIONS",
