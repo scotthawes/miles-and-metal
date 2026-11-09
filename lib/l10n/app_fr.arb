@@ -269,6 +269,7 @@
   "shareCompare": "Avant / après",
   "shareHint": "La carte est créée sur ton téléphone. Rien ne sort tant que tu ne choisis pas où l’envoyer.",
   "shareFailed": "Impossible de créer la carte",
+  "runExportFailed": "La course n'a pas pu être exportée",
   "shareWeekOf": "7 DERNIERS JOURS",
   "shareStreakLabel": "JOURS D’AFFILÉE",
   "shareSessionsLabel": "SÉANCES",

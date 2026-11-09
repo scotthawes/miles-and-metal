@@ -1139,6 +1139,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareFailed => 'Nie udało się utworzyć karty';
 
   @override
+  String get runExportFailed => 'Nie udało się wyeksportować biegu';
+
+  @override
   String get shareWeekOf => 'OSTATNIE 7 DNI';
 
   @override

@@ -1139,6 +1139,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareFailed => 'Не вдалося створити картку';
 
   @override
+  String get runExportFailed => 'Не вдалося експортувати пробіжку';
+
+  @override
   String get shareWeekOf => 'ОСТАННІ 7 ДНІВ';
 
   @override

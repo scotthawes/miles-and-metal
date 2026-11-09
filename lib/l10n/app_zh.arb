@@ -269,6 +269,7 @@
   "shareCompare": "前后身材对比",
   "shareHint": "卡片本地生成。未经允许，不会外传。",
   "shareFailed": "卡片生成失败",
+  "runExportFailed": "无法导出跑步记录",
   "shareWeekOf": "近 7 天",
   "shareStreakLabel": "连续训练天数",
   "shareSessionsLabel": "训练次数",

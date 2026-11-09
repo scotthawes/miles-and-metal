@@ -269,6 +269,7 @@
   "shareCompare": "Önce / sonra",
   "shareHint": "Kart telefonunda oluşturulur. Nereye göndereceğini seçene kadar hiçbir şey dışarı çıkmaz.",
   "shareFailed": "Kart oluşturulamadı",
+  "runExportFailed": "Koşu dışa aktarılamadı",
   "shareWeekOf": "SON 7 GÜN",
   "shareStreakLabel": "GÜN ÜST ÜSTE",
   "shareSessionsLabel": "ANTRENMANLAR",

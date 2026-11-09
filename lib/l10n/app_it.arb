@@ -269,6 +269,7 @@
   "shareCompare": "Prima e dopo",
   "shareHint": "La scheda nasce sul tuo telefono. Niente esce finché non scegli tu dove mandarla.",
   "shareFailed": "La scheda non si è potuta creare",
+  "runExportFailed": "La corsa non è stata esportata",
   "shareWeekOf": "ULTIMI 7 GIORNI",
   "shareStreakLabel": "GIORNI DI FILA",
   "shareSessionsLabel": "SESSIONI",

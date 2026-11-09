@@ -10,6 +10,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/glass.dart';
+import '../../widgets/liquid_notch.dart';
 import '../../widgets/sheet_page.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
@@ -17,6 +18,7 @@ import '../../widgets/ui_kit.dart';
 import '../analysis/elevation.dart';
 import '../analysis/route_simplify.dart';
 import '../analysis/zones.dart';
+import '../export/run_export.dart';
 import '../intervals/interval_names.dart';
 import '../intervals/interval_runner.dart';
 import '../model/run_session.dart';
@@ -54,6 +56,17 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
     if (mounted) setState(() => _run = Future.value(edited));
   }
 
+  Future<void> _share(RunSession run) async {
+    try {
+      await shareRunGpx(run);
+    } catch (_) {
+      if (mounted) {
+        showNotchToast(context, t.runExportFailed,
+            icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
+    }
+  }
+
   Future<void> _delete(RunSession run) async {
     final messenger = ScaffoldMessenger.of(context);
     await TrainingLog.instance.deleteRun(run.id);
@@ -87,6 +100,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
           );
         }
         final zones = zoneTimeOf(run, fit.zoneModel);
+        final hasRoute = run.route.length > 1;
         return RiseScope(
           id: 'run-detail',
           child: SheetPage(
@@ -94,6 +108,11 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             eyebrow: '${runTypeName(run.type)} · ${t.longDate(run.start.toLocal())}',
             onBack: fit.popRoute,
             actions: [
+              if (hasRoute)
+                IconButton(
+                  onPressed: () => _share(run),
+                  icon: Icon(PhosphorIconsRegular.shareNetwork, size: 18, color: gc.textSecondary),
+                ),
               IconButton(
                 onPressed: () => _edit(run),
                 icon: Icon(PhosphorIconsRegular.pencilSimple, size: 18, color: gc.textSecondary),
@@ -105,7 +124,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             ],
             children: [
               Rise(index: 0, child: _stats(gc, run)),
-              if (run.route.length > 1) ...[
+              if (hasRoute) ...[
                 const SizedBox(height: 16),
                 Rise(index: 1, child: _route(gc, run)),
               ],

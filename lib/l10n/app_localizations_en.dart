@@ -1139,6 +1139,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareFailed => 'The card could not be built';
 
   @override
+  String get runExportFailed => 'The run could not be exported';
+
+  @override
   String get shareWeekOf => 'LAST 7 DAYS';
 
   @override

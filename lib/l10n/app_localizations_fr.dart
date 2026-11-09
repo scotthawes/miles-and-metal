@@ -1143,6 +1143,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareFailed => 'Impossible de créer la carte';
 
   @override
+  String get runExportFailed => 'La course n\'a pas pu être exportée';
+
+  @override
   String get shareWeekOf => '7 DERNIERS JOURS';
 
   @override

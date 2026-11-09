@@ -2080,6 +2080,12 @@ abstract class AppLocalizations {
   /// **'The card could not be built'**
   String get shareFailed;
 
+  /// No description provided for @runExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The run could not be exported'**
+  String get runExportFailed;
+
   /// No description provided for @shareWeekOf.
   ///
   /// In en, this message translates to:

@@ -269,6 +269,7 @@
   "shareCompare": "之前 / 之後",
   "shareHint": "卡片在你的手機上建立。直到你選擇傳送位置前，任何內容都不會離開手機。",
   "shareFailed": "無法建立卡片",
+  "runExportFailed": "無法匯出跑步紀錄",
   "shareWeekOf": "最近 7 天",
   "shareStreakLabel": "連續天數",
   "shareSessionsLabel": "訓練",

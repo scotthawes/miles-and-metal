@@ -1139,6 +1139,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareFailed => 'No se ha podido montar la lámina';
 
   @override
+  String get runExportFailed => 'El entreno no se pudo exportar';
+
+  @override
   String get shareWeekOf => 'ÚLTIMOS 7 DÍAS';
 
   @override

@@ -269,6 +269,7 @@
   "shareCompare": "ビフォー / アフター",
   "shareHint": "カードは端末上で作成されます。共有先を選ぶまで外部には送られません。",
   "shareFailed": "カードを作成できませんでした",
+  "runExportFailed": "ランをエクスポートできませんでした",
   "shareWeekOf": "過去7日間",
   "shareStreakLabel": "連続日数",
   "shareSessionsLabel": "ワークアウト",

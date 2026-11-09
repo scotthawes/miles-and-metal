@@ -269,6 +269,7 @@
   "shareCompare": "Vorher und nachher",
   "shareHint": "Die Karte wird auf deinem Handy erstellt. Nichts verlässt es, bevor du auswählst, wohin sie soll.",
   "shareFailed": "Die Karte konnte nicht erstellt werden",
+  "runExportFailed": "Der Lauf konnte nicht exportiert werden",
   "shareWeekOf": "LETZTE 7 TAGE",
   "shareStreakLabel": "TAGE SERIE",
   "shareSessionsLabel": "TRAININGS",

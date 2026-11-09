@@ -269,6 +269,7 @@
   "shareCompare": "Voor / na",
   "shareHint": "De kaart wordt op je telefoon gemaakt. Niets verlaat je telefoon totdat je kiest waarheen je hem stuurt.",
   "shareFailed": "Kon de kaart niet maken",
+  "runExportFailed": "De loop kon niet worden geëxporteerd",
   "shareWeekOf": "LAATSTE 7 DAGEN",
   "shareStreakLabel": "DAGEN OP RIJ",
   "shareSessionsLabel": "TRAININGEN",

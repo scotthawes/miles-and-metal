@@ -326,6 +326,7 @@
   "shareCompare": "Antes y después",
   "shareHint": "La lámina se monta en tu móvil. No sale nada hasta que tú elijas dónde va.",
   "shareFailed": "No se ha podido montar la lámina",
+  "runExportFailed": "El entreno no se pudo exportar",
   "shareWeekOf": "ÚLTIMOS 7 DÍAS",
   "shareStreakLabel": "DÍAS DE RACHA",
   "shareSessionsLabel": "SESIONES",

@@ -1140,6 +1140,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareFailed => 'Kart oluşturulamadı';
 
   @override
+  String get runExportFailed => 'Koşu dışa aktarılamadı';
+
+  @override
   String get shareWeekOf => 'SON 7 GÜN';
 
   @override
