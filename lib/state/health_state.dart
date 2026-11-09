@@ -254,6 +254,26 @@ mixin HealthState on FitCore {
 
   List<double>? healthOnDay(HealthMetric m, DateTime day) => healthByDay[m]?[HealthMetrics.dayKey(day)];
 
+  bool pruneUngranted(Set<HealthMetric> granted) {
+    var removed = false;
+    for (final metric in healthByDay.keys.toList()) {
+      if (!granted.contains(metric)) {
+        healthByDay.remove(metric);
+        removed = true;
+      }
+    }
+    return removed;
+  }
+
+  ({int minutes, DateTime? wake})? get sleepLastNight {
+    final values = healthOnDay(HealthMetric.sleep, DateTime.now());
+    if (values == null || values.isEmpty) return null;
+    final wake = values.length > 1 ? DateTime.fromMillisecondsSinceEpoch(values[1].round()) : null;
+    return (minutes: values.first.round(), wake: wake);
+  }
+
+  bool get sleepAvailable => healthShown.contains(HealthMetric.sleep) && sleepLastNight != null;
+
   ({DateTime day, List<double> values})? healthLatest(HealthMetric m) {
     final days = healthByDay[m];
     if (days == null || days.isEmpty) return null;
@@ -280,6 +300,7 @@ mixin HealthState on FitCore {
     final granted = await HealthMetrics.granted();
     var dirty = !setEquals(granted, healthGranted);
     healthGranted = granted;
+    if (pruneUngranted(granted)) dirty = true;
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day - healthDays + 1);
     final to = DateTime(now.year, now.month, now.day + 1);

@@ -150,6 +150,18 @@ class HealthMetrics {
   }
 
   static Map<String, List<double>> byDay(HealthMetric metric, List<List<double>> rows) {
+    if (metric == HealthMetric.sleep) {
+      final best = <String, List<double>>{};
+      for (final row in rows) {
+        if (row.length < 2) continue;
+        final end = DateTime.fromMillisecondsSinceEpoch(row[0].round());
+        final key = dayKey(end);
+        final minutes = row[1];
+        final current = best[key];
+        if (current == null || minutes > current.first) best[key] = [minutes, row[0]];
+      }
+      return best;
+    }
     final sums = <String, List<double>>{};
     final counts = <String, int>{};
     for (final r in rows) {

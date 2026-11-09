@@ -15,6 +15,7 @@ import '../../../screens/progress_screen.dart' show showBodyweightSheet, showDay
 import '../../../screens/share_sheet.dart';
 import '../../../services/media_store.dart';
 import '../../../state/fit_state.dart';
+import '../../../services/health_metrics.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/body_map.dart';
@@ -98,6 +99,8 @@ class ProgressScreen extends StatelessWidget {
             _consistency(context, gc),
             const SizedBox(height: 12),
             _totals(gc, kind),
+            const SizedBox(height: 12),
+            _sleep(gc),
             const SizedBox(height: 12),
             if (kind != ProgressView.cardio) ...[
               const MuscleMapCard(),
@@ -408,6 +411,43 @@ class ProgressScreen extends StatelessWidget {
           ]),
         ],
       ),
+    );
+  }
+
+  Widget _sleep(GymColors gc) {
+    if (!fit.healthShown.contains(HealthMetric.sleep)) return const SizedBox.shrink();
+    double? average(int days) {
+      final values = [for (final value in fit.healthSeries(HealthMetric.sleep, days)) ?value];
+      if (values.isEmpty) return null;
+      return values.reduce((a, b) => a + b) / values.length;
+    }
+
+    final week = average(7);
+    final month = average(30);
+    String hm(double minutes) =>
+        '${minutes.round() ~/ 60}:${(minutes.round() % 60).toString().padLeft(2, '0')}';
+    if (week == null && month == null) return const SizedBox.shrink();
+    Widget stat(String label, double? value) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text(value == null ? '—' : hm(value),
+                style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+            Text(label, style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary)),
+          ]),
+        );
+
+    return SoftCard(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Row(children: [
+        Icon(PhosphorIconsRegular.moonStars, size: 18, color: gc.info),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(t.healthSleep,
+              style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+        ),
+        stat('7 ${t.unitDays}', week),
+        const SizedBox(width: 16),
+        stat('30 ${t.unitDays}', month),
+      ]),
     );
   }
 
