@@ -22,6 +22,7 @@ import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/sleep_card.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
 import 'start_sheet.dart';
@@ -58,6 +59,10 @@ class HomeScreen extends StatelessWidget {
                     ? TodaySummaryCard(entries: today)
                     : _hero(context, gc),
               ),
+              const SizedBox(height: 14),
+            ],
+            if (fit.sleepAvailable) ...[
+              _away(const SleepCard()),
               const SizedBox(height: 14),
             ],
             _away(_weekCard(context, gc)),
