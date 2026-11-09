@@ -7626,6 +7626,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get intervalNew => 'Новый';
 
   @override
+  String get intervalPlanned => 'План';
+
+  @override
+  String get intervalActual => 'Факт';
+
+  @override
+  String get intervalInvalid => 'Добавьте название и хотя бы один шаг';
+
+  @override
   String get runPace => 'ТЕМП';
 
   @override

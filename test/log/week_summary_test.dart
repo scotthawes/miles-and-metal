@@ -21,8 +21,13 @@ void main() {
     setAppLanguage('en');
   });
 
+  DateTime today() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, 12);
+  }
+
   LoggedSession gym() => LoggedSession(
-        DateTime.now(),
+        today(),
         1800,
         [
           LoggedExercise('bench', 'Bench', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
@@ -31,7 +36,7 @@ void main() {
 
   RunSummary run() => RunSummary(
         id: 'run-1',
-        start: DateTime.now(),
+        start: today(),
         sport: RunSport.run,
         type: RunType.free,
         name: 'Morning',

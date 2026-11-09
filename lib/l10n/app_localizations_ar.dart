@@ -7387,6 +7387,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get intervalNew => 'جديد';
 
   @override
+  String get intervalPlanned => 'المخطط';
+
+  @override
+  String get intervalActual => 'الفعلي';
+
+  @override
+  String get intervalInvalid => 'أضف اسمًا وخطوة واحدة على الأقل';
+
+  @override
   String get runPace => 'الإيقاع';
 
   @override

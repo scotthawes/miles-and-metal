@@ -7395,6 +7395,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get intervalNew => 'Nieuw';
 
   @override
+  String get intervalPlanned => 'Gepland';
+
+  @override
+  String get intervalActual => 'Werkelijk';
+
+  @override
+  String get intervalInvalid => 'Voeg een naam en minstens één stap toe';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

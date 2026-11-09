@@ -61,6 +61,18 @@ void main() {
     expect(fit.intervalTemplates, isEmpty);
   });
 
+  test('a restore carries the templates', () {
+    fit.saveIntervalTemplate(template());
+    final backup = fit.toJson();
+    fit.resetAllData();
+    expect(fit.intervalTemplates, isEmpty);
+
+    fit.applyBackup(backup);
+
+    expect(fit.intervalTemplateById('tpl-1'), isNotNull);
+    expect(fit.intervalTemplates.single.steps, hasLength(7));
+  });
+
   test('the settings blob carries the templates, so a backup does', () {
     fit.saveIntervalTemplate(template());
 

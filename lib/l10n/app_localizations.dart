@@ -12910,6 +12910,24 @@ abstract class AppLocalizations {
   /// **'New'**
   String get intervalNew;
 
+  /// No description provided for @intervalPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get intervalPlanned;
+
+  /// No description provided for @intervalActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get intervalActual;
+
+  /// No description provided for @intervalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and at least one step'**
+  String get intervalInvalid;
+
   /// No description provided for @runPace.
   ///
   /// In en, this message translates to:

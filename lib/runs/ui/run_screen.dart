@@ -178,7 +178,10 @@ class _RunScreenState extends State<RunScreen> {
   void _speakCues() {
     final interval = _run.drainIntervalEvents();
     for (final entered in interval.entered) {
-      _speak(intervalKindName(entered.step.kind));
+      final zone = entered.step.zone;
+      _speak(zone == null
+          ? intervalKindName(entered.step.kind)
+          : '${intervalKindName(entered.step.kind)} ${t.hrZoneShort(zone)}');
     }
     for (final remaining in interval.countdowns) {
       _speak('$remaining');
@@ -351,8 +354,12 @@ class _RunScreenState extends State<RunScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text(intervalKindName(step.step.kind).toUpperCase(),
-                                  style: AppTheme.f(10.5,
+                              Text(
+                                [
+                                  intervalKindName(step.step.kind),
+                                  if (step.step.zone != null) t.hrZoneShort(step.step.zone!),
+                                ].join(' · ').toUpperCase(),
+                                style: AppTheme.f(10.5,
                                       weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                               const SizedBox(height: 2),
                               Text(
@@ -363,7 +370,7 @@ class _RunScreenState extends State<RunScreen> {
                               ),
                             ]),
                           ),
-                          if (step.next != null)
+                          if (!step.last && step.next != null)
                             Flexible(
                               child: Text(
                                 intervalKindName(step.next!.kind),

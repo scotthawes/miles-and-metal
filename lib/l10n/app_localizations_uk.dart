@@ -7487,6 +7487,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get intervalNew => 'Новий';
 
   @override
+  String get intervalPlanned => 'План';
+
+  @override
+  String get intervalActual => 'Факт';
+
+  @override
+  String get intervalInvalid => 'Додайте назву й хоча б один крок';
+
+  @override
   String get runPace => 'ТЕМП';
 
   @override

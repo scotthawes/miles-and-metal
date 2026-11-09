@@ -79,7 +79,10 @@ class IntervalTemplate {
 
   int get plannedSec => steps.fold(0, (sum, step) => sum + (step.seconds ?? 0));
 
-  bool get isValid => name.trim().isNotEmpty && steps.isNotEmpty;
+  bool get isValid =>
+      name.trim().isNotEmpty &&
+      steps.isNotEmpty &&
+      steps.every((step) => (step.seconds ?? 0) > 0 || (step.meters ?? 0) > 0);
 
   IntervalTemplate copyWith({String? name, String? sport, List<IntervalBlock>? blocks}) =>
       IntervalTemplate(

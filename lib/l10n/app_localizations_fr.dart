@@ -7414,6 +7414,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get intervalNew => 'Nouveau';
 
   @override
+  String get intervalPlanned => 'Prévu';
+
+  @override
+  String get intervalActual => 'Réel';
+
+  @override
+  String get intervalInvalid => 'Ajoutez un nom et au moins une étape';
+
+  @override
   String get runPace => 'ALLURE';
 
   @override

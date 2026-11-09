@@ -10,6 +10,8 @@ import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../intervals/interval_model.dart';
 import '../intervals/interval_names.dart';
+import '../model/run_session.dart';
+import 'run_start_sheet.dart';
 
 void showIntervalBuilder(BuildContext context) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const IntervalBuilderScreen()));
@@ -116,7 +118,8 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
                     const SizedBox(height: 3),
-                    Text('${t.intervalStep(template.steps.length)} · ${clockLabel(template.plannedSec)}',
+                    Text(
+                        '${t.intervalStep(template.steps.length)} · ${template.plannedSec > 0 ? clockLabel(template.plannedSec) : '${template.steps.fold<int>(0, (sum, step) => sum + (step.meters ?? 0))} ${t.runM}'}',
                         style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
                   ]),
                 ),
@@ -124,6 +127,10 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
               IconButton(
                 onPressed: () => _edit(template),
                 icon: Icon(PhosphorIconsRegular.pencilSimple, size: 18, color: gc.textSecondary),
+              ),
+              IconButton(
+                onPressed: () => _duplicate(template),
+                icon: Icon(PhosphorIconsRegular.copy, size: 18, color: gc.textSecondary),
               ),
               IconButton(
                 onPressed: () => fit.deleteIntervalTemplate(template.id),
@@ -155,7 +162,7 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
         ),
         if (_invalid) ...[
           const SizedBox(height: 6),
-          Text(t.nameLabel, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.warn)),
+          Text(t.intervalInvalid, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.warn)),
         ],
         const SizedBox(height: 16),
         for (var i = 0; i < _blocks.length; i++) ...[
@@ -172,7 +179,47 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
         ),
         const SizedBox(height: 18),
         PrimaryButton(label: t.save, onTap: _save),
+        const SizedBox(height: 10),
+        GhostButton(label: t.runStart, icon: PhosphorIconsRegular.playCircle, onTap: _saveAndStart),
       ];
+
+  void _duplicate(IntervalTemplate template) {
+    setState(() {
+      _editing = IntervalTemplate(
+        id: fit.newIntervalTemplateId(),
+        name: template.name,
+        sport: template.sport,
+        blocks: [for (final block in template.blocks) IntervalBlock.fromJson(block.toJson())],
+      );
+      _blocks = [for (final block in _editing!.blocks) IntervalBlock.fromJson(block.toJson())];
+      _name.text = template.name;
+      _invalid = false;
+    });
+  }
+
+  void _saveAndStart() {
+    final editing = _editing;
+    if (editing == null) return;
+    final template = IntervalTemplate(
+      id: editing.id,
+      name: _name.text.trim(),
+      sport: editing.sport,
+      blocks: _blocks,
+    );
+    if (!template.isValid) {
+      setState(() => _invalid = true);
+      return;
+    }
+    fit.saveIntervalTemplate(template);
+    RunSetup.sport = template.sport == 'ride' ? RunSport.ride : RunSport.run;
+    RunSetup.type = RunType.free;
+    RunSetup.autoPause = false;
+    RunSetup.treadmill = false;
+    RunSetup.interval = template;
+    RunSetup.checkpoint = null;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    fit.pushRoute('run');
+  }
 
   Widget _block(GymColors gc, int index) {
     final block = _blocks[index];
@@ -334,8 +381,10 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
       setState(() => _blocks = [..._blocks]..[index] = block);
 
   void _moveBlock(int from, int to) => setState(() {
-        final block = _blocks.removeAt(from);
-        _blocks.insert(to, block);
+        final blocks = [..._blocks];
+        final block = blocks.removeAt(from);
+        blocks.insert(to, block);
+        _blocks = blocks;
       });
 
   void _moveStep(int blockIndex, int from, int to) {

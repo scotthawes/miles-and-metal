@@ -7390,6 +7390,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get intervalNew => 'Yeni';
 
   @override
+  String get intervalPlanned => 'Planlanan';
+
+  @override
+  String get intervalActual => 'Gerçekleşen';
+
+  @override
+  String get intervalInvalid => 'Bir ad ve en az bir adım ekle';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

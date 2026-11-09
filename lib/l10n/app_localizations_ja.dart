@@ -7179,6 +7179,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get intervalNew => '新規';
 
   @override
+  String get intervalPlanned => '予定';
+
+  @override
+  String get intervalActual => '実績';
+
+  @override
+  String get intervalInvalid => '名前と1つ以上のステップを追加してください';
+
+  @override
   String get runPace => 'ペース';
 
   @override

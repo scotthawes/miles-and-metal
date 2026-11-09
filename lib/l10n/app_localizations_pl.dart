@@ -7491,6 +7491,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get intervalNew => 'Nowy';
 
   @override
+  String get intervalPlanned => 'Plan';
+
+  @override
+  String get intervalActual => 'Wykonano';
+
+  @override
+  String get intervalInvalid => 'Dodaj nazwę i co najmniej jeden krok';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

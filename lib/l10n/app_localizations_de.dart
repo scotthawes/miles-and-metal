@@ -7408,6 +7408,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get intervalNew => 'Neu';
 
   @override
+  String get intervalPlanned => 'Geplant';
+
+  @override
+  String get intervalActual => 'Ist';
+
+  @override
+  String get intervalInvalid => 'Name und mindestens einen Schritt hinzufügen';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

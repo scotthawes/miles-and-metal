@@ -19,16 +19,35 @@ class IntervalRecord {
   IntervalRecord(this.step);
 
   final IntervalStep step;
+  bool reached = false;
   int actualSec = 0;
   double actualM = 0;
+
+  factory IntervalRecord.fromJson(Map<String, dynamic> json) {
+    final kind = IntervalKind.values.firstWhere(
+      (value) => value.name == json['kind'],
+      orElse: () => IntervalKind.work,
+    );
+    final record = IntervalRecord(IntervalStep(
+      kind: kind,
+      seconds: (json['plannedSec'] as num?)?.toInt(),
+      meters: (json['plannedM'] as num?)?.toInt(),
+      zone: (json['zone'] as num?)?.toInt(),
+    ))
+      ..reached = json['reached'] as bool? ?? true
+      ..actualSec = (json['actualSec'] as num?)?.toInt() ?? 0
+      ..actualM = (json['actualM'] as num?)?.toDouble() ?? 0;
+    return record;
+  }
 
   Map<String, dynamic> toJson() => {
         'kind': step.kind.name,
         if (step.seconds != null) 'plannedSec': step.seconds,
         if (step.meters != null) 'plannedM': step.meters,
         if (step.zone != null) 'zone': step.zone,
-        'actualSec': actualSec,
-        'actualM': actualM.round(),
+        'reached': reached,
+        if (reached) 'actualSec': actualSec,
+        if (reached) 'actualM': actualM.round(),
       };
 }
 
@@ -36,7 +55,6 @@ class IntervalProgress {
   const IntervalProgress({
     required this.index,
     required this.step,
-    required this.elapsedSec,
     required this.remainingSec,
     required this.remainingM,
     required this.last,
@@ -45,7 +63,6 @@ class IntervalProgress {
 
   final int index;
   final IntervalStep step;
-  final int elapsedSec;
   final int? remainingSec;
   final double? remainingM;
   final bool last;
@@ -85,7 +102,6 @@ class IntervalRunner {
     return IntervalProgress(
       index: _index,
       step: step,
-      elapsedSec: elapsed,
       remainingSec: step.seconds == null ? null : (step.seconds! - elapsed).clamp(0, 1 << 30),
       remainingM: step.meters == null ? null : (step.meters! - moved).clamp(0, double.infinity).toDouble(),
       last: _index == _steps.length - 1,
@@ -103,6 +119,7 @@ class IntervalRunner {
       _started = true;
       _startSec = movingSec;
       _startM = distanceM;
+      _records[0].reached = true;
     }
     _lastSec = movingSec;
     _lastM = distanceM;
@@ -126,6 +143,7 @@ class IntervalRunner {
         _finished = true;
         return IntervalUpdate(entered: entered, countdowns: countdowns, finished: true);
       }
+      _records[_index].reached = true;
       entered.add(IntervalEntered(_index, _steps[_index]));
     }
 
@@ -138,6 +156,16 @@ class IntervalRunner {
       }
     }
     return IntervalUpdate(entered: entered, countdowns: countdowns, finished: false);
+  }
+
+  void seal() {
+    if (_finished || !_started || _steps.isEmpty) return;
+    final record = _records[_index];
+    record
+      ..reached = true
+      ..actualSec = (_lastSec - _startSec).clamp(0, 1 << 30)
+      ..actualM = _lastM - _startM;
+    _finished = true;
   }
 
   Map<String, dynamic> snapshot({String? templateId}) => {

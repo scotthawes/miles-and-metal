@@ -984,6 +984,7 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
+    _loadIntervalTemplates(map['intervalTemplates']);
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();

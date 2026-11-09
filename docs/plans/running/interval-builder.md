@@ -46,19 +46,39 @@ transitions, paused with the run, and saved on the run as planned versus actual.
   recorder, not the plan; resuming with a fresh template would start the plan at
   the wrong elapsed time. Starting a new run is the only entry for now.
 - **The snapshot is planned plus actual per step**, under the run's existing
-  `interval` field, so the format does not change and the detail screen can
-  render both.
+  `interval` field. A step that was entered carries `reached: true` and its
+  actual; a step never reached carries `reached: false` and no actual, so the
+  detail shows a dash rather than a fake `0:00`. `seal()` records the step the
+  runner stopped in, which is the normal way a run ends.
+- **The target zone is announced and shown**, not just stored: entering a step
+  with a zone says the kind and the zone, and the live card repeats it.
+- **A restored backup carries the templates.** `applyBackup` loads them with the
+  rest of the settings, and a test covers the restore path, not only the export.
+- **Zero or negative steps are not a valid template**, and a template that fails
+  validation shows why (`intervalInvalid`) instead of the field label.
+- **Distance steps on a treadmill advance with the manual distance controls.**
+  A manual run has no GPS distance by definition; the +0.1/+1.0 km buttons are
+  the input, so the step waits for them rather than inventing a distance.
 - **The builder writes through `fit.saveIntervalTemplate`**, the same settings
   path as circuits and routines; no new file, no new backup code.
+- **The frozen `RunSession` gains only `withInterval`.** The field, the schema
+  and the JSON already existed; the copy helper is the one addition.
+- **One tick of slack on step 0.** The controller feeds the runner on its 1 s
+  tick, so the first step's start is the first tick, not the first fix; the step
+  runs up to one second longer. The recorder cannot push interval updates
+  without a second listener path, and a second is below the cue resolution.
 
 ## Tests
 
 - `test/run_interval_model_test.dart` — expansion, JSON, validation.
 - `test/run_interval_runner_test.dart` — transitions, countdown, pause, distance
   steps, snapshot, empty plan.
-- `test/interval_templates_test.dart` — save, replace, delete, reset, blob.
+- `test/interval_templates_test.dart` — save, replace, delete, reset, blob, and
+  a restore through `applyBackup`.
 - `test/interval_builder_test.dart` — an empty list, a saved template, an
   unnamed template refused, delete.
+- `test/run_interval_runner_test.dart` (also) — a stop mid-step keeps the
+  elapsed actual and marks the remaining steps unreached.
 - `test/run_session_interval_test.dart` — the snapshot on `RunSession` and
   through its JSON.
 - `test/run_detail_test.dart` — planned versus actual rows.

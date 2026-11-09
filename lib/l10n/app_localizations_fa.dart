@@ -7320,6 +7320,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get intervalNew => 'جدید';
 
   @override
+  String get intervalPlanned => 'برنامه';
+
+  @override
+  String get intervalActual => 'واقعی';
+
+  @override
+  String get intervalInvalid => 'یک نام و حداقل یک مرحله اضافه کنید';
+
+  @override
   String get runPace => 'آهنگ';
 
   @override

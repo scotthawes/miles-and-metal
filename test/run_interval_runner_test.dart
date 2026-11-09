@@ -93,6 +93,24 @@ void main() {
     expect((steps[1] as Map)['actualSec'], 30);
   });
 
+  test('stopping mid-step keeps what was done and marks the rest unreached', () {
+    final runner = IntervalRunner(const [
+      IntervalStep(kind: IntervalKind.work, seconds: 60),
+      IntervalStep(kind: IntervalKind.recover, seconds: 60),
+    ]);
+    for (var sec = 0; sec <= 30; sec++) {
+      runner.update(movingSec: sec, distanceM: 0);
+    }
+    runner.seal();
+
+    expect(runner.records[0].reached, isTrue);
+    expect(runner.records[0].actualSec, 30);
+    expect(runner.records[1].reached, isFalse);
+    final steps = runner.snapshot()['steps'] as List;
+    expect((steps[0] as Map)['actualSec'], 30);
+    expect((steps[1] as Map).containsKey('actualSec'), isFalse);
+  });
+
   test('an empty plan is finished from the start', () {
     final runner = IntervalRunner(const []);
 

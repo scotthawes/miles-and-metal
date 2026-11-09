@@ -99,6 +99,9 @@ class RunController extends ChangeNotifier {
     final intervals = _interval;
     if (intervals != null) {
       intervals.update(movingSec: stopped.movingSec, distanceM: stopped.distanceM);
+      intervals.seal();
+      _entered.clear();
+      _countdowns.clear();
     }
     final signal = _stopSignal;
     if (signal != null && !signal.isCompleted) signal.complete();

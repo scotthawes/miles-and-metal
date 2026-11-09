@@ -7117,6 +7117,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get intervalNew => '新建';
 
   @override
+  String get intervalPlanned => '计划';
+
+  @override
+  String get intervalActual => '实际';
+
+  @override
+  String get intervalInvalid => '添加名称和至少一个步骤';
+
+  @override
   String get runPace => '配速';
 
   @override
@@ -13416,6 +13425,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get intervalNew => '新增';
+
+  @override
+  String get intervalPlanned => '計畫';
+
+  @override
+  String get intervalActual => '實際';
+
+  @override
+  String get intervalInvalid => '新增名稱和至少一個步驟';
 
   @override
   String get runPace => '配速';
