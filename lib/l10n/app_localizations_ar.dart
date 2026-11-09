@@ -7355,6 +7355,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'فترات';
+
+  @override
+  String get intervalWork => 'عمل';
+
+  @override
+  String get intervalRecover => 'استشفاء';
+
+  @override
+  String get intervalCooldown => 'تهدئة';
+
+  @override
+  String get intervalAddStep => 'إضافة خطوة';
+
+  @override
+  String get intervalRepeat => 'تكرار';
+
+  @override
+  String intervalStep(int n) {
+    return 'الخطوة $n';
+  }
+
+  @override
+  String get intervalEmpty => 'لا توجد قوالب فترات بعد';
+
+  @override
+  String get intervalAddBlock => 'إضافة مجموعة';
+
+  @override
+  String get intervalNew => 'جديد';
+
+  @override
+  String get intervalPlanned => 'المخطط';
+
+  @override
+  String get intervalActual => 'الفعلي';
+
+  @override
+  String get intervalInvalid => 'أضف اسمًا وخطوة واحدة على الأقل';
+
+  @override
   String get runPace => 'الإيقاع';
 
   @override

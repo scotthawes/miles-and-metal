@@ -7147,6 +7147,47 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'インターバル';
+
+  @override
+  String get intervalWork => 'ワーク';
+
+  @override
+  String get intervalRecover => 'リカバリー';
+
+  @override
+  String get intervalCooldown => 'クールダウン';
+
+  @override
+  String get intervalAddStep => 'ステップを追加';
+
+  @override
+  String get intervalRepeat => '繰り返す';
+
+  @override
+  String intervalStep(int n) {
+    return 'ステップ $n';
+  }
+
+  @override
+  String get intervalEmpty => 'インターバルのテンプレートはまだありません';
+
+  @override
+  String get intervalAddBlock => 'ブロックを追加';
+
+  @override
+  String get intervalNew => '新規';
+
+  @override
+  String get intervalPlanned => '予定';
+
+  @override
+  String get intervalActual => '実績';
+
+  @override
+  String get intervalInvalid => '名前と1つ以上のステップを追加してください';
+
+  @override
   String get runPace => 'ペース';
 
   @override

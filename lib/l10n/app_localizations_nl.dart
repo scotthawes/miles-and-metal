@@ -7363,6 +7363,47 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'Intervallen';
+
+  @override
+  String get intervalWork => 'Werk';
+
+  @override
+  String get intervalRecover => 'Herstel';
+
+  @override
+  String get intervalCooldown => 'Uitlopen';
+
+  @override
+  String get intervalAddStep => 'Stap toevoegen';
+
+  @override
+  String get intervalRepeat => 'Herhalen';
+
+  @override
+  String intervalStep(int n) {
+    return 'Stap $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Nog geen intervaltemplates';
+
+  @override
+  String get intervalAddBlock => 'Blok toevoegen';
+
+  @override
+  String get intervalNew => 'Nieuw';
+
+  @override
+  String get intervalPlanned => 'Gepland';
+
+  @override
+  String get intervalActual => 'Werkelijk';
+
+  @override
+  String get intervalInvalid => 'Voeg een naam en minstens één stap toe';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override

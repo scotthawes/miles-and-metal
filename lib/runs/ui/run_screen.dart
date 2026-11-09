@@ -14,6 +14,7 @@ import '../../widgets/entrance.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../analysis/zones.dart';
+import '../intervals/interval_names.dart';
 import '../cues/run_cue_lines.dart';
 import '../cues/run_cues.dart';
 import '../model/run_session.dart';
@@ -104,6 +105,7 @@ class _RunScreenState extends State<RunScreen> {
       recorder: recorder,
       store: RunStore.instance,
       zoneModel: fit.zoneModel,
+      template: RunSetup.interval,
       fallback: HealthHrFallback(
         read: (from, to) => HealthMetrics.readKey('workoutHr', from, to),
       ),
@@ -174,6 +176,16 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   void _speakCues() {
+    final interval = _run.drainIntervalEvents();
+    for (final entered in interval.entered) {
+      final zone = entered.step.zone;
+      _speak(zone == null
+          ? intervalKindName(entered.step.kind)
+          : '${intervalKindName(entered.step.kind)} ${t.hrZoneShort(zone)}');
+    }
+    for (final remaining in interval.countdowns) {
+      _speak('$remaining');
+    }
     final recorder = _recorder;
     final events = _cues.update(
       state: recorder.state,
@@ -327,6 +339,49 @@ class _RunScreenState extends State<RunScreen> {
                             style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
                           ),
                       ]),
+                    ],
+                    if (_run.intervalProgress case final step?) ...[
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+                        child: Row(children: [
+                          Container(
+                            width: 4,
+                            height: 42,
+                            decoration: BoxDecoration(color: gc.accent, borderRadius: BorderRadius.circular(2)),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(
+                                [
+                                  intervalKindName(step.step.kind),
+                                  if (step.step.zone != null) t.hrZoneShort(step.step.zone!),
+                                ].join(' · ').toUpperCase(),
+                                style: AppTheme.f(10.5,
+                                      weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                              const SizedBox(height: 2),
+                              Text(
+                                step.remainingSec != null
+                                    ? clockLabel(step.remainingSec!)
+                                    : '${step.remainingM!.round()} ${t.runM}',
+                                style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text),
+                              ),
+                            ]),
+                          ),
+                          if (!step.last && step.next != null)
+                            Flexible(
+                              child: Text(
+                                intervalKindName(step.next!.kind),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.end,
+                                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
+                              ),
+                            ),
+                        ]),
+                      ),
                     ],
                   ],
                   const SizedBox(height: 28),

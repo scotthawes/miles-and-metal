@@ -7455,6 +7455,47 @@ class AppLocalizationsUk extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'Інтервали';
+
+  @override
+  String get intervalWork => 'Робота';
+
+  @override
+  String get intervalRecover => 'Відновлення';
+
+  @override
+  String get intervalCooldown => 'Заминка';
+
+  @override
+  String get intervalAddStep => 'Додати крок';
+
+  @override
+  String get intervalRepeat => 'Повторити';
+
+  @override
+  String intervalStep(int n) {
+    return 'Крок $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Ще немає шаблонів інтервалів';
+
+  @override
+  String get intervalAddBlock => 'Додати блок';
+
+  @override
+  String get intervalNew => 'Новий';
+
+  @override
+  String get intervalPlanned => 'План';
+
+  @override
+  String get intervalActual => 'Факт';
+
+  @override
+  String get intervalInvalid => 'Додайте назву й хоча б один крок';
+
+  @override
   String get runPace => 'ТЕМП';
 
   @override

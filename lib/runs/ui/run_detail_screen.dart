@@ -17,6 +17,8 @@ import '../../widgets/ui_kit.dart';
 import '../analysis/elevation.dart';
 import '../analysis/route_simplify.dart';
 import '../analysis/zones.dart';
+import '../intervals/interval_names.dart';
+import '../intervals/interval_runner.dart';
 import '../model/run_session.dart';
 import '../store/run_store.dart';
 import 'run_hr_chart.dart';
@@ -113,6 +115,10 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                 const SizedBox(height: 18),
                 Rise(index: 3, child: _laps(gc, run)),
               ],
+              if (run.interval case final snapshot?) ...[
+                const SizedBox(height: 22),
+                Rise(index: 6, child: _intervals(gc, snapshot)),
+              ],
               if (run.hr.length > 1) ...[
                 const SizedBox(height: 22),
                 Rise(
@@ -194,6 +200,58 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
           ),
         ),
       );
+
+  Widget _intervals(GymColors gc, Map<String, dynamic> snapshot) {
+    final steps = [
+      for (final row in (snapshot['steps'] as List? ?? const []).whereType<Map>())
+        IntervalRecord.fromJson(row.cast<String, dynamic>()),
+    ];
+    if (steps.isEmpty) return const SizedBox.shrink();
+    String planned(IntervalRecord record) => record.step.seconds != null
+        ? clockLabel(record.step.seconds!)
+        : '${record.step.meters} ${t.runM}';
+    String actual(IntervalRecord record) => !record.reached
+        ? '—'
+        : record.step.seconds != null
+            ? clockLabel(record.actualSec)
+            : '${record.actualM.round()} ${t.runM}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(t.intervalTitle.toUpperCase(),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        const SizedBox(height: 8),
+        Row(children: [
+          const SizedBox(width: 110),
+          Expanded(
+            child: Text(t.intervalPlanned.toUpperCase(),
+                style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+          ),
+          Text(t.intervalActual.toUpperCase(),
+              style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+        ]),
+        for (final record in steps)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Row(children: [
+              SizedBox(
+                width: 110,
+                child: Text(intervalKindName(record.step.kind),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+              ),
+              Expanded(
+                child: Text(planned(record),
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
+              ),
+              Text(actual(record), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+            ]),
+          ),
+      ],
+    );
+  }
 
   Widget _splits(GymColors gc, RunSession run) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

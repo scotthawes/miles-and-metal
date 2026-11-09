@@ -12850,6 +12850,84 @@ abstract class AppLocalizations {
   /// **'m'**
   String get runM;
 
+  /// No description provided for @intervalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals'**
+  String get intervalTitle;
+
+  /// No description provided for @intervalWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get intervalWork;
+
+  /// No description provided for @intervalRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover'**
+  String get intervalRecover;
+
+  /// No description provided for @intervalCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool-down'**
+  String get intervalCooldown;
+
+  /// No description provided for @intervalAddStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get intervalAddStep;
+
+  /// No description provided for @intervalRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get intervalRepeat;
+
+  /// No description provided for @intervalStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String intervalStep(int n);
+
+  /// No description provided for @intervalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No interval templates yet'**
+  String get intervalEmpty;
+
+  /// No description provided for @intervalAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add block'**
+  String get intervalAddBlock;
+
+  /// No description provided for @intervalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get intervalNew;
+
+  /// No description provided for @intervalPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get intervalPlanned;
+
+  /// No description provided for @intervalActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get intervalActual;
+
+  /// No description provided for @intervalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and at least one step'**
+  String get intervalInvalid;
+
   /// No description provided for @runPace.
   ///
   /// In en, this message translates to:

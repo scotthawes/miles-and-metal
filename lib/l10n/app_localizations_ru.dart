@@ -7594,6 +7594,47 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'Интервалы';
+
+  @override
+  String get intervalWork => 'Работа';
+
+  @override
+  String get intervalRecover => 'Восстановление';
+
+  @override
+  String get intervalCooldown => 'Заминка';
+
+  @override
+  String get intervalAddStep => 'Добавить шаг';
+
+  @override
+  String get intervalRepeat => 'Повторить';
+
+  @override
+  String intervalStep(int n) {
+    return 'Шаг $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Пока нет шаблонов интервалов';
+
+  @override
+  String get intervalAddBlock => 'Добавить блок';
+
+  @override
+  String get intervalNew => 'Новый';
+
+  @override
+  String get intervalPlanned => 'План';
+
+  @override
+  String get intervalActual => 'Факт';
+
+  @override
+  String get intervalInvalid => 'Добавьте название и хотя бы один шаг';
+
+  @override
   String get runPace => 'ТЕМП';
 
   @override

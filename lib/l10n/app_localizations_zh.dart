@@ -7085,6 +7085,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => '间歇';
+
+  @override
+  String get intervalWork => '训练';
+
+  @override
+  String get intervalRecover => '恢复';
+
+  @override
+  String get intervalCooldown => '冷身';
+
+  @override
+  String get intervalAddStep => '添加步骤';
+
+  @override
+  String get intervalRepeat => '重复';
+
+  @override
+  String intervalStep(int n) {
+    return '步骤 $n';
+  }
+
+  @override
+  String get intervalEmpty => '还没有间歇模板';
+
+  @override
+  String get intervalAddBlock => '添加组';
+
+  @override
+  String get intervalNew => '新建';
+
+  @override
+  String get intervalPlanned => '计划';
+
+  @override
+  String get intervalActual => '实际';
+
+  @override
+  String get intervalInvalid => '添加名称和至少一个步骤';
+
+  @override
   String get runPace => '配速';
 
   @override
@@ -13352,6 +13393,47 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runM => 'm';
+
+  @override
+  String get intervalTitle => '間歇';
+
+  @override
+  String get intervalWork => '訓練';
+
+  @override
+  String get intervalRecover => '恢復';
+
+  @override
+  String get intervalCooldown => '緩和';
+
+  @override
+  String get intervalAddStep => '新增步驟';
+
+  @override
+  String get intervalRepeat => '重複';
+
+  @override
+  String intervalStep(int n) {
+    return '步驟 $n';
+  }
+
+  @override
+  String get intervalEmpty => '還沒有間歇範本';
+
+  @override
+  String get intervalAddBlock => '新增組';
+
+  @override
+  String get intervalNew => '新增';
+
+  @override
+  String get intervalPlanned => '計畫';
+
+  @override
+  String get intervalActual => '實際';
+
+  @override
+  String get intervalInvalid => '新增名稱和至少一個步驟';
 
   @override
   String get runPace => '配速';

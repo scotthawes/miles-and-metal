@@ -7459,6 +7459,47 @@ class AppLocalizationsPl extends AppLocalizations {
   String get runM => 'm';
 
   @override
+  String get intervalTitle => 'Interwały';
+
+  @override
+  String get intervalWork => 'Praca';
+
+  @override
+  String get intervalRecover => 'Odpoczynek';
+
+  @override
+  String get intervalCooldown => 'Wychłodzenie';
+
+  @override
+  String get intervalAddStep => 'Dodaj krok';
+
+  @override
+  String get intervalRepeat => 'Powtórz';
+
+  @override
+  String intervalStep(int n) {
+    return 'Krok $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Brak szablonów interwałów';
+
+  @override
+  String get intervalAddBlock => 'Dodaj blok';
+
+  @override
+  String get intervalNew => 'Nowy';
+
+  @override
+  String get intervalPlanned => 'Plan';
+
+  @override
+  String get intervalActual => 'Wykonano';
+
+  @override
+  String get intervalInvalid => 'Dodaj nazwę i co najmniej jeden krok';
+
+  @override
   String get runPace => 'TEMPO';
 
   @override
