@@ -2180,6 +2180,8 @@
   "hrStrapConnected": "Conectada",
   "hrStrapReconnecting": "Reconectando…",
   "hrStrapFailed": "Sin conexión",
+  "hrStrapPermission": "El permiso de Bluetooth está desactivado. Actívalo para vincular una banda.",
+  "hrStrapBluetoothOff": "El Bluetooth está desactivado. Actívalo para vincular una banda.",
   "hrStrapScan": "Buscar bandas",
   "hrStrapStopScan": "Detener búsqueda",
   "hrStrapForget": "Olvidar esta banda",

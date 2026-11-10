@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Verbunden",
   "hrStrapReconnecting": "Verbinde neu…",
   "hrStrapFailed": "Nicht verbunden",
+  "hrStrapPermission": "Die Bluetooth-Berechtigung ist aus. Erlaube sie, um einen Gurt zu koppeln.",
+  "hrStrapBluetoothOff": "Bluetooth ist aus. Schalte es ein, um einen Gurt zu koppeln.",
   "hrStrapScan": "Nach Gurten suchen",
   "hrStrapStopScan": "Suche stoppen",
   "hrStrapForget": "Diesen Gurt vergessen",

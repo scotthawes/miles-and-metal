@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "接続済み",
   "hrStrapReconnecting": "再接続中…",
   "hrStrapFailed": "未接続",
+  "hrStrapPermission": "Bluetoothの権限がオフです。ストラップを接続するには許可してください。",
+  "hrStrapBluetoothOff": "Bluetoothがオフです。ストラップを接続するにはオンにしてください。",
   "hrStrapScan": "ベルトを探す",
   "hrStrapStopScan": "検索を停止",
   "hrStrapForget": "このベルトを解除",

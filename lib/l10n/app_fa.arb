@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "متصل",
   "hrStrapReconnecting": "در حال اتصال دوباره…",
   "hrStrapFailed": "متصل نیست",
+  "hrStrapPermission": "دسترسی بلوتوث خاموش است. برای اتصال بند آن را مجاز کنید.",
+  "hrStrapBluetoothOff": "بلوتوث خاموش است. برای اتصال بند آن را روشن کنید.",
   "hrStrapScan": "جستجوی بندها",
   "hrStrapStopScan": "توقف جستجو",
   "hrStrapForget": "فراموش کردن این بند",

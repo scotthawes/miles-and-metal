@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Connectée",
   "hrStrapReconnecting": "Reconnexion…",
   "hrStrapFailed": "Non connectée",
+  "hrStrapPermission": "L'autorisation Bluetooth est désactivée. Autorisez-la pour associer une ceinture.",
+  "hrStrapBluetoothOff": "Le Bluetooth est désactivé. Activez-le pour associer une ceinture.",
   "hrStrapScan": "Chercher des ceintures",
   "hrStrapStopScan": "Arrêter la recherche",
   "hrStrapForget": "Oublier cette ceinture",

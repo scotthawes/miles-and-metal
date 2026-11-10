@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Ligada",
   "hrStrapReconnecting": "A restabelecer…",
   "hrStrapFailed": "Sem ligação",
+  "hrStrapPermission": "A permissão de Bluetooth está desativada. Permite-a para emparelhar uma banda.",
+  "hrStrapBluetoothOff": "O Bluetooth está desativado. Ativa-o para emparelhar uma banda.",
   "hrStrapScan": "Procurar cintas",
   "hrStrapStopScan": "Parar procura",
   "hrStrapForget": "Esquecer esta cinta",

@@ -1946,6 +1946,8 @@
   "hrStrapConnected": "Подключено",
   "hrStrapReconnecting": "Переподключение…",
   "hrStrapFailed": "Нет подключения",
+  "hrStrapPermission": "Разрешение Bluetooth отключено. Разрешите его, чтобы подключить ремень.",
+  "hrStrapBluetoothOff": "Bluetooth выключен. Включите его, чтобы подключить ремень.",
   "hrStrapScan": "Искать ремни",
   "hrStrapStopScan": "Остановить поиск",
   "hrStrapForget": "Забыть этот ремень",

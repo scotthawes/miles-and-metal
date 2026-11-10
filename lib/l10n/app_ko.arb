@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "연결됨",
   "hrStrapReconnecting": "다시 연결 중…",
   "hrStrapFailed": "연결 안 됨",
+  "hrStrapPermission": "블루투스 권한이 꺼져 있습니다. 스트랩을 연결하려면 허용하세요.",
+  "hrStrapBluetoothOff": "블루투스가 꺼져 있습니다. 스트랩을 연결하려면 켜세요.",
   "hrStrapScan": "밴드 찾기",
   "hrStrapStopScan": "검색 중지",
   "hrStrapForget": "이 밴드 잊기",

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -15,28 +16,39 @@ import '../recorder/hr_link.dart';
 import '../recorder/hr_source.dart';
 
 class StrapScreen extends StatefulWidget {
-  const StrapScreen({super.key});
+  const StrapScreen({super.key, this.transport});
+
+  final HrTransport? transport;
 
   @override
   State<StrapScreen> createState() => _StrapScreenState();
 }
 
 class _StrapScreenState extends State<StrapScreen> {
-  late final BleHrTransport _transport = BleHrTransport();
+  late final HrTransport _transport = widget.transport ?? BleHrTransport();
   final List<HrDevice> _found = [];
   StreamSubscription<HrDevice>? _foundSub;
   StreamSubscription<HrLinkState>? _stateSub;
   StreamSubscription<HrSample>? _beatSub;
+  StreamSubscription<Object>? _dropSub;
   HrLink? _link;
   HrLinkState _state = HrLinkState.off;
   HrDevice? _device;
   int? _bpm;
   bool _scanning = false;
+  String? _drop;
 
   @override
   void initState() {
     super.initState();
     _foundSub = _transport.found.listen(_onFound);
+    _dropSub = _transport.drops.listen((reason) {
+      if (!mounted || (reason != 'permission' && reason != 'scan')) return;
+      setState(() {
+        _scanning = false;
+        _drop = reason is String ? reason : 'scan';
+      });
+    });
     final id = fit.hrStrapId;
     if (id != null) _open(id);
   }
@@ -44,10 +56,11 @@ class _StrapScreenState extends State<StrapScreen> {
   @override
   void dispose() {
     _foundSub?.cancel();
+    _dropSub?.cancel();
     _stateSub?.cancel();
     _beatSub?.cancel();
     _link?.dispose();
-    _transport.dispose();
+    if (_transport case final BleHrTransport ble) ble.dispose();
     super.dispose();
   }
 
@@ -89,7 +102,10 @@ class _StrapScreenState extends State<StrapScreen> {
 
   void _choose(HrDevice device) {
     fit.setHrStrap(device.id, device.name);
-    setState(() => _device = device);
+    setState(() {
+      _device = device;
+      _drop = null;
+    });
     _open(device.id);
   }
 
@@ -107,7 +123,10 @@ class _StrapScreenState extends State<StrapScreen> {
     if (_scanning) {
       _transport.stopScan();
     } else {
-      setState(() => _found.clear());
+      setState(() {
+        _found.clear();
+        _drop = null;
+      });
       _transport.startScan();
     }
     setState(() => _scanning = !_scanning);
@@ -171,6 +190,37 @@ class _StrapScreenState extends State<StrapScreen> {
                 t.hrStrapHint,
                 style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
               ),
+              if (_drop case final reason?) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                    Row(children: [
+                      Icon(PhosphorIconsRegular.bluetooth, size: 18, color: gc.warn),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          reason == 'permission' ? t.hrStrapPermission : t.hrStrapBluetoothOff,
+                          style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.35),
+                        ),
+                      ),
+                    ]),
+                    const SizedBox(height: 10),
+                    Pill(
+                      label: t.settings,
+                      bg: gc.emberSoft,
+                      fg: gc.text,
+                      fontSize: 12,
+                      onTap: () => AppSettings.openAppSettings(
+                        type: reason == 'permission' ? AppSettingsType.settings : AppSettingsType.bluetooth,
+                      ),
+                    ),
+                  ]),
+                ),
+              ],
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(16),

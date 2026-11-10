@@ -2507,6 +2507,8 @@
   "hrStrapConnected": "Connected",
   "hrStrapReconnecting": "Reconnecting…",
   "hrStrapFailed": "Not connected",
+  "hrStrapPermission": "Bluetooth permission is off. Allow it to pair a strap.",
+  "hrStrapBluetoothOff": "Bluetooth is off. Turn it on to pair a strap.",
   "hrStrapScan": "Scan for straps",
   "hrStrapStopScan": "Stop scanning",
   "hrStrapForget": "Forget this strap",

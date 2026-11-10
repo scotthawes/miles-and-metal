@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Połączono",
   "hrStrapReconnecting": "Ponowne łączenie…",
   "hrStrapFailed": "Brak połączenia",
+  "hrStrapPermission": "Uprawnienie Bluetooth jest wyłączone. Zezwól na nie, aby sparować opaskę.",
+  "hrStrapBluetoothOff": "Bluetooth jest wyłączony. Włącz go, aby sparować opaskę.",
   "hrStrapScan": "Szukaj pasków",
   "hrStrapStopScan": "Zatrzymaj szukanie",
   "hrStrapForget": "Zapomnij ten pasek",

@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "已連接",
   "hrStrapReconnecting": "正在重新連接…",
   "hrStrapFailed": "未連接",
+  "hrStrapPermission": "藍牙權限已關閉。允許權限以配對腕帶。",
+  "hrStrapBluetoothOff": "藍牙已關閉。開啟藍牙以配對腕帶。",
   "hrStrapScan": "搜尋心率帶",
   "hrStrapStopScan": "停止搜尋",
   "hrStrapForget": "忘記此心率帶",
