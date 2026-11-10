@@ -30,6 +30,15 @@ void main() {
     expect(intervals.every((template) => template.isValid), isTrue);
   });
 
+  test('the pack applies as three routines in the Runner S&C group', () {
+    final result = fit.applyPlan(parsePlan(raw));
+
+    expect(result.routines, 3);
+    expect(result.added, greaterThan(0));
+    expect(result.missed, isEmpty);
+    expect(fit.routines.where((routine) => routine.group == 'Runner S&C'), hasLength(3));
+  });
+
   test('every exercise in the pack exists in the catalogue', () {
     for (final plan in parsePlan(raw)) {
       for (final item in plan.items) {
