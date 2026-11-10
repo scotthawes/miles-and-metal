@@ -1856,6 +1856,7 @@
   "runTypeFree": "حر",
   "runStart": "ابدأ",
   "runWaitingGps": "في انتظار GPS…",
+  "runLocationOff": "الموقع متوقف. اسمح به لتسجيل هذا الجري.",
   "runDistance": "المسافة",
   "runKm": "كم",
   "runM": "m",

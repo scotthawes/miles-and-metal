@@ -1856,6 +1856,7 @@
   "runTypeFree": "자유",
   "runStart": "시작",
   "runWaitingGps": "GPS를 기다리는 중…",
+  "runLocationOff": "위치가 꺼져 있습니다. 이 러닝을 기록하려면 허용하세요.",
   "runDistance": "거리",
   "runKm": "km",
   "runM": "m",

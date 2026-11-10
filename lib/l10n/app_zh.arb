@@ -1856,6 +1856,7 @@
   "runTypeFree": "自由",
   "runStart": "开始",
   "runWaitingGps": "正在等待 GPS…",
+  "runLocationOff": "定位已关闭。允许定位以记录这次跑步。",
   "runDistance": "距离",
   "runKm": "公里",
   "runM": "m",

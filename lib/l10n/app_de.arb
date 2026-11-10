@@ -1856,6 +1856,7 @@
   "runTypeFree": "Frei",
   "runStart": "START",
   "runWaitingGps": "Warte auf GPS…",
+  "runLocationOff": "Der Standort ist aus. Erlaube ihn, um diesen Lauf aufzuzeichnen.",
   "runDistance": "DISTANZ",
   "runKm": "km",
   "runM": "m",

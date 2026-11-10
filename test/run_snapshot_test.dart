@@ -19,6 +19,9 @@ class FakeLocation implements LocationSource {
   @override
   void setInterval(Duration interval) {}
 
+  @override
+  bool get denied => false;
+
   void emit(GeoFix fix) => _controller.add(fix);
 }
 

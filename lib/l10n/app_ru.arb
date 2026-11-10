@@ -1966,6 +1966,7 @@
   "runTypeFree": "Свободный",
   "runStart": "СТАРТ",
   "runWaitingGps": "Ожидание GPS…",
+  "runLocationOff": "Геолокация выключена. Разрешите её, чтобы записать эту пробежку.",
   "runDistance": "ДИСТАНЦИЯ",
   "runKm": "км",
   "runM": "m",

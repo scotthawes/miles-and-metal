@@ -7370,6 +7370,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runWaitingGps => 'Warte auf GPS…';
 
   @override
+  String get runLocationOff => 'Der Standort ist aus. Erlaube ihn, um diesen Lauf aufzuzeichnen.';
+
+  @override
   String get runDistance => 'DISTANZ';
 
   @override

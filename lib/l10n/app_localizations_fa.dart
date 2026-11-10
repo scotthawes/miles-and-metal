@@ -7282,6 +7282,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runWaitingGps => 'در انتظار GPS…';
 
   @override
+  String get runLocationOff => 'موقعیت مکانی خاموش است. برای ثبت این اجرا اجازه دهید.';
+
+  @override
   String get runDistance => 'مسافت';
 
   @override

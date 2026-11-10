@@ -2200,6 +2200,7 @@
   "runTypeFree": "Libre",
   "runStart": "EMPEZAR",
   "runWaitingGps": "Esperando GPS…",
+  "runLocationOff": "La ubicación está desactivada. Actívala para registrar este entreno.",
   "runDistance": "DISTANCIA",
   "runKm": "km",
   "runM": "m",

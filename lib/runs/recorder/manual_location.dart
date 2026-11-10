@@ -34,4 +34,7 @@ class ManualLocation implements LocationSource {
 
   @override
   void setInterval(Duration interval) {}
+
+  @override
+  bool get denied => false;
 }

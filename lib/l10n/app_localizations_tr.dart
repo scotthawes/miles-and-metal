@@ -7352,6 +7352,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get runWaitingGps => 'GPS bekleniyor…';
 
   @override
+  String get runLocationOff => 'Konum kapalı. Bu koşuyu kaydetmek için izin ver.';
+
+  @override
   String get runDistance => 'MESAFE';
 
   @override

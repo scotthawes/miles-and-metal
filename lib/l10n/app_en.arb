@@ -2529,6 +2529,7 @@
   "runTypeFree": "Free",
   "runStart": "START",
   "runWaitingGps": "Waiting for GPS…",
+  "runLocationOff": "Location is off. Allow it to record this run.",
   "runDistance": "DISTANCE",
   "runKm": "km",
   "runM": "m",
