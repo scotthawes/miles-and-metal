@@ -2547,6 +2547,7 @@
   "intervalNew": "New",
   "intervalPlanned": "Planned",
   "intervalActual": "Actual",
+  "@intervalsAdded": {"placeholders": {"n": {"type": "int"}}},
   "intervalInvalid": "Add a name and at least one step",
   "@intervalStep": {"placeholders": {"n": {"type": "int"}}},
   "runPace": "PACE",
