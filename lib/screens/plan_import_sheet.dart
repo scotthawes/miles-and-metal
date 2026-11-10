@@ -10,6 +10,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../runs/intervals/interval_import.dart';
+import '../runs/intervals/interval_model.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -72,6 +74,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
   late final TextEditingController _text = TextEditingController(text: widget.initial ?? '');
   late bool _field = widget.initial == null;
   List<PlanRoutine> _plans = const [];
+  List<IntervalTemplate> _intervals = const [];
   bool _schedule = false;
 
   @override
@@ -87,9 +90,12 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
   }
 
   void _parse() {
-    final plans = _text.text.trim().isEmpty ? const <PlanRoutine>[] : parsePlan(_text.text);
+    final empty = _text.text.trim().isEmpty;
+    final plans = empty ? const <PlanRoutine>[] : parsePlan(_text.text);
+    final intervals = empty ? const <IntervalTemplate>[] : parseIntervalTemplates(_text.text);
     setState(() {
       _plans = plans;
+      _intervals = intervals;
       _schedule = plans.any((p) => p.days.isNotEmpty) && fit.weeklyPlan.isEmpty;
     });
   }
@@ -112,13 +118,24 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
 
   void _apply({bool copies = false}) {
     final result = fit.applyPlan(_plans, schedule: _schedule, copies: copies);
+    var saved = 0;
+    for (final template in _intervals) {
+      if (!template.isValid) continue;
+      fit.saveIntervalTemplate(template);
+      saved++;
+    }
     final gc = context.gc;
+    final ok = result.routines > 0 || saved > 0;
     showNotchToast(
       context,
-      result.routines > 0 ? t.routinesAdded(result.routines) : t.nothingToImport,
+      result.routines > 0
+          ? t.routinesAdded(result.routines)
+          : saved > 0
+              ? '${t.intervalTitle} · $saved'
+              : t.nothingToImport,
       subtitle: result.routines > 0 ? t.exerciseCount(result.added) : null,
-      icon: result.routines > 0 ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
-      accent: result.routines > 0 ? gc.sage : gc.warn,
+      icon: ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
+      accent: ok ? gc.sage : gc.warn,
     );
     Navigator.of(context).pop();
   }
@@ -169,6 +186,15 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
                 _action(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
                 const SizedBox(width: 8),
                 _action(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file),
+              ]),
+            ],
+            if (_intervals.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Row(children: [
+                Icon(PhosphorIconsRegular.timer, size: 16, color: gc.accent),
+                const SizedBox(width: 8),
+                Text('${t.intervalTitle} · ${_intervals.length}',
+                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ],
             if (preview != null && preview.routines > 0) ...[
