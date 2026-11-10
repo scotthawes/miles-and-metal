@@ -15,11 +15,15 @@ mixin HealthState on FitCore {
   final Set<int> hcSeenWeights = {};
 
   Future<bool> setHcWrite(bool on) async {
-    if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
-      await HealthMetrics.requestKeys(['writeWorkouts']);
-      if (!(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
-        notifyListeners();
-        return false;
+    if (on) {
+      final granted = await HealthMetrics.grantedKeys();
+      if (!granted.contains('writeWorkouts') || !granted.contains('writeDistance')) {
+        await HealthMetrics.requestKeys(['writeWorkouts', 'writeDistance']);
+        final after = await HealthMetrics.grantedKeys();
+        if (!after.contains('writeWorkouts') || !after.contains('writeDistance')) {
+          notifyListeners();
+          return false;
+        }
       }
     }
     hcWrite = on;
@@ -86,6 +90,31 @@ mixin HealthState on FitCore {
   @override
   void healthSave(LoggedSession s) {
     if (hcWrite) _sendWorkout(s);
+  }
+
+  Future<RunSession> healthSaveRun(RunSession run, {bool update = false}) async {
+    if (!hcWrite || run.migratedFrom != null) return run;
+    if (run.hcRecordId != null && !update) return run;
+    final id = run.hcRecordId ?? 'gymmane-run-${run.start.millisecondsSinceEpoch}';
+    final ok = await HealthMetrics.writeRun(
+      id: id,
+      start: run.start,
+      end: run.end,
+      type: run.sport == RunSport.ride
+          ? 'biking'
+          : run.source == RunSource.manual
+              ? 'treadmill'
+              : 'running',
+      title: run.name.trim().isEmpty ? t.healthWorkoutTitle : run.name.trim(),
+      distanceM: run.distanceM,
+      manual: run.source == RunSource.manual,
+    );
+    return ok && run.hcRecordId == null ? run.withHcRecordId(id) : run;
+  }
+
+  Future<void> healthForgetRun(RunSession run) async {
+    final id = run.hcRecordId;
+    if (id != null) await HealthMetrics.deleteRun(id);
   }
 
   @override

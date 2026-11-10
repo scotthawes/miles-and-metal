@@ -115,6 +115,43 @@ class HealthMetrics {
     }
   }
 
+  static Future<bool> writeRun({
+    required String id,
+    required DateTime start,
+    required DateTime end,
+    required String type,
+    required String title,
+    required double distanceM,
+    bool manual = false,
+  }) async {
+    try {
+      return await _channel.invokeMethod<bool>('writeRun', {
+            'id': id,
+            'start': start.millisecondsSinceEpoch,
+            'end': end.millisecondsSinceEpoch,
+            'type': type,
+            'title': title,
+            'distance': distanceM,
+            'manual': manual,
+          }) ??
+          false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  static Future<bool> deleteRun(String id) async {
+    try {
+      return await _channel.invokeMethod<bool>('deleteRun', {'id': id}) ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   static Future<bool> deleteWorkout(String id) async {
     if (!Platform.isAndroid) return false;
     try {

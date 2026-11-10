@@ -112,6 +112,8 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
       store: RunStore.instance,
       zoneModel: fit.zoneModel,
       template: RunSetup.interval,
+      onSave: fit.healthSaveRun,
+      onForget: fit.healthForgetRun,
       fallback: HealthHrFallback(
         read: (from, to) => HealthMetrics.readKey('workoutHr', from, to),
       ),
