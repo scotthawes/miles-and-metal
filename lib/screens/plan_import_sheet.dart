@@ -42,15 +42,11 @@ Future<void> sharePlan(List<Routine> routines, {String? title}) async {
 }
 
 Future<String?> pickTextFile() async {
-  try {
-    final result = await FilePicker.platform.pickFiles(withData: true);
-    if (result == null) return null;
-    final picked = result.files.single;
-    final bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
-    return bytes == null ? null : utf8.decode(bytes, allowMalformed: true);
-  } catch (_) {
-    return null;
-  }
+  final result = await FilePicker.platform.pickFiles(withData: true);
+  if (result == null) return null;
+  final picked = result.files.single;
+  final bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+  return bytes == null ? null : utf8.decode(bytes, allowMalformed: true);
 }
 
 Future<void> showPlanImportSheet(BuildContext context, {String? text}) =>
@@ -109,7 +105,16 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
   }
 
   Future<void> _file() async {
-    final text = await pickTextFile();
+    String? text;
+    try {
+      text = await pickTextFile();
+    } catch (_) {
+      if (mounted) {
+        showNotchToast(context, t.planFailed,
+            icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
+      return;
+    }
     if (text == null || !mounted) return;
     _text.text = text;
     setState(() => _field = false);
