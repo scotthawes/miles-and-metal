@@ -34,6 +34,7 @@ import android.health.connect.datatypes.RestingHeartRateRecord
 import android.health.connect.datatypes.SleepSessionRecord
 import android.health.connect.datatypes.StepsRecord
 import android.health.connect.datatypes.WeightRecord
+import android.health.connect.datatypes.units.Length
 import android.os.Build
 import android.os.OutcomeReceiver
 import androidx.annotation.RequiresApi
@@ -71,6 +72,7 @@ object HealthBridge {
         "workoutHr" to "android.permission.health.READ_HEART_RATE",
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
+        "writeDistance" to "android.permission.health.WRITE_DISTANCE",
         "steps" to "android.permission.health.READ_STEPS",
     )
 
@@ -145,6 +147,18 @@ object HealthBridge {
                     result,
                 )
                 "deleteWorkout" -> deleteWorkout(activity, call.argument<String>("id").orEmpty(), result)
+                "writeRun" -> writeRun(
+                    activity,
+                    call.argument<String>("id").orEmpty(),
+                    call.argument<Number>("start")?.toLong() ?: 0L,
+                    call.argument<Number>("end")?.toLong() ?: 0L,
+                    call.argument<String>("type").orEmpty(),
+                    call.argument<String>("title").orEmpty(),
+                    call.argument<Number>("distance")?.toDouble() ?: 0.0,
+                    call.argument<Boolean>("manual") ?: false,
+                    result,
+                )
+                "deleteRun" -> deleteRun(activity, call.argument<String>("id").orEmpty(), result)
                 else -> result.notImplemented()
             }
         }
@@ -194,10 +208,12 @@ object HealthBridge {
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private fun canWrite(activity: Activity): HealthConnectManager? {
+    private fun canWrite(activity: Activity, needDistance: Boolean = false): HealthConnectManager? {
         val manager = activity.getSystemService(HealthConnectManager::class.java) ?: return null
-        val granted = activity.checkSelfPermission(metrics.getValue("writeWorkouts")) == PackageManager.PERMISSION_GRANTED
-        return if (granted) manager else null
+        val workouts = activity.checkSelfPermission(metrics.getValue("writeWorkouts")) == PackageManager.PERMISSION_GRANTED
+        val distance = !needDistance ||
+            activity.checkSelfPermission(metrics.getValue("writeDistance")) == PackageManager.PERMISSION_GRANTED
+        return if (workouts && distance) manager else null
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -236,6 +252,85 @@ object HealthBridge {
                 activity.mainExecutor,
                 object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
                     override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun writeRun(
+        activity: Activity,
+        id: String,
+        start: Long,
+        end: Long,
+        type: String,
+        title: String,
+        distanceM: Double,
+        manual: Boolean,
+        result: MethodChannel.Result,
+    ) {
+        val manager = canWrite(activity, needDistance = distanceM > 0)
+        if (manager == null || id.isEmpty() || end <= start) return result.success(false)
+        try {
+            fun metadata(recordId: String) = Metadata.Builder()
+                .setClientRecordId(recordId)
+                .setClientRecordVersion(System.currentTimeMillis())
+                .setRecordingMethod(
+                    if (manual) Metadata.RECORDING_METHOD_MANUAL_ENTRY else Metadata.RECORDING_METHOD_ACTIVELY_RECORDED,
+                )
+                .build()
+            val records = mutableListOf<Record>()
+            records.add(
+                ExerciseSessionRecord.Builder(
+                    metadata(id),
+                    Instant.ofEpochMilli(start),
+                    Instant.ofEpochMilli(end),
+                    sessionTypes[type] ?: ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING,
+                ).apply {
+                    if (title.isNotEmpty()) setTitle(title)
+                }.build(),
+            )
+            if (distanceM > 0) {
+                records.add(
+                    DistanceRecord.Builder(
+                        metadata("$id-distance"),
+                        Instant.ofEpochMilli(start),
+                        Instant.ofEpochMilli(end),
+                        Length.fromMeters(distanceM),
+                    ).build(),
+                )
+            }
+            manager.insertRecords(
+                records,
+                activity.mainExecutor,
+                object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                    override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun deleteRun(activity: Activity, id: String, result: MethodChannel.Result) {
+        val manager = canWrite(activity)
+        if (manager == null || id.isEmpty()) return result.success(false)
+        try {
+            manager.deleteRecords(
+                listOf(
+                    RecordIdFilter.fromClientRecordId(ExerciseSessionRecord::class.java, id),
+                    RecordIdFilter.fromClientRecordId(DistanceRecord::class.java, "$id-distance"),
+                ),
+                activity.mainExecutor,
+                object : OutcomeReceiver<Void, HealthConnectException> {
+                    override fun onResult(response: Void?) = result.success(true)
 
                     override fun onError(error: HealthConnectException) = result.success(false)
                 },

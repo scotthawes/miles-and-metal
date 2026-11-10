@@ -246,7 +246,9 @@ class RunSession {
 
   RunSession withInterval(Map<String, dynamic> value) => _copy(newInterval: value);
 
-  RunSession _copy({String? name, RunType? type, Map<String, dynamic>? newInterval}) => RunSession(
+  RunSession withHcRecordId(String value) => _copy(newHcRecordId: value);
+
+  RunSession _copy({String? name, RunType? type, Map<String, dynamic>? newInterval, String? newHcRecordId}) => RunSession(
         id: id,
         start: start,
         end: end,
@@ -267,7 +269,7 @@ class RunSession {
         interval: newInterval ?? interval,
         zoneSec: zoneSec,
         note: note,
-        hcRecordId: hcRecordId,
+        hcRecordId: newHcRecordId ?? hcRecordId,
         migratedFrom: migratedFrom,
       );
 }

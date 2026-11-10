@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -52,8 +53,9 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
   Future<void> _edit(RunSession run) async {
     final edited = await showRunEditSheet(context, run);
     if (edited == null || !mounted) return;
-    await TrainingLog.instance.saveRun(edited);
-    if (mounted) setState(() => _run = Future.value(edited));
+    final saved = await fit.healthSaveRun(edited, update: true);
+    await TrainingLog.instance.saveRun(saved);
+    if (mounted) setState(() => _run = Future.value(saved));
   }
 
   Future<void> _share(RunSession run) async {
@@ -70,12 +72,19 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
   Future<void> _delete(RunSession run) async {
     final messenger = ScaffoldMessenger.of(context);
     await TrainingLog.instance.deleteRun(run.id);
+    unawaited(fit.healthForgetRun(run));
     if (!mounted) return;
     fit.popRoute();
     messenger.showSnackBar(SnackBar(
       content: Text(t.runDeleted),
       duration: const Duration(seconds: 5),
-      action: SnackBarAction(label: t.undo, onPressed: () => TrainingLog.instance.saveRun(run)),
+      action: SnackBarAction(
+        label: t.undo,
+        onPressed: () async {
+          final saved = await fit.healthSaveRun(run, update: true);
+          await TrainingLog.instance.saveRun(saved);
+        },
+      ),
     ));
   }
 

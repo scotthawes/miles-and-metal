@@ -23,10 +23,12 @@ Connect session other apps can see.
 ## Status (2026-11-09)
 
 GPX share is in: `lib/runs/export/`, plan `docs/plans/running/run-export.md`.
-FIT share and Health Connect write-back remain open. FIT needs a run message set
-(record, lap, session, event) and a validator or device to trust the binary; HC
-needs the bridge, the exercise permission and a device pass. A treadmill run has
-no route, so the deferred HC write-back is its only export path.
+Health Connect write-back is in: `writeRun` writes the session and its distance,
+the run keeps the client id, delete removes both, and write-back is skipped for a
+run already written or migrated (`docs/plans/running/hc-runs.md`). It needs a
+device pass with Health Connect installed. FIT share remains open: it needs a run
+message set (record, lap, session, event) and a validator or device to trust the
+binary.
 
 ## Out of scope
 

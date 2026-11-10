@@ -19,6 +19,8 @@ class RunController extends ChangeNotifier {
     this.fallback,
     this.zoneModel,
     this.template,
+    this.onSave,
+    this.onForget,
     this.checkpointEvery = const Duration(seconds: 30),
   }) : _interval = template == null ? null : IntervalRunner(template.steps);
 
@@ -27,6 +29,8 @@ class RunController extends ChangeNotifier {
   final HealthHrFallback? fallback;
   final ZoneModel? zoneModel;
   final IntervalTemplate? template;
+  final Future<RunSession> Function(RunSession run)? onSave;
+  final Future<void> Function(RunSession run)? onForget;
   final Duration checkpointEvery;
 
   final IntervalRunner? _interval;
@@ -119,19 +123,20 @@ class RunController extends ChangeNotifier {
   }
 
   Future<RunSession> save(RunSession run) async {
-    await TrainingLog.instance.saveRun(run);
+    final saved = onSave == null ? run : await onSave!(run);
+    final ok = await TrainingLog.instance.saveRun(saved);
+    if (!ok) await onForget?.call(saved);
     await store.clearCheckpoint();
-    _saved = run;
+    _saved = saved;
     notifyListeners();
-    return run;
+    return saved;
   }
 
   Future<void> discard() => store.clearCheckpoint();
 
   Future<RunSession> finish() async {
     final run = await stop();
-    await save(run);
-    return run;
+    return save(run);
   }
 
   @override
