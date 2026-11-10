@@ -145,8 +145,19 @@ object HrBridge {
             }
         }
         scanning = callback
+        val scanner = adapter?.bluetoothLeScanner
+        if (scanner == null) {
+            scanning = null
+            emit(mapOf("event" to "drop", "reason" to "scan"))
+            return
+        }
         val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
-        adapter?.bluetoothLeScanner?.startScan(null, settings, callback)
+        try {
+            scanner.startScan(null, settings, callback)
+        } catch (e: SecurityException) {
+            scanning = null
+            emit(mapOf("event" to "drop", "reason" to "permission"))
+        }
     }
 
     private fun stopScan() {

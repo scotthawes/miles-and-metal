@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Verbonden",
   "hrStrapReconnecting": "Opnieuw verbinden…",
   "hrStrapFailed": "Niet verbonden",
+  "hrStrapPermission": "Bluetooth-rechten staan uit. Sta ze toe om een band te koppelen.",
+  "hrStrapBluetoothOff": "Bluetooth staat uit. Zet het aan om een band te koppelen.",
   "hrStrapScan": "Naar banden zoeken",
   "hrStrapStopScan": "Zoeken stoppen",
   "hrStrapForget": "Deze band vergeten",

@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Connesso",
   "hrStrapReconnecting": "Riconnessione…",
   "hrStrapFailed": "Non connesso",
+  "hrStrapPermission": "Il permesso Bluetooth è disattivato. Consentilo per abbinare una fascia.",
+  "hrStrapBluetoothOff": "Il Bluetooth è disattivato. Attivalo per abbinare una fascia.",
   "hrStrapScan": "Cerca fasce",
   "hrStrapStopScan": "Interrompi ricerca",
   "hrStrapForget": "Dimentica questo fascia",

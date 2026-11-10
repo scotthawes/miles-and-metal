@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Підключено",
   "hrStrapReconnecting": "Перепідключення…",
   "hrStrapFailed": "Немає з'єднання",
+  "hrStrapPermission": "Дозвіл Bluetooth вимкнено. Дозвольте його, щоб підключити ремінь.",
+  "hrStrapBluetoothOff": "Bluetooth вимкнено. Увімкніть його, щоб підключити ремінь.",
   "hrStrapScan": "Шукати ремені",
   "hrStrapStopScan": "Зупинити пошук",
   "hrStrapForget": "Забути цей ремінь",

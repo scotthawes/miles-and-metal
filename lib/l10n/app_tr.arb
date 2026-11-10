@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "Bağlı",
   "hrStrapReconnecting": "Yeniden bağlanıyor…",
   "hrStrapFailed": "Bağlı değil",
+  "hrStrapPermission": "Bluetooth izni kapalı. Göğüs bandını eşleştirmek için izin ver.",
+  "hrStrapBluetoothOff": "Bluetooth kapalı. Göğüs bandını eşleştirmek için aç.",
   "hrStrapScan": "Bant ara",
   "hrStrapStopScan": "Aramayı durdur",
   "hrStrapForget": "Bu bandı unut",

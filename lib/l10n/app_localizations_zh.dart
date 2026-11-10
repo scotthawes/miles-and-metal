@@ -92,7 +92,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String exerciseCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 项动作', one: '$n 项动作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 项动作',
+      one: '$n 项动作',
+    );
     return '$_temp0';
   }
 
@@ -160,7 +165,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String startCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 项动作', one: '$n 项动作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 项动作',
+      one: '$n 项动作',
+    );
     return '开始 · $_temp0';
   }
 
@@ -349,7 +359,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String finishBodyPr(int prs) {
-    String _temp0 = intl.Intl.pluralLogic(prs, locale: localeName, other: '$prs 项动作', one: '1 项动作');
+    String _temp0 = intl.Intl.pluralLogic(
+      prs,
+      locale: localeName,
+      other: '$prs 项动作',
+      one: '1 项动作',
+    );
     return '你在 $_temp0 中突破了个人最佳纪录，已记入历史成绩。';
   }
 
@@ -372,7 +387,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String prCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 项新纪录', one: '$n 项新纪录');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 项新纪录',
+      one: '$n 项新纪录',
+    );
     return '$_temp0';
   }
 
@@ -448,7 +468,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sessionsLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已记录 $n 次训练', one: '已记录 $n 次训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已记录 $n 次训练',
+      one: '已记录 $n 次训练',
+    );
     return '$_temp0';
   }
 
@@ -564,7 +589,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String libraryCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '动作库共有 $n 项动作', one: '动作库共有 $n 项动作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '动作库共有 $n 项动作',
+      one: '动作库共有 $n 项动作',
+    );
     return '$_temp0';
   }
 
@@ -783,7 +813,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String noteCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 条备忘', one: '1 条备忘', zero: '暂无备忘');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 条备忘',
+      one: '1 条备忘',
+      zero: '暂无备忘',
+    );
     return '$_temp0';
   }
 
@@ -894,7 +930,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String measureCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次记录', one: '1 次记录', zero: '暂无记录');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次记录',
+      one: '1 次记录',
+      zero: '暂无记录',
+    );
     return '$_temp0';
   }
 
@@ -951,7 +993,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String photoCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 张照片', one: '1 张照片', zero: '暂无照片');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 张照片',
+      one: '1 张照片',
+      zero: '暂无照片',
+    );
     return '$_temp0';
   }
 
@@ -983,7 +1031,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String photoNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天后拍摄身材照', one: '明天该拍照啦');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天后拍摄身材照',
+      one: '明天该拍照啦',
+    );
     return '$_temp0';
   }
 
@@ -1046,7 +1099,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sessionCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次训练', one: '1 次训练', zero: '暂无训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次训练',
+      one: '1 次训练',
+      zero: '暂无训练',
+    );
     return '$_temp0';
   }
 
@@ -1149,7 +1208,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String setCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 组', one: '$n 组');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 组',
+      one: '$n 组',
+    );
     return '$_temp0';
   }
 
@@ -1380,7 +1444,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String importWeights(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已导入 $n 条体重记录', one: '已导入 $n 条体重记录');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已导入 $n 条体重记录',
+      one: '已导入 $n 条体重记录',
+    );
     return '$_temp0';
   }
 
@@ -1398,7 +1467,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String importDone(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已导入 $n 次训练记录', one: '已导入 $n 次训练记录');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已导入 $n 次训练记录',
+      one: '已导入 $n 次训练记录',
+    );
     return '$_temp0';
   }
 
@@ -1753,7 +1827,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calculatorsInside => '10 款实用计算器';
 
   @override
-  String get calculatorsInsideWhy => '涵盖 1RM、杠铃片、BMI、热量、体脂率、FFMI、热身、RPE 负重以及 DOTS 和 Wilks 力量评分。';
+  String get calculatorsInsideWhy =>
+      '涵盖 1RM、杠铃片、BMI、热量、体脂率、FFMI、热身、RPE 负重以及 DOTS 和 Wilks 力量评分。';
 
   @override
   String get mathInside => '真实可信的数据';
@@ -1766,7 +1841,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String daysUnit(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天', one: '天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '天',
+      one: '天',
+    );
     return '$_temp0';
   }
 
@@ -1825,7 +1905,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String perWeek(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '每周 $n 次', one: '每周 $n 次');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '每周 $n 次',
+      one: '每周 $n 次',
+    );
     return '$_temp0';
   }
 
@@ -2140,7 +2225,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiRoutine => '用 AI 生成计划';
 
   @override
-  String get aiIntro => 'GymMane 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。';
+  String get aiIntro =>
+      'GymMane 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。';
 
   @override
   String aiMissing(int n) {
@@ -2409,7 +2495,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String badgeName(String id) {
-    String _temp0 = intl.Intl.selectLogic(id, {'gold': '金色', 'blue': '蓝色', 'green': '绿色', 'other': '徽章'});
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'gold': '金色',
+      'blue': '蓝色',
+      'green': '绿色',
+      'other': '徽章',
+    });
     return '$_temp0';
   }
 
@@ -2746,7 +2837,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importRoutines => '导入训练计划';
 
   @override
-  String get importPasteHint => '在这里粘贴训练计划：GymMane 分享的内容、AI 的回答、JSON 或 CSV 都可以。';
+  String get importPasteHint =>
+      '在这里粘贴训练计划：GymMane 分享的内容、AI 的回答、JSON 或 CSV 都可以。';
 
   @override
   String get pasteAction => '粘贴';
@@ -2921,7 +3013,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareIntroTitle => '分享这个计划';
 
   @override
-  String get shareIntroBody => '发给你的伴侣、朋友或家人。他们会收到一个小文件，用 GymMane 打开，一点就能加入，组数和重量都在。';
+  String get shareIntroBody =>
+      '发给你的伴侣、朋友或家人。他们会收到一个小文件，用 GymMane 打开，一点就能加入，组数和重量都在。';
 
   @override
   String get removedFromRoutine => '已从计划中移除';
@@ -2956,7 +3049,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get effortSetting => '记录每组强度';
 
   @override
-  String get effortHint => 'RPE：10 表示一次都做不动了，8 表示还能再做两次。RIR 表示还剩几次。记录后，估算 1RM 会使用 RPE 表。';
+  String get effortHint =>
+      'RPE：10 表示一次都做不动了，8 表示还能再做两次。RIR 表示还剩几次。记录后，估算 1RM 会使用 RPE 表。';
 
   @override
   String get rirHint => '0 表示一次都做不动了，2 表示还能再做两次。';
@@ -2969,7 +3063,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String repCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次', one: '$n 次');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次',
+      one: '$n 次',
+    );
     return '$_temp0';
   }
 
@@ -3085,7 +3184,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String lastDoneAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天前', one: '昨天完成', zero: '今天完成');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天前',
+      one: '昨天完成',
+      zero: '今天完成',
+    );
     return '$_temp0';
   }
 
@@ -3176,7 +3281,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planBestLifts => '最近的最佳组';
 
   @override
-  String get planAskFirst => '如果你不知道我的目标（力量、增肌、减脂或一般体能）或每次能练多久，请先用一条简短消息问我。知道后只用 JSON 回答。';
+  String get planAskFirst =>
+      '如果你不知道我的目标（力量、增肌、减脂或一般体能）或每次能练多久，请先用一条简短消息问我。知道后只用 JSON 回答。';
 
   @override
   String get backToTop => '回到顶部';
@@ -3190,7 +3296,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get exportForStravaHint => '请在浏览器中打开 strava.com/upload/select 上传（Strava 应用无法导入文件），会显示为带组数的力量训练。';
+  String get exportForStravaHint =>
+      '请在浏览器中打开 strava.com/upload/select 上传（Strava 应用无法导入文件），会显示为带组数的力量训练。';
 
   @override
   String get manualStartTime => '开始时间';
@@ -3317,7 +3424,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String goalDaysLeft(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '还剩 $n 天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '还剩 $n 天',
+    );
     return '$_temp0';
   }
 
@@ -3352,7 +3463,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String inRoutines(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已在 $n 个计划中', zero: '还没加入任何计划');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已在 $n 个计划中',
+      zero: '还没加入任何计划',
+    );
     return '$_temp0';
   }
 
@@ -3818,7 +3934,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已复制 $count 种食物');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已复制 $count 种食物',
+    );
     return '$_temp0';
   }
 
@@ -3864,43 +3984,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String portionUnit(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 个');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个',
+    );
     return '$_temp0';
   }
 
   @override
   String portionSlice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 片');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 片',
+    );
     return '$_temp0';
   }
 
   @override
   String portionScoop(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 勺');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 勺',
+    );
     return '$_temp0';
   }
 
   @override
   String portionTbsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 汤匙');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 汤匙',
+    );
     return '$_temp0';
   }
 
   @override
   String portionTsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 茶匙');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 茶匙',
+    );
     return '$_temp0';
   }
 
   @override
   String portionCup(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 杯');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 杯',
+    );
     return '$_temp0';
   }
 
   @override
   String portionGlass(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 杯');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 杯',
+    );
     return '$_temp0';
   }
 
@@ -3909,7 +4057,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 种食物');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 种食物',
+    );
     return '$_temp0';
   }
 
@@ -3987,7 +4139,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String weekLoggedDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已记录 $count 天');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已记录 $count 天',
+    );
     return '$_temp0';
   }
 
@@ -4373,7 +4529,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planFromDay => 'Copy this day';
 
   @override
-  String get planNewHint => 'Plan your days like your routines, then log a whole meal with one tap.';
+  String get planNewHint =>
+      'Plan your days like your routines, then log a whole meal with one tap.';
 
   @override
   String get planLogDay => 'Log the empty meals';
@@ -4439,7 +4596,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutritionAboutLocalTitle => '一切都在你的手机上';
 
   @override
-  String get nutritionAboutLocal => '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 GymMane 的其他部分一样，一切都留在你的手机上。';
+  String get nutritionAboutLocal =>
+      '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 GymMane 的其他部分一样，一切都留在你的手机上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是测试版';
@@ -4515,7 +4673,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Every $n days', one: 'Every day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n days',
+      one: 'Every day',
+    );
     return '$_temp0';
   }
 
@@ -4546,7 +4709,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
     return '$_temp0';
   }
 
@@ -4601,10 +4769,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planDaysQuestion => 'Which days?';
 
   @override
-  String get planDaysHint => 'On those days it shows up in Nutrition so you can log it in one tap.';
+  String get planDaysHint =>
+      'On those days it shows up in Nutrition so you can log it in one tap.';
 
   @override
-  String get planDaysNone => 'Pick at least one day, or it won\'t show up anywhere.';
+  String get planDaysNone =>
+      'Pick at least one day, or it won\'t show up anywhere.';
 
   @override
   String get planNothingToLog => 'Those meals are already logged';
@@ -4622,7 +4792,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dishNew => 'Create my dish';
 
   @override
-  String get dishNewHint => 'Pick ingredients and amounts, save it and log it in one tap.';
+  String get dishNewHint =>
+      'Pick ingredients and amounts, save it and log it in one tap.';
 
   @override
   String get dishEdit => 'Edit dish';
@@ -4634,7 +4805,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dishIngredients => 'Ingredients';
 
   @override
-  String get dishEmptyHint => 'Add what goes in it with the amount you usually eat.';
+  String get dishEmptyHint =>
+      'Add what goes in it with the amount you usually eat.';
 
   @override
   String get dishSave => 'Save dish';
@@ -4703,16 +4875,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get favFoodsHint => 'Tap ☆ on a food';
 
   @override
-  String get favFoodsEmpty => 'Tap the star on any food to keep it here, one tap away.';
+  String get favFoodsEmpty =>
+      'Tap the star on any food to keep it here, one tap away.';
 
   @override
   String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count meals', one: '1 meal');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
     return '$_temp0';
   }
 
   @override
-  String get savedMealsEmpty => 'Save a meal from its ••• menu, or build your own dish.';
+  String get savedMealsEmpty =>
+      'Save a meal from its ••• menu, or build your own dish.';
 
   @override
   String get sugarLimitLabel => 'Sugar limit';
@@ -4819,7 +4998,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String trainedAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天前', one: '昨天练过', zero: '今天练过');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天前',
+      one: '昨天练过',
+      zero: '今天练过',
+    );
     return '$_temp0';
   }
 
@@ -4857,7 +5042,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moveDown => '下移';
 
   @override
-  String get widgetNutritionOff => 'Turn on Nutrition in Settings › Beta to use this widget.';
+  String get widgetNutritionOff =>
+      'Turn on Nutrition in Settings › Beta to use this widget.';
 
   @override
   String get widgetPickShake => 'Pick your shake';
@@ -4980,7 +5166,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String historyWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次训练',
+    );
     return '$_temp0';
   }
 
@@ -5113,7 +5303,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String progFails(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次', one: '1 次');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次',
+      one: '1 次',
+    );
     return '$_temp0';
   }
 
@@ -5199,7 +5394,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoBackup => '自动备份';
 
   @override
-  String get autoBackupHint => '把全部数据打包成 ZIP 保存到你选的文件夹。用 Nextcloud、Syncthing 等同步应用同步这个文件夹，就能在手机之外留一份副本。';
+  String get autoBackupHint =>
+      '把全部数据打包成 ZIP 保存到你选的文件夹。用 Nextcloud、Syncthing 等同步应用同步这个文件夹，就能在手机之外留一份副本。';
 
   @override
   String get autoBackupFolder => '选择文件夹';
@@ -5278,7 +5474,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthPickTitle => '健康数据';
 
   @override
-  String get healthPickHint => '选择要从 Health Connect 读取的项目。Android 会为每一项询问一次。数据只读取，永远不会离开手机。';
+  String get healthPickHint =>
+      '选择要从 Health Connect 读取的项目。Android 会为每一项询问一次。数据只读取，永远不会离开手机。';
 
   @override
   String get healthGroupHeart => '心脏';
@@ -5380,7 +5577,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ladderTitle => '进阶';
 
   @override
-  String get ladderHint => '按从易到难排列步骤。连续两次训练完成 3 组 8 次（慢速动作 5 次）后，GymMane 会建议下一步。';
+  String get ladderHint =>
+      '按从易到难排列步骤。连续两次训练完成 3 组 8 次（慢速动作 5 次）后，GymMane 会建议下一步。';
 
   @override
   String get ladderBuiltIn => '基于应用自带的进阶。添加、删除或重新排序步骤后，它就属于此计划。';
@@ -5505,7 +5703,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get countsAsWater => 'Counts toward water';
 
   @override
-  String get countsAsWaterHint => 'For shakes made with water: logging it adds to your water too';
+  String get countsAsWaterHint =>
+      'For shakes made with water: logging it adds to your water too';
 
   @override
   String get waterPerServing => 'Water per serving';
@@ -5602,7 +5801,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get balanceHint => '把你最近4个月的估算1RM与经典比例对比:深蹲100%、硬拉120%、卧推75%、划船52%、推举45%。明显低于其他动作的通常是短板。';
+  String get balanceHint =>
+      '把你最近4个月的估算1RM与经典比例对比:深蹲100%、硬拉120%、卧推75%、划船52%、推举45%。明显低于其他动作的通常是短板。';
 
   @override
   String get balanceEven => '平衡';
@@ -5810,7 +6010,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String measureNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n天后', one: '明天', zero: '今天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n天后',
+      one: '明天',
+      zero: '今天',
+    );
     return '$_temp0';
   }
 
@@ -5835,7 +6041,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthLinkWrite => '保存你的训练';
 
   @override
-  String get healthLinkWriteHint => '每次完成的训练会带着时间和类型写入 Health Connect,让其他应用也能计入。也会发送最近30天。';
+  String get healthLinkWriteHint =>
+      '每次完成的训练会带着时间和类型写入 Health Connect,让其他应用也能计入。也会发送最近30天。';
 
   @override
   String get healthWorkoutTitle => '训练';
@@ -5878,8 +6085,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String circuitSummary(int steps, int rounds, String time) {
-    String _temp0 = intl.Intl.pluralLogic(steps, locale: localeName, other: '$steps个动作');
-    String _temp1 = intl.Intl.pluralLogic(rounds, locale: localeName, other: '$rounds轮');
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps个动作',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds轮',
+    );
     return '$_temp0 · $_temp1 · $time';
   }
 
@@ -5966,7 +6181,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get foodGroupDeleteBody => 'Your foods stay, just without this category.';
+  String get foodGroupDeleteBody =>
+      'Your foods stay, just without this category.';
 
   @override
   String onbHello(String name) {
@@ -6076,12 +6292,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String clearWorkoutsTitle(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '删除 $n 次训练？');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '删除 $n 次训练？',
+    );
     return '$_temp0';
   }
 
   @override
-  String get clearWorkoutsBody => '历史、纪录和奖章会被删除。训练计划、动作、照片、围度、营养和设置会保留。如果可能想恢复，请先导出备份。';
+  String get clearWorkoutsBody =>
+      '历史、纪录和奖章会被删除。训练计划、动作、照片、围度、营养和设置会保留。如果可能想恢复，请先导出备份。';
 
   @override
   String get clearWorkoutsConfirm => '删除训练';
@@ -6151,19 +6372,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '营养 · $n 天平均');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '营养 · $n 天平均',
+    );
     return '$_temp0';
   }
 
   @override
   String reportRecordsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 项新纪录');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 项新纪录',
+    );
     return '$_temp0';
   }
 
   @override
   String reportLiftsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 个动作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 个动作',
+    );
     return '$_temp0';
   }
 
@@ -6324,19 +6557,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint =>
+      'How much of your phone GymMane uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
 
   @override
-  String get perfLiteHint => 'No blur and calmer motion. For phones that struggle.';
+  String get perfLiteHint =>
+      'No blur and calmer motion. For phones that struggle.';
 
   @override
   String get perfBalanced => 'Balanced';
 
   @override
-  String get perfBalancedHint => 'Blur and animations without draining the battery.';
+  String get perfBalancedHint =>
+      'Blur and animations without draining the battery.';
 
   @override
   String get perfMax => 'Maximum';
@@ -6359,7 +6595,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perfFine => 'Fine blur';
 
   @override
-  String get perfFineHint => 'Softer edges and a sharper backdrop behind sheets';
+  String get perfFineHint =>
+      'Softer edges and a sharper backdrop behind sheets';
 
   @override
   String perfHz(int hz) {
@@ -6367,7 +6604,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get perfHzHint => 'Everything scrolls smoother, at a little more battery';
+  String get perfHzHint =>
+      'Everything scrolls smoother, at a little more battery';
 
   @override
   String get lowEndLiteBody =>
@@ -6419,7 +6657,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tuneTitle => 'Today\'s volume';
 
   @override
-  String get tuneHint => 'Tell me how each muscle felt and I\'ll adjust the sets for next time.';
+  String get tuneHint =>
+      'Tell me how each muscle felt and I\'ll adjust the sets for next time.';
 
   @override
   String get tuneLess => 'Too little';
@@ -6442,7 +6681,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tuneSetting => 'Tune sets per muscle';
 
   @override
-  String get tuneSettingHint => 'After a routine, rate each muscle and the sets adjust';
+  String get tuneSettingHint =>
+      'After a routine, rate each muscle and the sets adjust';
 
   @override
   String insightLoad(int pct) {
@@ -6512,7 +6752,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '分布在$n天', one: '只在1天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '分布在$n天',
+      one: '只在1天',
+    );
     return '$_temp0';
   }
 
@@ -6529,7 +6774,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapCars(int n, String count) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '相当于举起$count辆车', one: '相当于举起一辆车');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '相当于举起$count辆车',
+      one: '相当于举起一辆车',
+    );
     return '$_temp0';
   }
 
@@ -6614,13 +6864,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapCardioTime(int minutes, int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次训练', one: '1次训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次训练',
+      one: '1次训练',
+    );
     return '$_temp0共$minutes分钟';
   }
 
   @override
   String recapCardioCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次有氧训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次有氧训练',
+    );
     return '$_temp0';
   }
 
@@ -6677,7 +6936,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapMedalsMore(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '还有$n枚');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '还有$n枚',
+    );
     return '$_temp0';
   }
 
@@ -6726,7 +6989,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapYearAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次训练');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次训练',
+    );
     return '一年前：$_temp0';
   }
 
@@ -6742,7 +7009,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '出现在餐盘$n天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '出现在餐盘$n天',
+    );
     return '$_temp0';
   }
 
@@ -6781,7 +7052,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onbSpeedMotionHint => 'Screens and sheets that slide in';
 
   @override
-  String get onbSpeedLater => 'You can change it anytime in Settings › General › Performance.';
+  String get onbSpeedLater =>
+      'You can change it anytime in Settings › General › Performance.';
 
   @override
   String get notifSoundSetting => 'Notification sounds';
@@ -6864,7 +7136,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noteFolderDelete => 'Delete the folder?';
 
   @override
-  String get noteFolderDeleteBody => 'Notes are kept: they just leave the folder.';
+  String get noteFolderDeleteBody =>
+      'Notes are kept: they just leave the folder.';
 
   @override
   String get foodArchivedToast => 'Food archived';
@@ -6951,13 +7224,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceSheetTitle => 'How the voice works';
 
   @override
-  String get voicePointRest => 'When you tick a set, it tells you the rest time and what comes next.';
+  String get voicePointRest =>
+      'When you tick a set, it tells you the rest time and what comes next.';
 
   @override
-  String get voicePointCount => 'It counts 3, 2, 1 at the end of the rest and calls you back.';
+  String get voicePointCount =>
+      'It counts 3, 2, 1 at the end of the rest and calls you back.';
 
   @override
-  String get voicePointPhone => 'It uses your phone\'s voice and plays over your music.';
+  String get voicePointPhone =>
+      'It uses your phone\'s voice and plays over your music.';
 
   @override
   String get voiceTry => 'Try the voice';
@@ -6966,7 +7242,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceNoEngine => 'Your phone has no voice engine turned on.';
 
   @override
-  String get voiceNoLang => 'Your language\'s voice is missing. Download it in your phone\'s voice settings.';
+  String get voiceNoLang =>
+      'Your language\'s voice is missing. Download it in your phone\'s voice settings.';
 
   @override
   String get voiceOpenSettings => 'Voice settings';
@@ -7000,7 +7277,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hrStrapTitle => '心率带';
 
   @override
-  String get hrStrapHint => '配对一次胸带或臂带。之后每次跑步都会显示实时心率；没有心率带时，跑步结束后仍会从 Health Connect 获取心率。';
+  String get hrStrapHint =>
+      '配对一次胸带或臂带。之后每次跑步都会显示实时心率；没有心率带时，跑步结束后仍会从 Health Connect 获取心率。';
 
   @override
   String get hrStrapOff => '无心率带';
@@ -7016,6 +7294,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hrStrapFailed => '未连接';
+
+  @override
+  String get hrStrapPermission => '蓝牙权限已关闭。允许权限以配对手环。';
+
+  @override
+  String get hrStrapBluetoothOff => '蓝牙已关闭。开启蓝牙以配对手环。';
 
   @override
   String get hrStrapScan => '搜索心率带';
@@ -7378,7 +7662,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String exerciseCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個動作', one: '$n 個動作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個動作',
+      one: '$n 個動作',
+    );
     return '$_temp0';
   }
 
@@ -7446,7 +7735,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String startCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個動作', one: '$n 個動作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個動作',
+      one: '$n 個動作',
+    );
     return '開始 · $_temp0';
   }
 
@@ -7635,7 +7929,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String finishBodyPr(int prs) {
-    String _temp0 = intl.Intl.pluralLogic(prs, locale: localeName, other: '$prs 個動作', one: '1 個動作');
+    String _temp0 = intl.Intl.pluralLogic(
+      prs,
+      locale: localeName,
+      other: '$prs 個動作',
+      one: '1 個動作',
+    );
     return '你在 $_temp0中舉出了新高。已記錄下來。';
   }
 
@@ -7658,7 +7957,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String prCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個新紀錄', one: '$n 個新紀錄');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個新紀錄',
+      one: '$n 個新紀錄',
+    );
     return '$_temp0';
   }
 
@@ -7734,7 +8038,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String sessionsLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已記錄 $n 次訓練', one: '已記錄 $n 次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已記錄 $n 次訓練',
+      one: '已記錄 $n 次訓練',
+    );
     return '$_temp0';
   }
 
@@ -7850,7 +8159,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String libraryCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '資料庫中有 $n 個動作', one: '資料庫中有 $n 個動作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '資料庫中有 $n 個動作',
+      one: '資料庫中有 $n 個動作',
+    );
     return '$_temp0';
   }
 
@@ -8057,7 +8371,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String noteCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 則筆記', one: '1 則筆記', zero: '沒有筆記');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 則筆記',
+      one: '1 則筆記',
+      zero: '沒有筆記',
+    );
     return '$_temp0';
   }
 
@@ -8168,7 +8488,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String measureCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 筆測量', one: '1 筆測量', zero: '沒有測量');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 筆測量',
+      one: '1 筆測量',
+      zero: '沒有測量',
+    );
     return '$_temp0';
   }
 
@@ -8225,7 +8551,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String photoCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 張照片', one: '1 張照片', zero: '沒有照片');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 張照片',
+      one: '1 張照片',
+      zero: '沒有照片',
+    );
     return '$_temp0';
   }
 
@@ -8257,7 +8589,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String photoNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '距下一張照片還有 $n 天', one: '下一張照片是明天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '距下一張照片還有 $n 天',
+      one: '下一張照片是明天',
+    );
     return '$_temp0';
   }
 
@@ -8320,7 +8657,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String sessionCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次訓練', one: '1 次訓練', zero: '沒有訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次訓練',
+      one: '1 次訓練',
+      zero: '沒有訓練',
+    );
     return '$_temp0';
   }
 
@@ -8423,7 +8766,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String setCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 組', one: '$n 組');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 組',
+      one: '$n 組',
+    );
     return '$_temp0';
   }
 
@@ -8654,7 +9002,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String importWeights(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已匯入 $n 筆體重紀錄', one: '已匯入 $n 筆體重紀錄');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已匯入 $n 筆體重紀錄',
+      one: '已匯入 $n 筆體重紀錄',
+    );
     return '$_temp0';
   }
 
@@ -8672,7 +9025,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String importDone(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已匯入 $n 次訓練', one: '已匯入 $n 次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已匯入 $n 次訓練',
+      one: '已匯入 $n 次訓練',
+    );
     return '$_temp0';
   }
 
@@ -9027,7 +9385,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get calculatorsInside => '10 個計算器';
 
   @override
-  String get calculatorsInsideWhy => '1RM、槓片、BMI、卡路里、體脂、FFMI、暖身、RPE 重量與 DOTS、Wilks 力量評分，全都基於公開公式。';
+  String get calculatorsInsideWhy =>
+      '1RM、槓片、BMI、卡路里、體脂、FFMI、暖身、RPE 重量與 DOTS、Wilks 力量評分，全都基於公開公式。';
 
   @override
   String get mathInside => '透明計算';
@@ -9040,7 +9399,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String daysUnit(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天', one: '天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '天',
+      one: '天',
+    );
     return '$_temp0';
   }
 
@@ -9099,7 +9463,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String perWeek(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '每週 $n 次訓練', one: '每週 $n 次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '每週 $n 次訓練',
+      one: '每週 $n 次訓練',
+    );
     return '$_temp0';
   }
 
@@ -9217,7 +9586,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String platesOwned(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 種尺寸', one: '$n 種尺寸');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 種尺寸',
+      one: '$n 種尺寸',
+    );
     return '$_temp0';
   }
 
@@ -9364,7 +9738,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String templateAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已新增 $n 個課表', one: '已新增 $n 個課表');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已新增 $n 個課表',
+      one: '已新增 $n 個課表',
+    );
     return '$_temp0';
   }
 
@@ -9391,7 +9770,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String dayCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天', one: '$n 天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天',
+      one: '$n 天',
+    );
     return '$_temp0';
   }
 
@@ -9417,7 +9801,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aiRoutine => 'AI 課表';
 
   @override
-  String get aiIntro => 'GymMane 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。';
+  String get aiIntro =>
+      'GymMane 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。';
 
   @override
   String aiMissing(int n) {
@@ -9692,7 +10077,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String badgeName(String id) {
-    String _temp0 = intl.Intl.selectLogic(id, {'gold': '金色', 'blue': '藍色', 'green': '綠色', 'other': '徽章'});
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'gold': '金色',
+      'blue': '藍色',
+      'green': '綠色',
+      'other': '徽章',
+    });
     return '$_temp0';
   }
 
@@ -10042,7 +10432,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String routineCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個課表');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個課表',
+    );
     return '$_temp0';
   }
 
@@ -10057,7 +10451,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String routinesAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已加入 $n 個課表');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已加入 $n 個課表',
+    );
     return '$_temp0';
   }
 
@@ -10212,7 +10610,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareIntroTitle => '分享這個課表';
 
   @override
-  String get shareIntroBody => '傳給你的伴侶、朋友或家人。他們會收到一個小檔案，用 GymMane 開啟，一點就能加入，組數和重量都在。';
+  String get shareIntroBody =>
+      '傳給你的伴侶、朋友或家人。他們會收到一個小檔案，用 GymMane 開啟，一點就能加入，組數和重量都在。';
 
   @override
   String get removedFromRoutine => '已從課表移除';
@@ -10247,7 +10646,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get effortSetting => '記錄每組強度';
 
   @override
-  String get effortHint => 'RPE：10 表示一次都做不動了，8 表示還能再做兩次。RIR 表示還剩幾次。記錄後，估算 1RM 會使用 RPE 表。';
+  String get effortHint =>
+      'RPE：10 表示一次都做不動了，8 表示還能再做兩次。RIR 表示還剩幾次。記錄後，估算 1RM 會使用 RPE 表。';
 
   @override
   String get rirHint => '0 表示一次都做不動了，2 表示還能再做兩次。';
@@ -10260,7 +10660,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String repCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次', one: '$n 次');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次',
+      one: '$n 次',
+    );
     return '$_temp0';
   }
 
@@ -10376,7 +10781,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String lastDoneAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天前', one: '昨天完成', zero: '今天完成');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天前',
+      one: '昨天完成',
+      zero: '今天完成',
+    );
     return '$_temp0';
   }
 
@@ -10467,7 +10878,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get planBestLifts => '最近的最佳組';
 
   @override
-  String get planAskFirst => '如果你不知道我的目標（力量、增肌、減脂或一般體能）或每次能練多久，請先用一則簡短訊息問我。知道後只用 JSON 回答。';
+  String get planAskFirst =>
+      '如果你不知道我的目標（力量、增肌、減脂或一般體能）或每次能練多久，請先用一則簡短訊息問我。知道後只用 JSON 回答。';
 
   @override
   String get backToTop => '回到頂端';
@@ -10481,7 +10893,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get exportForStravaHint => '請在瀏覽器中開啟 strava.com/upload/select 上傳（Strava App 無法匯入檔案），會顯示為含組數的重量訓練。';
+  String get exportForStravaHint =>
+      '請在瀏覽器中開啟 strava.com/upload/select 上傳（Strava App 無法匯入檔案），會顯示為含組數的重量訓練。';
 
   @override
   String get manualStartTime => '開始時間';
@@ -10608,7 +11021,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String goalDaysLeft(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '還剩 $n 天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '還剩 $n 天',
+    );
     return '$_temp0';
   }
 
@@ -10643,7 +11060,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String inRoutines(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已在 $n 個課表中', zero: '還沒加入任何課表');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已在 $n 個課表中',
+      zero: '還沒加入任何課表',
+    );
     return '$_temp0';
   }
 
@@ -11109,7 +11531,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已複製 $count 種食物');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已複製 $count 種食物',
+    );
     return '$_temp0';
   }
 
@@ -11152,43 +11578,71 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String portionUnit(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 個');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個',
+    );
     return '$_temp0';
   }
 
   @override
   String portionSlice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 片');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 片',
+    );
     return '$_temp0';
   }
 
   @override
   String portionScoop(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 勺');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 勺',
+    );
     return '$_temp0';
   }
 
   @override
   String portionTbsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 湯匙');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 湯匙',
+    );
     return '$_temp0';
   }
 
   @override
   String portionTsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 茶匙');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 茶匙',
+    );
     return '$_temp0';
   }
 
   @override
   String portionCup(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 杯');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 杯',
+    );
     return '$_temp0';
   }
 
   @override
   String portionGlass(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 杯');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 杯',
+    );
     return '$_temp0';
   }
 
@@ -11197,7 +11651,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 種食物');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 種食物',
+    );
     return '$_temp0';
   }
 
@@ -11275,7 +11733,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String weekLoggedDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已記錄 $count 天');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已記錄 $count 天',
+    );
     return '$_temp0';
   }
 
@@ -11637,7 +12099,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nutritionAboutLocalTitle => '一切都在你的手機上';
 
   @override
-  String get nutritionAboutLocal => 'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 GymMane 的其他部分一樣，一切都留在你的手機上。';
+  String get nutritionAboutLocal =>
+      'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 GymMane 的其他部分一樣，一切都留在你的手機上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是測試版';
@@ -11735,7 +12198,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String trainedAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 天前', one: '昨天練過', zero: '今天練過');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 天前',
+      one: '昨天練過',
+      zero: '今天練過',
+    );
     return '$_temp0';
   }
 
@@ -11872,7 +12341,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String historyWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次訓練',
+    );
     return '$_temp0';
   }
 
@@ -11999,7 +12472,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String progFails(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次', one: '1 次');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次',
+      one: '1 次',
+    );
     return '$_temp0';
   }
 
@@ -12060,7 +12538,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get autoBackup => '自動備份';
 
   @override
-  String get autoBackupHint => '把所有資料打包成 ZIP 存到你選的資料夾。用 Nextcloud、Syncthing 等同步 App 同步這個資料夾，就能在手機之外留一份副本。';
+  String get autoBackupHint =>
+      '把所有資料打包成 ZIP 存到你選的資料夾。用 Nextcloud、Syncthing 等同步 App 同步這個資料夾，就能在手機之外留一份副本。';
 
   @override
   String get autoBackupFolder => '選擇資料夾';
@@ -12139,7 +12618,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get healthPickTitle => '健康資料';
 
   @override
-  String get healthPickHint => '選擇要從 Health Connect 讀取的項目。Android 會為每一項詢問一次。資料只會讀取，永遠不會離開手機。';
+  String get healthPickHint =>
+      '選擇要從 Health Connect 讀取的項目。Android 會為每一項詢問一次。資料只會讀取，永遠不會離開手機。';
 
   @override
   String get healthGroupHeart => '心臟';
@@ -12241,7 +12721,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ladderTitle => '進階';
 
   @override
-  String get ladderHint => '依由易到難排列步驟。連續兩次訓練完成 3 組 8 次（慢速動作 5 次）後，GymMane 會建議下一步。';
+  String get ladderHint =>
+      '依由易到難排列步驟。連續兩次訓練完成 3 組 8 次（慢速動作 5 次）後，GymMane 會建議下一步。';
 
   @override
   String get ladderBuiltIn => '以應用程式內建的進階為基礎。新增、刪除或重新排序步驟後，就屬於此課表。';
@@ -12454,7 +12935,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get balanceHint => '把你最近4個月的估算1RM與經典比例對比:深蹲100%、硬舉120%、臥推75%、划船52%、肩推45%。明顯低於其他動作的通常是弱點。';
+  String get balanceHint =>
+      '把你最近4個月的估算1RM與經典比例對比:深蹲100%、硬舉120%、臥推75%、划船52%、肩推45%。明顯低於其他動作的通常是弱點。';
 
   @override
   String get balanceEven => '平衡';
@@ -12662,7 +13144,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String measureNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n天後', one: '明天', zero: '今天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n天後',
+      one: '明天',
+      zero: '今天',
+    );
     return '$_temp0';
   }
 
@@ -12687,7 +13175,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get healthLinkWrite => '儲存你的訓練';
 
   @override
-  String get healthLinkWriteHint => '每次完成的訓練會帶著時間和類型寫入 Health Connect,讓其他 App 也能計入。也會傳送最近30天。';
+  String get healthLinkWriteHint =>
+      '每次完成的訓練會帶著時間和類型寫入 Health Connect,讓其他 App 也能計入。也會傳送最近30天。';
 
   @override
   String get healthWorkoutTitle => '訓練';
@@ -12730,8 +13219,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String circuitSummary(int steps, int rounds, String time) {
-    String _temp0 = intl.Intl.pluralLogic(steps, locale: localeName, other: '$steps個動作');
-    String _temp1 = intl.Intl.pluralLogic(rounds, locale: localeName, other: '$rounds輪');
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps個動作',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds輪',
+    );
     return '$_temp0 · $_temp1 · $time';
   }
 
@@ -12902,12 +13399,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String clearWorkoutsTitle(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '刪除 $n 次訓練？');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '刪除 $n 次訓練？',
+    );
     return '$_temp0';
   }
 
   @override
-  String get clearWorkoutsBody => '紀錄、最佳成績和獎章會被刪除。訓練計畫、動作、照片、圍度、營養和設定會保留。如果可能想復原，請先匯出備份。';
+  String get clearWorkoutsBody =>
+      '紀錄、最佳成績和獎章會被刪除。訓練計畫、動作、照片、圍度、營養和設定會保留。如果可能想復原，請先匯出備份。';
 
   @override
   String get clearWorkoutsConfirm => '刪除訓練';
@@ -12977,19 +13479,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '營養 · $n 天平均');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '營養 · $n 天平均',
+    );
     return '$_temp0';
   }
 
   @override
   String reportRecordsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 項新紀錄');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 項新紀錄',
+    );
     return '$_temp0';
   }
 
   @override
   String reportLiftsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個動作');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個動作',
+    );
     return '$_temp0';
   }
 
@@ -13060,7 +13574,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '分布在$n天', one: '只在1天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '分布在$n天',
+      one: '只在1天',
+    );
     return '$_temp0';
   }
 
@@ -13077,7 +13596,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapCars(int n, String count) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '相當於舉起$count輛車', one: '相當於舉起一輛車');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '相當於舉起$count輛車',
+      one: '相當於舉起一輛車',
+    );
     return '$_temp0';
   }
 
@@ -13162,13 +13686,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapCardioTime(int minutes, int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次訓練', one: '1次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次訓練',
+      one: '1次訓練',
+    );
     return '$_temp0共$minutes分鐘';
   }
 
   @override
   String recapCardioCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次有氧訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次有氧訓練',
+    );
     return '$_temp0';
   }
 
@@ -13225,7 +13758,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapMedalsMore(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '還有$n枚');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '還有$n枚',
+    );
     return '$_temp0';
   }
 
@@ -13274,7 +13811,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapYearAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n次訓練');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n次訓練',
+    );
     return '一年前：$_temp0';
   }
 
@@ -13290,7 +13831,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '出現在餐盤$n天');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '出現在餐盤$n天',
+    );
     return '$_temp0';
   }
 
@@ -13316,7 +13861,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hrStrapTitle => '心率帶';
 
   @override
-  String get hrStrapHint => '配對一次胸帶或臂帶。之後每次跑步都會顯示即時心率；沒有心率帶時，跑步結束後仍會從 Health Connect 取得心率。';
+  String get hrStrapHint =>
+      '配對一次胸帶或臂帶。之後每次跑步都會顯示即時心率；沒有心率帶時，跑步結束後仍會從 Health Connect 取得心率。';
 
   @override
   String get hrStrapOff => '無心率帶';
@@ -13332,6 +13878,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hrStrapFailed => '未連接';
+
+  @override
+  String get hrStrapPermission => '藍牙權限已關閉。允許權限以配對腕帶。';
+
+  @override
+  String get hrStrapBluetoothOff => '藍牙已關閉。開啟藍牙以配對腕帶。';
 
   @override
   String get hrStrapScan => '搜尋心率帶';

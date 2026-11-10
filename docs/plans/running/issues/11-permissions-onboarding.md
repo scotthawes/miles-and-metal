@@ -27,10 +27,13 @@ The denied-location dead end is fixed: the run shows a card and a settings
 shortcut instead of waiting for ever (`docs/plans/running/permission-paths.md`).
 Nothing prompts at launch; location, strap and Health Connect ask where they are
 used. No background-location permission is requested: the foreground service
-keeps recording with the screen locked. Still open: the Running settings section
-(it would duplicate General and Training), the two explainer screens, and the
-About fork notice, which needs the owner's §7(b) wording because the repository
-has no LICENSE/NOTICE file.
+keeps recording with the screen locked. The strap screen now explains a Bluetooth refusal (`docs/plans/running/ble-permission.md`):
+a denied permission links to the app's settings page and Bluetooth off links to
+the system switch. A background-location explainer is moot: the app does not request that
+permission. Still open: the Running settings section (it would duplicate General
+and Training), a strap-denial hint on the live run screen, and the About fork
+notice, which needs the owner's §7(b) wording because the repository has no
+LICENSE/NOTICE file.
 
 ## Out of scope
 

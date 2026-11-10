@@ -1836,6 +1836,8 @@
   "hrStrapConnected": "متصل",
   "hrStrapReconnecting": "جارٍ إعادة الاتصال…",
   "hrStrapFailed": "غير متصل",
+  "hrStrapPermission": "إذن البلوتوث متوقف. اسمح به لإقران حزام.",
+  "hrStrapBluetoothOff": "البلوتوث متوقف. شغّله لإقران حزام.",
   "hrStrapScan": "البحث عن أحزمة",
   "hrStrapStopScan": "إيقاف البحث",
   "hrStrapForget": "تجاهل هذا الحزام",
