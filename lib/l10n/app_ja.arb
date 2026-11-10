@@ -1856,6 +1856,7 @@
   "runTypeFree": "フリー",
   "runStart": "スタート",
   "runWaitingGps": "GPS を待っています…",
+  "runLocationOff": "位置情報がオフです。このランを記録するには許可してください。",
   "runDistance": "距離",
   "runKm": "km",
   "runM": "m",

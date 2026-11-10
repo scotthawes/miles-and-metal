@@ -7141,6 +7141,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runWaitingGps => 'GPS を待っています…';
 
   @override
+  String get runLocationOff => '位置情報がオフです。このランを記録するには許可してください。';
+
+  @override
   String get runDistance => '距離';
 
   @override

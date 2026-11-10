@@ -7357,6 +7357,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runWaitingGps => 'Wachten op GPS…';
 
   @override
+  String get runLocationOff => 'Locatie staat uit. Sta het toe om deze loop op te nemen.';
+
+  @override
   String get runDistance => 'AFSTAND';
 
   @override

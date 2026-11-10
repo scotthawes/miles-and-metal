@@ -1856,6 +1856,7 @@
   "runTypeFree": "Vrij",
   "runStart": "START",
   "runWaitingGps": "Wachten op GPS…",
+  "runLocationOff": "Locatie staat uit. Sta het toe om deze loop op te nemen.",
   "runDistance": "AFSTAND",
   "runKm": "km",
   "runM": "m",

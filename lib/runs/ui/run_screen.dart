@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -23,6 +24,7 @@ import '../recorder/ble_hr_transport.dart';
 import '../recorder/hr_fallback.dart';
 import '../recorder/hr_link.dart';
 import '../recorder/hr_source.dart';
+import '../recorder/location_source.dart';
 import '../recorder/manual_location.dart';
 import '../recorder/run_recorder.dart';
 import '../run_controller.dart';
@@ -68,7 +70,7 @@ class RunScreen extends StatefulWidget {
   State<RunScreen> createState() => _RunScreenState();
 }
 
-class _RunScreenState extends State<RunScreen> {
+class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   late final RunController _run;
   late final RunCueRunner _cues = RunCueRunner(
     state: _run.recorder.state,
@@ -81,12 +83,15 @@ class _RunScreenState extends State<RunScreen> {
   HrLinkState _hrState = HrLinkState.off;
   bool _finishing = false;
   bool _muted = false;
+  bool _locationDenied = false;
+  LocationSource? _source;
 
   RunRecorder get _recorder => _run.recorder;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     HrSource? hr;
     if (Platform.isAndroid && fit.hrStrapId != null) {
       final transport = BleHrTransport();
@@ -99,6 +104,7 @@ class _RunScreenState extends State<RunScreen> {
     }
     final treadmill = RunSetup.treadmill;
     final location = treadmill ? ManualLocation() : AndroidLocation();
+    _source = location;
     final recorder = RunSetup.recorder(location: location, hr: hr);
     RunSetup.checkpoint = null;
     _run = RunController(
@@ -113,6 +119,7 @@ class _RunScreenState extends State<RunScreen> {
     _run.addListener(_speakCues);
     _run.addListener(_updateService);
     RunService.onAction = _onServiceAction;
+    unawaited(_watchLocationDenied(location));
     unawaited(RunService.start(
       title: '${runTypeName(recorder.type)} · ${recorder.sport == RunSport.ride ? t.runSportRide : t.runSportRun}',
       detail: _detail(),
@@ -124,7 +131,18 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !_locationDenied) return;
+    final source = _source;
+    if (source == null) return;
+    setState(() => _locationDenied = false);
+    unawaited(source.start());
+    unawaited(_watchLocationDenied(source));
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _hrStateSub?.cancel();
     RunService.onAction = null;
     unawaited(RunService.stop());
@@ -147,6 +165,17 @@ class _RunScreenState extends State<RunScreen> {
       paused: _recorder.state == RecorderState.paused,
       lap: _lapLabel,
     ));
+  }
+
+  Future<void> _watchLocationDenied(LocationSource source) async {
+    for (var attempt = 0; attempt < 15; attempt++) {
+      await Future<void>.delayed(const Duration(seconds: 2));
+      if (!mounted || _recorder.state != RecorderState.waitingForFix) return;
+      if (source.denied) {
+        setState(() => _locationDenied = true);
+        return;
+      }
+    }
   }
 
   void _onServiceAction(String action) {
@@ -225,6 +254,29 @@ class _RunScreenState extends State<RunScreen> {
     return index < 0 ? _recorder.splits.length : index + 1;
   }
 
+  Widget _locationBanner(GymColors gc) => Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Icon(PhosphorIconsRegular.mapPin, size: 18, color: gc.warn),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(t.runLocationOff,
+                  style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.35)),
+            ),
+          ]),
+          const SizedBox(height: 10),
+          Pill(
+            label: t.settings,
+            bg: gc.emberSoft,
+            fg: gc.text,
+            fontSize: 12,
+            onTap: () => AppSettings.openAppSettings(type: AppSettingsType.settings),
+          ),
+        ]),
+      );
+
   Future<void> _finish() async {
     if (_finishing) return;
     setState(() => _finishing = true);
@@ -292,7 +344,9 @@ class _RunScreenState extends State<RunScreen> {
                     ),
                   ]),
                   const SizedBox(height: 28),
-                  if (waiting)
+                  if (waiting && _locationDenied)
+                    _locationBanner(gc)
+                  else if (waiting)
                     Text(t.runWaitingGps,
                         style: AppTheme.f(24, weight: FontWeight.w700, color: gc.textSecondary))
                   else ...[

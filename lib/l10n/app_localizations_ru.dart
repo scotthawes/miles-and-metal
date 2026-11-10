@@ -7588,6 +7588,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runWaitingGps => 'Ожидание GPS…';
 
   @override
+  String get runLocationOff => 'Геолокация выключена. Разрешите её, чтобы записать эту пробежку.';
+
+  @override
   String get runDistance => 'ДИСТАНЦИЯ';
 
   @override

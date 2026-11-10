@@ -7349,6 +7349,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runWaitingGps => 'في انتظار GPS…';
 
   @override
+  String get runLocationOff => 'الموقع متوقف. اسمح به لتسجيل هذا الجري.';
+
+  @override
   String get runDistance => 'المسافة';
 
   @override

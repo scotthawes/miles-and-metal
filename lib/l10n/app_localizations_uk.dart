@@ -7449,6 +7449,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get runWaitingGps => 'Очікування GPS…';
 
   @override
+  String get runLocationOff => 'Геолокацію вимкнено. Дозвольте її, щоб записати цю пробіжку.';
+
+  @override
   String get runDistance => 'ДИСТАНЦІЯ';
 
   @override

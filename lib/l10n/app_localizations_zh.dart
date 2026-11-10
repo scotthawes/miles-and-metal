@@ -7079,6 +7079,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runWaitingGps => '正在等待 GPS…';
 
   @override
+  String get runLocationOff => '定位已关闭。允许定位以记录这次跑步。';
+
+  @override
   String get runDistance => '距离';
 
   @override
@@ -13390,6 +13393,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runWaitingGps => '正在等待 GPS…';
+
+  @override
+  String get runLocationOff => '定位已關閉。允許定位以記錄這次跑步。';
 
   @override
   String get runDistance => '距離';

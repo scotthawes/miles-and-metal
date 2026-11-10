@@ -30,6 +30,10 @@ class AndroidLocation implements LocationSource {
 
   StreamController<GeoFix>? _controller;
   StreamSubscription<dynamic>? _sub;
+  bool _denied = false;
+
+  @override
+  bool get denied => _denied;
 
   @override
   Stream<GeoFix> get fixes => (_controller ??= StreamController<GeoFix>.broadcast()).stream;
@@ -42,7 +46,7 @@ class AndroidLocation implements LocationSource {
       if (fix != null) controller.add(fix);
     });
     try {
-      await _methods.invokeMethod<bool>('start');
+      _denied = await _methods.invokeMethod<bool>('start') == false;
     } on PlatformException {
       return;
     } on MissingPluginException {

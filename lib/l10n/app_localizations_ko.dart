@@ -7152,6 +7152,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runWaitingGps => 'GPS를 기다리는 중…';
 
   @override
+  String get runLocationOff => '위치가 꺼져 있습니다. 이 러닝을 기록하려면 허용하세요.';
+
+  @override
   String get runDistance => '거리';
 
   @override

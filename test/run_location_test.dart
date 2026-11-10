@@ -62,6 +62,7 @@ void main() {
     await source.stop();
 
     expect(calls, ['start', 'stop']);
+    expect(source.denied, isFalse);
   });
 
   test('the wanted sampling interval reaches the platform', () async {
@@ -82,6 +83,20 @@ void main() {
 
     expect(calls.single.method, 'interval');
     expect(calls.single.arguments, {'ms': 2000});
+  });
+
+  test('a denied start is remembered so the run can offer settings', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      methods,
+      (call) async => call.method == 'start' ? false : null,
+    );
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(methods, null));
+    final source = AndroidLocation();
+
+    await source.start();
+
+    expect(source.denied, isTrue);
   });
 
   test('a streamed location reaches the fixes stream', () async {

@@ -27,4 +27,6 @@ abstract class LocationSource {
   Future<void> stop();
 
   void setInterval(Duration interval);
+
+  bool get denied => false;
 }

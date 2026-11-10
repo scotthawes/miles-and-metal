@@ -21,6 +21,17 @@ being asked for something unexplained.
   stop the run; denied BLE → runs still record; no HC → manual HR only.
 - About screen keeps the upstream GPLv3 + §7(b) attribution and adds the fork line.
 
+## Status (2026-11-10)
+
+The denied-location dead end is fixed: the run shows a card and a settings
+shortcut instead of waiting for ever (`docs/plans/running/permission-paths.md`).
+Nothing prompts at launch; location, strap and Health Connect ask where they are
+used. No background-location permission is requested: the foreground service
+keeps recording with the screen locked. Still open: the Running settings section
+(it would duplicate General and Training), the two explainer screens, and the
+About fork notice, which needs the owner's §7(b) wording because the repository
+has no LICENSE/NOTICE file.
+
 ## Out of scope
 
 Account, cloud backup, watch pairing.

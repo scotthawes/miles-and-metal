@@ -12838,6 +12838,12 @@ abstract class AppLocalizations {
   /// **'Waiting for GPS…'**
   String get runWaitingGps;
 
+  /// No description provided for @runLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Allow it to record this run.'**
+  String get runLocationOff;
+
   /// No description provided for @runDistance.
   ///
   /// In en, this message translates to:

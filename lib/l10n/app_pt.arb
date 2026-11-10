@@ -1856,6 +1856,7 @@
   "runTypeFree": "Livre",
   "runStart": "COMEÇAR",
   "runWaitingGps": "À espera do GPS…",
+  "runLocationOff": "A localização está desativada. Permite-a para registar esta corrida.",
   "runDistance": "DISTÂNCIA",
   "runKm": "km",
   "runM": "m",

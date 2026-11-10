@@ -1856,6 +1856,7 @@
   "runTypeFree": "آزاد",
   "runStart": "شروع",
   "runWaitingGps": "در انتظار GPS…",
+  "runLocationOff": "موقعیت مکانی خاموش است. برای ثبت این اجرا اجازه دهید.",
   "runDistance": "مسافت",
   "runKm": "کیلومتر",
   "runM": "m",
