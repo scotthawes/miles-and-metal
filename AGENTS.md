@@ -1,5 +1,10 @@
 # Agent instructions
 
+## Design docs
+
+Agreed plans live in `docs/plans/`; read the plan for an area before speccing or
+building. Decisions live in `docs/adr/` and vocabulary in `GLOSSARY.md`.
+
 ## Agent skills
 
 ### Issue tracker

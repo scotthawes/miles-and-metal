@@ -3,6 +3,9 @@
 Fork of `InlitX/GymMane` at `7579501`, branch `feat/running`.
 Spec: [`spec.md`](spec.md).
 
+Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com/scotthawes/GymMane/issues/1);
+`issues/` keeps an archived copy of the original files.
+
 ## Ticket graph
 
 ```
