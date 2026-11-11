@@ -48,6 +48,26 @@ once, whichever kind.
 **Trained day** — a day with at least one activity of either kind. Two
 activities on one day are one trained day.
 
+**Target** — the reps and load a routine prescribes for an exercise right now.
+The adaptive engine advances it; the session shows it.
+
+**Rep ceiling** — the target's reps plus two. Hitting it on every working set
+advances the load and returns the reps to the target's base.
+
+**Progression step** — the load increment the app uses when a target advances
+(the configured weight step).
+
+**Stall** — two consecutive saved sessions for the same routine and exercise in
+which a prescribed set missed the target reps. A third miss deloads.
+
+**Deload** — a target load reduced by a tenth, rounded to the progression step.
+
+**Running block** — four weeks of weekly running distance: three building weeks
+and a down week.
+
+**Weekly running target** — the distance a week aims for. A week that falls
+short holds the target instead of raising it.
+
 **Load** — a single number for how hard training was, comparable across kinds.
 The app has none: volume is strength's, distance is cardio's, duration is time,
 and the consistency heatmap's shade is gym volume, not a hybrid load.
