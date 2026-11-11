@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+
 import '../analysis/splits.dart';
 import '../model/run_session.dart';
 import 'adaptive_interval.dart';
@@ -268,6 +270,9 @@ class RunRecorder {
 
     if (_state != RecorderState.running && _state != RecorderState.paused) return;
 
+    if (kDebugMode && _lastMs != null && fix.ms - _lastMs! > 10000) {
+      debugPrint('[run] gps gap ${fix.ms - _lastMs!}ms');
+    }
     _lastMs = fix.ms;
     _fixSpeedMps = fix.speedMps;
     _readStillness(fix.speedMps);

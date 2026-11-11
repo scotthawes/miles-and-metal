@@ -13,6 +13,7 @@ import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import io.flutter.plugin.common.MethodChannel
 
 class RunService : Service() {
@@ -59,6 +60,7 @@ class RunService : Service() {
         }
 
         fun stop(ctx: Context) {
+            instance?.releaseWake()
             running = false
             last = emptyMap<Any?, Any?>()
             val nm = ctx.getSystemService(NotificationManager::class.java)
@@ -149,6 +151,7 @@ class RunService : Service() {
     }
 
     private var foreground = false
+    private var wake: PowerManager.WakeLock? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -172,8 +175,24 @@ class RunService : Service() {
 
     private fun begin() {
         running = true
+        holdWake(this)
         enterForeground(this)
         render(this, last)
+    }
+
+    private fun holdWake(ctx: Context) {
+        if (wake != null) return
+        val power = ctx.getSystemService(PowerManager::class.java) ?: return
+        wake = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "GymMane:run").apply {
+            setReferenceCounted(false)
+            acquire()
+        }
+    }
+
+    fun releaseWake() {
+        val lock = wake ?: return
+        if (lock.isHeld) lock.release()
+        wake = null
     }
 
     private fun enterForeground(ctx: Context): Boolean {
@@ -195,6 +214,7 @@ class RunService : Service() {
     }
 
     override fun onDestroy() {
+        releaseWake()
         running = false
         foreground = false
         instance = null
