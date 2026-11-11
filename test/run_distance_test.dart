@@ -53,13 +53,33 @@ void main() {
     expect(acc.meters, closeTo(11.12, 0.5));
   });
 
+  test('sparse fixes still count the distance between them', () {
+    final acc = DistanceAccumulator();
+    var lat = 51.5;
+    acc.add(at(lat, t0));
+    for (var i = 1; i <= 50; i++) {
+      lat += 0.00135;
+      acc.add(at(lat, t0 + i * 60000));
+    }
+
+    expect(acc.meters, closeTo(50 * 150, 800));
+  });
+
+  test('a long stationary drift is not distance', () {
+    final acc = DistanceAccumulator();
+    acc.add(at(51.5, t0));
+    acc.add(at(51.5002, t0 + 600000));
+
+    expect(acc.meters, 0);
+  });
+
   test('duplicate timestamps neither add distance nor reset the anchor', () {
     final acc = DistanceAccumulator();
     acc.add(at(51.5, t0));
     acc.add(at(51.5001, t0));
 
     expect(acc.meters, 0);
-    acc.add(at(51.5002, t0 + 1000));
+    acc.add(at(51.5002, t0 + 10000));
     expect(acc.meters, closeTo(22.24, 0.5));
   });
 

@@ -17,15 +17,15 @@ double _radians(double degrees) => degrees * math.pi / 180;
 class DistanceAccumulator {
   DistanceAccumulator({
     this.jitterM = 3,
-    this.gapMs = 10000,
     this.minSpeedMps = 0.5,
+    this.maxSpeedMps = 12,
     this.maxAccuracyM = 30,
     this.minStepM = 0.5,
   });
 
   final double jitterM;
-  final int gapMs;
   final double minSpeedMps;
+  final double maxSpeedMps;
   final double maxAccuracyM;
   final double minStepM;
 
@@ -53,23 +53,24 @@ class DistanceAccumulator {
     final dt = fix.ms - anchor.ms;
     if (dt <= 0) return false;
 
-    if (dt > gapMs) {
-      _anchor = fix;
-      return false;
-    }
-
     final moved = haversineMeters(anchor.lat, anchor.lon, fix.lat, fix.lon);
+    final implied = moved / (dt / 1000);
     final speed = fix.speedMps;
 
     if (speed != null) {
       _anchor = fix;
       if (speed < minSpeedMps) return false;
       if (moved < minStepM) return false;
+      if (implied > maxSpeedMps) return false;
       _meters += moved;
       return true;
     }
 
     if (moved < jitterM) return false;
+    if (implied < minSpeedMps || implied > maxSpeedMps) {
+      _anchor = fix;
+      return false;
+    }
     _anchor = fix;
     _meters += moved;
     return true;
