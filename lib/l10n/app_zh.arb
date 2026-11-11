@@ -1933,5 +1933,16 @@
   "runDeleted": "跑步已删除",
   "runsEmpty": "暂无跑步",
   "runMissing": "无法读取此跑步",
-  "runEditTitle": "编辑跑步"
+  "runEditTitle": "编辑跑步",
+  "trainProfileTitle": "训练",
+  "trainProfileHint": "你做什么、想达到什么",
+  "trainProfileAsk": "你做什么？",
+  "trainProfileAim": "你想达到什么？",
+  "trainLifting": "力量训练",
+  "trainRunning": "跑步",
+  "trainCycling": "骑行",
+  "trainAimStrength": "增强力量",
+  "trainAimDistance": "提升距离",
+  "trainAimBoth": "两者",
+  "trainAimHealth": "整体健康"
 }

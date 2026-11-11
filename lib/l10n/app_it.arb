@@ -1933,5 +1933,16 @@
   "runDeleted": "Corsa eliminata",
   "runsEmpty": "Nessuna corsa",
   "runMissing": "Impossibile leggere questa corsa",
-  "runEditTitle": "Modifica corsa"
+  "runEditTitle": "Modifica corsa",
+  "trainProfileTitle": "Allenamento",
+  "trainProfileHint": "Cosa fai e cosa vuoi ottenere",
+  "trainProfileAsk": "Cosa fai?",
+  "trainProfileAim": "Cosa vuoi ottenere?",
+  "trainLifting": "Pesi",
+  "trainRunning": "Corsa",
+  "trainCycling": "Bici",
+  "trainAimStrength": "Più forza",
+  "trainAimDistance": "Più distanza",
+  "trainAimBoth": "Entrambi",
+  "trainAimHealth": "Salute generale"
 }

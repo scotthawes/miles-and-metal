@@ -2277,5 +2277,16 @@
   "runDeleted": "Carrera borrada",
   "runsEmpty": "Aún no hay carreras",
   "runMissing": "No se pudo leer esta carrera",
-  "runEditTitle": "Editar carrera"
+  "runEditTitle": "Editar carrera",
+  "trainProfileTitle": "Entrenamiento",
+  "trainProfileHint": "Lo que haces y lo que buscas",
+  "trainProfileAsk": "¿Qué haces?",
+  "trainProfileAim": "¿Qué buscas?",
+  "trainLifting": "Pesas",
+  "trainRunning": "Correr",
+  "trainCycling": "Bici",
+  "trainAimStrength": "Ganar fuerza",
+  "trainAimDistance": "Ganar fondo",
+  "trainAimBoth": "Ambas",
+  "trainAimHealth": "Salud general"
 }

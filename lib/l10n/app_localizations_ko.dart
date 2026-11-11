@@ -7367,4 +7367,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runEditTitle => '러닝 편집';
+
+  @override
+  String get trainProfileTitle => '트레이닝';
+
+  @override
+  String get trainProfileHint => '무엇을 하고 무엇을 목표로 하는지';
+
+  @override
+  String get trainProfileAsk => '무엇을 하나요?';
+
+  @override
+  String get trainProfileAim => '무엇을 목표로 하나요?';
+
+  @override
+  String get trainLifting => '웨이트';
+
+  @override
+  String get trainRunning => '러닝';
+
+  @override
+  String get trainCycling => '사이클링';
+
+  @override
+  String get trainAimStrength => '힘 기르기';
+
+  @override
+  String get trainAimDistance => '거리 늘리기';
+
+  @override
+  String get trainAimBoth => '둘 다';
+
+  @override
+  String get trainAimHealth => '건강 관리';
 }

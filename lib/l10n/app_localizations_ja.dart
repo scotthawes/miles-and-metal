@@ -7356,4 +7356,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runEditTitle => 'ランを編集';
+
+  @override
+  String get trainProfileTitle => 'トレーニング';
+
+  @override
+  String get trainProfileHint => '何をして、何を目指すか';
+
+  @override
+  String get trainProfileAsk => '何をしていますか？';
+
+  @override
+  String get trainProfileAim => '何を目指していますか？';
+
+  @override
+  String get trainLifting => 'ウエイト';
+
+  @override
+  String get trainRunning => 'ランニング';
+
+  @override
+  String get trainCycling => 'サイクリング';
+
+  @override
+  String get trainAimStrength => '筋力をつける';
+
+  @override
+  String get trainAimDistance => '距離を伸ばす';
+
+  @override
+  String get trainAimBoth => '両方';
+
+  @override
+  String get trainAimHealth => '健康維持';
 }

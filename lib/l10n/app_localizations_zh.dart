@@ -7294,6 +7294,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runEditTitle => '编辑跑步';
+
+  @override
+  String get trainProfileTitle => '训练';
+
+  @override
+  String get trainProfileHint => '你做什么、想达到什么';
+
+  @override
+  String get trainProfileAsk => '你做什么？';
+
+  @override
+  String get trainProfileAim => '你想达到什么？';
+
+  @override
+  String get trainLifting => '力量训练';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '骑行';
+
+  @override
+  String get trainAimStrength => '增强力量';
+
+  @override
+  String get trainAimDistance => '提升距离';
+
+  @override
+  String get trainAimBoth => '两者';
+
+  @override
+  String get trainAimHealth => '整体健康';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13616,4 +13649,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runEditTitle => '編輯跑步';
+
+  @override
+  String get trainProfileTitle => '訓練';
+
+  @override
+  String get trainProfileHint => '你做什麼、想達成什麼';
+
+  @override
+  String get trainProfileAsk => '你做什麼？';
+
+  @override
+  String get trainProfileAim => '你想達成什麼？';
+
+  @override
+  String get trainLifting => '重量訓練';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '騎行';
+
+  @override
+  String get trainAimStrength => '增強力量';
+
+  @override
+  String get trainAimDistance => '提升距離';
+
+  @override
+  String get trainAimBoth => '兩者';
+
+  @override
+  String get trainAimHealth => '整體健康';
 }

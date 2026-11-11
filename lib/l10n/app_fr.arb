@@ -1933,5 +1933,16 @@
   "runDeleted": "Course supprimée",
   "runsEmpty": "Aucune course pour l'instant",
   "runMissing": "Cette course est illisible",
-  "runEditTitle": "Modifier la course"
+  "runEditTitle": "Modifier la course",
+  "trainProfileTitle": "Entraînement",
+  "trainProfileHint": "Ce que tu fais et ce que tu vises",
+  "trainProfileAsk": "Que fais-tu ?",
+  "trainProfileAim": "Tu vises quoi ?",
+  "trainLifting": "Musculation",
+  "trainRunning": "Course",
+  "trainCycling": "Vélo",
+  "trainAimStrength": "Gagner en force",
+  "trainAimDistance": "Gagner en distance",
+  "trainAimBoth": "Les deux",
+  "trainAimHealth": "Santé générale"
 }

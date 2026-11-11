@@ -1933,5 +1933,16 @@
   "runDeleted": "ランを削除しました",
   "runsEmpty": "まだランがありません",
   "runMissing": "このランを読み込めません",
-  "runEditTitle": "ランを編集"
+  "runEditTitle": "ランを編集",
+  "trainProfileTitle": "トレーニング",
+  "trainProfileHint": "何をして、何を目指すか",
+  "trainProfileAsk": "何をしていますか？",
+  "trainProfileAim": "何を目指していますか？",
+  "trainLifting": "ウエイト",
+  "trainRunning": "ランニング",
+  "trainCycling": "サイクリング",
+  "trainAimStrength": "筋力をつける",
+  "trainAimDistance": "距離を伸ばす",
+  "trainAimBoth": "両方",
+  "trainAimHealth": "健康維持"
 }

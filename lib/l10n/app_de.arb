@@ -1933,5 +1933,16 @@
   "runDeleted": "Lauf gelöscht",
   "runsEmpty": "Noch keine Läufe",
   "runMissing": "Dieser Lauf lässt sich nicht lesen",
-  "runEditTitle": "Lauf bearbeiten"
+  "runEditTitle": "Lauf bearbeiten",
+  "trainProfileTitle": "Training",
+  "trainProfileHint": "Was du machst und worauf du hinarbeitest",
+  "trainProfileAsk": "Was machst du?",
+  "trainProfileAim": "Worauf trainierst du hin?",
+  "trainLifting": "Krafttraining",
+  "trainRunning": "Laufen",
+  "trainCycling": "Radfahren",
+  "trainAimStrength": "Stärker werden",
+  "trainAimDistance": "Weiter laufen",
+  "trainAimBoth": "Beides",
+  "trainAimHealth": "Allgemeine Fitness"
 }

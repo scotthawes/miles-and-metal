@@ -7497,4 +7497,37 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runEditTitle => 'ویرایش دویدن';
+
+  @override
+  String get trainProfileTitle => 'تمرین';
+
+  @override
+  String get trainProfileHint => 'چه کاری میکنی و به چه چیزی میخواهی برسی';
+
+  @override
+  String get trainProfileAsk => 'چه کاری میکنی؟';
+
+  @override
+  String get trainProfileAim => 'به چه چیزی میخواهی برسی؟';
+
+  @override
+  String get trainLifting => 'وزنهبرداری';
+
+  @override
+  String get trainRunning => 'دویدن';
+
+  @override
+  String get trainCycling => 'دوچرخه';
+
+  @override
+  String get trainAimStrength => 'قوی‌تر شو';
+
+  @override
+  String get trainAimDistance => 'مسافت بیشتر';
+
+  @override
+  String get trainAimBoth => 'هر دو';
+
+  @override
+  String get trainAimHealth => 'سلامت عمومی';
 }

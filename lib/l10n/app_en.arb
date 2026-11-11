@@ -2612,5 +2612,16 @@
   "runDeleted": "Run deleted",
   "runsEmpty": "No runs yet",
   "runMissing": "This run could not be read",
-  "runEditTitle": "Edit run"
+  "runEditTitle": "Edit run",
+  "trainProfileTitle": "Training",
+  "trainProfileHint": "What you do and what you're working toward",
+  "trainProfileAsk": "What do you do?",
+  "trainProfileAim": "What are you working toward?",
+  "trainLifting": "Lifting",
+  "trainRunning": "Running",
+  "trainCycling": "Cycling",
+  "trainAimStrength": "Build strength",
+  "trainAimDistance": "Build distance",
+  "trainAimBoth": "Both",
+  "trainAimHealth": "General health"
 }

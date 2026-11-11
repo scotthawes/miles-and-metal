@@ -7572,4 +7572,37 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Run bewerken';
+
+  @override
+  String get trainProfileTitle => 'Training';
+
+  @override
+  String get trainProfileHint => 'Wat je doet en waar je naartoe werkt';
+
+  @override
+  String get trainProfileAsk => 'Wat doe je?';
+
+  @override
+  String get trainProfileAim => 'Waar werk je naartoe?';
+
+  @override
+  String get trainLifting => 'Krachttraining';
+
+  @override
+  String get trainRunning => 'Hardlopen';
+
+  @override
+  String get trainCycling => 'Fietsen';
+
+  @override
+  String get trainAimStrength => 'Sterker worden';
+
+  @override
+  String get trainAimDistance => 'Verder lopen';
+
+  @override
+  String get trainAimBoth => 'Beide';
+
+  @override
+  String get trainAimHealth => 'Algemene gezondheid';
 }

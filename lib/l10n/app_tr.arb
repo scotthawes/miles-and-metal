@@ -1933,5 +1933,16 @@
   "runDeleted": "Koşu silindi",
   "runsEmpty": "Henüz koşu yok",
   "runMissing": "Bu koşu okunamadı",
-  "runEditTitle": "Koşuyu düzenle"
+  "runEditTitle": "Koşuyu düzenle",
+  "trainProfileTitle": "Antrenman",
+  "trainProfileHint": "Ne yaptığın ve neye hazırlandığın",
+  "trainProfileAsk": "Ne yapıyorsun?",
+  "trainProfileAim": "Neye hazırlanıyorsun?",
+  "trainLifting": "Ağırlık",
+  "trainRunning": "Koşu",
+  "trainCycling": "Bisiklet",
+  "trainAimStrength": "Güçlen",
+  "trainAimDistance": "Mesafe",
+  "trainAimBoth": "İkisi",
+  "trainAimHealth": "Genel sağlık"
 }

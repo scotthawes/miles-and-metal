@@ -13251,6 +13251,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit run'**
   String get runEditTitle;
+
+  /// No description provided for @trainProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get trainProfileTitle;
+
+  /// No description provided for @trainProfileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do and what you\'re working toward'**
+  String get trainProfileHint;
+
+  /// No description provided for @trainProfileAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get trainProfileAsk;
+
+  /// No description provided for @trainProfileAim.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working toward?'**
+  String get trainProfileAim;
+
+  /// No description provided for @trainLifting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting'**
+  String get trainLifting;
+
+  /// No description provided for @trainRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get trainRunning;
+
+  /// No description provided for @trainCycling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycling'**
+  String get trainCycling;
+
+  /// No description provided for @trainAimStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Build strength'**
+  String get trainAimStrength;
+
+  /// No description provided for @trainAimDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Build distance'**
+  String get trainAimDistance;
+
+  /// No description provided for @trainAimBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get trainAimBoth;
+
+  /// No description provided for @trainAimHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'General health'**
+  String get trainAimHealth;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

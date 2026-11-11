@@ -1933,5 +1933,16 @@
   "runDeleted": "Bieg usunięty",
   "runsEmpty": "Brak biegów",
   "runMissing": "Nie można odczytać tego biegu",
-  "runEditTitle": "Edytuj bieg"
+  "runEditTitle": "Edytuj bieg",
+  "trainProfileTitle": "Trening",
+  "trainProfileHint": "Co robisz i do czego dążysz",
+  "trainProfileAsk": "Co robisz?",
+  "trainProfileAim": "Do czego dążysz?",
+  "trainLifting": "Siłownia",
+  "trainRunning": "Bieganie",
+  "trainCycling": "Rower",
+  "trainAimStrength": "Siła",
+  "trainAimDistance": "Dystans",
+  "trainAimBoth": "Oba",
+  "trainAimHealth": "Zdrowie"
 }

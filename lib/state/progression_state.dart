@@ -20,10 +20,10 @@ mixin AdaptiveFlags on FitCore {
   }
 }
 
-mixin ProgressionState on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags {
+mixin ProgressionState on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile {
   void applyAdaptive(LoggedSession entry) {
     final id = entry.routineId;
-    if (id == null || entry.deload || !adaptiveOn) return;
+    if (id == null || entry.deload || !adaptiveOn || !trainsLift) return;
     final r = routineById(id);
     if (r == null) return;
     for (final ex in entry.exercises) {

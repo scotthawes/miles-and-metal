@@ -2043,5 +2043,16 @@
   "runDeleted": "Пробежка удалена",
   "runsEmpty": "Пробежек пока нет",
   "runMissing": "Не удалось прочитать пробежку",
-  "runEditTitle": "Изменить пробежку"
+  "runEditTitle": "Изменить пробежку",
+  "trainProfileTitle": "Тренировки",
+  "trainProfileHint": "Что ты делаешь и к чему идёшь",
+  "trainProfileAsk": "Что ты делаешь?",
+  "trainProfileAim": "К чему ты идёшь?",
+  "trainLifting": "Силовые",
+  "trainRunning": "Бег",
+  "trainCycling": "Велосипед",
+  "trainAimStrength": "Стать сильнее",
+  "trainAimDistance": "Больше дистанции",
+  "trainAimBoth": "И то и другое",
+  "trainAimHealth": "Общее здоровье"
 }

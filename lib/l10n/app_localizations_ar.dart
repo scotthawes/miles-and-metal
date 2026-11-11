@@ -7564,4 +7564,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'تعديل الجولة';
+
+  @override
+  String get trainProfileTitle => 'التدريب';
+
+  @override
+  String get trainProfileHint => 'ماذا تفعل وما هدفك';
+
+  @override
+  String get trainProfileAsk => 'ماذا تفعل؟';
+
+  @override
+  String get trainProfileAim => 'ما هدفك؟';
+
+  @override
+  String get trainLifting => 'رفع الأثقال';
+
+  @override
+  String get trainRunning => 'الجري';
+
+  @override
+  String get trainCycling => 'الدراجة';
+
+  @override
+  String get trainAimStrength => 'زد قوتك';
+
+  @override
+  String get trainAimDistance => 'زد مسافتك';
+
+  @override
+  String get trainAimBoth => 'كلاهما';
+
+  @override
+  String get trainAimHealth => 'صحة عامة';
 }

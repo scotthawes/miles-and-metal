@@ -1933,5 +1933,16 @@
   "runDeleted": "تم حذف الجري",
   "runsEmpty": "لا توجد جولات بعد",
   "runMissing": "تعذر قراءة هذه الجولة",
-  "runEditTitle": "تعديل الجولة"
+  "runEditTitle": "تعديل الجولة",
+  "trainProfileTitle": "التدريب",
+  "trainProfileHint": "ماذا تفعل وما هدفك",
+  "trainProfileAsk": "ماذا تفعل؟",
+  "trainProfileAim": "ما هدفك؟",
+  "trainLifting": "رفع الأثقال",
+  "trainRunning": "الجري",
+  "trainCycling": "الدراجة",
+  "trainAimStrength": "زد قوتك",
+  "trainAimDistance": "زد مسافتك",
+  "trainAimBoth": "كلاهما",
+  "trainAimHealth": "صحة عامة"
 }

@@ -1933,5 +1933,16 @@
   "runDeleted": "Loop verwijderd",
   "runsEmpty": "Nog geen runs",
   "runMissing": "Deze run kan niet worden gelezen",
-  "runEditTitle": "Run bewerken"
+  "runEditTitle": "Run bewerken",
+  "trainProfileTitle": "Training",
+  "trainProfileHint": "Wat je doet en waar je naartoe werkt",
+  "trainProfileAsk": "Wat doe je?",
+  "trainProfileAim": "Waar werk je naartoe?",
+  "trainLifting": "Krachttraining",
+  "trainRunning": "Hardlopen",
+  "trainCycling": "Fietsen",
+  "trainAimStrength": "Sterker worden",
+  "trainAimDistance": "Verder lopen",
+  "trainAimBoth": "Beide",
+  "trainAimHealth": "Algemene gezondheid"
 }

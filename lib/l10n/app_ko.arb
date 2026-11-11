@@ -1933,5 +1933,16 @@
   "runDeleted": "러닝이 삭제되었습니다",
   "runsEmpty": "아직 러닝이 없습니다",
   "runMissing": "이 러닝을 읽을 수 없습니다",
-  "runEditTitle": "러닝 편집"
+  "runEditTitle": "러닝 편집",
+  "trainProfileTitle": "트레이닝",
+  "trainProfileHint": "무엇을 하고 무엇을 목표로 하는지",
+  "trainProfileAsk": "무엇을 하나요?",
+  "trainProfileAim": "무엇을 목표로 하나요?",
+  "trainLifting": "웨이트",
+  "trainRunning": "러닝",
+  "trainCycling": "사이클링",
+  "trainAimStrength": "힘 기르기",
+  "trainAimDistance": "거리 늘리기",
+  "trainAimBoth": "둘 다",
+  "trainAimHealth": "건강 관리"
 }

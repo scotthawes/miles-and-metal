@@ -7563,4 +7563,37 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Editar corrida';
+
+  @override
+  String get trainProfileTitle => 'Treino';
+
+  @override
+  String get trainProfileHint => 'O que você faz e o que busca';
+
+  @override
+  String get trainProfileAsk => 'O que você faz?';
+
+  @override
+  String get trainProfileAim => 'O que você busca?';
+
+  @override
+  String get trainLifting => 'Musculação';
+
+  @override
+  String get trainRunning => 'Corrida';
+
+  @override
+  String get trainCycling => 'Bike';
+
+  @override
+  String get trainAimStrength => 'Ganhar força';
+
+  @override
+  String get trainAimDistance => 'Ganhar distância';
+
+  @override
+  String get trainAimBoth => 'Os dois';
+
+  @override
+  String get trainAimHealth => 'Saúde geral';
 }

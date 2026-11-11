@@ -1933,5 +1933,16 @@
   "runDeleted": "Пробіжку видалено",
   "runsEmpty": "Пробіжок ще немає",
   "runMissing": "Не вдалося прочитати пробіжку",
-  "runEditTitle": "Змінити пробіжку"
+  "runEditTitle": "Змінити пробіжку",
+  "trainProfileTitle": "Тренування",
+  "trainProfileHint": "Що ти робиш і до чого йдеш",
+  "trainProfileAsk": "Що ти робиш?",
+  "trainProfileAim": "До чого ти йдеш?",
+  "trainLifting": "Силові",
+  "trainRunning": "Біг",
+  "trainCycling": "Велосипед",
+  "trainAimStrength": "Стати сильнішим",
+  "trainAimDistance": "Більше дистанції",
+  "trainAimBoth": "І те й те",
+  "trainAimHealth": "Загальне здоров'я"
 }

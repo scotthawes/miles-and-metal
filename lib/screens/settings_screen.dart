@@ -52,6 +52,7 @@ import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
+import 'training_profile_sheet.dart';
 
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
@@ -305,6 +306,17 @@ class SettingsScreen extends StatelessWidget {
                     fit.setAutoProgress,
                     hint: t.autoProgressHint,
                     rowHint: t.autoProgressRowHint,
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showTrainingProfileSheet(context),
+                    child: _prefRow(
+                      gc,
+                      PhosphorIconsRegular.target,
+                      t.trainProfileTitle,
+                      Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                      hint: '${fit.profileName} · ${fit.aimName}',
+                    ),
                   ),
                   _choiceRow(
                     context,

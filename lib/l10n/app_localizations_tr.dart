@@ -7567,4 +7567,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Koşuyu düzenle';
+
+  @override
+  String get trainProfileTitle => 'Antrenman';
+
+  @override
+  String get trainProfileHint => 'Ne yaptığın ve neye hazırlandığın';
+
+  @override
+  String get trainProfileAsk => 'Ne yapıyorsun?';
+
+  @override
+  String get trainProfileAim => 'Neye hazırlanıyorsun?';
+
+  @override
+  String get trainLifting => 'Ağırlık';
+
+  @override
+  String get trainRunning => 'Koşu';
+
+  @override
+  String get trainCycling => 'Bisiklet';
+
+  @override
+  String get trainAimStrength => 'Güçlen';
+
+  @override
+  String get trainAimDistance => 'Mesafe';
+
+  @override
+  String get trainAimBoth => 'İkisi';
+
+  @override
+  String get trainAimHealth => 'Genel sağlık';
 }

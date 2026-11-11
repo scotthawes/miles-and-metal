@@ -9,6 +9,16 @@ if code disagrees with a term, the code is what should change.
 There is one training log. It is answered by the repository (`TrainingLog`), not
 by a store.
 
+**Training profile** — the disciplines and the aim the user chose. It decides
+what the app leads with; it never decides what can be recorded.
+
+**Discipline** — one of lifting, running or cycling: what the user says they do.
+Disciplines decide which surfaces and progression engines exist. Not the same
+as an **activity**, which is something that happened.
+
+**Aim** — build strength, build distance, both, or general health. It decides
+what Home leads with and what the weekly measure is.
+
 **Activity** — one thing the user did. It has a **kind**, a **payload**, and the
 fields every activity shares: a start, a duration, a name, a note, and heart
 rate when recorded. It is identified by its kind and start, not by a stored id:

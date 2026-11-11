@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    setAppLanguage('en');
+  });
+
+  test('the app starts as a lifter building strength', () {
+    expect(fit.disciplines, {'lift'});
+    expect(fit.aim, 'strength');
+    expect(fit.trainsLift, isTrue);
+    expect(fit.trainsDistance, isFalse);
+  });
+
+  test('the last activity cannot be removed', () {
+    fit.toggleDiscipline('lift');
+    expect(fit.disciplines, {'lift'});
+  });
+
+  test('a runner can lead with distance and leave strength off the hero', () {
+    fit.toggleDiscipline('run');
+    fit.setAim('distance');
+
+    expect(fit.leadsWithDistance, isTrue);
+    expect(fit.showsStrength, isFalse);
+    expect(fit.showsDistance, isTrue);
+  });
+
+  test('removing the activity an aim needs moves the aim', () {
+    fit.toggleDiscipline('run');
+    fit.setAim('distance');
+    fit.toggleDiscipline('run');
+
+    expect(fit.disciplines, {'lift'});
+    expect(fit.aim, 'strength');
+  });
+
+  test('both needs both disciplines', () {
+    fit.setAim('both');
+    expect(fit.aim, 'strength');
+
+    fit.toggleDiscipline('run');
+    fit.setAim('both');
+    expect(fit.leadsWithBoth, isTrue);
+
+    fit.toggleDiscipline('lift');
+    expect(fit.aim, 'distance');
+  });
+
+  test('general health is always available', () {
+    fit.setAim('health');
+    expect(fit.leadsWithHealth, isTrue);
+  });
+
+  test('the profile survives a reload', () {
+    fit.toggleDiscipline('run');
+    fit.toggleDiscipline('ride');
+    fit.setAim('both');
+    fit.persistNow();
+
+    fit.loadFromStore();
+
+    expect(fit.disciplines, {'lift', 'run', 'ride'});
+    expect(fit.aim, 'both');
+  });
+
+  testWidgets('a distance-led home shows the week and no muscle focus', (tester) async {
+    fit.onboarded = true;
+    fit.toggleDiscipline('run');
+    fit.setAim('distance');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.thisWeek.toUpperCase()), findsWidgets);
+    expect(find.text(t.todaysFocus.toUpperCase()), findsNothing);
+  });
+
+  testWidgets('a lifter still sees the focus', (tester) async {
+    fit.onboarded = true;
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.todaysFocus.toUpperCase()), findsWidgets);
+  });
+}

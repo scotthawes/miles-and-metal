@@ -7803,4 +7803,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Изменить пробежку';
+
+  @override
+  String get trainProfileTitle => 'Тренировки';
+
+  @override
+  String get trainProfileHint => 'Что ты делаешь и к чему идёшь';
+
+  @override
+  String get trainProfileAsk => 'Что ты делаешь?';
+
+  @override
+  String get trainProfileAim => 'К чему ты идёшь?';
+
+  @override
+  String get trainLifting => 'Силовые';
+
+  @override
+  String get trainRunning => 'Бег';
+
+  @override
+  String get trainCycling => 'Велосипед';
+
+  @override
+  String get trainAimStrength => 'Стать сильнее';
+
+  @override
+  String get trainAimDistance => 'Больше дистанции';
+
+  @override
+  String get trainAimBoth => 'И то и другое';
+
+  @override
+  String get trainAimHealth => 'Общее здоровье';
 }

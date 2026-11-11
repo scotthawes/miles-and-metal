@@ -7578,4 +7578,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Editar carrera';
+
+  @override
+  String get trainProfileTitle => 'Entrenamiento';
+
+  @override
+  String get trainProfileHint => 'Lo que haces y lo que buscas';
+
+  @override
+  String get trainProfileAsk => '¿Qué haces?';
+
+  @override
+  String get trainProfileAim => '¿Qué buscas?';
+
+  @override
+  String get trainLifting => 'Pesas';
+
+  @override
+  String get trainRunning => 'Correr';
+
+  @override
+  String get trainCycling => 'Bici';
+
+  @override
+  String get trainAimStrength => 'Ganar fuerza';
+
+  @override
+  String get trainAimDistance => 'Ganar fondo';
+
+  @override
+  String get trainAimBoth => 'Ambas';
+
+  @override
+  String get trainAimHealth => 'Salud general';
 }
