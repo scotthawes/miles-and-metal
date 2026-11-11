@@ -3,7 +3,8 @@
 GymMane is a free, offline gym log for Android, written in Flutter/Dart.
 `GLOSSARY.md` owns the domain vocabulary and `docs/adr/` records load-bearing
 decisions — read the ADR touching an area before changing how training data is
-modelled. See `CONTRIBUTING.md` for build and test commands.
+modelled. See `CONTRIBUTING.md` for build and test commands. (Both currently
+live on the feature branches; `main` gains them when those merge.)
 
 ## Agent skills
 
