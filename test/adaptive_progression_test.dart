@@ -114,6 +114,28 @@ void main() {
     });
   });
 
+  group('stall streaks', () {
+    JudgedLift judged(int reps, int targetReps, [double load = 100]) =>
+        (target: LiftTarget(reps: targetReps, loadKg: load), sets: sets(reps, load));
+
+    test('counts consecutive sessions that missed the target they were given', () {
+      expect(missedStreak([judged(7, 8), judged(7, 8), judged(6, 8)]), 3);
+    });
+
+    test('a hit ends the streak', () {
+      expect(missedStreak([judged(8, 8), judged(6, 8)]), 0);
+      expect(missedStreak([judged(6, 8), judged(8, 8)]), 1);
+    });
+
+    test('the session that earned an advance is not counted against the new target', () {
+      expect(missedStreak([judged(8, 9), judged(8, 8), judged(7, 8)]), 1);
+    });
+
+    test('a miss at the previous load is not counted after a deload', () {
+      expect(missedStreak([judged(7, 8, 90), judged(6, 8, 100), judged(6, 8, 100)]), 1);
+    });
+  });
+
   group('running blocks', () {
     test('week one is the target that was asked', () {
       expect(const RunningBlock(startKm: 30).targetKm, 30);

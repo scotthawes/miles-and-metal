@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState {
+mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState, ProgressionState {
   final List<String> selectedMuscles = [];
   final Set<String> sessionPicks = {};
   final Set<String> pickSeed = {};
@@ -496,15 +496,19 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       s.manual = true;
     }
     logDay = null;
-    s.exercises = exs
-        .map((ex) => SessionExercise(
-              ex.id,
-              ex.name,
-              ex.primary,
-              _openingSets(ex.id, count: plan?[ex.id], planned: planned[ex.id]),
-              linkedNext: chained.contains(ex.id),
-            ))
-        .toList();
+    s.exercises = exs.map((ex) {
+      final opening = _openingSets(ex.id, count: plan?[ex.id], planned: planned[ex.id]);
+      final target = opening.where((st) => st.counts).firstOrNull;
+      return SessionExercise(
+        ex.id,
+        ex.name,
+        ex.primary,
+        opening,
+        linkedNext: chained.contains(ex.id),
+        targetReps: target?.reps,
+        targetWeight: target?.weight,
+      );
+    }).toList();
     if (deloadWeek && !s.manual) _lighten(s);
     _restTimer?.cancel();
     _elapsedBefore = 0;
@@ -1682,7 +1686,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       for (final e in s.exercises) {
         final doneSets = e.sets.where((st) => st.done).map((st) => st.logged).toList();
         if (doneSets.isNotEmpty) {
-          logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets, incline: lastIncline(e.id)));
+          logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets,
+              incline: lastIncline(e.id), targetReps: e.targetReps, targetWeight: e.targetWeight));
         }
       }
       final entry = LoggedSession(s.loggedAt ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
@@ -1706,6 +1711,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   void _storeSession(LoggedSession entry) {
+    applyAdaptive(entry);
     sessions.add(entry);
     sessions.sort((a, b) => a.date.compareTo(b.date));
     healthSave(entry);

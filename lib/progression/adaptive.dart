@@ -69,6 +69,20 @@ bool _hit(LiftTarget target, List<WorkingSet> sets, {required bool assisted}) =>
       (assisted ? s.loadKg <= target.loadKg + 0.005 : s.loadKg >= target.loadKg - 0.005),
 );
 
+typedef JudgedLift = ({LiftTarget target, List<WorkingSet> sets});
+
+int missedStreak(List<JudgedLift> history, {bool assisted = false}) {
+  if (history.isEmpty) return 0;
+  final target = history.first.target;
+  var streak = 0;
+  for (final session in history) {
+    if (session.target != target || session.sets.isEmpty) break;
+    if (_hit(target, session.sets, assisted: assisted)) break;
+    streak++;
+  }
+  return streak;
+}
+
 double _deload(double load, double step) {
   var aim = (load * 0.9 / step).round() * step;
   if (aim >= load - 0.005) aim = load - step;

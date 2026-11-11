@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-mixin SettingsState on FitCore, ToolsState, LibraryState {
+mixin SettingsState on FitCore, ToolsState, LibraryState, AdaptiveFlags {
   String themePref = 'dark';
 
   bool get dark => themePref == 'system'
@@ -623,6 +623,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   bool hasProgress(String exerciseId) {
+    if (adaptiveOn) return false;
     final step = progressStep[exerciseId];
     if (step == null && autoProgress == 'off') return false;
     return (step ?? 1) > 0 && progressRule(exerciseId).kind != ProgressKind.manual;
