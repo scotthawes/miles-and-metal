@@ -38,6 +38,8 @@ what was actually done.
   not rewind it.
 - **Running: four-week distance blocks.** Three weeks at +10% of the block's
   start, then 70% for the down week; a short week holds the next target.
+- **The block reads 100%, 110% and 120% of the start, then 70%** — the target
+  asked once is week one, and the next block starts where this one peaked.
 - **Quality sessions do not change**; only the weekly distance target moves.
 - **Adaptive replaces `autoProgress`** when on, with a per-exercise opt-out.
 
@@ -55,6 +57,6 @@ what was actually done.
 ## Sequencing
 
 1. Import diagnostics and a current build (done in this session).
-2. Strength engine and wiring.
+2. Strength engine (built 2026-11-11, `lib/progression/adaptive.dart`) and wiring.
 3. Running blocks and surfaces.
 4. Device pass: a real lift through a phase and a real running week.
