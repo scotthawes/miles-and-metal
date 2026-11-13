@@ -3727,6 +3727,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weightStepSetting => 'Ağırlık adımı';
 
   @override
+  String get adaptiveSetting => 'Uyarlanabilir ilerleme';
+
+  @override
+  String get adaptiveRowHint => 'Programdaki her hareket gerçekten kaldırdığına göre ilerler';
+
+  @override
+  String get adaptiveOptOutTitle => 'İlerleme yok';
+
+  @override
+  String get adaptiveOptOutHint => 'Bir hareketi kapat; programın verdiği tekrar ve ağırlığı korur.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Seçim yapabilmek için programa bir ağırlık hareketi ekle.';
+
+  @override
   String get weightStepHint => '− ve + düğmelerinin eklediği miktar';
 
   @override

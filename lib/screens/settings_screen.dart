@@ -50,6 +50,7 @@ import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
+import 'adaptive_sheet.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
 import 'training_profile_sheet.dart';
@@ -292,21 +293,46 @@ class SettingsScreen extends StatelessWidget {
                     (v) => fit.setWeightStep(double.parse(v)),
                     rowHint: t.weightStepHint,
                   ),
-                  _choiceRow(
-                    context,
-                    gc,
-                    PhosphorIconsRegular.trendUp,
-                    t.autoProgressSetting,
-                    [
-                      ('off', t.autoProgressOff, PhosphorIconsRegular.prohibit),
-                      ('weight', t.autoProgressWeight, PhosphorIconsRegular.barbell),
-                      ('reps', t.autoProgressReps, PhosphorIconsRegular.repeat),
-                    ],
-                    () => fit.autoProgress,
-                    fit.setAutoProgress,
-                    hint: t.autoProgressHint,
-                    rowHint: t.autoProgressRowHint,
+                  if (!fit.adaptiveOn)
+                    _choiceRow(
+                      context,
+                      gc,
+                      PhosphorIconsRegular.trendUp,
+                      t.autoProgressSetting,
+                      [
+                        ('off', t.autoProgressOff, PhosphorIconsRegular.prohibit),
+                        ('weight', t.autoProgressWeight, PhosphorIconsRegular.barbell),
+                        ('reps', t.autoProgressReps, PhosphorIconsRegular.repeat),
+                      ],
+                      () => fit.autoProgress,
+                      fit.setAutoProgress,
+                      hint: t.autoProgressHint,
+                      rowHint: t.autoProgressRowHint,
+                    ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setAdaptive(!fit.adaptiveOn),
+                    child: _prefRow(gc, PhosphorIconsRegular.trendUp, t.adaptiveSetting,
+                        TinySwitch(on: fit.adaptiveOn), hint: t.adaptiveRowHint),
                   ),
+                  if (fit.adaptiveOn)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => showAdaptiveSheet(context),
+                      child: _prefRow(
+                        gc,
+                        PhosphorIconsRegular.target,
+                        t.adaptiveOptOutTitle,
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(
+                            '${fit.adaptiveOptOutCount}/${fit.adaptiveCandidates.length}',
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                        ]),
+                      ),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => showTrainingProfileSheet(context),
@@ -754,7 +780,9 @@ class SettingsScreen extends StatelessWidget {
         (t.miniRest, PhosphorIconsRegular.timer),
         (t.effortSetting, PhosphorIconsRegular.gauge),
         (t.weightStepSetting, PhosphorIconsRegular.barbell),
-        (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
+        if (!fit.adaptiveOn) (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
+        (t.adaptiveSetting, PhosphorIconsRegular.trendUp),
+        if (fit.adaptiveOn) (t.adaptiveOptOutTitle, PhosphorIconsRegular.target),
         (t.deloadSetting, PhosphorIconsRegular.feather),
         (t.voiceSetting, PhosphorIconsRegular.waveform),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),

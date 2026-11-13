@@ -20,7 +20,28 @@ mixin AdaptiveFlags on FitCore {
   }
 }
 
-mixin ProgressionState on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile {
+mixin ProgressionState
+    on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile {
+  /// The routine exercises the engine can advance: the lift-mode ones the
+  /// routines plan, named and sorted for the opt-out list.
+  List<String> get adaptiveCandidates {
+    final ids = <String>{};
+    for (final r in routines) {
+      for (final id in r.exerciseIds) {
+        if (modeOf(id).isNotEmpty) continue;
+        if (exerciseById(id) == null) continue;
+        ids.add(id);
+      }
+    }
+    return ids.toList()..sort((a, b) {
+      String name(String id) => t.catalogName(id, exerciseById(id)!.name);
+      return name(a).toLowerCase().compareTo(name(b).toLowerCase());
+    });
+  }
+
+  /// How many of the candidates the user has opted out of.
+  int get adaptiveOptOutCount => adaptiveCandidates.where(adaptiveOptOut.contains).length;
+
   void applyAdaptive(LoggedSession entry) {
     final id = entry.routineId;
     if (id == null || entry.deload || !adaptiveOn || !trainsLift) return;

@@ -3745,6 +3745,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get weightStepSetting => 'Pas de poids';
 
   @override
+  String get adaptiveSetting => 'Progression adaptative';
+
+  @override
+  String get adaptiveRowHint =>
+      'Chaque exercice de la routine progresse selon ce que tu as réellement soulevé';
+
+  @override
+  String get adaptiveOptOutTitle => 'Sans progression';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Désactive un exercice : il garde les répétitions et la charge prévues par ta routine.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Ajoute un exercice de musculation à une routine pour pouvoir choisir.';
+
+  @override
   String get weightStepHint => 'Ce qu’ajoutent les boutons − et +';
 
   @override

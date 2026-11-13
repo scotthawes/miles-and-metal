@@ -3732,6 +3732,23 @@ class AppLocalizationsNl extends AppLocalizations {
   String get weightStepSetting => 'Gewichtsstap';
 
   @override
+  String get adaptiveSetting => 'Adaptieve progressie';
+
+  @override
+  String get adaptiveRowHint =>
+      'Elke oefening in de routine gaat vooruit op basis van wat je echt hebt getild';
+
+  @override
+  String get adaptiveOptOutTitle => 'Geen progressie';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Zet een oefening uit; hij houdt de herhalingen en het gewicht van je routine.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Voeg een krachtoefening aan een routine toe om te kunnen kiezen.';
+
+  @override
   String get weightStepHint => 'Wat de knoppen − en + toevoegen';
 
   @override

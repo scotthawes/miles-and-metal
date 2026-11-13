@@ -3721,6 +3721,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get weightStepSetting => 'Incremento de peso';
 
   @override
+  String get adaptiveSetting => 'Progressão adaptativa';
+
+  @override
+  String get adaptiveRowHint => 'Cada exercício da rotina avança conforme o que levantaste de facto';
+
+  @override
+  String get adaptiveOptOutTitle => 'Sem progressão';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Desliga um exercício: mantém as repetições e a carga que a rotina indica.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Adiciona um exercício de força a uma rotina para poderes escolher.';
+
+  @override
   String get weightStepHint => 'O que os botões − e + somam';
 
   @override

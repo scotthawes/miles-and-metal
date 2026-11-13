@@ -3706,6 +3706,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get weightStepSetting => 'گام وزن';
 
   @override
+  String get adaptiveSetting => 'پیشرفت تطبیقی';
+
+  @override
+  String get adaptiveRowHint => 'هر تمرین روتین بر اساس آنچه واقعاً بلند کردهای پیش میرود';
+
+  @override
+  String get adaptiveOptOutTitle => 'بدون پیشرفت';
+
+  @override
+  String get adaptiveOptOutHint => 'یک تمرین را خاموش کن تا تکرارها و وزن تعیینشده در روتین را حفظ کند.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'برای انتخاب، یک تمرین قدرتی به روتین اضافه کن.';
+
+  @override
   String get weightStepHint => 'مقداری که دکمه‌های − و + اضافه می‌کنند';
 
   @override

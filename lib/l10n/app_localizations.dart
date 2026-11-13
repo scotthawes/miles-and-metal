@@ -6688,6 +6688,36 @@ abstract class AppLocalizations {
   /// **'Weight step'**
   String get weightStepSetting;
 
+  /// No description provided for @adaptiveSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive progression'**
+  String get adaptiveSetting;
+
+  /// No description provided for @adaptiveRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each routine exercise moves forward from what you actually lifted'**
+  String get adaptiveRowHint;
+
+  /// No description provided for @adaptiveOptOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not progressing'**
+  String get adaptiveOptOutTitle;
+
+  /// No description provided for @adaptiveOptOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn an exercise off and it keeps the reps and load your routine prescribes.'**
+  String get adaptiveOptOutHint;
+
+  /// No description provided for @adaptiveOptOutEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a routine exercise that lifts to choose from.'**
+  String get adaptiveOptOutEmpty;
+
   /// No description provided for @weightStepHint.
   ///
   /// In en, this message translates to:

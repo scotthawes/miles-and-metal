@@ -3717,6 +3717,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightStepSetting => 'Weight step';
 
   @override
+  String get adaptiveSetting => 'Adaptive progression';
+
+  @override
+  String get adaptiveRowHint => 'Each routine exercise moves forward from what you actually lifted';
+
+  @override
+  String get adaptiveOptOutTitle => 'Not progressing';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Turn an exercise off and it keeps the reps and load your routine prescribes.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Add a routine exercise that lifts to choose from.';
+
+  @override
   String get weightStepHint => 'What the − and + buttons add';
 
   @override

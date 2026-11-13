@@ -3742,6 +3742,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get weightStepSetting => 'Крок ваги';
 
   @override
+  String get adaptiveSetting => 'Адаптивна прогресія';
+
+  @override
+  String get adaptiveRowHint => 'Кожна вправа в програмі зростає від того, що ти реально підняв';
+
+  @override
+  String get adaptiveOptOutTitle => 'Без прогресії';
+
+  @override
+  String get adaptiveOptOutHint => 'Вимкни вправу — вона збереже повтори й вагу з програми.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Додай силову вправу до програми, щоб було з чого вибирати.';
+
+  @override
   String get weightStepHint => 'Скільки додають кнопки − і +';
 
   @override

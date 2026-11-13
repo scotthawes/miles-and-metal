@@ -3830,6 +3830,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weightStepSetting => 'Шаг веса';
 
   @override
+  String get adaptiveSetting => 'Адаптивная прогрессия';
+
+  @override
+  String get adaptiveRowHint => 'Каждое упражнение в программе растёт от того, что ты реально поднял';
+
+  @override
+  String get adaptiveOptOutTitle => 'Без прогрессии';
+
+  @override
+  String get adaptiveOptOutHint => 'Выключи упражнение — оно сохранит повторы и вес из программы.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Добавь силовое упражнение в программу, чтобы было из чего выбирать.';
+
+  @override
   String get weightStepHint => 'Сколько добавляют кнопки − и +';
 
   @override

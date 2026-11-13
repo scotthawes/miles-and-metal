@@ -3620,6 +3620,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weightStepSetting => '重量の刻み';
 
   @override
+  String get adaptiveSetting => '適応型プログレッション';
+
+  @override
+  String get adaptiveRowHint => 'ルーティンの各種目は、実際に挙げた内容から進みます';
+
+  @override
+  String get adaptiveOptOutTitle => '進めない';
+
+  @override
+  String get adaptiveOptOutHint => '種目をオフにすると、ルーティンの回数と重量のままになります。';
+
+  @override
+  String get adaptiveOptOutEmpty => '選べるようにルーティンにウエイト種目を追加してください。';
+
+  @override
   String get weightStepHint => '− と + ボタンで増減する量';
 
   @override

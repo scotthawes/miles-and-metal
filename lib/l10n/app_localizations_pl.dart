@@ -3736,6 +3736,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get weightStepSetting => 'Krok ciężaru';
 
   @override
+  String get adaptiveSetting => 'Progresja adaptacyjna';
+
+  @override
+  String get adaptiveRowHint =>
+      'Każde ćwiczenie w planie rozwija się na podstawie tego, co naprawdę podniosłeś';
+
+  @override
+  String get adaptiveOptOutTitle => 'Bez progresji';
+
+  @override
+  String get adaptiveOptOutHint => 'Wyłącz ćwiczenie, a zachowa powtórzenia i obciążenie z planu.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Dodaj ćwiczenie siłowe do planu, aby móc wybierać.';
+
+  @override
   String get weightStepHint => 'Ile dodają przyciski − i +';
 
   @override

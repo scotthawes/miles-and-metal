@@ -3716,6 +3716,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get weightStepSetting => 'خطوة الوزن';
 
   @override
+  String get adaptiveSetting => 'تقدم تكيفي';
+
+  @override
+  String get adaptiveRowHint => 'كل تمرين في الروتين يتقدم حسب ما رفعته فعلاً';
+
+  @override
+  String get adaptiveOptOutTitle => 'بدون تقدم';
+
+  @override
+  String get adaptiveOptOutHint => 'أوقف تمرينًا فيحتفظ بالتكرارات والوزن المحددين في روتينك.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'أضف تمرين قوة إلى روتين لتتمكن من الاختيار.';
+
+  @override
   String get weightStepHint => 'ما تضيفه زرّا − و+';
 
   @override
