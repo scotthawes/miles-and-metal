@@ -3706,6 +3706,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get weightStepSetting => 'گام وزن';
 
   @override
+  String get adaptiveSetting => 'پیشرفت تطبیقی';
+
+  @override
+  String get adaptiveRowHint => 'هر تمرین روتین بر اساس آنچه واقعاً بلند کردهای پیش میرود';
+
+  @override
+  String get adaptiveOptOutTitle => 'بدون پیشرفت';
+
+  @override
+  String get adaptiveOptOutHint => 'یک تمرین را خاموش کن تا تکرارها و وزن تعیینشده در روتین را حفظ کند.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'برای انتخاب، یک تمرین قدرتی به روتین اضافه کن.';
+
+  @override
   String get weightStepHint => 'مقداری که دکمه‌های − و + اضافه می‌کنند';
 
   @override
@@ -7497,4 +7512,37 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runEditTitle => 'ویرایش دویدن';
+
+  @override
+  String get trainProfileTitle => 'تمرین';
+
+  @override
+  String get trainProfileHint => 'چه کاری میکنی و به چه چیزی میخواهی برسی';
+
+  @override
+  String get trainProfileAsk => 'چه کاری میکنی؟';
+
+  @override
+  String get trainProfileAim => 'به چه چیزی میخواهی برسی؟';
+
+  @override
+  String get trainLifting => 'وزنهبرداری';
+
+  @override
+  String get trainRunning => 'دویدن';
+
+  @override
+  String get trainCycling => 'دوچرخه';
+
+  @override
+  String get trainAimStrength => 'قوی‌تر شو';
+
+  @override
+  String get trainAimDistance => 'مسافت بیشتر';
+
+  @override
+  String get trainAimBoth => 'هر دو';
+
+  @override
+  String get trainAimHealth => 'سلامت عمومی';
 }

@@ -3727,6 +3727,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weightStepSetting => 'Ağırlık adımı';
 
   @override
+  String get adaptiveSetting => 'Uyarlanabilir ilerleme';
+
+  @override
+  String get adaptiveRowHint => 'Programdaki her hareket gerçekten kaldırdığına göre ilerler';
+
+  @override
+  String get adaptiveOptOutTitle => 'İlerleme yok';
+
+  @override
+  String get adaptiveOptOutHint => 'Bir hareketi kapat; programın verdiği tekrar ve ağırlığı korur.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Seçim yapabilmek için programa bir ağırlık hareketi ekle.';
+
+  @override
   String get weightStepHint => '− ve + düğmelerinin eklediği miktar';
 
   @override
@@ -7567,4 +7582,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Koşuyu düzenle';
+
+  @override
+  String get trainProfileTitle => 'Antrenman';
+
+  @override
+  String get trainProfileHint => 'Ne yaptığın ve neye hazırlandığın';
+
+  @override
+  String get trainProfileAsk => 'Ne yapıyorsun?';
+
+  @override
+  String get trainProfileAim => 'Neye hazırlanıyorsun?';
+
+  @override
+  String get trainLifting => 'Ağırlık';
+
+  @override
+  String get trainRunning => 'Koşu';
+
+  @override
+  String get trainCycling => 'Bisiklet';
+
+  @override
+  String get trainAimStrength => 'Güçlen';
+
+  @override
+  String get trainAimDistance => 'Mesafe';
+
+  @override
+  String get trainAimBoth => 'İkisi';
+
+  @override
+  String get trainAimHealth => 'Genel sağlık';
 }

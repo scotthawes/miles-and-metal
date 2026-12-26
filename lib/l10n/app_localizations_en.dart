@@ -3717,6 +3717,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightStepSetting => 'Weight step';
 
   @override
+  String get adaptiveSetting => 'Adaptive progression';
+
+  @override
+  String get adaptiveRowHint => 'Each routine exercise moves forward from what you actually lifted';
+
+  @override
+  String get adaptiveOptOutTitle => 'Not progressing';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Turn an exercise off and it keeps the reps and load your routine prescribes.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Add a routine exercise that lifts to choose from.';
+
+  @override
   String get weightStepHint => 'What the − and + buttons add';
 
   @override
@@ -7531,4 +7547,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Edit run';
+
+  @override
+  String get trainProfileTitle => 'Training';
+
+  @override
+  String get trainProfileHint => 'What you do and what you\'re working toward';
+
+  @override
+  String get trainProfileAsk => 'What do you do?';
+
+  @override
+  String get trainProfileAim => 'What are you working toward?';
+
+  @override
+  String get trainLifting => 'Lifting';
+
+  @override
+  String get trainRunning => 'Running';
+
+  @override
+  String get trainCycling => 'Cycling';
+
+  @override
+  String get trainAimStrength => 'Build strength';
+
+  @override
+  String get trainAimDistance => 'Build distance';
+
+  @override
+  String get trainAimBoth => 'Both';
+
+  @override
+  String get trainAimHealth => 'General health';
 }

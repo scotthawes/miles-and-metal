@@ -3721,6 +3721,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get weightStepSetting => 'Incremento de peso';
 
   @override
+  String get adaptiveSetting => 'Progressão adaptativa';
+
+  @override
+  String get adaptiveRowHint => 'Cada exercício da rotina avança conforme o que levantaste de facto';
+
+  @override
+  String get adaptiveOptOutTitle => 'Sem progressão';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Desliga um exercício: mantém as repetições e a carga que a rotina indica.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Adiciona um exercício de força a uma rotina para poderes escolher.';
+
+  @override
   String get weightStepHint => 'O que os botões − e + somam';
 
   @override
@@ -7563,4 +7579,37 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Editar corrida';
+
+  @override
+  String get trainProfileTitle => 'Treino';
+
+  @override
+  String get trainProfileHint => 'O que você faz e o que busca';
+
+  @override
+  String get trainProfileAsk => 'O que você faz?';
+
+  @override
+  String get trainProfileAim => 'O que você busca?';
+
+  @override
+  String get trainLifting => 'Musculação';
+
+  @override
+  String get trainRunning => 'Corrida';
+
+  @override
+  String get trainCycling => 'Bike';
+
+  @override
+  String get trainAimStrength => 'Ganhar força';
+
+  @override
+  String get trainAimDistance => 'Ganhar distância';
+
+  @override
+  String get trainAimBoth => 'Os dois';
+
+  @override
+  String get trainAimHealth => 'Saúde geral';
 }

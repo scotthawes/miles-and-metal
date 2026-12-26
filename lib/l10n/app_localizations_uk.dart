@@ -3742,6 +3742,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get weightStepSetting => 'Крок ваги';
 
   @override
+  String get adaptiveSetting => 'Адаптивна прогресія';
+
+  @override
+  String get adaptiveRowHint => 'Кожна вправа в програмі зростає від того, що ти реально підняв';
+
+  @override
+  String get adaptiveOptOutTitle => 'Без прогресії';
+
+  @override
+  String get adaptiveOptOutHint => 'Вимкни вправу — вона збереже повтори й вагу з програми.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Додай силову вправу до програми, щоб було з чого вибирати.';
+
+  @override
   String get weightStepHint => 'Скільки додають кнопки − і +';
 
   @override
@@ -7664,4 +7679,37 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Змінити пробіжку';
+
+  @override
+  String get trainProfileTitle => 'Тренування';
+
+  @override
+  String get trainProfileHint => 'Що ти робиш і до чого йдеш';
+
+  @override
+  String get trainProfileAsk => 'Що ти робиш?';
+
+  @override
+  String get trainProfileAim => 'До чого ти йдеш?';
+
+  @override
+  String get trainLifting => 'Силові';
+
+  @override
+  String get trainRunning => 'Біг';
+
+  @override
+  String get trainCycling => 'Велосипед';
+
+  @override
+  String get trainAimStrength => 'Стати сильнішим';
+
+  @override
+  String get trainAimDistance => 'Більше дистанції';
+
+  @override
+  String get trainAimBoth => 'І те й те';
+
+  @override
+  String get trainAimHealth => 'Загальне здоров\'я';
 }

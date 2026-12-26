@@ -282,19 +282,37 @@ class HomeScreen extends StatelessWidget {
     final routine = fit.rotating ? rest ?? fit.todayRoutine : fit.todayRoutine;
     final focus = fit.suggestedFocus;
     final isRoutine = routine != null && routine.exerciseIds.isNotEmpty;
+    final runLed = rest == null && !isRoutine && fit.trainsDistance && !fit.showsStrength;
+    final now = DateTime.now();
+    final weekStart = DateTime(now.year, now.month, now.day)
+        .subtract(Duration(days: (now.weekday - fit.weekStartDay + 7) % 7));
+    final weekKm = TrainingLog.instance.runs
+            .where((r) => !r.start.isBefore(weekStart))
+            .fold<double>(0, (a, r) => a + r.distanceM) /
+        1000;
+    final sports = [
+      if (fit.disciplines.contains('run')) t.runSportRun,
+      if (fit.disciplines.contains('ride')) t.runSportRide,
+    ].join(' · ');
     final label = rest != null
         ? (fit.rotating ? t.rotationTitle : t.weeklyPlan)
         : isRoutine
             ? t.todaysRoutine
-            : t.todaysFocus;
+            : runLed
+                ? t.thisWeek
+                : t.todaysFocus;
     final title = rest != null
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
-            : focus.title;
+            : runLed
+                ? sports
+                : focus.title;
     final today = fit.routinesOn(DateTime.now());
     final done = rest == null && isRoutine && fit.pendingRoutinesOn(DateTime.now()).isEmpty;
-    final subtitle = rest != null
+    final subtitle = runLed
+        ? (weekKm > 0 ? fit.distanceLabel(weekKm) : t.runsEmpty)
+        : rest != null
         ? [
             t.rotationRestUpNext(fit.routineTitle(rest)),
             if (next != null)
@@ -401,30 +419,36 @@ class HomeScreen extends StatelessWidget {
                   Row(children: [
                     Expanded(
                       child: PrimaryButton(
-                        label: rest != null
-                            ? t.trainAnyway
-                            : done
-                                ? t.trainAgain
-                                : t.startWorkout,
+                        label: runLed
+                            ? t.runStartTitle
+                            : rest != null
+                                ? t.trainAnyway
+                                : done
+                                    ? t.trainAgain
+                                    : t.startWorkout,
                         icon: Ic.play,
                         height: 52,
                         bg: done || rest != null ? gc.bgRaised2 : null,
                         fg: done || rest != null ? gc.text : null,
-                        onTap: next != null
-                            ? () => showStartSheet(context)
-                            : isRoutine
-                                ? () => fit.startRoutine(routine)
-                                : fit.startFocusWorkout,
+                        onTap: runLed
+                            ? () => showRunStartSheet(context)
+                            : next != null
+                                ? () => showStartSheet(context)
+                                : isRoutine
+                                    ? () => fit.startRoutine(routine)
+                                    : fit.startFocusWorkout,
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: PrimaryButton(
-                        label: t.runStartTitle,
+                        label: runLed ? t.startWorkout : t.runStartTitle,
                         height: 52,
                         bg: gc.bgRaised2,
                         fg: gc.text,
-                        onTap: () => showRunStartSheet(context),
+                        onTap: runLed
+                            ? () => showStartSheet(context)
+                            : () => showRunStartSheet(context),
                       ),
                     ),
                     if (isRoutine && !done && rest == null) ...[

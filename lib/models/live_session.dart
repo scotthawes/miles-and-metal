@@ -45,13 +45,16 @@ class SessionSet {
 }
 
 class SessionExercise {
-  SessionExercise(this.id, this.name, this.primary, this.sets, {this.linkedNext = false, this.swappedFrom});
+  SessionExercise(this.id, this.name, this.primary, this.sets,
+      {this.linkedNext = false, this.swappedFrom, this.targetReps, this.targetWeight});
   final String id;
   final String name;
   final String primary;
   final List<SessionSet> sets;
   bool linkedNext;
   final String? swappedFrom;
+  final int? targetReps;
+  final double? targetWeight;
 
   bool get hasUndone => sets.any((s) => !s.done);
 
@@ -62,6 +65,8 @@ class SessionExercise {
         's': sets.map((s) => s.toJson()).toList(),
         if (linkedNext) 'l': true,
         if (swappedFrom != null) 'sw': swappedFrom,
+        if (targetReps != null) 'tr': targetReps,
+        if (targetWeight != null) 'tw': targetWeight,
       };
   factory SessionExercise.fromJson(Map<String, dynamic> j) => SessionExercise(
         j['id'] as String,
@@ -70,6 +75,8 @@ class SessionExercise {
         (j['s'] as List).map((e) => SessionSet.fromJson((e as Map).cast<String, dynamic>())).toList(),
         linkedNext: j['l'] as bool? ?? false,
         swappedFrom: j['sw'] as String?,
+        targetReps: (j['tr'] as num?)?.toInt(),
+        targetWeight: (j['tw'] as num?)?.toDouble(),
       );
 }
 

@@ -72,3 +72,6 @@ site/
 # OS junk
 Thumbs.db
 desktop.ini
+
+# dagr run state (local only)
+.dagr/

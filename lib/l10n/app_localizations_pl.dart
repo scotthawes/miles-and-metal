@@ -3736,6 +3736,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get weightStepSetting => 'Krok ciężaru';
 
   @override
+  String get adaptiveSetting => 'Progresja adaptacyjna';
+
+  @override
+  String get adaptiveRowHint =>
+      'Każde ćwiczenie w planie rozwija się na podstawie tego, co naprawdę podniosłeś';
+
+  @override
+  String get adaptiveOptOutTitle => 'Bez progresji';
+
+  @override
+  String get adaptiveOptOutHint => 'Wyłącz ćwiczenie, a zachowa powtórzenia i obciążenie z planu.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Dodaj ćwiczenie siłowe do planu, aby móc wybierać.';
+
+  @override
   String get weightStepHint => 'Ile dodają przyciski − i +';
 
   @override
@@ -7668,4 +7684,37 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Edytuj bieg';
+
+  @override
+  String get trainProfileTitle => 'Trening';
+
+  @override
+  String get trainProfileHint => 'Co robisz i do czego dążysz';
+
+  @override
+  String get trainProfileAsk => 'Co robisz?';
+
+  @override
+  String get trainProfileAim => 'Do czego dążysz?';
+
+  @override
+  String get trainLifting => 'Siłownia';
+
+  @override
+  String get trainRunning => 'Bieganie';
+
+  @override
+  String get trainCycling => 'Rower';
+
+  @override
+  String get trainAimStrength => 'Siła';
+
+  @override
+  String get trainAimDistance => 'Dystans';
+
+  @override
+  String get trainAimBoth => 'Oba';
+
+  @override
+  String get trainAimHealth => 'Zdrowie';
 }

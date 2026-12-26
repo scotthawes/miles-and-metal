@@ -72,13 +72,18 @@ enum PrKind {
 typedef PersonalRecord = ({String id, String name, PrKind kind, double best, double oneRm});
 
 class LoggedExercise {
-  LoggedExercise(this.id, this.name, this.primary, this.sets, {this.incline, this.kcal});
+  LoggedExercise(this.id, this.name, this.primary, this.sets,
+      {this.incline, this.kcal, this.targetReps, this.targetWeight});
   final String id;
   final String name;
   final String primary;
   final List<LoggedSet> sets;
   double? incline;
   int? kcal;
+  final int? targetReps;
+  final double? targetWeight;
+
+  bool get hadTarget => targetReps != null && targetReps! > 0;
 
   List<LoggedSet> get workingSets => sets.where((s) => s.counts).toList();
 
@@ -100,6 +105,8 @@ class LoggedExercise {
         's': sets.map((s) => s.toJson()).toList(),
         if (incline != null) 'g': incline,
         if (kcal != null) 'kc': kcal,
+        if (targetReps != null) 'tr': targetReps,
+        if (targetWeight != null) 'tw': targetWeight,
       };
   factory LoggedExercise.fromJson(Map<String, dynamic> j) => LoggedExercise(
         j['id'] as String,
@@ -108,6 +115,8 @@ class LoggedExercise {
         (j['s'] as List).map((e) => LoggedSet.fromJson(e as Map<String, dynamic>)).toList(),
         incline: (j['g'] as num?)?.toDouble(),
         kcal: (j['kc'] as num?)?.toInt(),
+        targetReps: (j['tr'] as num?)?.toInt(),
+        targetWeight: (j['tw'] as num?)?.toDouble(),
       );
 }
 

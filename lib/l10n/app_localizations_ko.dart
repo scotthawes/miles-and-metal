@@ -3631,6 +3631,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weightStepSetting => '무게 단위';
 
   @override
+  String get adaptiveSetting => '적응형 진행';
+
+  @override
+  String get adaptiveRowHint => '루틴의 각 운동은 실제로 든 기록을 기준으로 진행됩니다';
+
+  @override
+  String get adaptiveOptOutTitle => '진행 안 함';
+
+  @override
+  String get adaptiveOptOutHint => '운동을 끄면 루틴에 적힌 반복과 무게를 그대로 유지합니다.';
+
+  @override
+  String get adaptiveOptOutEmpty => '선택하려면 루틴에 웨이트 운동을 추가하세요.';
+
+  @override
   String get weightStepHint => '− 및 + 버튼이 더하는 양';
 
   @override
@@ -7367,4 +7382,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runEditTitle => '러닝 편집';
+
+  @override
+  String get trainProfileTitle => '트레이닝';
+
+  @override
+  String get trainProfileHint => '무엇을 하고 무엇을 목표로 하는지';
+
+  @override
+  String get trainProfileAsk => '무엇을 하나요?';
+
+  @override
+  String get trainProfileAim => '무엇을 목표로 하나요?';
+
+  @override
+  String get trainLifting => '웨이트';
+
+  @override
+  String get trainRunning => '러닝';
+
+  @override
+  String get trainCycling => '사이클링';
+
+  @override
+  String get trainAimStrength => '힘 기르기';
+
+  @override
+  String get trainAimDistance => '거리 늘리기';
+
+  @override
+  String get trainAimBoth => '둘 다';
+
+  @override
+  String get trainAimHealth => '건강 관리';
 }

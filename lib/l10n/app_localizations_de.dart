@@ -3741,6 +3741,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get weightStepSetting => 'Gewichtsschritt';
 
   @override
+  String get adaptiveSetting => 'Adaptive Progression';
+
+  @override
+  String get adaptiveRowHint =>
+      'Jede Übung der Routine entwickelt sich aus dem, was du tatsächlich gehoben hast';
+
+  @override
+  String get adaptiveOptOutTitle => 'Ohne Progression';
+
+  @override
+  String get adaptiveOptOutHint =>
+      'Schalte eine Übung aus, dann behält sie die Wiederholungen und das Gewicht aus deiner Routine.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Füge einer Routine eine Kraftübung hinzu, um auszuwählen.';
+
+  @override
   String get weightStepHint => 'Was die Tasten − und + hinzufügen';
 
   @override
@@ -7586,4 +7603,37 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Lauf bearbeiten';
+
+  @override
+  String get trainProfileTitle => 'Training';
+
+  @override
+  String get trainProfileHint => 'Was du machst und worauf du hinarbeitest';
+
+  @override
+  String get trainProfileAsk => 'Was machst du?';
+
+  @override
+  String get trainProfileAim => 'Worauf trainierst du hin?';
+
+  @override
+  String get trainLifting => 'Krafttraining';
+
+  @override
+  String get trainRunning => 'Laufen';
+
+  @override
+  String get trainCycling => 'Radfahren';
+
+  @override
+  String get trainAimStrength => 'Stärker werden';
+
+  @override
+  String get trainAimDistance => 'Weiter laufen';
+
+  @override
+  String get trainAimBoth => 'Beides';
+
+  @override
+  String get trainAimHealth => 'Allgemeine Fitness';
 }

@@ -3575,6 +3575,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weightStepSetting => '重量步长';
 
   @override
+  String get adaptiveSetting => '自适应渐进';
+
+  @override
+  String get adaptiveRowHint => '每个动作按你实际举起的重量推进';
+
+  @override
+  String get adaptiveOptOutTitle => '不推进';
+
+  @override
+  String get adaptiveOptOutHint => '关闭某个动作，它会保持计划中的次数和重量。';
+
+  @override
+  String get adaptiveOptOutEmpty => '先在计划中加入力量动作，才能选择。';
+
+  @override
   String get weightStepHint => '− 和 + 按钮每次增减的量';
 
   @override
@@ -7294,6 +7309,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runEditTitle => '编辑跑步';
+
+  @override
+  String get trainProfileTitle => '训练';
+
+  @override
+  String get trainProfileHint => '你做什么、想达到什么';
+
+  @override
+  String get trainProfileAsk => '你做什么？';
+
+  @override
+  String get trainProfileAim => '你想达到什么？';
+
+  @override
+  String get trainLifting => '力量训练';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '骑行';
+
+  @override
+  String get trainAimStrength => '增强力量';
+
+  @override
+  String get trainAimDistance => '提升距离';
+
+  @override
+  String get trainAimBoth => '两者';
+
+  @override
+  String get trainAimHealth => '整体健康';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -10872,6 +10920,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get weightStepSetting => '重量步長';
 
   @override
+  String get adaptiveSetting => '自適應漸進';
+
+  @override
+  String get adaptiveRowHint => '每個動作按你實際舉起的重量推進';
+
+  @override
+  String get adaptiveOptOutTitle => '不推進';
+
+  @override
+  String get adaptiveOptOutHint => '關閉某個動作，它會保持計畫中的次數和重量。';
+
+  @override
+  String get adaptiveOptOutEmpty => '先在計畫中加入力量動作，才能選擇。';
+
+  @override
   String get weightStepHint => '− 和 + 按鈕每次增減的量';
 
   @override
@@ -13616,4 +13679,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runEditTitle => '編輯跑步';
+
+  @override
+  String get trainProfileTitle => '訓練';
+
+  @override
+  String get trainProfileHint => '你做什麼、想達成什麼';
+
+  @override
+  String get trainProfileAsk => '你做什麼？';
+
+  @override
+  String get trainProfileAim => '你想達成什麼？';
+
+  @override
+  String get trainLifting => '重量訓練';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '騎行';
+
+  @override
+  String get trainAimStrength => '增強力量';
+
+  @override
+  String get trainAimDistance => '提升距離';
+
+  @override
+  String get trainAimBoth => '兩者';
+
+  @override
+  String get trainAimHealth => '整體健康';
 }

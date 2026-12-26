@@ -24,6 +24,7 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../progression/adaptive.dart';
 import '../log/metrics.dart';
 import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
@@ -62,6 +63,8 @@ part 'moments_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
+part 'training_state.dart';
+part 'progression_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
 part 'settings_state.dart';
@@ -72,7 +75,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgressionState, WorkoutState {
   FitState() {
     TrainingLog.instance = TrainingLog(
       sessions: () => sessions,
@@ -321,6 +324,21 @@ class FitState extends FitCore
     toastSound = data['toastSound'] as bool? ?? true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
+    adaptiveOn = data['adaptive'] as bool? ?? false;
+    adaptiveOptOut
+      ..clear()
+      ..addAll(((data['adaptiveOptOut'] as List?) ?? const []).whereType<String>());
+    adaptivePhase
+      ..clear()
+      ..addAll(((data['adaptivePhase'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(1, 60))));
+    disciplines
+      ..clear()
+      ..addAll(((data['disciplines'] as List?) ?? const ['lift']).whereType<String>().where(TrainingProfile.disciplineIds.contains));
+    if (disciplines.isEmpty) disciplines.add('lift');
+    final wanted = data['aim'] as String? ?? 'strength';
+    aim = TrainingProfile.aims.contains(wanted) ? wanted : 'strength';
+    fitAimToActivities();
     Beeper.instance.chimeOn = toastSound;
     heatmapLabels = data['heatLabels'] as bool? ?? true;
     hideShots = data['hideShots'] as bool? ?? false;
@@ -582,6 +600,11 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
+        if (adaptiveOn) 'adaptive': true,
+        if (adaptiveOptOut.isNotEmpty) 'adaptiveOptOut': adaptiveOptOut.toList(),
+        if (adaptivePhase.isNotEmpty) 'adaptivePhase': Map.of(adaptivePhase),
+        if (!setEquals(disciplines, const {'lift'})) 'disciplines': disciplines.toList(),
+        if (aim != 'strength') 'aim': aim,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
         'weekStart': weekStartDay,
@@ -844,6 +867,13 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     autoProgress = 'off';
+    adaptiveOn = false;
+    adaptiveOptOut.clear();
+    adaptivePhase.clear();
+    disciplines
+      ..clear()
+      ..add('lift');
+    aim = 'strength';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
     hideShots = false;

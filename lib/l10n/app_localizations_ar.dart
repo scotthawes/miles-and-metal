@@ -3716,6 +3716,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get weightStepSetting => 'خطوة الوزن';
 
   @override
+  String get adaptiveSetting => 'تقدم تكيفي';
+
+  @override
+  String get adaptiveRowHint => 'كل تمرين في الروتين يتقدم حسب ما رفعته فعلاً';
+
+  @override
+  String get adaptiveOptOutTitle => 'بدون تقدم';
+
+  @override
+  String get adaptiveOptOutHint => 'أوقف تمرينًا فيحتفظ بالتكرارات والوزن المحددين في روتينك.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'أضف تمرين قوة إلى روتين لتتمكن من الاختيار.';
+
+  @override
   String get weightStepHint => 'ما تضيفه زرّا − و+';
 
   @override
@@ -7564,4 +7579,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'تعديل الجولة';
+
+  @override
+  String get trainProfileTitle => 'التدريب';
+
+  @override
+  String get trainProfileHint => 'ماذا تفعل وما هدفك';
+
+  @override
+  String get trainProfileAsk => 'ماذا تفعل؟';
+
+  @override
+  String get trainProfileAim => 'ما هدفك؟';
+
+  @override
+  String get trainLifting => 'رفع الأثقال';
+
+  @override
+  String get trainRunning => 'الجري';
+
+  @override
+  String get trainCycling => 'الدراجة';
+
+  @override
+  String get trainAimStrength => 'زد قوتك';
+
+  @override
+  String get trainAimDistance => 'زد مسافتك';
+
+  @override
+  String get trainAimBoth => 'كلاهما';
+
+  @override
+  String get trainAimHealth => 'صحة عامة';
 }
