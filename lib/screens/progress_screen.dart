@@ -676,7 +676,7 @@ class _DaySheet extends StatelessWidget {
               ),
             ),
           ),
-          if (!fit.isSessionActive)
+          if (fit.session == null || fit.session!.complete)
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _confirmResume(context, s),

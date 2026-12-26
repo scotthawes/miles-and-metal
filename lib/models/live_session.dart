@@ -17,8 +17,8 @@ class SessionSet {
 
   LoggedSet get logged => LoggedSet(reps, weight, kind: kind, rpe: rpe, sec: sec, km: km, note: note.trim());
 
-  SessionSet copy({bool done = false}) =>
-      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km);
+  SessionSet copy({bool done = false}) => SessionSet(reps, weight, done,
+      kind: kind, rpe: rpe, sec: sec, km: km, rest: rest, note: note);
 
   Map<String, dynamic> toJson() => {
         'r': reps,
@@ -56,7 +56,7 @@ class SessionExercise {
   final int? targetReps;
   final double? targetWeight;
 
-  bool get hasUndone => sets.any((s) => !s.done);
+  bool get hasUndone => sets.any((s) => s.counts && !s.done);
 
   Map<String, dynamic> toJson() => {
         'id': id,

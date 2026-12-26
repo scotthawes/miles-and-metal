@@ -57,6 +57,7 @@ class RunRecorder {
       splitM: splitM,
       lastMs: (checkpoint['lastSplitMs'] as num?)?.toInt() ?? start,
       splitStartM: (checkpoint['splitStart'] as num?)?.toDouble() ?? 0,
+      gapMs: (checkpoint['splitGapMs'] as num?)?.toInt() ?? 0,
     )..splits.addAll([
         for (final split in (checkpoint['splits'] as List? ?? const []))
           RunSplit.fromJson((split as Map).cast<String, dynamic>()),
@@ -69,6 +70,13 @@ class RunRecorder {
       for (final point in (checkpoint['route'] as List? ?? const []))
         GeoPoint.fromJson((point as List<dynamic>)),
     ]);
+    _hr.addAll([
+      for (final sample in (checkpoint['hr'] as List? ?? const []))
+        HrSample.fromJson((sample as List).cast<dynamic>()),
+    ]);
+    _gapMs = (checkpoint['gapMs'] as num?)?.toInt() ?? 0;
+    _restoreGapFromMs = (checkpoint['restoreGapFrom'] as num?)?.toInt() ?? _lastMs;
+    _pauseStartMs = (checkpoint['pauseStart'] as num?)?.toInt();
     _restoredPaused = checkpoint['paused'] == true;
     _restored = true;
   }
@@ -91,6 +99,8 @@ class RunRecorder {
   int _stillFixes = 0;
   bool _still = false;
   int _pausedMs = 0;
+  int _gapMs = 0;
+  int? _restoreGapFromMs;
   double _lapStartM = 0;
   bool _manualPaused = false;
   bool _restored = false;
@@ -110,23 +120,31 @@ class RunRecorder {
         'start': _startMs,
         'last': _lastMs,
         'pausedMs': _pausedMs,
+        'pauseStart': _pauseStartMs,
+        'gapMs': _gapMs,
+        'restoreGapFrom': _restoreGapFromMs,
         'distance': _distance.meters,
         'lapStart': _lapStartM,
         'laps': [for (final lap in _laps) lap.toJson()],
         'splits': [for (final split in splits) split.toJson()],
         'route': [for (final point in _route) point.toJson()],
+        'hr': [for (final sample in _hr.samples) sample.toJson()],
         'lastSplitMs': _splits?.lastMs,
         'splitStart': _splits?.splitStartM,
+        'splitGapMs': _splits?.pendingGapMs ?? 0,
         'paused': _state == RecorderState.paused,
       };
 
-  int get elapsedSec =>
-      _startMs == null || _lastMs == null ? 0 : ((_lastMs! - _startMs!) / 1000).round();
+  int get elapsedSec {
+    if (_startMs == null || _lastMs == null) return 0;
+    final elapsed = _lastMs! - _startMs! - _gapMs;
+    return elapsed < 0 ? 0 : (elapsed / 1000).round();
+  }
 
   int get movingSec {
     if (_startMs == null || _lastMs == null) return 0;
     final open = _pauseStartMs == null ? 0 : _lastMs! - _pauseStartMs!;
-    final moving = _lastMs! - _startMs! - _pausedMs - open;
+    final moving = _lastMs! - _startMs! - _pausedMs - open - _gapMs;
     return moving < 0 ? 0 : (moving / 1000).round();
   }
 
@@ -147,15 +165,16 @@ class RunRecorder {
 
   void start() {
     if (_state != RecorderState.idle) return;
-    _state = _restored ? RecorderState.running : RecorderState.waitingForFix;
-    if (_restored) {
+    final wasRestored = _restored;
+    _state = wasRestored ? RecorderState.running : RecorderState.waitingForFix;
+    if (wasRestored) {
       _restored = false;
       _distance.reset();
       if (_restoredPaused) {
         _restoredPaused = false;
         _manualPaused = true;
         _state = RecorderState.paused;
-        _pauseStartMs = _lastMs;
+        _pauseStartMs ??= _lastMs;
       }
     }
     _subscription = location.fixes.listen(_onFix);
@@ -167,7 +186,7 @@ class RunRecorder {
     location.start();
     final hr = hrSource;
     if (hr != null) {
-      _hr.clear();
+      if (!wasRestored) _hr.clear();
       _hrSub = hr.samples.listen(_hr.add);
       unawaited(hr.connect());
     }
@@ -288,13 +307,27 @@ class RunRecorder {
 
     _addRoutePoint(fix);
 
+    var restoreGapMs = 0;
+    final restoreFrom = _restoreGapFromMs;
+    if (restoreFrom != null) {
+      _restoreGapFromMs = null;
+      restoreGapMs = fix.ms - restoreFrom;
+      if (restoreGapMs > 0) {
+        _gapMs += restoreGapMs;
+        _splits?.addGap(restoreGapMs);
+      }
+    }
+
     if (autoPause && _autoPause.update(fix.speedMps, fix.ms)) {
       _pauseAt(fix.ms);
       return;
     }
 
-    if (_pauseStartMs != null) {
-      _pausedMs += fix.ms - _pauseStartMs!;
+    final pauseStart = _pauseStartMs;
+    if (pauseStart != null) {
+      final pauseMs = fix.ms - pauseStart < 0 ? 0 : fix.ms - pauseStart;
+      final nonGapPause = restoreGapMs > 0 ? (pauseMs - restoreGapMs).clamp(0, pauseMs) : pauseMs;
+      _pausedMs += nonGapPause;
       _pauseStartMs = null;
       _distance.reset();
       _distance.add(fix);

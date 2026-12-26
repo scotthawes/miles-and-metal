@@ -40,9 +40,21 @@ void main() {
 
     fit.continueSession();
     expect(fit.isSessionActive, isTrue);
-    expect(fit.sessions, isEmpty, reason: 'la entrada guardada por error se quita');
+    expect(fit.sessions, hasLength(1), reason: 'the saved entry stays until the continued session is saved');
     expect(fit.session!.exercises.expand((e) => e.sets).where((s) => !s.done).length, pending);
     expect(fit.session!.exercises.first.sets.first.done, isTrue);
+  });
+
+  test('discarding a continued session keeps the earlier saved workout', () {
+    fit.startRoutine(routine(['Barbell Bench Press']));
+    fit.endCountdown();
+    fit.toggleSet(0, 0);
+    fit.finishSession();
+    final saved = fit.sessions.single;
+    fit.continueSession();
+    fit.saveAndExit();
+
+    expect(fit.sessions, [saved]);
   });
 
   test('finishing again leaves a single workout for the day', () {
