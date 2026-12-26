@@ -1933,5 +1933,14 @@
   "runDeleted": "跑步已删除",
   "runsEmpty": "暂无跑步",
   "runMissing": "无法读取此跑步",
-  "runEditTitle": "编辑跑步"
+  "runEditTitle": "编辑跑步",
+  "widgetStyleTransparent": "透明",
+  "addRunWidget": "添加跑步小组件",
+  "addWeekRunWidget": "添加本周跑步小组件",
+  "addNextWorkoutWidget": "添加下次训练小组件",
+  "nextWorkout": "下次训练",
+  "widgetStyleSetting": "小组件主题",
+  "widgetStyleSystem": "跟随系统",
+  "widgetRunToday": "今日跑步",
+  "widgetRunRest": "休息"
 }

@@ -7664,4 +7664,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Змінити пробіжку';
+
+  @override
+  String get widgetStyleTransparent => 'Прозорий';
+
+  @override
+  String get addRunWidget => 'Додати віджет бігу';
+
+  @override
+  String get addWeekRunWidget => 'Додати віджет бігу за тиждень';
+
+  @override
+  String get addNextWorkoutWidget => 'Додати віджет наступного тренування';
+
+  @override
+  String get nextWorkout => 'Наступне тренування';
+
+  @override
+  String get widgetStyleSetting => 'Тема віджетів';
+
+  @override
+  String get widgetStyleSystem => 'Система';
+
+  @override
+  String get widgetRunToday => 'Пробіжка сьогодні';
+
+  @override
+  String get widgetRunRest => 'Відпочинок';
 }

@@ -1933,5 +1933,14 @@
   "runDeleted": "Bieg usunięty",
   "runsEmpty": "Brak biegów",
   "runMissing": "Nie można odczytać tego biegu",
-  "runEditTitle": "Edytuj bieg"
+  "runEditTitle": "Edytuj bieg",
+  "widgetStyleTransparent": "Przezroczysty",
+  "addRunWidget": "Dodaj widget biegania",
+  "addWeekRunWidget": "Dodaj widget tygodniowego biegania",
+  "addNextWorkoutWidget": "Dodaj widget następnego treningu",
+  "nextWorkout": "Następny trening",
+  "widgetStyleSetting": "Motyw widżetów",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Dzisiejszy bieg",
+  "widgetRunRest": "Odpoczynek"
 }

@@ -1933,5 +1933,14 @@
   "runDeleted": "Пробіжку видалено",
   "runsEmpty": "Пробіжок ще немає",
   "runMissing": "Не вдалося прочитати пробіжку",
-  "runEditTitle": "Змінити пробіжку"
+  "runEditTitle": "Змінити пробіжку",
+  "widgetStyleTransparent": "Прозорий",
+  "addRunWidget": "Додати віджет бігу",
+  "addWeekRunWidget": "Додати віджет бігу за тиждень",
+  "addNextWorkoutWidget": "Додати віджет наступного тренування",
+  "nextWorkout": "Наступне тренування",
+  "widgetStyleSetting": "Тема віджетів",
+  "widgetStyleSystem": "Система",
+  "widgetRunToday": "Пробіжка сьогодні",
+  "widgetRunRest": "Відпочинок"
 }

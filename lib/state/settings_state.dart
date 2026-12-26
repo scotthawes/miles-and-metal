@@ -210,7 +210,18 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setThemeLight() => setThemePref('light');
 
   void systemBrightnessChanged() {
+    if (widgetScheme == 'system' || widgetScheme == 'transparent') _refreshWidgets();
     if (themePref != 'system') return;
+    notifyListeners();
+  }
+
+  String widgetScheme = 'system';
+  static const widgetSchemes = ['system', 'light', 'dark', 'transparent'];
+
+  void setWidgetScheme(String scheme) {
+    if (!widgetSchemes.contains(scheme) || scheme == widgetScheme) return;
+    widgetScheme = scheme;
+    _persist();
     _refreshWidgets();
     notifyListeners();
   }

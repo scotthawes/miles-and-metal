@@ -2043,5 +2043,14 @@
   "runDeleted": "Пробежка удалена",
   "runsEmpty": "Пробежек пока нет",
   "runMissing": "Не удалось прочитать пробежку",
-  "runEditTitle": "Изменить пробежку"
+  "runEditTitle": "Изменить пробежку",
+  "widgetStyleTransparent": "Прозрачный",
+  "addRunWidget": "Добавить виджет бега",
+  "addWeekRunWidget": "Добавить виджет бега за неделю",
+  "addNextWorkoutWidget": "Добавить виджет следующей тренировки",
+  "nextWorkout": "Следующая тренировка",
+  "widgetStyleSetting": "Тема виджетов",
+  "widgetStyleSystem": "Система",
+  "widgetRunToday": "Пробежка сегодня",
+  "widgetRunRest": "Отдых"
 }

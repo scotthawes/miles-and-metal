@@ -7563,4 +7563,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Editar corrida';
+
+  @override
+  String get widgetStyleTransparent => 'Transparente';
+
+  @override
+  String get addRunWidget => 'Adicionar widget de corrida';
+
+  @override
+  String get addWeekRunWidget => 'Adicionar widget de corrida semanal';
+
+  @override
+  String get addNextWorkoutWidget => 'Adicionar widget do próximo treino';
+
+  @override
+  String get nextWorkout => 'Próximo treino';
+
+  @override
+  String get widgetStyleSetting => 'Tema dos widgets';
+
+  @override
+  String get widgetStyleSystem => 'Sistema';
+
+  @override
+  String get widgetRunToday => 'Corrida de hoje';
+
+  @override
+  String get widgetRunRest => 'Descanso';
 }

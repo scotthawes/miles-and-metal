@@ -1933,5 +1933,14 @@
   "runDeleted": "Loop verwijderd",
   "runsEmpty": "Nog geen runs",
   "runMissing": "Deze run kan niet worden gelezen",
-  "runEditTitle": "Run bewerken"
+  "runEditTitle": "Run bewerken",
+  "widgetStyleTransparent": "Transparant",
+  "addRunWidget": "Hardloopwidget toevoegen",
+  "addWeekRunWidget": "Weekhardloopwidget toevoegen",
+  "addNextWorkoutWidget": "Widget voor volgende training toevoegen",
+  "nextWorkout": "Volgende training",
+  "widgetStyleSetting": "Widgetthema",
+  "widgetStyleSystem": "Systeem",
+  "widgetRunToday": "Hardlopen vandaag",
+  "widgetRunRest": "Rust"
 }

@@ -1933,5 +1933,14 @@
   "runDeleted": "تم حذف الجري",
   "runsEmpty": "لا توجد جولات بعد",
   "runMissing": "تعذر قراءة هذه الجولة",
-  "runEditTitle": "تعديل الجولة"
+  "runEditTitle": "تعديل الجولة",
+  "widgetStyleTransparent": "شفاف",
+  "addRunWidget": "إضافة أداة الجري",
+  "addWeekRunWidget": "إضافة أداة الجري الأسبوعي",
+  "addNextWorkoutWidget": "إضافة أداة التمرين التالي",
+  "nextWorkout": "التمرين التالي",
+  "widgetStyleSetting": "سمة الأدوات",
+  "widgetStyleSystem": "النظام",
+  "widgetRunToday": "جري اليوم",
+  "widgetRunRest": "راحة"
 }

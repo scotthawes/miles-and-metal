@@ -2612,5 +2612,14 @@
   "runDeleted": "Run deleted",
   "runsEmpty": "No runs yet",
   "runMissing": "This run could not be read",
-  "runEditTitle": "Edit run"
+  "runEditTitle": "Edit run",
+  "widgetStyleTransparent": "Transparent",
+  "addRunWidget": "Add run widget",
+  "addWeekRunWidget": "Add weekly running widget",
+  "addNextWorkoutWidget": "Add next workout widget",
+  "nextWorkout": "Next workout",
+  "widgetStyleSetting": "Widget theme",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Run today",
+  "widgetRunRest": "Rest"
 }

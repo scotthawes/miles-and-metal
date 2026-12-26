@@ -136,8 +136,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _openFromWidget(String route) {
-    if (!mounted || !fit.onboarded || route != 'nutrition' || fit.isSessionActive) return;
-    if (fit.route != 'nutrition') fit.goNutrition();
+    if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    switch (route) {
+      case 'nutrition':
+        if (fit.route != 'nutrition') fit.goNutrition();
+      case 'run':
+        if (fit.route != 'run') fit.pushRoute('run');
+      case 'runs':
+        if (fit.route != 'runs') fit.pushRoute('runs');
+      case 'routines':
+        if (fit.route != 'routines') fit.goRoutines();
+      case 'progress':
+        if (fit.route != 'progress') fit.goProgress();
+    }
   }
 
   void _showStepsInfo() {

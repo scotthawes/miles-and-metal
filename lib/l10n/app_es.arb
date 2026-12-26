@@ -2277,5 +2277,14 @@
   "runDeleted": "Carrera borrada",
   "runsEmpty": "Aún no hay carreras",
   "runMissing": "No se pudo leer esta carrera",
-  "runEditTitle": "Editar carrera"
+  "runEditTitle": "Editar carrera",
+  "widgetStyleTransparent": "Transparente",
+  "addRunWidget": "Añadir widget de carrera",
+  "addWeekRunWidget": "Añadir widget de carrera semanal",
+  "addNextWorkoutWidget": "Añadir widget del próximo entreno",
+  "nextWorkout": "Próximo entreno",
+  "widgetStyleSetting": "Tema de los widgets",
+  "widgetStyleSystem": "Sistema",
+  "widgetRunToday": "Carrera de hoy",
+  "widgetRunRest": "Descanso"
 }

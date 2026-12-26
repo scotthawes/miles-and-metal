@@ -105,14 +105,21 @@ object NativeWidgets {
     }
 
     fun body(c: Context, d: SharedPreferences): RemoteViews {
+        val p = WidgetStyle.resolve(c, d)
+        val intensity = s(d, "w_body_intensity").split(',').mapNotNull { entry ->
+            val parts = entry.split(':')
+            if (parts.size != 2) return@mapNotNull null
+            val v = parts[1].trim().toDoubleOrNull() ?: return@mapNotNull null
+            parts[0].trim() to v
+        }.toMap()
         return RemoteViews(c.packageName, R.layout.widget_body).apply {
+            setInt(R.id.widget_root, "setBackgroundResource", p.card)
             setTextViewText(R.id.body_title, s(d, "w_body_title"))
-            setTextViewText(R.id.body_days, s(d, "w_body_days"))
             setTextViewText(R.id.body_count, s(d, "w_body_count"))
-            setTextViewText(R.id.body_unit, s(d, "w_body_unit"))
-            setProgressBar(R.id.body_progress, 100, i(d, "w_body_progress", 0).coerceIn(0, 100), false)
-            setTextViewText(R.id.body_top, s(d, "w_body_top"))
-            bindOpen(this, c)
+            setTextColor(R.id.body_title, p.muted)
+            setTextColor(R.id.body_count, p.muted)
+            BodyArt.render(c, intensity, p)?.let { setImageViewBitmap(R.id.body_map, it) }
+            setOnClickPendingIntent(R.id.widget_root, openIntent(c, 204, "progress"))
         }
     }
 

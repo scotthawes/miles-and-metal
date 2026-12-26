@@ -7572,4 +7572,31 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Run bewerken';
+
+  @override
+  String get widgetStyleTransparent => 'Transparant';
+
+  @override
+  String get addRunWidget => 'Hardloopwidget toevoegen';
+
+  @override
+  String get addWeekRunWidget => 'Weekhardloopwidget toevoegen';
+
+  @override
+  String get addNextWorkoutWidget => 'Widget voor volgende training toevoegen';
+
+  @override
+  String get nextWorkout => 'Volgende training';
+
+  @override
+  String get widgetStyleSetting => 'Widgetthema';
+
+  @override
+  String get widgetStyleSystem => 'Systeem';
+
+  @override
+  String get widgetRunToday => 'Hardlopen vandaag';
+
+  @override
+  String get widgetRunRest => 'Rust';
 }

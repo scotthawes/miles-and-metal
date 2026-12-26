@@ -1,12 +1,17 @@
 package com.gymmane.app
 
+import android.content.BroadcastReceiver
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -15,6 +20,7 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -27,6 +33,35 @@ class MainActivity : FlutterActivity() {
     private var incomingChannel: MethodChannel? = null
     private var rotaryChannel: MethodChannel? = null
     private var openChannel: MethodChannel? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val refreshWidgets = Runnable { MinimalWidgets.refreshAll(applicationContext) }
+    private val configReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == Intent.ACTION_CONFIGURATION_CHANGED) {
+                mainHandler.removeCallbacks(refreshWidgets)
+                mainHandler.postDelayed(refreshWidgets, 250)
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        ContextCompat.registerReceiver(
+            this,
+            configReceiver,
+            IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+    }
+
+    override fun onDestroy() {
+        mainHandler.removeCallbacks(refreshWidgets)
+        try {
+            unregisterReceiver(configReceiver)
+        } catch (_: IllegalArgumentException) {
+        }
+        super.onDestroy()
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

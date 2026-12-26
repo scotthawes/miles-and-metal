@@ -72,6 +72,38 @@ void main() {
       fit.setThemePref('dark');
     });
 
+    test('widget colour scheme defaults to system and is remembered', () {
+      expect(fit.widgetScheme, 'system');
+      fit.setWidgetScheme('transparent');
+      fit.persistNow();
+      fit.widgetScheme = 'system';
+      fit.loadFromStore();
+      expect(fit.widgetScheme, 'transparent');
+      fit.setWidgetScheme('bogus');
+      expect(fit.widgetScheme, 'transparent');
+      fit.setWidgetScheme('system');
+      expect(fit.widgetScheme, 'system');
+    });
+
+    test('system brightness refreshes OS-following widgets even with a pinned app theme', () {
+      var refreshes = 0;
+      fit.onWidgetsShouldUpdate = () => refreshes++;
+      fit.setThemePref('dark');
+      fit.setWidgetScheme('light');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 0);
+      fit.setWidgetScheme('system');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 1);
+      fit.setWidgetScheme('transparent');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 1);
+      fit.onWidgetsShouldUpdate = null;
+    });
+
     test('the rest alarm style is kept and handed to the alarm', () {
       fit.setAlarmStyle('vibrate');
       expect(RestAlarm.instance.style, 'vibrate');

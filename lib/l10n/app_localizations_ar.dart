@@ -7564,4 +7564,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'تعديل الجولة';
+
+  @override
+  String get widgetStyleTransparent => 'شفاف';
+
+  @override
+  String get addRunWidget => 'إضافة أداة الجري';
+
+  @override
+  String get addWeekRunWidget => 'إضافة أداة الجري الأسبوعي';
+
+  @override
+  String get addNextWorkoutWidget => 'إضافة أداة التمرين التالي';
+
+  @override
+  String get nextWorkout => 'التمرين التالي';
+
+  @override
+  String get widgetStyleSetting => 'سمة الأدوات';
+
+  @override
+  String get widgetStyleSystem => 'النظام';
+
+  @override
+  String get widgetRunToday => 'جري اليوم';
+
+  @override
+  String get widgetRunRest => 'راحة';
 }

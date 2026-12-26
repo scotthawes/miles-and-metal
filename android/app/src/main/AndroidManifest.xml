@@ -117,6 +117,45 @@
                 android:resource="@xml/stats_widget_info" />
         </receiver>
         <receiver
+            android:name=".RunTodayWidgetProvider"
+            android:label="@string/widget_run_today"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/run_today_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".WeekRunWidgetProvider"
+            android:label="@string/widget_week_run"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/week_run_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".NextWorkoutWidgetProvider"
+            android:label="@string/widget_next_workout"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_workout_widget_info" />
+        </receiver>
+        <receiver
             android:name=".BodyWidgetProvider"
             android:label="@string/widget_body"
             android:exported="true">

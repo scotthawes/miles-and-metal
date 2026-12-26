@@ -7803,4 +7803,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Изменить пробежку';
+
+  @override
+  String get widgetStyleTransparent => 'Прозрачный';
+
+  @override
+  String get addRunWidget => 'Добавить виджет бега';
+
+  @override
+  String get addWeekRunWidget => 'Добавить виджет бега за неделю';
+
+  @override
+  String get addNextWorkoutWidget => 'Добавить виджет следующей тренировки';
+
+  @override
+  String get nextWorkout => 'Следующая тренировка';
+
+  @override
+  String get widgetStyleSetting => 'Тема виджетов';
+
+  @override
+  String get widgetStyleSystem => 'Система';
+
+  @override
+  String get widgetRunToday => 'Пробежка сегодня';
+
+  @override
+  String get widgetRunRest => 'Отдых';
 }

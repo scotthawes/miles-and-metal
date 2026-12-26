@@ -13251,6 +13251,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit run'**
   String get runEditTitle;
+
+  /// No description provided for @widgetStyleTransparent.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent'**
+  String get widgetStyleTransparent;
+
+  /// No description provided for @addRunWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add run widget'**
+  String get addRunWidget;
+
+  /// No description provided for @addWeekRunWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weekly running widget'**
+  String get addWeekRunWidget;
+
+  /// No description provided for @addNextWorkoutWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add next workout widget'**
+  String get addNextWorkoutWidget;
+
+  /// No description provided for @nextWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Next workout'**
+  String get nextWorkout;
+
+  /// No description provided for @widgetStyleSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget theme'**
+  String get widgetStyleSetting;
+
+  /// No description provided for @widgetStyleSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get widgetStyleSystem;
+
+  /// No description provided for @widgetRunToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Run today'**
+  String get widgetRunToday;
+
+  /// No description provided for @widgetRunRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get widgetRunRest;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

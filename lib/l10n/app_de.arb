@@ -1933,5 +1933,14 @@
   "runDeleted": "Lauf gelöscht",
   "runsEmpty": "Noch keine Läufe",
   "runMissing": "Dieser Lauf lässt sich nicht lesen",
-  "runEditTitle": "Lauf bearbeiten"
+  "runEditTitle": "Lauf bearbeiten",
+  "widgetStyleTransparent": "Transparent",
+  "addRunWidget": "Lauf-Widget hinzufügen",
+  "addWeekRunWidget": "Wochen-Lauf-Widget hinzufügen",
+  "addNextWorkoutWidget": "Nächstes-Training-Widget hinzufügen",
+  "nextWorkout": "Nächstes Training",
+  "widgetStyleSetting": "Widget-Design",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Lauf heute",
+  "widgetRunRest": "Pause"
 }

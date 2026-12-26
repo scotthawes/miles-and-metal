@@ -7567,4 +7567,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runEditTitle => 'Koşuyu düzenle';
+
+  @override
+  String get widgetStyleTransparent => 'Saydam';
+
+  @override
+  String get addRunWidget => 'Koşu widget\'ı ekle';
+
+  @override
+  String get addWeekRunWidget => 'Haftalık koşu widget\'ı ekle';
+
+  @override
+  String get addNextWorkoutWidget => 'Sonraki antrenman widget\'ı ekle';
+
+  @override
+  String get nextWorkout => 'Sonraki antrenman';
+
+  @override
+  String get widgetStyleSetting => 'Widget teması';
+
+  @override
+  String get widgetStyleSystem => 'Sistem';
+
+  @override
+  String get widgetRunToday => 'Bugünkü koşu';
+
+  @override
+  String get widgetRunRest => 'Dinlenme';
 }

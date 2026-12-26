@@ -8,4 +8,7 @@
     <string name="widget_calories">Calories</string>
     <string name="widget_water">Water</string>
     <string name="widget_protein">Protein</string>
+    <string name="widget_run_today">Run today</string>
+    <string name="widget_week_run">This week</string>
+    <string name="widget_next_workout">Next workout</string>
 </resources>

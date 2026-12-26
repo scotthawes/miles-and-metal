@@ -1933,5 +1933,14 @@
   "runDeleted": "Course supprimée",
   "runsEmpty": "Aucune course pour l'instant",
   "runMissing": "Cette course est illisible",
-  "runEditTitle": "Modifier la course"
+  "runEditTitle": "Modifier la course",
+  "widgetStyleTransparent": "Transparent",
+  "addRunWidget": "Ajouter le widget de course",
+  "addWeekRunWidget": "Ajouter le widget de course hebdomadaire",
+  "addNextWorkoutWidget": "Ajouter le widget de séance suivante",
+  "nextWorkout": "Prochaine séance",
+  "widgetStyleSetting": "Thème des widgets",
+  "widgetStyleSystem": "Système",
+  "widgetRunToday": "Course du jour",
+  "widgetRunRest": "Repos"
 }

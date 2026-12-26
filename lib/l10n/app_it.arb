@@ -1933,5 +1933,14 @@
   "runDeleted": "Corsa eliminata",
   "runsEmpty": "Nessuna corsa",
   "runMissing": "Impossibile leggere questa corsa",
-  "runEditTitle": "Modifica corsa"
+  "runEditTitle": "Modifica corsa",
+  "widgetStyleTransparent": "Trasparente",
+  "addRunWidget": "Aggiungi widget corsa",
+  "addWeekRunWidget": "Aggiungi widget corsa settimanale",
+  "addNextWorkoutWidget": "Aggiungi widget prossimo allenamento",
+  "nextWorkout": "Prossimo allenamento",
+  "widgetStyleSetting": "Tema widget",
+  "widgetStyleSystem": "Sistema",
+  "widgetRunToday": "Corsa di oggi",
+  "widgetRunRest": "Riposo"
 }

@@ -1933,5 +1933,14 @@
   "runDeleted": "دویدن حذف شد",
   "runsEmpty": "هنوز دویدنی ثبت نشده",
   "runMissing": "این دویدن خوانده نشد",
-  "runEditTitle": "ویرایش دویدن"
+  "runEditTitle": "ویرایش دویدن",
+  "widgetStyleTransparent": "شفاف",
+  "addRunWidget": "افزودن ابزارک دویدن",
+  "addWeekRunWidget": "افزودن ابزارک دویدن هفتگی",
+  "addNextWorkoutWidget": "افزودن ابزارک تمرین بعدی",
+  "nextWorkout": "تمرین بعدی",
+  "widgetStyleSetting": "پوسته ابزارک",
+  "widgetStyleSystem": "سیستم",
+  "widgetRunToday": "دویدن امروز",
+  "widgetRunRest": "استراحت"
 }

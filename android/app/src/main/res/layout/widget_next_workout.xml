@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_card" android:orientation="vertical"
+    android:paddingStart="13dp" android:paddingEnd="13dp" android:paddingTop="11dp" android:paddingBottom="11dp">
+    <TextView android:id="@+id/next_title" android:textAllCaps="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="@font/nunito_extrabold" android:textSize="10sp"
+        android:letterSpacing="0.1" android:textColor="@color/widget_text_secondary"
+        android:maxLines="1" android:includeFontPadding="false" />
+    <TextView android:id="@+id/next_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:fontFamily="@font/nunito_black" android:textSize="22sp"
+        android:textColor="@color/widget_text" android:maxLines="1" android:ellipsize="end"
+        android:includeFontPadding="false" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/next_when" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="@font/nunito_bold" android:textSize="10sp"
+        android:textColor="@color/widget_accent" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>

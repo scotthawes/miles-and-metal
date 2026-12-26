@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../l10n/l10n.dart';
+import '../log/training_log.dart';
 import '../models/exercise.dart';
+import '../runs/model/run_session.dart';
+import '../runs/store/run_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
@@ -227,6 +230,13 @@ class HomeWidgetBridge {
         for (final android in NutritionWidgets.providers) {
           if (wants(android)) await _reload(android, android);
         }
+        for (final android in const [
+          'RunTodayWidgetProvider',
+          'WeekRunWidgetProvider',
+          'NextWorkoutWidgetProvider',
+        ]) {
+          if (wants(android)) await _reloadAndroid(android);
+        }
       }
     } catch (e) {
       debugPrint('HomeWidgetBridge.update falló: $e');
@@ -235,10 +245,143 @@ class HomeWidgetBridge {
 
   static Future<void> _saveAndroidNative(
       bool plannedToday, List<bool> week, List<int> levels, Map<String, double> heat) async {
-    final data = androidNativeStrings(now: DateTime.now(), plannedToday: plannedToday, week: week, levels: levels, heat: heat);
+    final now = DateTime.now();
+    final data = androidNativeStrings(now: now, plannedToday: plannedToday, week: week, levels: levels, heat: heat);
+    final next = _nextWorkout(now);
+    data.addAll(androidRunStrings(
+      now: now,
+      runs: TrainingLog.instance.runs,
+      weekStart: fit.weekStartDate,
+      todayIndex: fit.todayIndex,
+      splits: await _todayRunSplits(now),
+      nextName: next?.name,
+      nextWhen: next?.when,
+      noneLabel: t.none,
+    ));
     for (final e in data.entries) {
       await HomeWidget.saveWidgetData<String>(e.key, e.value);
     }
+  }
+
+  static DateTime _dayOf(DateTime d) {
+    final l = d.toLocal();
+    return DateTime(l.year, l.month, l.day);
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) {
+    final x = a.toLocal(), y = b.toLocal();
+    return x.year == y.year && x.month == y.month && x.day == y.day;
+  }
+
+  static RunSummary? _todayRun(DateTime now) {
+    final today = TrainingLog.instance.runs
+        .where((r) => r.sport == RunSport.run && _sameDay(r.start, now))
+        .toList()
+      ..sort((a, b) => b.start.compareTo(a.start));
+    return today.isEmpty ? null : today.first;
+  }
+
+  static Future<List<int>> _todayRunSplits(DateTime now) async {
+    final run = _todayRun(now);
+    if (run == null) return const [];
+    try {
+      final session = await RunStore.instance.load(run.id);
+      if (session == null) return const [];
+      final paces = <int>[];
+      for (final s in session.splits) {
+        if (s.distM <= 0 || s.durSec <= 0) continue;
+        final pace = (s.durSec / (s.distM / 1000)).round();
+        if (pace > 0 && pace < 3600) paces.add(pace);
+      }
+      if (paces.length <= 7) return paces;
+      final step = paces.length / 7;
+      return [for (var i = 0; i < 7; i++) paces[(i * step).floor().clamp(0, paces.length - 1)]];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  static ({String name, String when})? _nextWorkout(DateTime now) {
+    final today = _dayOf(now);
+    for (var offset = 0; offset < 8; offset++) {
+      final day = today.add(Duration(days: offset));
+      final list = offset == 0 ? fit.pendingRoutinesOn(day) : fit.routinesOn(day);
+      if (list.isEmpty) continue;
+      final r = offset == 0 ? list.first : (fit.routineOn(day) ?? list.first);
+      final name = r.name.trim().isEmpty ? t.newRoutineName : r.name.trim();
+      final when = offset == 0 ? t.today : t.weekdayShort(day.weekday);
+      return (name: name, when: when);
+    }
+    return null;
+  }
+
+  static String _runTime(int seconds) {
+    final s = seconds < 0 ? 0 : seconds;
+    final h = s ~/ 3600, m = (s % 3600) ~/ 60, sec = s % 60;
+    return h > 0
+        ? '$h:${m.toString().padLeft(2, '0')}:${sec.toString().padLeft(2, '0')}'
+        : '$m:${sec.toString().padLeft(2, '0')}';
+  }
+
+  static String _pace(double secPerKm) {
+    final s = secPerKm.round();
+    return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+  }
+
+  static Map<String, String> androidRunStrings({
+    required DateTime now,
+    required List<RunSummary> runs,
+    required DateTime weekStart,
+    required int todayIndex,
+    List<int> splits = const [],
+    String? nextName,
+    String? nextWhen,
+    String noneLabel = 'None',
+  }) {
+    final out = <String, String>{};
+    void put(String k, String v) => out[k] = v;
+    put('w_run_title', t.widgetRunToday);
+    final todayRuns = runs
+        .where((r) => r.sport == RunSport.run && _sameDay(r.start, now))
+        .toList()
+      ..sort((a, b) => b.start.compareTo(a.start));
+    final tr = todayRuns.isEmpty ? null : todayRuns.first;
+    if (tr != null) {
+      put('w_run_state', 'done');
+      put('w_run_distance', (tr.distanceM / 1000).toStringAsFixed(1));
+      put('w_run_unit', t.runKm);
+      put('w_run_time', _runTime(tr.movingSec));
+      put('w_run_pace', tr.distanceM > 0 && tr.movingSec > 0 ? '${_pace(tr.movingSec / (tr.distanceM / 1000))} /${t.runKm}' : '—');
+      put('w_run_splits', splits.join(','));
+    } else {
+      put('w_run_state', 'rest');
+      put('w_run_rest', t.widgetRunRest);
+      put('w_run_action', '${t.runStartTitle} →');
+      put('w_run_splits', '');
+    }
+    final days = [for (var i = 0; i < 7; i++) _dayOf(weekStart.add(Duration(days: i)))];
+    final km = List<double>.filled(7, 0);
+    var count = 0;
+    for (final r in runs) {
+      if (r.sport != RunSport.run) continue;
+      final d = _dayOf(r.start);
+      final i = days.indexWhere((x) => x == d);
+      if (i < 0) continue;
+      km[i] += r.distanceM / 1000;
+      count++;
+    }
+    final total = km.fold<double>(0, (a, b) => a + b);
+    put('w_weekrun_title', t.thisWeek);
+    put('w_weekrun_km', total.toStringAsFixed(1));
+    put('w_weekrun_unit', t.runKm);
+    put('w_weekrun_runs', '$count');
+    put('w_weekrun_runs_label', t.runsTitle);
+    put('w_weekrun_bars', km.map((v) => v.toStringAsFixed(2)).join(','));
+    put('w_weekrun_today', '$todayIndex');
+    put('w_next_title', t.nextWorkout);
+    put('w_next_name', nextName ?? noneLabel);
+    put('w_next_when', nextWhen ?? '');
+    return out;
   }
 
   static Map<String, String> androidNativeStrings({
@@ -250,6 +393,7 @@ class HomeWidgetBridge {
   }) {
     final out = <String, String>{};
     void put(String k, String v) => out[k] = v;
+    put('widget_scheme', fit.widgetScheme);
     final streak = fit.currentStreak;
     put('w_today_symbol', fit.todayPlanDone ? '✓' : (plannedToday ? '→' : '☕'));
     put('w_today_label', t.today);
@@ -289,6 +433,7 @@ class HomeWidgetBridge {
     put('w_body_unit', '');
     put('w_body_progress', '${(trained.length / kMuscles.length * 100).round().clamp(0, 100)}');
     put('w_body_top', trained.take(3).map((e) => muscleLabel(e.key)).join(' · '));
+    put('w_body_intensity', heat.entries.map((e) => '${e.key}:${e.value.toStringAsFixed(3)}').join(','));
     final g = fit.goalsFor(now);
     final total = fit.totalOn(now);
     final kj = fit.useKj;
@@ -347,5 +492,9 @@ class HomeWidgetBridge {
   static Future<void> _reload(String android, String ios) => HomeWidget.updateWidget(
         qualifiedAndroidName: '$_pkg.$android',
         iOSName: ios,
+      );
+
+  static Future<void> _reloadAndroid(String android) => HomeWidget.updateWidget(
+        qualifiedAndroidName: '$_pkg.$android',
       );
 }

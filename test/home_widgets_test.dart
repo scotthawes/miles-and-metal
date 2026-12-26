@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
+import 'package:gymmane/runs/model/run_session.dart';
+import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/services/home_widget_bridge.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
@@ -84,5 +86,63 @@ void main() {
     expect(data['w_heat_progress'], '${(2 / 182 * 100).round()}');
     expect(data['w_today_label'], t.today);
     expect(data['w_kcal_p_goal'], '${fit.goalsFor(DateTime(2026, 12, 26)).protein}');
+    expect(data['widget_scheme'], fit.widgetScheme);
+    expect(data['w_body_intensity'], contains('chest:0.800'));
+  });
+
+  test('native Android run widgets show today, week and next workout', () {
+    setAppLanguage('en');
+    addTearDown(() => setAppLanguage('en'));
+    final now = DateTime(2026, 12, 26, 12);
+    RunSummary run(String id, DateTime start, double m, int sec, RunSport sport) => RunSummary(
+          id: id,
+          start: start,
+          sport: sport,
+          type: RunType.base,
+          name: '',
+          distanceM: m,
+          movingSec: sec,
+        );
+    final runs = [
+      run('today', now.subtract(const Duration(hours: 1)), 6400, 1932, RunSport.run),
+      run('tue', DateTime(2026, 12, 22, 7), 5000, 1620, RunSport.run),
+      run('ride', DateTime(2026, 12, 24, 7), 20000, 3600, RunSport.ride),
+    ];
+    final data = HomeWidgetBridge.androidRunStrings(
+      now: now,
+      runs: runs,
+      weekStart: DateTime(2026, 12, 21),
+      todayIndex: 5,
+      splits: const [302, 298, 301],
+      nextName: 'Push A',
+      nextWhen: 'Mon',
+    );
+    expect(data['w_run_state'], 'done');
+    expect(data['w_run_title'], t.widgetRunToday);
+    expect(data['w_run_distance'], '6.4');
+    expect(data['w_run_unit'], t.runKm);
+    expect(data['w_run_time'], '32:12');
+    expect(data['w_run_pace'], '5:02 /${t.runKm}');
+    expect(data['w_run_splits'], '302,298,301');
+    expect(data['w_weekrun_km'], '11.4');
+    expect(data['w_weekrun_runs'], '2');
+    expect(data['w_weekrun_bars'], '0.00,5.00,0.00,0.00,0.00,6.40,0.00');
+    expect(data['w_weekrun_today'], '5');
+    expect(data['w_next_name'], 'Push A');
+    expect(data['w_next_when'], 'Mon');
+
+    final rest = HomeWidgetBridge.androidRunStrings(
+      now: DateTime(2026, 12, 27, 10),
+      runs: const [],
+      weekStart: DateTime(2026, 12, 28),
+      todayIndex: 6,
+    );
+    expect(rest['w_run_state'], 'rest');
+    expect(rest['w_run_rest'], t.widgetRunRest);
+    expect(rest['w_run_title'], t.widgetRunToday);
+    expect(rest['w_run_action'], contains(t.runStartTitle));
+    expect(rest['w_weekrun_km'], '0.0');
+    expect(rest['w_next_name'], t.none);
+    expect(rest['w_weekrun_bars'], '0.00,0.00,0.00,0.00,0.00,0.00,0.00');
   });
 }
