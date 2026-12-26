@@ -263,6 +263,8 @@ class FitState extends FitCore
     demoLoop = data['demoLoop'] as String? ?? 'always';
     sessionLayout = data['layout'] == 'list' ? 'list' : 'cards';
     heatmapRange = data['heatRange'] == 'year' ? 'year' : 'weeks';
+    final widgetPref = data['widgetScheme'];
+    widgetScheme = SettingsState.widgetSchemes.contains(widgetPref) ? widgetPref as String : 'system';
     alarmStyle = data['alarmStyle'] as String? ?? 'quiet';
     RestAlarm.instance.style = alarmStyle;
     Beeper.instance.loud = alarmStyle == 'loud';
@@ -574,6 +576,7 @@ class FitState extends FitCore
         'profile': profile.toJson(),
         'dark': dark,
         'theme': themePref,
+        if (widgetScheme != 'system') 'widgetScheme': widgetScheme,
         'units': units,
         if (maxHr != null) 'maxHr': maxHr,
         if (restingHr != null) 'restHr': restingHr,

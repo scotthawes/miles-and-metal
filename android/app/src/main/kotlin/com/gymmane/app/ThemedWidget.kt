@@ -7,37 +7,9 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
 import java.util.Calendar
 import java.util.Locale
-
-fun RemoteViews.bindThemedImage(context: Context, widgetData: SharedPreferences, key: String, preview: Int) {
-    val day = widgetData.getString(key, null)?.let { BitmapFactory.decodeFile(it) }
-    val night = widgetData.getString("${key}_night", null)?.let { BitmapFactory.decodeFile(it) } ?: day
-    bindThemedBitmaps(context, day, night, preview)
-}
-
-fun RemoteViews.bindThemedBitmaps(context: Context, day: Bitmap?, night: Bitmap?, preview: Int) {
-    val shown = day ?: night
-    if (shown == null) {
-        setImageViewResource(R.id.widget_image, preview)
-        setImageViewResource(R.id.widget_image_night, preview)
-    } else {
-        setImageViewBitmap(R.id.widget_image, shown)
-        setImageViewBitmap(R.id.widget_image_night, night ?: shown)
-    }
-    val open = PendingIntent.getActivity(
-        context,
-        0,
-        Intent(context, MainActivity::class.java),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-    )
-    setOnClickPendingIntent(R.id.widget_image, open)
-    setOnClickPendingIntent(R.id.widget_image_night, open)
-}
 
 fun dayStamp(day: Calendar): String = String.format(
     Locale.ROOT,

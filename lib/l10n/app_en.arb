@@ -2628,5 +2628,13 @@
   "trainAimStrength": "Build strength",
   "trainAimDistance": "Build distance",
   "trainAimBoth": "Both",
-  "trainAimHealth": "General health"
-}
+  "trainAimHealth": "General health",
+  "widgetStyleTransparent": "Transparent",
+  "addRunWidget": "Add run widget",
+  "addWeekRunWidget": "Add weekly running widget",
+  "addNextWorkoutWidget": "Add next workout widget",
+  "nextWorkout": "Next workout",
+  "widgetStyleSetting": "Widget theme",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Run today",
+  "widgetRunRest": "Rest"}

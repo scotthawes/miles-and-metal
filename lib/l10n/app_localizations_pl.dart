@@ -7717,4 +7717,31 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trainAimHealth => 'Zdrowie';
+
+  @override
+  String get widgetStyleTransparent => 'Przezroczysty';
+
+  @override
+  String get addRunWidget => 'Dodaj widget biegania';
+
+  @override
+  String get addWeekRunWidget => 'Dodaj widget tygodniowego biegania';
+
+  @override
+  String get addNextWorkoutWidget => 'Dodaj widget następnego treningu';
+
+  @override
+  String get nextWorkout => 'Następny trening';
+
+  @override
+  String get widgetStyleSetting => 'Motyw widżetów';
+
+  @override
+  String get widgetStyleSystem => 'System';
+
+  @override
+  String get widgetRunToday => 'Dzisiejszy bieg';
+
+  @override
+  String get widgetRunRest => 'Odpoczynek';
 }

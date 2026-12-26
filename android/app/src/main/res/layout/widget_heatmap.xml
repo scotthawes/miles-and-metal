@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <ImageView
-        android:id="@+id/widget_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="visible"
-        android:contentDescription="GymMane" />
-
-    <ImageView
-        android:id="@+id/widget_image_night"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="gone"
-        android:contentDescription="GymMane" />
-</FrameLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_card" android:orientation="vertical" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:id="@+id/heat_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="10sp" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+        <TextView android:id="@+id/heat_streak" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="12sp" android:textStyle="bold" android:textColor="@color/widget_accent" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="bottom">
+        <TextView android:id="@+id/heat_active" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="32sp" android:textStyle="bold" android:textColor="@color/widget_text" android:includeFontPadding="false" android:maxLines="1" />
+        <TextView android:id="@+id/heat_unit" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:layout_marginBottom="4dp" android:textSize="12sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/heat_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="8dp"
+        android:max="100" android:progress="0" android:progressTint="@color/widget_accent" android:progressBackgroundTint="@color/widget_track" />
+    <TextView android:id="@+id/heat_caption" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="5dp" android:textSize="10sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+</LinearLayout>

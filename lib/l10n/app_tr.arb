@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Güçlen",
   "trainAimDistance": "Mesafe",
   "trainAimBoth": "İkisi",
-  "trainAimHealth": "Genel sağlık"
-}
+  "trainAimHealth": "Genel sağlık",
+  "widgetStyleTransparent": "Saydam",
+  "addRunWidget": "Koşu widget'ı ekle",
+  "addWeekRunWidget": "Haftalık koşu widget'ı ekle",
+  "addNextWorkoutWidget": "Sonraki antrenman widget'ı ekle",
+  "nextWorkout": "Sonraki antrenman",
+  "widgetStyleSetting": "Widget teması",
+  "widgetStyleSystem": "Sistem",
+  "widgetRunToday": "Bugünkü koşu",
+  "widgetRunRest": "Dinlenme"}

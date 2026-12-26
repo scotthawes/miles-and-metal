@@ -7545,4 +7545,31 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get trainAimHealth => 'سلامت عمومی';
+
+  @override
+  String get widgetStyleTransparent => 'شفاف';
+
+  @override
+  String get addRunWidget => 'افزودن ابزارک دویدن';
+
+  @override
+  String get addWeekRunWidget => 'افزودن ابزارک دویدن هفتگی';
+
+  @override
+  String get addNextWorkoutWidget => 'افزودن ابزارک تمرین بعدی';
+
+  @override
+  String get nextWorkout => 'تمرین بعدی';
+
+  @override
+  String get widgetStyleSetting => 'پوسته ابزارک';
+
+  @override
+  String get widgetStyleSystem => 'سیستم';
+
+  @override
+  String get widgetRunToday => 'دویدن امروز';
+
+  @override
+  String get widgetRunRest => 'استراحت';
 }

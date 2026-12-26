@@ -2059,5 +2059,13 @@
   "trainAimStrength": "Стать сильнее",
   "trainAimDistance": "Больше дистанции",
   "trainAimBoth": "И то и другое",
-  "trainAimHealth": "Общее здоровье"
-}
+  "trainAimHealth": "Общее здоровье",
+  "widgetStyleTransparent": "Прозрачный",
+  "addRunWidget": "Добавить виджет бега",
+  "addWeekRunWidget": "Добавить виджет бега за неделю",
+  "addNextWorkoutWidget": "Добавить виджет следующей тренировки",
+  "nextWorkout": "Следующая тренировка",
+  "widgetStyleSetting": "Тема виджетов",
+  "widgetStyleSystem": "Система",
+  "widgetRunToday": "Пробежка сегодня",
+  "widgetRunRest": "Отдых"}

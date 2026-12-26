@@ -1949,5 +1949,13 @@
   "trainAimStrength": "قوی‌تر شو",
   "trainAimDistance": "مسافت بیشتر",
   "trainAimBoth": "هر دو",
-  "trainAimHealth": "سلامت عمومی"
-}
+  "trainAimHealth": "سلامت عمومی",
+  "widgetStyleTransparent": "شفاف",
+  "addRunWidget": "افزودن ابزارک دویدن",
+  "addWeekRunWidget": "افزودن ابزارک دویدن هفتگی",
+  "addNextWorkoutWidget": "افزودن ابزارک تمرین بعدی",
+  "nextWorkout": "تمرین بعدی",
+  "widgetStyleSetting": "پوسته ابزارک",
+  "widgetStyleSystem": "سیستم",
+  "widgetRunToday": "دویدن امروز",
+  "widgetRunRest": "استراحت"}

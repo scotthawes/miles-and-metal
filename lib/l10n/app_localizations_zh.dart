@@ -7342,6 +7342,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trainAimHealth => '整体健康';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => '添加跑步小组件';
+
+  @override
+  String get addWeekRunWidget => '添加本周跑步小组件';
+
+  @override
+  String get addNextWorkoutWidget => '添加下次训练小组件';
+
+  @override
+  String get nextWorkout => '下次训练';
+
+  @override
+  String get widgetStyleSetting => '小组件主题';
+
+  @override
+  String get widgetStyleSystem => '跟随系统';
+
+  @override
+  String get widgetRunToday => '今日跑步';
+
+  @override
+  String get widgetRunRest => '休息';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13712,4 +13739,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get trainAimHealth => '整體健康';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => '新增跑步小工具';
+
+  @override
+  String get addWeekRunWidget => '新增每週跑步小工具';
+
+  @override
+  String get addNextWorkoutWidget => '新增下次訓練小工具';
+
+  @override
+  String get nextWorkout => '下次訓練';
+
+  @override
+  String get widgetStyleSetting => '小工具主題';
+
+  @override
+  String get widgetStyleSystem => '跟隨系統';
+
+  @override
+  String get widgetRunToday => '今日跑步';
+
+  @override
+  String get widgetRunRest => '休息';
 }

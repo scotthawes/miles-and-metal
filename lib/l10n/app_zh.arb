@@ -1949,5 +1949,13 @@
   "trainAimStrength": "增强力量",
   "trainAimDistance": "提升距离",
   "trainAimBoth": "两者",
-  "trainAimHealth": "整体健康"
-}
+  "trainAimHealth": "整体健康",
+  "widgetStyleTransparent": "透明",
+  "addRunWidget": "添加跑步小组件",
+  "addWeekRunWidget": "添加本周跑步小组件",
+  "addNextWorkoutWidget": "添加下次训练小组件",
+  "nextWorkout": "下次训练",
+  "widgetStyleSetting": "小组件主题",
+  "widgetStyleSystem": "跟随系统",
+  "widgetRunToday": "今日跑步",
+  "widgetRunRest": "休息"}

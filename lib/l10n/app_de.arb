@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Stärker werden",
   "trainAimDistance": "Weiter laufen",
   "trainAimBoth": "Beides",
-  "trainAimHealth": "Allgemeine Fitness"
-}
+  "trainAimHealth": "Allgemeine Fitness",
+  "widgetStyleTransparent": "Transparent",
+  "addRunWidget": "Lauf-Widget hinzufügen",
+  "addWeekRunWidget": "Wochen-Lauf-Widget hinzufügen",
+  "addNextWorkoutWidget": "Nächstes-Training-Widget hinzufügen",
+  "nextWorkout": "Nächstes Training",
+  "widgetStyleSetting": "Widget-Design",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Lauf heute",
+  "widgetRunRest": "Pause"}

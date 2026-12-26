@@ -7415,4 +7415,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trainAimHealth => '건강 관리';
+
+  @override
+  String get widgetStyleTransparent => '투명';
+
+  @override
+  String get addRunWidget => '달리기 위젯 추가';
+
+  @override
+  String get addWeekRunWidget => '주간 달리기 위젯 추가';
+
+  @override
+  String get addNextWorkoutWidget => '다음 운동 위젯 추가';
+
+  @override
+  String get nextWorkout => '다음 운동';
+
+  @override
+  String get widgetStyleSetting => '위젯 테마';
+
+  @override
+  String get widgetStyleSystem => '시스템';
+
+  @override
+  String get widgetRunToday => '오늘 달리기';
+
+  @override
+  String get widgetRunRest => '휴식';
 }

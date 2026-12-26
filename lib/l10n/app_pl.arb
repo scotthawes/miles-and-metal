@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Siła",
   "trainAimDistance": "Dystans",
   "trainAimBoth": "Oba",
-  "trainAimHealth": "Zdrowie"
-}
+  "trainAimHealth": "Zdrowie",
+  "widgetStyleTransparent": "Przezroczysty",
+  "addRunWidget": "Dodaj widget biegania",
+  "addWeekRunWidget": "Dodaj widget tygodniowego biegania",
+  "addNextWorkoutWidget": "Dodaj widget następnego treningu",
+  "nextWorkout": "Następny trening",
+  "widgetStyleSetting": "Motyw widżetów",
+  "widgetStyleSystem": "System",
+  "widgetRunToday": "Dzisiejszy bieg",
+  "widgetRunRest": "Odpoczynek"}

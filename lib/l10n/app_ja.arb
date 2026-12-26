@@ -1949,5 +1949,13 @@
   "trainAimStrength": "筋力をつける",
   "trainAimDistance": "距離を伸ばす",
   "trainAimBoth": "両方",
-  "trainAimHealth": "健康維持"
-}
+  "trainAimHealth": "健康維持",
+  "widgetStyleTransparent": "透明",
+  "addRunWidget": "ランのウィジェットを追加",
+  "addWeekRunWidget": "週間ランのウィジェットを追加",
+  "addNextWorkoutWidget": "次のワークアウトのウィジェットを追加",
+  "nextWorkout": "次のワークアウト",
+  "widgetStyleSetting": "ウィジェットのテーマ",
+  "widgetStyleSystem": "システム",
+  "widgetRunToday": "今日のラン",
+  "widgetRunRest": "休み"}

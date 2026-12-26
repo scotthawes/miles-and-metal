@@ -7580,4 +7580,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainAimHealth => 'General health';
+
+  @override
+  String get widgetStyleTransparent => 'Transparent';
+
+  @override
+  String get addRunWidget => 'Add run widget';
+
+  @override
+  String get addWeekRunWidget => 'Add weekly running widget';
+
+  @override
+  String get addNextWorkoutWidget => 'Add next workout widget';
+
+  @override
+  String get nextWorkout => 'Next workout';
+
+  @override
+  String get widgetStyleSetting => 'Widget theme';
+
+  @override
+  String get widgetStyleSystem => 'System';
+
+  @override
+  String get widgetRunToday => 'Run today';
+
+  @override
+  String get widgetRunRest => 'Rest';
 }

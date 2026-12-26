@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Стати сильнішим",
   "trainAimDistance": "Більше дистанції",
   "trainAimBoth": "І те й те",
-  "trainAimHealth": "Загальне здоров'я"
-}
+  "trainAimHealth": "Загальне здоров'я",
+  "widgetStyleTransparent": "Прозорий",
+  "addRunWidget": "Додати віджет бігу",
+  "addWeekRunWidget": "Додати віджет бігу за тиждень",
+  "addNextWorkoutWidget": "Додати віджет наступного тренування",
+  "nextWorkout": "Наступне тренування",
+  "widgetStyleSetting": "Тема віджетів",
+  "widgetStyleSystem": "Система",
+  "widgetRunToday": "Пробіжка сьогодні",
+  "widgetRunRest": "Відпочинок"}

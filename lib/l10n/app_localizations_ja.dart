@@ -7404,4 +7404,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trainAimHealth => '健康維持';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => 'ランのウィジェットを追加';
+
+  @override
+  String get addWeekRunWidget => '週間ランのウィジェットを追加';
+
+  @override
+  String get addNextWorkoutWidget => '次のワークアウトのウィジェットを追加';
+
+  @override
+  String get nextWorkout => '次のワークアウト';
+
+  @override
+  String get widgetStyleSetting => 'ウィジェットのテーマ';
+
+  @override
+  String get widgetStyleSystem => 'システム';
+
+  @override
+  String get widgetRunToday => '今日のラン';
+
+  @override
+  String get widgetRunRest => '休み';
 }

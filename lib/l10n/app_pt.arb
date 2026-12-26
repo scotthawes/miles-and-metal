@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Ganhar força",
   "trainAimDistance": "Ganhar distância",
   "trainAimBoth": "Os dois",
-  "trainAimHealth": "Saúde geral"
-}
+  "trainAimHealth": "Saúde geral",
+  "widgetStyleTransparent": "Transparente",
+  "addRunWidget": "Adicionar widget de corrida",
+  "addWeekRunWidget": "Adicionar widget de corrida semanal",
+  "addNextWorkoutWidget": "Adicionar widget do próximo treino",
+  "nextWorkout": "Próximo treino",
+  "widgetStyleSetting": "Tema dos widgets",
+  "widgetStyleSystem": "Sistema",
+  "widgetRunToday": "Corrida de hoje",
+  "widgetRunRest": "Descanso"}

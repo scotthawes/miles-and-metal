@@ -49,7 +49,6 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
-import '../widgets/widget_showcase.dart';
 import 'adaptive_sheet.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
@@ -69,7 +68,6 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final id = section;
-    WidgetShowcase.warm(context);
     if (id == null) return _SettingsHome(screen: this);
     return RiseScope(
       id: 'settings-$id',
@@ -676,15 +674,29 @@ class SettingsScreen extends StatelessWidget {
         ];
       case 'widgets':
         return [
+          _card(gc, [
+            _choiceRow(
+              context,
+              gc,
+              PhosphorIconsRegular.moon,
+              t.widgetStyleSetting,
+              [
+                ('system', t.widgetStyleSystem, PhosphorIconsRegular.circleHalf),
+                ('light', t.lightTheme, PhosphorIconsRegular.sun),
+                ('dark', t.darkTheme, PhosphorIconsRegular.moon),
+                ('transparent', t.widgetStyleTransparent, PhosphorIconsRegular.squaresFour),
+              ],
+              () => fit.widgetScheme,
+              fit.setWidgetScheme,
+            ),
+          ]),
+          const SizedBox(height: 12),
           _linkGroup(gc, [
-              (PhosphorIconsRegular.squaresFour, t.addActivityWidget, () => _addWidget(context, 'HeatmapWidgetProvider')),
-              (PhosphorIconsRegular.chartBar, t.addStatsWidget, () => _addWidget(context, 'StatsWidgetProvider')),
+              (PhosphorIconsRegular.personSimpleRun, t.addRunWidget, () => _addWidget(context, 'RunTodayWidgetProvider')),
+              (PhosphorIconsRegular.chartBar, t.addWeekRunWidget, () => _addWidget(context, 'WeekRunWidgetProvider')),
+              (PhosphorIconsRegular.calendarCheck, t.addNextWorkoutWidget, () => _addWidget(context, 'NextWorkoutWidgetProvider')),
               (PhosphorIconsRegular.person, t.addBodyWidget, () => _addWidget(context, 'BodyWidgetProvider')),
-              (PhosphorIconsRegular.checkCircle, t.addTodayWidget, () => _addWidget(context, 'TodayWidgetProvider')),
-              (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
-          ], hints: [t.widgetHintActivity, t.widgetHintStats, t.widgetHintBody, t.widgetHintToday, t.widgetHintWeek]),
-          const SizedBox(height: 22),
-          const WidgetShowcase(),
+          ]),
         ];
       case 'data':
         return [
@@ -819,11 +831,11 @@ class SettingsScreen extends StatelessWidget {
       ]),
       if (Platform.isAndroid || Platform.isIOS)
         _Category('widgets', PhosphorIconsRegular.squaresFour, _sectionTitle('widgets'), [
-          (t.addActivityWidget, PhosphorIconsRegular.squaresFour),
-          (t.addStatsWidget, PhosphorIconsRegular.chartBar),
+          (t.theme, PhosphorIconsRegular.moon),
+          (t.addRunWidget, PhosphorIconsRegular.personSimpleRun),
+          (t.addWeekRunWidget, PhosphorIconsRegular.chartBar),
+          (t.addNextWorkoutWidget, PhosphorIconsRegular.calendarCheck),
           (t.addBodyWidget, PhosphorIconsRegular.person),
-          (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
-          (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),

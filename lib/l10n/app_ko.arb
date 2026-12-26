@@ -1949,5 +1949,13 @@
   "trainAimStrength": "힘 기르기",
   "trainAimDistance": "거리 늘리기",
   "trainAimBoth": "둘 다",
-  "trainAimHealth": "건강 관리"
-}
+  "trainAimHealth": "건강 관리",
+  "widgetStyleTransparent": "투명",
+  "addRunWidget": "달리기 위젯 추가",
+  "addWeekRunWidget": "주간 달리기 위젯 추가",
+  "addNextWorkoutWidget": "다음 운동 위젯 추가",
+  "nextWorkout": "다음 운동",
+  "widgetStyleSetting": "위젯 테마",
+  "widgetStyleSystem": "시스템",
+  "widgetRunToday": "오늘 달리기",
+  "widgetRunRest": "휴식"}

@@ -1949,5 +1949,13 @@
   "trainAimStrength": "Sterker worden",
   "trainAimDistance": "Verder lopen",
   "trainAimBoth": "Beide",
-  "trainAimHealth": "Algemene gezondheid"
-}
+  "trainAimHealth": "Algemene gezondheid",
+  "widgetStyleTransparent": "Transparant",
+  "addRunWidget": "Hardloopwidget toevoegen",
+  "addWeekRunWidget": "Weekhardloopwidget toevoegen",
+  "addNextWorkoutWidget": "Widget voor volgende training toevoegen",
+  "nextWorkout": "Volgende training",
+  "widgetStyleSetting": "Widgetthema",
+  "widgetStyleSystem": "Systeem",
+  "widgetRunToday": "Hardlopen vandaag",
+  "widgetRunRest": "Rust"}

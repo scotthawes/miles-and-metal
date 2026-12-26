@@ -7642,4 +7642,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trainAimHealth => 'Santé générale';
+
+  @override
+  String get widgetStyleTransparent => 'Transparent';
+
+  @override
+  String get addRunWidget => 'Ajouter le widget de course';
+
+  @override
+  String get addWeekRunWidget => 'Ajouter le widget de course hebdomadaire';
+
+  @override
+  String get addNextWorkoutWidget => 'Ajouter le widget de séance suivante';
+
+  @override
+  String get nextWorkout => 'Prochaine séance';
+
+  @override
+  String get widgetStyleSetting => 'Thème des widgets';
+
+  @override
+  String get widgetStyleSystem => 'Système';
+
+  @override
+  String get widgetRunToday => 'Course du jour';
+
+  @override
+  String get widgetRunRest => 'Repos';
 }
