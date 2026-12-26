@@ -2176,6 +2176,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final filed = _filed;
     if (filed != null) {
       _continuedFrom = filed;
+      sessions.remove(filed);
       _photosFrom = filed.date;
       final back = _rotationBefore;
       if (back != null) {
@@ -2240,6 +2241,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   void saveAndExit() {
+    final restore = _continuedFrom != null && session != null && !session!.complete
+        ? _continuedFrom
+        : null;
+    if (restore != null) {
+      sessions.add(restore);
+      sessions.sort((a, b) => a.date.compareTo(b.date));
+    }
     _dropHold();
     _advanceTimer?.cancel();
     _sessionTimer?.cancel();

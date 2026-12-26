@@ -40,7 +40,7 @@ void main() {
 
     fit.continueSession();
     expect(fit.isSessionActive, isTrue);
-    expect(fit.sessions, hasLength(1), reason: 'the saved entry stays until the continued session is saved');
+    expect(fit.sessions, isEmpty, reason: 'the saved entry is hidden while continuing, and restored if discarded');
     expect(fit.session!.exercises.expand((e) => e.sets).where((s) => !s.done).length, pending);
     expect(fit.session!.exercises.first.sets.first.done, isTrue);
   });
