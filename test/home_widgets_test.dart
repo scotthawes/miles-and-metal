@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/exercise.dart';
+import 'package:gymmane/services/home_widget_bridge.dart';
+import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/widgets/home_widget_views.dart';
 
@@ -55,5 +59,30 @@ void main() {
   testWidgets('the muscle map widget survives an empty history', (tester) async {
     await draw(tester,
         const BodyWidgetView(gc: GymColors.dark, days: 7, intensity: {}));
+  });
+
+  test('native Android widget strings stay localized and coherent', () {
+    setAppLanguage('es');
+    addTearDown(() => setAppLanguage('en'));
+    final levels = [...List.filled(180, 0), 2, 1];
+    final data = HomeWidgetBridge.androidNativeStrings(
+      now: DateTime(2026, 12, 26),
+      plannedToday: false,
+      week: const [true, true, false, false, false, false, false],
+      levels: levels,
+      heat: const {'chest': 0.8, 'back': 0.4, 'quads': 0.0},
+    );
+    expect(data['w_week_title'], t.thisWeek);
+    expect(data['w_week_count'], '2');
+    expect(data['w_week_progress'], '${(2 / fit.weeklyTarget * 100).round().clamp(0, 100)}');
+    expect(data['w_week_done'], '1100000');
+    expect(data['w_body_count'], '2/${kMuscles.length}');
+    expect(data['w_body_progress'], '${(2 / kMuscles.length * 100).round()}');
+    expect(data['w_body_unit'], isEmpty);
+    expect(data['w_body_top'], contains(muscleLabel('chest')));
+    expect(data['w_heat_caption'], '2 / 182');
+    expect(data['w_heat_progress'], '${(2 / 182 * 100).round()}');
+    expect(data['w_today_label'], t.today);
+    expect(data['w_kcal_p_goal'], '${fit.goalsFor(DateTime(2026, 12, 26)).protein}');
   });
 }

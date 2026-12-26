@@ -96,6 +96,7 @@
         </activity-alias>
         <receiver
             android:name=".HeatmapWidgetProvider"
+            android:label="@string/widget_heatmap"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -106,6 +107,7 @@
         </receiver>
         <receiver
             android:name=".StatsWidgetProvider"
+            android:label="@string/widget_stats"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -116,6 +118,7 @@
         </receiver>
         <receiver
             android:name=".BodyWidgetProvider"
+            android:label="@string/widget_body"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -126,6 +129,7 @@
         </receiver>
         <receiver
             android:name=".TodayWidgetProvider"
+            android:label="@string/widget_today"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -139,6 +143,7 @@
 
         <receiver
             android:name=".WeekWidgetProvider"
+            android:label="@string/widget_week"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -152,6 +157,7 @@
 
         <receiver
             android:name=".WaterWidgetProvider"
+            android:label="@string/widget_water"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -165,6 +171,7 @@
 
         <receiver
             android:name=".ProteinWidgetProvider"
+            android:label="@string/widget_protein"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -178,6 +185,7 @@
 
         <receiver
             android:name=".KcalWidgetProvider"
+            android:label="@string/widget_calories"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

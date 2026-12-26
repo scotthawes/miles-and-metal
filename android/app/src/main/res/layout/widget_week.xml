@@ -1,23 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <ImageView
-        android:id="@+id/widget_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="visible"
-        android:contentDescription="GymMane" />
-
-    <ImageView
-        android:id="@+id/widget_image_night"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="gone"
-        android:contentDescription="GymMane" />
-</FrameLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_card" android:orientation="vertical" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/week_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="10sp" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom">
+                <TextView android:id="@+id/week_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="30sp" android:textStyle="bold" android:textColor="@color/widget_text" android:includeFontPadding="false" android:maxLines="1" />
+                <TextView android:id="@+id/week_goal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp" android:layout_marginBottom="3dp" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/widget_text_secondary" android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/week_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="52dp" android:layout_height="6dp" android:layout_marginBottom="8dp"
+            android:max="100" android:progress="0" android:progressTint="@color/widget_accent" android:progressBackgroundTint="@color/widget_track" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_0_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_0_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_1_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_1_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_2_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_2_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_3_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_3_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_4_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_4_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_5_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_5_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/week_day_6_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+            <ImageView android:id="@+id/week_day_6_dot" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:src="@drawable/widget_dot_todo" android:contentDescription="@null" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
