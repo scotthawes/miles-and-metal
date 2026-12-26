@@ -317,13 +317,7 @@ class HomeScreen extends StatelessWidget {
     final subtitle = runLed
         ? (weekKm > 0 ? fit.distanceLabel(weekKm) : t.runsEmpty)
         : rest != null
-        ? [
-            t.rotationRestUpNext(fit.routineTitle(rest)),
-            if (next != null)
-              t.weekdayShort(next.day.weekday)
-            else
-              t.rotationPlace(fit.rotationStep + 1, fit.rotationSteps.length),
-          ].join(' · ')
+        ? t.restIsFine
         : done
         ? t.routineDoneToday
         : isRoutine
@@ -426,7 +420,7 @@ class HomeScreen extends StatelessWidget {
                         label: runLed
                             ? t.runStartTitle
                             : rest != null
-                                ? t.trainAnyway
+                                ? t.restLightLift
                                 : done
                                     ? t.trainAgain
                                     : t.startWorkout,
@@ -446,7 +440,11 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: PrimaryButton(
-                        label: runLed ? t.startWorkout : t.runStartTitle,
+                        label: runLed
+                            ? t.startWorkout
+                            : rest != null
+                                ? t.restEasyRun
+                                : t.runStartTitle,
                         height: 52,
                         bg: gc.bgRaised2,
                         fg: gc.text,

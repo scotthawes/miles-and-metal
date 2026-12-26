@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Thème des widgets",
   "widgetStyleSystem": "Système",
   "widgetRunToday": "Course du jour",
-  "widgetRunRest": "Repos"}
+  "widgetRunRest": "Repos",
+  "restIsFine": "Le repos, c’est bien. Bouge seulement si tu en as envie.",
+  "restLightLift": "Séance légère",
+  "restEasyRun": "Footing facile"
+}

@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "پوسته ابزارک",
   "widgetStyleSystem": "سیستم",
   "widgetRunToday": "دویدن امروز",
-  "widgetRunRest": "استراحت"}
+  "widgetRunRest": "استراحت",
+  "restIsFine": "استراحت اشکالی ندارد. فقط اگر دوست داشتی حرکت کن.",
+  "restLightLift": "تمرین سبک",
+  "restEasyRun": "دویدن آرام"
+}

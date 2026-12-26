@@ -7649,4 +7649,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Rust';
+
+  @override
+  String get restIsFine => 'Rust is prima. Beweeg alleen als je zin hebt.';
+
+  @override
+  String get restLightLift => 'Lichte training';
+
+  @override
+  String get restEasyRun => 'Rustige loop';
 }

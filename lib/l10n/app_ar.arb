@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "سمة الأدوات",
   "widgetStyleSystem": "النظام",
   "widgetRunToday": "جري اليوم",
-  "widgetRunRest": "راحة"}
+  "widgetRunRest": "راحة",
+  "restIsFine": "الراحة لا بأس بها. تحرك فقط إن كنت ترغب.",
+  "restLightLift": "تمرين خفيف",
+  "restEasyRun": "جري خفيف"
+}

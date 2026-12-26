@@ -7639,4 +7639,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Descanso';
+
+  @override
+  String get restIsFine => 'Descansar é bom. Movimente-se só se quiser.';
+
+  @override
+  String get restLightLift => 'Treino leve';
+
+  @override
+  String get restEasyRun => 'Corrida leve';
 }

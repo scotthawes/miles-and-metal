@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "위젯 테마",
   "widgetStyleSystem": "시스템",
   "widgetRunToday": "오늘 달리기",
-  "widgetRunRest": "휴식"}
+  "widgetRunRest": "휴식",
+  "restIsFine": "쉬어도 괜찮아요. 원할 때만 움직이세요.",
+  "restLightLift": "가벼운 운동",
+  "restEasyRun": "편한 러닝"
+}

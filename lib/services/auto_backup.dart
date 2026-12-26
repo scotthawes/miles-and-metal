@@ -117,11 +117,21 @@ class AutoBackup extends ChangeNotifier {
     _save();
   }
 
+  static bool shouldBackupAfterActivity({
+    required int before,
+    required int after,
+    required AutoBackupMode mode,
+  }) =>
+      before >= 0 && after > before && mode == AutoBackupMode.workout;
+
+  static int digestCrc(Map<String, dynamic> gym, String runDigest) => getCrc32(
+      utf8.encode('${jsonEncode(Store.finite(gym))}|$runDigest'));
+
   void _onActivity() {
     final count = fit.sessions.length + TrainingLog.instance.runs.length;
-    final grew = _seenActivities >= 0 && count > _seenActivities;
+    final grew = shouldBackupAfterActivity(before: _seenActivities, after: count, mode: mode);
     _seenActivities = count;
-    if (!grew || mode != AutoBackupMode.workout) return;
+    if (!grew) return;
     _afterWorkout?.cancel();
     _afterWorkout = Timer(const Duration(seconds: 3), () => unawaited(run()));
   }
@@ -159,8 +169,7 @@ class AutoBackup extends ChangeNotifier {
 
   Future<bool> _write(bool force) async {
     fit.persistNow();
-    final crc = getCrc32(utf8.encode(
-        '${jsonEncode(Store.finite(fit.toJson()))}|${TrainingLog.instance.digest}'));
+    final crc = digestCrc(fit.toJson(), TrainingLog.instance.digest);
     if (!force && crc == _lastCrc && lastAt != null) {
       lastAt = DateTime.now();
       return true;

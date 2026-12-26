@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Tema widget",
   "widgetStyleSystem": "Sistema",
   "widgetRunToday": "Corsa di oggi",
-  "widgetRunRest": "Riposo"}
+  "widgetRunRest": "Riposo",
+  "restIsFine": "Riposare va bene. Muoviti solo se ti va.",
+  "restLightLift": "Allenamento leggero",
+  "restEasyRun": "Corsa facile"
+}

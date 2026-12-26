@@ -7658,4 +7658,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Riposo';
+
+  @override
+  String get restIsFine => 'Riposare va bene. Muoviti solo se ti va.';
+
+  @override
+  String get restLightLift => 'Allenamento leggero';
+
+  @override
+  String get restEasyRun => 'Corsa facile';
 }

@@ -7369,6 +7369,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get widgetRunRest => '休息';
+
+  @override
+  String get restIsFine => '休息也没关系。想动的时候再动。';
+
+  @override
+  String get restLightLift => '轻量训练';
+
+  @override
+  String get restEasyRun => '轻松跑';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13766,4 +13775,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get widgetRunRest => '休息';
+
+  @override
+  String get restIsFine => '休息也沒關係。想動的時候再動。';
+
+  @override
+  String get restLightLift => '輕量訓練';
+
+  @override
+  String get restEasyRun => '輕鬆跑';
 }

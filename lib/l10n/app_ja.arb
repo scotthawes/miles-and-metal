@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "ウィジェットのテーマ",
   "widgetStyleSystem": "システム",
   "widgetRunToday": "今日のラン",
-  "widgetRunRest": "休み"}
+  "widgetRunRest": "休み",
+  "restIsFine": "休むのは大丈夫。動きたいときだけ動こう。",
+  "restLightLift": "軽めの筋トレ",
+  "restEasyRun": "ゆっくりラン"
+}

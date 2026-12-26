@@ -7639,4 +7639,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'راحة';
+
+  @override
+  String get restIsFine => 'الراحة لا بأس بها. تحرك فقط إن كنت ترغب.';
+
+  @override
+  String get restLightLift => 'تمرين خفيف';
+
+  @override
+  String get restEasyRun => 'جري خفيف';
 }

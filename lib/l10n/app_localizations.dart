@@ -13401,6 +13401,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest'**
   String get widgetRunRest;
+
+  /// No description provided for @restIsFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is fine. Move only if you feel like it.'**
+  String get restIsFine;
+
+  /// No description provided for @restLightLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Light lift'**
+  String get restLightLift;
+
+  /// No description provided for @restEasyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy run'**
+  String get restEasyRun;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

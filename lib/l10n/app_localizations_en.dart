@@ -7607,4 +7607,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Rest';
+
+  @override
+  String get restIsFine => 'Rest is fine. Move only if you feel like it.';
+
+  @override
+  String get restLightLift => 'Light lift';
+
+  @override
+  String get restEasyRun => 'Easy run';
 }

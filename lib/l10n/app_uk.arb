@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Тема віджетів",
   "widgetStyleSystem": "Система",
   "widgetRunToday": "Пробіжка сьогодні",
-  "widgetRunRest": "Відпочинок"}
+  "widgetRunRest": "Відпочинок",
+  "restIsFine": "Відпочинок — це добре. Рухайся, лише якщо хочеться.",
+  "restLightLift": "Легке тренування",
+  "restEasyRun": "Спокійна пробіжка"
+}

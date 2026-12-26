@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "小组件主题",
   "widgetStyleSystem": "跟随系统",
   "widgetRunToday": "今日跑步",
-  "widgetRunRest": "休息"}
+  "widgetRunRest": "休息",
+  "restIsFine": "休息也没关系。想动的时候再动。",
+  "restLightLift": "轻量训练",
+  "restEasyRun": "轻松跑"
+}

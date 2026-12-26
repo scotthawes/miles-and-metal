@@ -7442,4 +7442,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get widgetRunRest => '휴식';
+
+  @override
+  String get restIsFine => '쉬어도 괜찮아요. 원할 때만 움직이세요.';
+
+  @override
+  String get restLightLift => '가벼운 운동';
+
+  @override
+  String get restEasyRun => '편한 러닝';
 }

@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Widget teması",
   "widgetStyleSystem": "Sistem",
   "widgetRunToday": "Bugünkü koşu",
-  "widgetRunRest": "Dinlenme"}
+  "widgetRunRest": "Dinlenme",
+  "restIsFine": "Dinlenmek sorun değil. Sadece canın isterse hareket et.",
+  "restLightLift": "Hafif antrenman",
+  "restEasyRun": "Rahat koşu"
+}

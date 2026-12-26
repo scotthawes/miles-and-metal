@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Motyw widżetów",
   "widgetStyleSystem": "System",
   "widgetRunToday": "Dzisiejszy bieg",
-  "widgetRunRest": "Odpoczynek"}
+  "widgetRunRest": "Odpoczynek",
+  "restIsFine": "Odpoczynek jest w porządku. Ruszaj się tylko, jeśli masz ochotę.",
+  "restLightLift": "Lekki trening",
+  "restEasyRun": "Spokojny bieg"
+}

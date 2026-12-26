@@ -7878,4 +7878,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Отдых';
+
+  @override
+  String get restIsFine => 'Отдых — это нормально. Двигайся, только если хочется.';
+
+  @override
+  String get restLightLift => 'Лёгкая тренировка';
+
+  @override
+  String get restEasyRun => 'Спокойная пробежка';
 }

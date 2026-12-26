@@ -7739,4 +7739,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Відпочинок';
+
+  @override
+  String get restIsFine => 'Відпочинок — це добре. Рухайся, лише якщо хочеться.';
+
+  @override
+  String get restLightLift => 'Легке тренування';
+
+  @override
+  String get restEasyRun => 'Спокійна пробіжка';
 }

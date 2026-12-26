@@ -7642,4 +7642,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'Dinlenme';
+
+  @override
+  String get restIsFine => 'Dinlenmek sorun değil. Sadece canın isterse hareket et.';
+
+  @override
+  String get restLightLift => 'Hafif antrenman';
+
+  @override
+  String get restEasyRun => 'Rahat koşu';
 }

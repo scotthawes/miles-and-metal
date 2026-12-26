@@ -7431,4 +7431,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get widgetRunRest => '休み';
+
+  @override
+  String get restIsFine => '休むのは大丈夫。動きたいときだけ動こう。';
+
+  @override
+  String get restLightLift => '軽めの筋トレ';
+
+  @override
+  String get restEasyRun => 'ゆっくりラン';
 }

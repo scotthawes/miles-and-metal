@@ -2068,4 +2068,8 @@
   "widgetStyleSetting": "Тема виджетов",
   "widgetStyleSystem": "Система",
   "widgetRunToday": "Пробежка сегодня",
-  "widgetRunRest": "Отдых"}
+  "widgetRunRest": "Отдых",
+  "restIsFine": "Отдых — это нормально. Двигайся, только если хочется.",
+  "restLightLift": "Лёгкая тренировка",
+  "restEasyRun": "Спокойная пробежка"
+}

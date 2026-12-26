@@ -7572,4 +7572,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get widgetRunRest => 'استراحت';
+
+  @override
+  String get restIsFine => 'استراحت اشکالی ندارد. فقط اگر دوست داشتی حرکت کن.';
+
+  @override
+  String get restLightLift => 'تمرین سبک';
+
+  @override
+  String get restEasyRun => 'دویدن آرام';
 }

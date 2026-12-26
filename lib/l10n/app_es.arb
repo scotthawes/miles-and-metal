@@ -2302,4 +2302,8 @@
   "widgetStyleSetting": "Tema de los widgets",
   "widgetStyleSystem": "Sistema",
   "widgetRunToday": "Carrera de hoy",
-  "widgetRunRest": "Descanso"}
+  "widgetRunRest": "Descanso",
+  "restIsFine": "Descansar está bien. Muévete solo si te apetece.",
+  "restLightLift": "Entreno suave",
+  "restEasyRun": "Carrera fácil"
+}

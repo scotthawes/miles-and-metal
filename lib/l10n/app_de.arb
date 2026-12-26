@@ -1958,4 +1958,8 @@
   "widgetStyleSetting": "Widget-Design",
   "widgetStyleSystem": "System",
   "widgetRunToday": "Lauf heute",
-  "widgetRunRest": "Pause"}
+  "widgetRunRest": "Pause",
+  "restIsFine": "Ruhe ist in Ordnung. Bewege dich nur, wenn du magst.",
+  "restLightLift": "Leichtes Training",
+  "restEasyRun": "Lockerer Lauf"
+}
