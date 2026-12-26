@@ -72,10 +72,15 @@ short holds the target instead of raising it.
 The app has none: volume is strength's, distance is cardio's, duration is time,
 and the consistency heatmap's shade is gym volume, not a hybrid load.
 
-**Moving time** — the duration of a recorded cardio activity, excluding pauses.
-An activity's duration is this for a run or ride and the whole session
-otherwise; elapsed time belongs to the cardio payload alone. A cardio-classified
-gym session has no moving/elapsed split, so its whole-session duration stands.
+**Moving time** — the duration of a recorded cardio activity, excluding pauses
+and restore gaps. An activity's duration is this for a run or ride and the
+whole session otherwise; elapsed time belongs to the cardio payload alone. A
+cardio-classified gym session has no moving/elapsed split, so its whole-session
+duration stands.
+
+**Restore gap** — the interval between a checkpoint's last timestamp and the
+first fix after a restored run resumes. It is neither pause time nor moving
+time, and it counts toward neither elapsed nor moving time.
 
 **Day key** — the local calendar day an activity belongs to, derived from its
 start. One rule for both kinds.
