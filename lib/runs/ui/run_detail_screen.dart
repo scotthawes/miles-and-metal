@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
 import '../../log/training_log.dart';
+import '../../screens/sticker_screen.dart' show showRunStickerEditor;
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -122,6 +123,10 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                   onPressed: () => _share(run),
                   icon: Icon(PhosphorIconsRegular.shareNetwork, size: 18, color: gc.textSecondary),
                 ),
+              IconButton(
+                onPressed: () => showRunStickerEditor(context, run),
+                icon: Icon(PhosphorIconsRegular.imageSquare, size: 18, color: gc.textSecondary),
+              ),
               IconButton(
                 onPressed: () => _edit(run),
                 icon: Icon(PhosphorIconsRegular.pencilSimple, size: 18, color: gc.textSecondary),

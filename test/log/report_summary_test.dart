@@ -214,5 +214,25 @@ void main() {
       expect(find.text(t.setsCaps), findsOneWidget);
       expect(find.text(t.runPace.toUpperCase()), findsNothing);
     });
+
+    testWidgets('a run stickers time, distance and pace', (tester) async {
+      final r = RunSession(
+        id: 'run-sticker',
+        start: today.add(const Duration(hours: 7)),
+        end: today.add(const Duration(hours: 7, minutes: 30)),
+        sport: RunSport.run,
+        type: RunType.free,
+        name: 'Riverside',
+        elapsedSec: 1800,
+        movingSec: 1750,
+        distanceM: 5000,
+        source: RunSource.gps,
+      );
+      await pumpSheet(tester, (context) => showRunStickerEditor(context, r));
+
+      expect(find.text(t.runMoving.toUpperCase()), findsOneWidget);
+      expect(find.text(t.runDistance.toUpperCase()), findsOneWidget);
+      expect(find.text(t.runPace.toUpperCase()), findsOneWidget);
+    });
   });
 }
