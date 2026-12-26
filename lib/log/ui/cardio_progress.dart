@@ -35,6 +35,16 @@ class CardioProgressCard extends StatelessWidget {
       for (final entry in entries.reversed)
         ((SummaryMetrics.of([entry])[ActivityMetric.distance] ?? 0).toDouble()) / 1000,
     ];
+    final pacePoints = <double>[];
+    final hrPoints = <double>[];
+    for (final entry in entries.reversed) {
+      final m = SummaryMetrics.of([entry]);
+      final d = m[ActivityMetric.distance]?.toDouble() ?? 0;
+      final sec = (m[ActivityMetric.duration] ?? 0).toDouble();
+      if (d > 0 && sec > 0) pacePoints.add(sec / (d / 1000));
+      final hr = m[ActivityMetric.averageHeartRate]?.toDouble();
+      if (hr != null && hr > 0) hrPoints.add(hr);
+    }
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -66,11 +76,35 @@ class CardioProgressCard extends StatelessWidget {
             const SizedBox(height: 12),
             Sparkline(values: points, height: 56, color: gc.accent, scale: fmt),
           ],
+          if (pacePoints.length >= 2) ...[
+            const SizedBox(height: 10),
+            _trend(gc, t.runPace, pacePoints, (v) => paceText(v)),
+          ],
+          if (hrPoints.length >= 2) ...[
+            const SizedBox(height: 10),
+            _trend(gc, t.hrTitle, hrPoints, (v) => '${v.round()}'),
+          ],
         ],
       ),
       ),
     );
   }
+
+  Widget _trend(GymColors gc, String label, List<double> values, String Function(double) fmtValue) => Row(
+        children: [
+          SizedBox(
+            width: 74,
+            child: Text(label.toUpperCase(),
+                style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+          ),
+          Expanded(
+            child: Sparkline(values: values, height: 28, color: gc.textSecondary, scale: fmtValue),
+          ),
+          const SizedBox(width: 8),
+          Text(fmtValue(values.last),
+              style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
+        ],
+      );
 
   Widget _stat(GymColors gc, String value, String label) => Expanded(
         child: Column(

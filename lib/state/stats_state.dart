@@ -947,13 +947,15 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   int get bodyWindowDays => photoIntervalDays > 0 ? photoIntervalDays : 30;
 
   List<BodyWindow> get bodyWindows {
-    if (sessions.isEmpty) return const [];
+    final days = _activityDays;
+    if (days.isEmpty) return const [];
     final step = bodyWindowDays;
     return List.of(_remember('bodyWindows', () => _bodyWindows(step), (_dayKey(DateTime.now()), step)));
   }
 
   List<BodyWindow> _bodyWindows(int step) {
-    final first = _dayKey(sessions.map((s) => s.day).reduce((a, b) => a.isBefore(b) ? a : b));
+    final days = _activityDays;
+    final first = days.reduce((a, b) => a.isBefore(b) ? a : b);
     final out = <BodyWindow>[];
     var to = _dayKey(DateTime.now());
 
@@ -966,6 +968,11 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         if (d.isBefore(from) || d.isAfter(to)) continue;
         count++;
         volume += s.volume;
+      }
+      for (final r in TrainingLog.instance.runs) {
+        final d = _dayKey(r.start.toLocal());
+        if (d.isBefore(from) || d.isAfter(to)) continue;
+        count++;
       }
       if (count > 0 || out.isEmpty) {
         out.add((

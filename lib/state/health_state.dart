@@ -202,6 +202,26 @@ mixin HealthState on FitCore {
         final rows = await HealthMetrics.readKey('workoutHr', s.day, s.date);
         if (rows != null && applyWorkoutHeart(s, rows)) dirty = true;
       }
+      for (final summary in TrainingLog.instance.runs
+          .where((r) => r.avgHr == null && r.start.toLocal().isAfter(since))
+          .toList()) {
+        final run = await RunStore.instance.load(summary.id);
+        if (run == null) continue;
+        final rows = await HealthMetrics.readKey('workoutHr', run.start.toLocal(), run.end.toLocal());
+        if (rows == null) continue;
+        final samples = [
+          for (final r in rows)
+            if (r[0] >= run.start.millisecondsSinceEpoch &&
+                r[0] <= run.end.millisecondsSinceEpoch &&
+                r[1] > 30 &&
+                r[1] < 240)
+              HrSample(r[0].round(), r[1].round()),
+        ];
+        if (samples.length < 3) continue;
+        final summaryHr = HrTracker.summarise(samples);
+        final updated = run.withHr(avgHr: summaryHr.avg, maxHr: summaryHr.max, hr: samples);
+        if (await TrainingLog.instance.saveRun(updated)) dirty = true;
+      }
     }
     if (!dirty) return;
     _persist();

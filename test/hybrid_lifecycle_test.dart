@@ -115,4 +115,16 @@ void main() {
     expect(runs, contains('Lunch loop'));
     expect(runs.split('\n').first, contains('distance_km'));
   });
+
+  test('a run changes the repository digest and gives the body timeline a window', () async {
+    final before = TrainingLog.instance.digest;
+    await RunStore.instance.save(run('r1'));
+    await TrainingLog.instance.hydrate();
+
+    expect(TrainingLog.instance.digest, isNot(before));
+    expect(TrainingLog.instance.digest, contains('r1'));
+    expect(fit.bodyWindows, hasLength(1));
+    expect(fit.bodyWindows.single.sessions, 1);
+  });
+
 }

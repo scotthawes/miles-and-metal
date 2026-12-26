@@ -31,6 +31,7 @@ import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
+import '../runs/recorder/hr_tracker.dart';
 import '../runs/migration/outdoor_cardio.dart';
 import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
@@ -755,6 +756,8 @@ class FitState extends FitCore
   }
 
   Future<void> clearWorkouts() async {
+    final oldSessions = [...sessions];
+    final oldRunIds = [for (final r in TrainingLog.instance.runs) r.id];
     sessions.clear();
     _filed = null;
     _continuedFrom = null;
@@ -772,10 +775,19 @@ class FitState extends FitCore
     syncTrainReminder();
     refreshAwards(silent: true);
     notifyListeners();
+    for (final s in oldSessions) {
+      healthForget(s);
+    }
+    for (final id in oldRunIds) {
+      final run = await RunStore.instance.load(id);
+      if (run != null) await healthForgetRun(run);
+    }
     await TrainingLog.instance.clear(checkpoint: false);
   }
 
   Future<void> resetAllData() async {
+    final oldSessions = [...sessions];
+    final oldRunIds = [for (final r in TrainingLog.instance.runs) r.id];
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
     _restTimer?.cancel();
@@ -911,6 +923,13 @@ class FitState extends FitCore
     trainStep = 'select';
     Store.instance.removeNote('runsMigratedV1');
     persistNow();
+    for (final s in oldSessions) {
+      healthForget(s);
+    }
+    for (final id in oldRunIds) {
+      final run = await RunStore.instance.load(id);
+      if (run != null) await healthForgetRun(run);
+    }
     await TrainingLog.instance.clear(checkpoint: true);
     _refreshWidgets();
     notifyListeners();
