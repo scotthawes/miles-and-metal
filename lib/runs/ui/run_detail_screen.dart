@@ -128,6 +128,19 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                 icon: Icon(PhosphorIconsRegular.imageSquare, size: 18, color: gc.textSecondary),
               ),
               IconButton(
+                onPressed: () async {
+                  try {
+                    await shareRunFit(run);
+                  } catch (_) {
+                    if (context.mounted) {
+                      showNotchToast(context, t.runExportFailed,
+                          icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+                    }
+                  }
+                },
+                icon: Icon(PhosphorIconsRegular.export, size: 18, color: gc.textSecondary),
+              ),
+              IconButton(
                 onPressed: () => _edit(run),
                 icon: Icon(PhosphorIconsRegular.pencilSimple, size: 18, color: gc.textSecondary),
               ),
