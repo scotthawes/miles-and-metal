@@ -256,6 +256,7 @@ class WorkoutHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final s = session;
+    final isStrength = TrainingLog.instance.kindOfSession(s) == ActivityKind.strength;
     final start = TimeOfDay.fromDateTime(s.day);
     final clock = MaterialLocalizations.of(context)
         .formatTimeOfDay(start, alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context));
@@ -294,14 +295,16 @@ class WorkoutHistoryCard extends StatelessWidget {
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 6),
                 Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
-                        .join(' · '),
+                    isStrength
+                        ? [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                            .join(' · ')
+                        : [t.kindCardio, t.exerciseCount(s.exercises.length), if (s.durationSec >= 60) '${(s.durationSec / 60).round()} min'].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
               ]),
             ),
-            if (records > 0) ...[
+            if (isStrength && records > 0) ...[
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -330,6 +333,13 @@ class WorkoutHistoryCard extends StatelessWidget {
   }
 
   Widget _line(GymColors gc, LoggedExercise e) {
+    if (TrainingLog.instance.kindOfSession(session) != ActivityKind.strength) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(t.catalogName(e.id, e.name),
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+      );
+    }
     final top = fit.topSetOf(e);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),

@@ -20,6 +20,7 @@ import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fitnotes_backup.dart';
+import '../log/training_log.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
 import '../services/rest_alarm.dart';
@@ -1148,27 +1149,36 @@ class SettingsScreen extends StatelessWidget {
     }
     final dir = await getTemporaryDirectory();
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
-    await file.writeAsString(fit.exportCsv());
-    if (!context.mounted) return;
+    final files = <XFile>[];
+    if (fit.hasStrengthSessions) {
+      final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
+      await file.writeAsString(fit.exportCsv());
+      files.add(XFile(file.path));
+    }
+    if (TrainingLog.instance.runs.isNotEmpty) {
+      final file = File('${dir.path}/gymmane-runs-$stamp.csv');
+      await file.writeAsString(fit.exportRunsCsv());
+      files.add(XFile(file.path));
+    }
+    if (files.isEmpty || !context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'GymMane workouts'),
+      ShareParams(files: files, subject: 'GymMane export'),
     );
   }
 
   Future<void> _clearWorkouts(BuildContext context) async {
-    if (fit.sessions.isEmpty) {
+    if (fit.sessions.isEmpty && TrainingLog.instance.runs.isEmpty) {
       _snack(context, t.clearWorkoutsNone);
       return;
     }
     final ok = await askConfirm(
       context,
-      title: t.clearWorkoutsTitle(fit.sessions.length),
+      title: t.clearWorkoutsTitle(fit.totalSessions),
       body: t.clearWorkoutsBody,
       confirmLabel: t.clearWorkoutsConfirm,
     );
     if (!ok) return;
-    fit.clearWorkouts();
+    await fit.clearWorkouts();
     if (context.mounted) _snack(context, t.clearWorkoutsDone);
   }
 

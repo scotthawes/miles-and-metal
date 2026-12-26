@@ -441,12 +441,15 @@ class _DaySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(animation: fit, builder: (context, _) => _body(context));
+    return AnimatedBuilder(
+        animation: Listenable.merge([fit, TrainingLog.instance]),
+        builder: (context, _) => _body(context));
   }
 
   Widget _body(BuildContext context) {
     final gc = context.gc;
     final s = fit.daySummary(date);
+    final allOnDay = fit.sessionsOn(date);
     return Container(
       decoration: sheetDecoration(gc),
       clipBehavior: Clip.antiAlias,
@@ -480,9 +483,18 @@ class _DaySheet extends StatelessWidget {
               const SizedBox(height: 16),
               Text(t.tapToEdit, style: AppTheme.s(11, color: gc.textTertiary)),
               const SizedBox(height: 10),
-              for (final logged in fit.sessionsOn(date)) ...[
+              for (final logged in allOnDay) ...[
                 _sessionHeader(context, gc, logged),
-                for (final ex in [...logged.exercises]) _loggedRow(context, gc, logged, ex),
+                if (TrainingLog.instance.kindOfSession(logged) == ActivityKind.strength)
+                  for (final ex in [...logged.exercises]) _loggedRow(context, gc, logged, ex)
+                else
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      '${t.kindCardio} · ${logged.exercises.map((e) => t.catalogName(e.id, e.name)).join(' · ')}',
+                      style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textSecondary),
+                    ),
+                  ),
                 const SizedBox(height: 6),
               ],
             ],
@@ -722,7 +734,7 @@ class _DaySheet extends StatelessWidget {
     );
     if (!ok) return;
     fit.deleteSession(s);
-    if (context.mounted && fit.sessionsOn(date).isEmpty) Navigator.of(context).pop();
+    if (context.mounted && TrainingLog.instance.activitiesOn(date).isEmpty) Navigator.of(context).pop();
   }
 
   Future<void> _confirmResume(BuildContext context, LoggedSession s) async {

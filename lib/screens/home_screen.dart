@@ -3,6 +3,7 @@ import '../widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/activity_entry.dart';
 import '../log/training_log.dart';
 import '../log/ui/today_summary.dart';
 import '../log/ui/week_summary.dart';
@@ -310,6 +311,9 @@ class HomeScreen extends StatelessWidget {
                 : focus.title;
     final today = fit.routinesOn(DateTime.now());
     final done = rest == null && isRoutine && fit.pendingRoutinesOn(DateTime.now()).isEmpty;
+    final todayEntries = TrainingLog.instance.activitiesOn(DateTime.now());
+    final hasRunToday = todayEntries.any((e) => e.kind == ActivityKind.cardio);
+    final equalStarts = rest != null || (rest == null && !isRoutine && !runLed && !hasRunToday && todayEntries.isEmpty);
     final subtitle = runLed
         ? (weekKm > 0 ? fit.distanceLabel(weekKm) : t.runsEmpty)
         : rest != null
@@ -428,8 +432,8 @@ class HomeScreen extends StatelessWidget {
                                     : t.startWorkout,
                         icon: Ic.play,
                         height: 52,
-                        bg: done || rest != null ? gc.bgRaised2 : null,
-                        fg: done || rest != null ? gc.text : null,
+                        bg: done || equalStarts ? gc.bgRaised2 : null,
+                        fg: done || equalStarts ? gc.text : null,
                         onTap: runLed
                             ? () => showRunStartSheet(context)
                             : next != null

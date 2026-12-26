@@ -22,7 +22,7 @@ class CardioProgressCard extends StatelessWidget {
     final start = end.subtract(const Duration(days: 30));
     final entries = TrainingLog.instance
         .activitiesInRange(start, end)
-        .whereType<CardioEntry>()
+        .where((entry) => entry.kind == ActivityKind.cardio)
         .toList();
     final metrics = SummaryMetrics.of(entries);
     final seconds = (metrics[ActivityMetric.duration] ?? 0).toInt();
@@ -36,7 +36,10 @@ class CardioProgressCard extends StatelessWidget {
         ((SummaryMetrics.of([entry])[ActivityMetric.distance] ?? 0).toDouble()) / 1000,
     ];
 
-    return SoftCard(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => fit.pushRoute('runs'),
+      child: SoftCard(
       radius: 22,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
@@ -64,6 +67,7 @@ class CardioProgressCard extends StatelessWidget {
             Sparkline(values: points, height: 56, color: gc.accent, scale: fmt),
           ],
         ],
+      ),
       ),
     );
   }

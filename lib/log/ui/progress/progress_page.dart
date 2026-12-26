@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../log/activity_entry.dart';
 import '../../../log/metrics.dart';
 import '../../../log/training_log.dart';
 import '../../../log/ui/cardio_progress.dart';
@@ -54,6 +55,8 @@ class ProgressScreen extends StatelessWidget {
     final split = fit.muscleSplit;
     final prs = fit.personalRecords;
     final bw = fit.bodyweightSeries;
+    final hasActivities = TrainingLog.instance.activityDays.isNotEmpty;
+    final hasStrength = fit.hasStrengthSessions;
 
     return RiseScope(
       id: 'progress',
@@ -90,7 +93,7 @@ class ProgressScreen extends StatelessWidget {
               ]),
             ),
             const SizedBox(height: 18),
-            if (fit.sessions.isEmpty && kind != ProgressView.cardio) ...[
+            if (!hasActivities && kind != ProgressView.cardio) ...[
               _setupCard(context, gc),
               const SizedBox(height: 12),
             ],
@@ -104,7 +107,7 @@ class ProgressScreen extends StatelessWidget {
             const SizedBox(height: 12),
             if (kind != ProgressView.cardio) ...[
               const MuscleMapCard(),
-              if (fit.sessions.isNotEmpty) ...[
+              if (hasStrength) ...[
                 const SizedBox(height: 12),
                 const MuscleRadarCard(),
               ],
@@ -113,7 +116,7 @@ class ProgressScreen extends StatelessWidget {
               const SizedBox(height: 12),
               block,
             ],
-            if (fit.sessions.isNotEmpty && _missing.isNotEmpty) ...[
+            if (hasStrength && _missing.isNotEmpty) ...[
               const SizedBox(height: 12),
               _setupCard(context, gc),
             ],
@@ -145,7 +148,7 @@ class ProgressScreen extends StatelessWidget {
         border: Border.all(color: gc.border.withValues(alpha: 0.6)),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (fit.sessions.isNotEmpty) ...[
+        if (TrainingLog.instance.activityDays.isNotEmpty) ...[
           half(sentenceCase(t.historyTitle), fit.goHistory, [
             Icon(PhosphorIconsBold.clockCounterClockwise, size: 16, color: gc.textSecondary),
           ], const EdgeInsets.fromLTRB(14, 0, 12, 0)),
@@ -159,7 +162,7 @@ class ProgressScreen extends StatelessWidget {
           Icon(PhosphorIconsBold.export, size: 15, color: gc.accent),
           const SizedBox(width: 7),
           Text(sentenceCase(t.share), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-        ], EdgeInsets.fromLTRB(fit.sessions.isNotEmpty ? 12 : 14, 0, 16, 0)),
+        ], EdgeInsets.fromLTRB(TrainingLog.instance.activityDays.isNotEmpty ? 12 : 14, 0, 16, 0)),
       ]),
     );
   }
@@ -278,7 +281,7 @@ class ProgressScreen extends StatelessWidget {
           value: fit.volumeValue(fit.volume30dKg),
           unit: fit.volumeUnit,
           badge: change == null ? null : _delta(gc, change),
-          chart: fit.sessions.isEmpty
+          chart: !fit.hasStrengthSessions
               ? const SizedBox(height: 40)
               : Sparkline(
                   values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / 1000],
@@ -452,41 +455,44 @@ class ProgressScreen extends StatelessWidget {
   }
 
   Widget _totals(GymColors gc, ProgressView kind) {
-    final hours = fit.totalTime.inHours;
-    final lifted = fit.liftedSpanOf(fit.totalVolumeKg);
+    final all = TrainingLog.instance.activitiesInRange(
+      DateTime(2000),
+      DateTime.now().add(const Duration(days: 1)),
+    );
+    final entries = switch (kind) {
+      ProgressView.strength => all.where((e) => e.kind == ActivityKind.strength),
+      ProgressView.cardio => all.where((e) => e.kind == ActivityKind.cardio),
+      ProgressView.all => all,
+    };
+    final metrics = SummaryMetrics.of(entries);
+    final seconds = (metrics[ActivityMetric.duration] ?? 0).toInt();
+    final hours = seconds ~/ 3600;
+    final timeValue = hours >= 1 ? groupedInt(hours) : '${seconds ~/ 60}';
+    final timeUnit = hours >= 1 ? t.unitHours : 'min';
+    final count = groupedInt((metrics[ActivityMetric.activityCount] ?? 0).toInt());
     if (kind == ProgressView.cardio) {
-      final metres = TrainingLog.instance.runs.fold<double>(0, (sum, run) => sum + run.distanceM);
+      final distance = metrics[ActivityMetric.distance];
       return Row(children: [
-        Expanded(
-            child: _tile(gc, label: t.allTimeSessions, value: groupedInt(fit.totalSessions))),
+        Expanded(child: _tile(gc, label: t.allTimeSessions, value: count)),
         const SizedBox(width: 12),
-        Expanded(
-          child: _tile(
-            gc,
-            label: t.allTimeTime,
-            value: hours >= 1 ? groupedInt(hours) : '${fit.totalTime.inMinutes}',
-            unit: hours >= 1 ? t.unitHours : 'min',
-          ),
-        ),
+        Expanded(child: _tile(gc, label: t.allTimeTime, value: timeValue, unit: timeUnit)),
         const SizedBox(width: 12),
         Expanded(
           child: _tile(
             gc,
             label: t.runDistance,
-            value: fit.distanceValue(metres / 1000),
-            unit: fit.distanceUnit,
+            value: distance == null ? '—' : fit.distanceValue(distance.toDouble() / 1000),
+            unit: distance == null ? '' : fit.distanceUnit,
           ),
         ),
       ]);
     }
+    final volume = metrics[ActivityMetric.volume];
+    final lifted = volume == null ? ('—', '') : fit.liftedSpanOf(volume.toDouble());
     final cells = <(String, String, String)>[
-      (t.allTimeSessions, groupedInt(fit.totalSessions), ''),
-      (t.allTimeSets, groupedInt(fit.totalSets), ''),
-      (
-        t.allTimeTime,
-        hours >= 1 ? groupedInt(hours) : '${fit.totalTime.inMinutes}',
-        hours >= 1 ? t.unitHours : 'min'
-      ),
+      (t.allTimeSessions, count, ''),
+      (t.allTimeSets, groupedInt((metrics[ActivityMetric.sets] ?? 0).toInt()), ''),
+      (t.allTimeTime, timeValue, timeUnit),
       (t.allTimeLifted, lifted.$1, lifted.$2),
     ];
     Widget row(int from) => IntrinsicHeight(
@@ -507,6 +513,7 @@ class ProgressScreen extends StatelessWidget {
     final start = fit.weekStartDate;
     final sets = List<int>.filled(7, 0);
     for (final session in fit.sessions) {
+      if (TrainingLog.instance.kindOfSession(session) != ActivityKind.strength) continue;
       final day = DateTime(session.day.year, session.day.month, session.day.day);
       final i = day.difference(start).inDays;
       if (i >= 0 && i < 7) sets[i] += session.setCount;
@@ -619,7 +626,7 @@ class ProgressScreen extends StatelessWidget {
   }
 
   List<({String label, bool done, String route})> _steps() => [
-        (label: t.setupWorkout, done: fit.sessions.isNotEmpty, route: 'train'),
+        (label: t.setupWorkout, done: TrainingLog.instance.activityDays.isNotEmpty, route: 'train'),
         (label: t.setupWeight, done: fit.bodyweight.isNotEmpty, route: 'weight'),
         (label: t.setupMeasures, done: fit.measures.isNotEmpty, route: 'measures'),
         (label: t.setupPhoto, done: fit.shotCount > 0, route: 'timeline'),
@@ -696,7 +703,7 @@ class ProgressScreen extends StatelessWidget {
   ) {
     return [
       if (kind != ProgressView.cardio) ...[
-        if (fit.sessions.isNotEmpty) _thisWeek(gc),
+        if (fit.hasStrengthSessions) _thisWeek(gc),
         if (fit.trackedExercises.isNotEmpty) StrengthCard(),
         if (fit.structuralBalance != null) const BalanceCard(),
         if (prs.isNotEmpty) PrCard(prs),

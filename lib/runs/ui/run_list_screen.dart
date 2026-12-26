@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../log/training_log.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -22,41 +23,37 @@ class RunListScreen extends StatefulWidget {
 }
 
 class _RunListScreenState extends State<RunListScreen> {
-  late final Future<List<RunSummary>> _runs =
-      widget.seed == null ? RunStore.instance.list() : Future.value(widget.seed);
-
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return RiseScope(
-      id: 'runs',
-      once: false,
-      child: SheetPage(
-        title: t.runsTitle,
-        eyebrow: t.history,
-        onBack: fit.popRoute,
-        children: [
-          FutureBuilder<List<RunSummary>>(
-            future: _runs,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
-                return const SizedBox(height: 120);
-              }
-              final runs = snapshot.data ?? const <RunSummary>[];
-              if (runs.isEmpty) return _empty(gc);
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < runs.length; i++) ...[
-                    Rise(index: i, child: _row(gc, runs[i])),
-                    const SizedBox(height: 10),
+    return AnimatedBuilder(
+      animation: Listenable.merge([fit, TrainingLog.instance]),
+      builder: (context, _) {
+        final runs = widget.seed ?? TrainingLog.instance.runs;
+        return RiseScope(
+          id: 'runs',
+          once: false,
+          child: SheetPage(
+            title: t.runsTitle,
+            eyebrow: t.history,
+            onBack: fit.popRoute,
+            children: [
+              if (runs.isEmpty)
+                _empty(gc)
+              else
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < runs.length; i++) ...[
+                      Rise(index: i, child: _row(gc, runs[i])),
+                      const SizedBox(height: 10),
+                    ],
                   ],
-                ],
-              );
-            },
+                ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 

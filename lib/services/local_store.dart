@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../runs/store/run_store.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,6 +31,7 @@ class Store {
   String? note(String key) => _prefs?.getString('gm_$key');
 
   void setNote(String key, String value) => _prefs?.setString('gm_$key', value);
+  void removeNote(String key) => _prefs?.remove('gm_$key');
 
   Future<void> save(Map<String, dynamic> data, {Map<String, String> raw = const {}}) async {
     try {
@@ -88,6 +90,30 @@ class Store {
           ].join(','));
         }
       }
+    }
+    return rows.toString();
+  }
+
+  String exportRunsCsv(Iterable<RunSummary> runs) {
+    final rows = StringBuffer(
+        'date,sport,type,name,distance_km,moving_s,pace_s_per_km,avg_hr,max_hr\n');
+    final ordered = [...runs]..sort((a, b) => a.start.compareTo(b.start));
+    for (final r in ordered) {
+      final day = r.start.toLocal().toIso8601String().split('T').first;
+      final pace = r.distanceM > 0 && r.movingSec > 0
+          ? (r.movingSec / (r.distanceM / 1000)).round().toString()
+          : '';
+      rows.writeln([
+        day,
+        r.sport.name,
+        r.type.name,
+        _csv(r.name),
+        _num(r.distanceM / 1000),
+        r.movingSec,
+        pace,
+        r.avgHr ?? '',
+        r.maxHr ?? '',
+      ].join(','));
     }
     return rows.toString();
   }

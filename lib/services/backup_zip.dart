@@ -32,6 +32,7 @@ bool looksLikeZip(Uint8List b) =>
 
 Future<Uint8List> buildBackupZip() async {
   final data = fit.toJson();
+  data['runsIncluded'] = true;
   final archive = Archive();
   final used = <String>{};
   final paths = <String, String>{};
@@ -279,15 +280,19 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
     await fit.clearAlarmSound();
   }
 
-  for (final file in archive.files) {
-    if (!file.isFile || !file.name.startsWith('$_runsDir/') || !file.name.endsWith('.json')) continue;
-    final bytes = file.readBytes();
-    if (bytes == null) continue;
-    try {
-      final run = RunSession.fromJson(
-          (jsonDecode(utf8.decode(bytes)) as Map).cast<String, dynamic>());
-      await RunStore.instance.save(run);
-    } catch (_) {}
+  if (data['runsIncluded'] == true) {
+    final ids = <String>{};
+    for (final file in archive.files) {
+      if (!file.isFile || !file.name.startsWith('$_runsDir/') || !file.name.endsWith('.json')) continue;
+      final bytes = file.readBytes();
+      if (bytes == null) continue;
+      try {
+        final run = RunSession.fromJson(
+            (jsonDecode(utf8.decode(bytes)) as Map).cast<String, dynamic>());
+        if (await RunStore.instance.save(run)) ids.add(run.id);
+      } catch (_) {}
+    }
+    await RunStore.instance.keepOnly(ids);
   }
   await RunStore.instance.rebuildIndex();
   await TrainingLog.instance.hydrate();

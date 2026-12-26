@@ -87,7 +87,8 @@ class TrainingLog extends ChangeNotifier {
         return false;
       }
     }
-    await store.save(run);
+    final ok = await store.save(run);
+    if (!ok) return false;
     final summary = RunSummary.of(run);
     _runs = List.unmodifiable(
       [summary, for (final existing in _runs) if (existing.id != summary.id) existing]
@@ -100,11 +101,27 @@ class TrainingLog extends ChangeNotifier {
   Future<bool> deleteRun(String id) async {
     final store = _store;
     if (store == null) return false;
-    await store.delete(id);
+    final ok = await store.delete(id);
+    if (!ok) return false;
     _runs = List.unmodifiable(_runs.where((run) => run.id != id));
     notifyListeners();
     return true;
   }
+
+  Future<bool> clear({bool checkpoint = false}) async {
+    final store = _store;
+    var ok = true;
+    if (store != null) ok = await store.clear(checkpoint: checkpoint);
+    if (!ok) return false;
+    _runs = const [];
+    notifyListeners();
+    return true;
+  }
+
+  String get digest => [
+        for (final run in _runs)
+          '${run.id}:${run.start.millisecondsSinceEpoch}:${run.movingSec}:${run.distanceM}',
+      ].join('|');
 
   void saveSession(LoggedSession session) => _saveSession?.call(session);
 

@@ -105,17 +105,23 @@ class RunStore {
 
   String _path(String name) => '${_dir!.path}/$name';
 
-  Future<void> save(RunSession run) async {
-    if (!await _ready()) return;
-    final tmp = File(_path('${run.id}.json.tmp'));
-    await tmp.writeAsString(jsonEncode(run.toJson()), flush: true);
-    await tmp.rename(_path('${run.id}.json'));
-    final runs = await list();
-    await _writeIndex([
-      RunSummary.of(run),
-      for (final summary in runs)
-        if (summary.id != run.id) summary,
-    ]);
+  Future<bool> save(RunSession run) async {
+    try {
+      if (!await _ready()) return false;
+      final tmp = File(_path('${run.id}.json.tmp'));
+      await tmp.writeAsString(jsonEncode(run.toJson()), flush: true);
+      await tmp.rename(_path('${run.id}.json'));
+      final runs = await list();
+      await _writeIndex([
+        RunSummary.of(run),
+        for (final summary in runs)
+          if (summary.id != run.id) summary,
+      ]);
+      return true;
+    } catch (error) {
+      debugPrint('RunStore.save failed: $error');
+      return false;
+    }
   }
 
   Future<RunSession?> load(String id) async {
@@ -143,15 +149,56 @@ class RunStore {
     return rebuildIndex();
   }
 
-  Future<void> delete(String id) async {
-    if (!await _ready()) return;
-    final file = File(_path('$id.json'));
-    if (file.existsSync()) file.deleteSync();
-    final runs = await list();
-    await _writeIndex([
-      for (final summary in runs)
-        if (summary.id != id) summary,
-    ]);
+  Future<bool> delete(String id) async {
+    try {
+      if (!await _ready()) return false;
+      final file = File(_path('$id.json'));
+      if (file.existsSync()) file.deleteSync();
+      final runs = await list();
+      await _writeIndex([
+        for (final summary in runs)
+          if (summary.id != id) summary,
+      ]);
+      return true;
+    } catch (error) {
+      debugPrint('RunStore.delete failed: $error');
+      return false;
+    }
+  }
+
+  Future<bool> keepOnly(Set<String> ids) async {
+    try {
+      if (!await _ready()) return false;
+      for (final entry in _dir!.listSync()) {
+        if (entry is! File) continue;
+        final name = entry.uri.pathSegments.last;
+        if (!name.endsWith('.json')) continue;
+        if (name == _indexName || name == _checkpointName) continue;
+        final id = name.substring(0, name.length - 5);
+        if (!ids.contains(id)) entry.deleteSync();
+      }
+      return true;
+    } catch (error) {
+      debugPrint('RunStore.keepOnly failed: $error');
+      return false;
+    }
+  }
+
+  Future<bool> clear({bool checkpoint = false}) async {
+    try {
+      if (!await _ready()) return false;
+      for (final entry in _dir!.listSync()) {
+        if (entry is! File) continue;
+        final name = entry.uri.pathSegments.last;
+        if (!name.endsWith('.json')) continue;
+        if (name == _checkpointName && !checkpoint) continue;
+        entry.deleteSync();
+      }
+      return true;
+    } catch (error) {
+      debugPrint('RunStore.clear failed: $error');
+      return false;
+    }
   }
 
   Future<List<RunSummary>> rebuildIndex() async {

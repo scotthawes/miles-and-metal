@@ -1,4 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/model/run_session.dart';
@@ -70,12 +74,36 @@ void main() {
     expect((await RunStore.instance.load('r1'))!.distanceM, closeTo(5000, 0.001));
   });
 
-  test('restoring a backup with no runs keeps the ones already on disk', () async {
+  test('restoring a run-aware backup with no runs clears the run history', () async {
     final zip = await buildBackupZip();
 
     await RunStore.instance.save(run('kept', name: 'Kept'));
 
     expect(await restoreBackupZip(zip), isTrue);
+    expect(await RunStore.instance.list(), isEmpty);
+  });
+
+  test('restoring an old backup without the marker keeps current runs', () async {
+    final zip = await buildBackupZip();
+    final archive = ZipDecoder().decodeBytes(zip);
+    final out = Archive();
+    for (final f in archive.files) {
+      if (!f.isFile) continue;
+      final bytes = f.readBytes() ?? const <int>[];
+      if (f.name == kBackupJsonEntry) {
+        final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+        data.remove('runsIncluded');
+        final encoded = utf8.encode(jsonEncode(data));
+        out.addFile(ArchiveFile.noCompress(f.name, encoded.length, encoded));
+      } else {
+        out.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
+      }
+    }
+    final old = Uint8List.fromList(ZipEncoder().encode(out));
+
+    await RunStore.instance.save(run('kept', name: 'Kept'));
+
+    expect(await restoreBackupZip(old), isTrue);
     expect((await RunStore.instance.list()).map((r) => r.id), ['kept']);
   });
 }

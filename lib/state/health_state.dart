@@ -45,6 +45,13 @@ mixin HealthState on FitCore {
         if (!hcWrite) break;
         await _sendWorkout(s);
       }
+      for (final summary in TrainingLog.instance.runs
+          .where((r) => r.start.toLocal().isAfter(since))
+          .toList()) {
+        if (!hcWrite) break;
+        final run = await RunStore.instance.load(summary.id);
+        if (run != null) await healthSaveRun(run, update: true);
+      }
     } finally {
       _backfilling = false;
     }
@@ -119,7 +126,7 @@ mixin HealthState on FitCore {
 
   @override
   void healthForget(LoggedSession s) {
-    if (hcWrite) HealthMetrics.deleteWorkout(healthWorkoutId(s));
+    HealthMetrics.deleteWorkout(healthWorkoutId(s));
   }
 
   Future<bool> setHcWeights(bool on) async {

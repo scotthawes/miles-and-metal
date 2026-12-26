@@ -25,6 +25,7 @@ import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
 import '../progression/adaptive.dart';
+import '../log/activity_entry.dart';
 import '../log/metrics.dart';
 import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
@@ -238,10 +239,8 @@ class FitState extends FitCore
 
   void _stampMemberSince() {
     if (profile.since != null) return;
-    var first = DateTime.now();
-    for (final s in sessions) {
-      if (s.date.isBefore(first)) first = s.date;
-    }
+    final first = TrainingLog.instance.earliestActivityDay;
+    if (first == null) return;
     profile.since = DateTime(first.year, first.month, first.day);
   }
 
@@ -755,9 +754,11 @@ class FitState extends FitCore
     Store.instance.setNote('runsMigratedV1', '1');
   }
 
-  void clearWorkouts() {
+  Future<void> clearWorkouts() async {
     sessions.clear();
     _filed = null;
+    _continuedFrom = null;
+    _resumedFrom = null;
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
@@ -771,9 +772,10 @@ class FitState extends FitCore
     syncTrainReminder();
     refreshAwards(silent: true);
     notifyListeners();
+    await TrainingLog.instance.clear(checkpoint: false);
   }
 
-  void resetAllData() {
+  Future<void> resetAllData() async {
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
     _restTimer?.cancel();
@@ -907,14 +909,19 @@ class FitState extends FitCore
     _seedCalculatorsFromProfile();
     resetRoute('home');
     trainStep = 'select';
+    Store.instance.removeNote('runsMigratedV1');
     persistNow();
+    await TrainingLog.instance.clear(checkpoint: true);
     _refreshWidgets();
     notifyListeners();
   }
 
   String exportJson() => Store.instance.exportJson(toJson());
 
-  String exportCsv() => Store.instance.exportCsv(sessions);
+  String exportCsv() => Store.instance.exportCsv(
+      TrainingLog.instance.strengthSessionsInRange(DateTime(2000), DateTime.now().add(const Duration(days: 1))));
+
+  String exportRunsCsv() => Store.instance.exportRunsCsv(TrainingLog.instance.runs);
 
   bool importJson(String raw) {
     final map = Store.instance.tryParse(raw);
