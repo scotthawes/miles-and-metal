@@ -40,8 +40,7 @@ Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com
   blocks are persisted, evaluated on completed weeks, and shown on Home and
   Progress.
 - **Still to verify on hardware (#19):** one lift through an adaptive phase
-  and one running week with the latest build. The automated suite is green
-  except the known pre-existing `health_test` #281 sleep-total check.
+  and one running week with the latest build. The automated suite is green.
 ## Order of work
 
 1. 01 → 02 → 05 → 06 (the recorder spine, one vertical slice at a time)
