@@ -98,6 +98,24 @@ start. One rule for both kinds.
 **Heart rate** — average and max belong to every activity; samples and zone time
 belong to the cardio payload. Zone time is never a summary metric.
 
+## Programmes and sessions
+
+**Routine** — a reusable strength workout: an ordered list of exercises with planned sets and rest. A **Programmed session** can start from a routine; the routine is not the scheduled slot itself.
+
+**Weekly plan** — the repeating weekday assignments of routines (`weeklyPlan` plus extras) the app currently schedules. Not a multi-week **Programme**.
+
+**Programmed session** — a planned unit of training in a **Programme**: either a **Run session** or a strength **Routine** scheduled on a day. It is what the plan says to do, not an **Activity** (what happened).
+_Avoid_: Session alone, workout (ambiguous with Gym session/Logged session)
+
+**Run session** — a **Programmed session** whose work is running: a purpose, a structured sequence of steps and an intensity target (heart-rate zone, pace, effort or race-pace name). Distinct from a **Run** (the recorded activity) and from `RunType` (the recorded run's coarse category).
+_Avoid_: Run (for the plan unit), workout type
+
+**Programme** — a multi-week schedule of **Programmed sessions** (run sessions and strength routines) organised into **Phases**, anchored to a race or base block. Distinct from the **Weekly plan** and from the adaptive **Running block** (a four-week weekly-distance target).
+_Avoid_: Plan, block (for a training phase)
+
+**Phase** — a multi-week stage within a **Programme** (for example base, build, peak, taper). Use "phase" rather than "block", which is reserved for a **Running block** in this codebase.
+_Avoid_: Block, mesocycle
+
 ## Gym store
 
 **Logged session** (`LoggedSession`) — the gym store's own record of a workout,
