@@ -7,7 +7,6 @@ import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
