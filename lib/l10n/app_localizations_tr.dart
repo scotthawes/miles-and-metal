@@ -7673,4 +7673,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'Önceki bir kardiyo kaydından';
+
+  @override
+  String get runPurpose => 'Amaç';
+
+  @override
+  String get runPurposeSteady => 'Sabit';
+
+  @override
+  String get runPurposeSpeed => 'Hız';
+
+  @override
+  String get runPurposeLong => 'Uzun koşu';
+
+  @override
+  String get runPurposeMarathonPace => 'Maraton temposu';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Çapraz antrenman';
+
+  @override
+  String get runPaceEasy => 'Kolay';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'İntervallar';
+
+  @override
+  String get runPaceStrides => 'Hızlanmalar';
+
+  @override
+  String get runTargetPace => 'Tempo aralığı';
+
+  @override
+  String get runTargetEffort => 'Zorluk';
+
+  @override
+  String get runTargetNone => 'Hedef yok';
 }

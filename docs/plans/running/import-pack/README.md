@@ -23,7 +23,9 @@ running sessions you can pick on the run start sheet.
 Zones 1–5 are the app's heart-rate zones, so set max and resting HR in
 Settings → Training → Heart rate first. Only the quality reps carry a zone;
 recoveries and strides are by feel, because heart rate lags a short jog. The
-sessions are time or distance based; they do not embed paces.
+sessions are time or distance based; they do not embed paces. Each template
+also carries a session purpose, notes and a race-pace label on the work steps
+(threshold, intervals, strides) so the session library can describe it.
 
 ## Where it comes from
 

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/runs/intervals/interval_import.dart';
+import 'package:gymmane/runs/intervals/interval_model.dart';
 import 'package:gymmane/services/plan_share.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +29,14 @@ void main() {
     expect(intervals, hasLength(4));
     expect(intervals.map((template) => template.name), contains('VO2 intervals 5 x 4 min'));
     expect(intervals.every((template) => template.isValid), isTrue);
+    final tempo = intervals.firstWhere((template) => template.id == 'r-tempo20');
+    expect(tempo.purpose, RunSessionPurpose.threshold);
+    expect(tempo.notes, isNotEmpty);
+    expect(tempo.steps.first.target, isNull);
+    expect(tempo.steps[1].target, const StepTarget(racePace: RacePace.threshold));
+    final easy = intervals.firstWhere((template) => template.id == 'r-easy-strides');
+    expect(easy.purpose, RunSessionPurpose.easy);
+    expect(easy.steps[1].target, const StepTarget(racePace: RacePace.strides));
   });
 
   test('the pack applies as three routines in the Runner S&C group', () {

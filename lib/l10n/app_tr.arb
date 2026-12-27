@@ -1967,5 +1967,19 @@
   "runGoalSet": "Haftalık mesafe hedefi belirle",
   "runGoalWeek": "Hafta {n}/4",
   "runGoalNext": "Sonraki {km} km",
-  "runMigratedFrom": "Önceki bir kardiyo kaydından"
+  "runMigratedFrom": "Önceki bir kardiyo kaydından",
+  "runPurpose": "Amaç",
+  "runPurposeSteady": "Sabit",
+  "runPurposeSpeed": "Hız",
+  "runPurposeLong": "Uzun koşu",
+  "runPurposeMarathonPace": "Maraton temposu",
+  "runPurposeTest": "Test",
+  "runPurposeCrossTraining": "Çapraz antrenman",
+  "runPaceEasy": "Kolay",
+  "runPaceMp": "MP",
+  "runPaceInterval": "İntervallar",
+  "runPaceStrides": "Hızlanmalar",
+  "runTargetPace": "Tempo aralığı",
+  "runTargetEffort": "Zorluk",
+  "runTargetNone": "Hedef yok"
 }

@@ -7400,6 +7400,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runMigratedFrom => '来自较早的有氧记录';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '稳定';
+
+  @override
+  String get runPurposeSpeed => '速度';
+
+  @override
+  String get runPurposeLong => '长距离跑';
+
+  @override
+  String get runPurposeMarathonPace => '马拉松配速';
+
+  @override
+  String get runPurposeTest => '测试';
+
+  @override
+  String get runPurposeCrossTraining => '交叉训练';
+
+  @override
+  String get runPaceEasy => '轻松';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => '间歇';
+
+  @override
+  String get runPaceStrides => '冲刺跑';
+
+  @override
+  String get runTargetPace => '配速范围';
+
+  @override
+  String get runTargetEffort => '努力程度';
+
+  @override
+  String get runTargetNone => '无目标';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13828,4 +13870,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runMigratedFrom => '來自較早的有氧紀錄';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '穩定';
+
+  @override
+  String get runPurposeSpeed => '速度';
+
+  @override
+  String get runPurposeLong => '長距離跑';
+
+  @override
+  String get runPurposeMarathonPace => '馬拉松配速';
+
+  @override
+  String get runPurposeTest => '測試';
+
+  @override
+  String get runPurposeCrossTraining => '交叉訓練';
+
+  @override
+  String get runPaceEasy => '輕鬆';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => '間歇';
+
+  @override
+  String get runPaceStrides => '衝刺跑';
+
+  @override
+  String get runTargetPace => '配速範圍';
+
+  @override
+  String get runTargetEffort => '努力程度';
+
+  @override
+  String get runTargetNone => '無目標';
 }

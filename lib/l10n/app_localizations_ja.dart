@@ -7462,4 +7462,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runMigratedFrom => '以前の有酸素ログから';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '一定';
+
+  @override
+  String get runPurposeSpeed => 'スピード';
+
+  @override
+  String get runPurposeLong => 'ロング走';
+
+  @override
+  String get runPurposeMarathonPace => 'マラソンペース';
+
+  @override
+  String get runPurposeTest => 'テスト';
+
+  @override
+  String get runPurposeCrossTraining => 'クロストレーニング';
+
+  @override
+  String get runPaceEasy => 'イージー';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'インターバル';
+
+  @override
+  String get runPaceStrides => '流し';
+
+  @override
+  String get runTargetPace => 'ペース範囲';
+
+  @override
+  String get runTargetEffort => '強度';
+
+  @override
+  String get runTargetNone => '目標なし';
 }

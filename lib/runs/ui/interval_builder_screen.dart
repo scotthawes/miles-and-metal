@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/dialogs.dart';
 import '../../widgets/sheet_page.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
@@ -26,13 +27,16 @@ class IntervalBuilderScreen extends StatefulWidget {
 
 class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
   final _name = TextEditingController();
+  final _notes = TextEditingController();
   IntervalTemplate? _editing;
   List<IntervalBlock> _blocks = const [];
+  RunSessionPurpose? _purpose;
   bool _invalid = false;
 
   @override
   void dispose() {
     _name.dispose();
+    _notes.dispose();
     super.dispose();
   }
 
@@ -43,6 +47,8 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
         const IntervalBlock(steps: [IntervalStep(kind: IntervalKind.work, seconds: 240)]),
       ];
       _name.text = '';
+      _notes.text = '';
+      _purpose = null;
       _invalid = false;
     });
   }
@@ -52,6 +58,8 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
       _editing = template;
       _blocks = [for (final block in template.blocks) IntervalBlock.fromJson(block.toJson())];
       _name.text = template.name;
+      _notes.text = template.notes;
+      _purpose = template.purpose;
       _invalid = false;
     });
   }
@@ -64,6 +72,10 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
       name: _name.text.trim(),
       sport: editing.sport,
       blocks: _blocks,
+      purpose: _purpose,
+      notes: _notes.text.trim(),
+      source: editing.source,
+      licence: editing.licence,
     );
     if (!template.isValid) {
       setState(() => _invalid = true);
@@ -119,7 +131,9 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
                         style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
                     const SizedBox(height: 3),
                     Text(
-                        '${t.intervalStep(template.steps.length)} · ${template.plannedSec > 0 ? clockLabel(template.plannedSec) : '${template.steps.fold<int>(0, (sum, step) => sum + (step.meters ?? 0))} ${t.runM}'}',
+                        _templateSummary(template),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
                   ]),
                 ),
@@ -149,6 +163,7 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
           child: TextField(
+            key: const Key('interval-name'),
             controller: _name,
             onChanged: (_) => setState(() => _invalid = false),
             textCapitalization: TextCapitalization.sentences,
@@ -164,6 +179,43 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
           const SizedBox(height: 6),
           Text(t.intervalInvalid, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.warn)),
         ],
+        const SizedBox(height: 14),
+        Text(t.runPurpose.toUpperCase(),
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        const SizedBox(height: 8),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final purpose in RunSessionPurpose.values)
+            Pill(
+              label: runSessionPurposeName(purpose),
+              bg: _purpose == purpose ? gc.emberSoft : gc.bgRaised,
+              fg: _purpose == purpose ? gc.text : gc.textSecondary,
+              fontSize: 11,
+              hPad: 10,
+              vPad: 6,
+              onTap: () => setState(() => _purpose = _purpose == purpose ? null : purpose),
+            ),
+        ]),
+        const SizedBox(height: 14),
+        Text(t.notes.toUpperCase(),
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        const SizedBox(height: 6),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+          child: TextField(
+            key: const Key('interval-notes'),
+            controller: _notes,
+            maxLines: 3,
+            minLines: 1,
+            textCapitalization: TextCapitalization.sentences,
+            style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              hintText: t.notePlaceholder,
+              hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
+            ),
+          ),
+        ),
         const SizedBox(height: 16),
         for (var i = 0; i < _blocks.length; i++) ...[
           _block(gc, i),
@@ -190,9 +242,15 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
         name: template.name,
         sport: template.sport,
         blocks: [for (final block in template.blocks) IntervalBlock.fromJson(block.toJson())],
+        purpose: template.purpose,
+        notes: template.notes,
+        source: template.source,
+        licence: template.licence,
       );
       _blocks = [for (final block in _editing!.blocks) IntervalBlock.fromJson(block.toJson())];
       _name.text = template.name;
+      _notes.text = template.notes;
+      _purpose = template.purpose;
       _invalid = false;
     });
   }
@@ -205,6 +263,10 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
       name: _name.text.trim(),
       sport: editing.sport,
       blocks: _blocks,
+      purpose: _purpose,
+      notes: _notes.text.trim(),
+      source: editing.source,
+      licence: editing.licence,
     );
     if (!template.isValid) {
       setState(() => _invalid = true);
@@ -311,7 +373,7 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
             onTap: () => _replaceStep(
               blockIndex,
               stepIndex,
-              IntervalStep(kind: step.kind, seconds: step.seconds ?? 60, zone: step.zone),
+              IntervalStep(kind: step.kind, seconds: step.seconds ?? 60, zone: step.zone, target: step.target),
             ),
           ),
           const SizedBox(width: 6),
@@ -325,7 +387,7 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
             onTap: () => _replaceStep(
               blockIndex,
               stepIndex,
-              IntervalStep(kind: step.kind, meters: step.meters ?? 400, zone: step.zone),
+              IntervalStep(kind: step.kind, meters: step.meters ?? 400, zone: step.zone, target: step.target),
             ),
           ),
           const Spacer(),
@@ -357,8 +419,121 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
               ),
             ),
         ]),
+        const SizedBox(height: 6),
+        Text(t.sessionTarget.toUpperCase(),
+            style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),
+        const SizedBox(height: 5),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          Pill(
+            label: t.runTargetNone,
+            bg: step.target == null || step.target!.isEmpty ? gc.emberSoft : gc.bgRaised,
+            fg: step.target == null || step.target!.isEmpty ? gc.text : gc.textSecondary,
+            fontSize: 11,
+            hPad: 9,
+            vPad: 5,
+            onTap: () => _replaceStep(blockIndex, stepIndex, step.copyWith(clearTarget: true)),
+          ),
+          for (final pace in RacePace.values)
+            Pill(
+              label: racePaceName(pace),
+              bg: step.target?.racePace == pace ? gc.emberSoft : gc.bgRaised,
+              fg: step.target?.racePace == pace ? gc.text : gc.textSecondary,
+              fontSize: 11,
+              hPad: 9,
+              vPad: 5,
+              onTap: () => _setTarget(
+                blockIndex,
+                stepIndex,
+                step,
+                step.target?.racePace == pace ? null : StepTarget(racePace: pace),
+              ),
+            ),
+          Pill(
+            label: t.runTargetPace,
+            bg: step.target?.hasPace == true ? gc.emberSoft : gc.bgRaised,
+            fg: step.target?.hasPace == true ? gc.text : gc.textSecondary,
+            fontSize: 11,
+            hPad: 9,
+            vPad: 5,
+            onTap: () => _editPaceTarget(blockIndex, stepIndex, step),
+          ),
+          Pill(
+            label: t.runTargetEffort,
+            bg: (step.target?.effort?.trim().isNotEmpty ?? false) ? gc.emberSoft : gc.bgRaised,
+            fg: (step.target?.effort?.trim().isNotEmpty ?? false) ? gc.text : gc.textSecondary,
+            fontSize: 11,
+            hPad: 9,
+            vPad: 5,
+            onTap: () => _editEffortTarget(blockIndex, stepIndex, step),
+          ),
+        ]),
       ]),
     );
+  }
+
+  String _templateSummary(IntervalTemplate template) {
+    final parts = <String>[
+      if (template.purpose != null) runSessionPurposeName(template.purpose!),
+      '${t.intervalStep(template.steps.length)} · ${template.plannedSec > 0 ? clockLabel(template.plannedSec) : '${template.steps.fold<int>(0, (sum, step) => sum + (step.meters ?? 0))} ${t.runM}'}',
+      if (templateTargetSummary(template).isNotEmpty) templateTargetSummary(template),
+    ];
+    return parts.join(' · ');
+  }
+
+  void _setTarget(int blockIndex, int stepIndex, IntervalStep step, StepTarget? target) {
+    _replaceStep(
+      blockIndex,
+      stepIndex,
+      target == null ? step.copyWith(clearTarget: true) : step.copyWith(target: target),
+    );
+  }
+
+  Future<void> _editPaceTarget(int blockIndex, int stepIndex, IntervalStep step) async {
+    final target = step.target;
+    final initial = target?.hasPace == true
+        ? _paceRangeInput(target!)
+        : '';
+    final text = await askText(context, title: t.runTargetPace, initial: initial);
+    final parsed = _parsePaceRange(text ?? '');
+    if (parsed == null) return;
+    _setTarget(
+      blockIndex,
+      stepIndex,
+      step,
+      StepTarget(paceLowSec: parsed.$1, paceHighSec: parsed.$2),
+    );
+  }
+
+  Future<void> _editEffortTarget(int blockIndex, int stepIndex, IntervalStep step) async {
+    final text = await askText(
+      context,
+      title: t.runTargetEffort,
+      initial: step.target?.effort ?? '',
+    );
+    final effort = text?.trim() ?? '';
+    if (effort.isEmpty) return;
+    _setTarget(blockIndex, stepIndex, step, StepTarget(effort: effort));
+  }
+
+  String _paceRangeInput(StepTarget target) {
+    final low = target.paceLowSec ?? target.paceHighSec!;
+    final high = target.paceHighSec ?? low;
+    final a = paceSecLabel(low);
+    final b = paceSecLabel(high);
+    return a == b ? a : '$a–$b';
+  }
+
+  (int, int)? _parsePaceRange(String raw) {
+    final matches = RegExp(r'(\d+)\s*[:.\s]\s*(\d{1,2})').allMatches(raw).toList();
+    if (matches.isEmpty) return null;
+    final values = [
+      for (final m in matches.take(2))
+        int.tryParse(m.group(1)!)! * 60 + int.parse(m.group(2)!),
+    ];
+    if (values.any((v) => v < 120 || v > 1800)) return null;
+    final low = values.reduce((a, b) => a < b ? a : b);
+    final high = values.reduce((a, b) => a > b ? a : b);
+    return (low, high);
   }
 
   void _bumpStep(int blockIndex, int stepIndex, IntervalStep step, int direction) {

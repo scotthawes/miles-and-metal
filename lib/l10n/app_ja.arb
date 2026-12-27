@@ -1967,5 +1967,19 @@
   "runGoalSet": "週間距離を設定",
   "runGoalWeek": "第{n}週 / 4",
   "runGoalNext": "次回 {km} km",
-  "runMigratedFrom": "以前の有酸素ログから"
+  "runMigratedFrom": "以前の有酸素ログから",
+  "runPurpose": "目的",
+  "runPurposeSteady": "一定",
+  "runPurposeSpeed": "スピード",
+  "runPurposeLong": "ロング走",
+  "runPurposeMarathonPace": "マラソンペース",
+  "runPurposeTest": "テスト",
+  "runPurposeCrossTraining": "クロストレーニング",
+  "runPaceEasy": "イージー",
+  "runPaceMp": "MP",
+  "runPaceInterval": "インターバル",
+  "runPaceStrides": "流し",
+  "runTargetPace": "ペース範囲",
+  "runTargetEffort": "強度",
+  "runTargetNone": "目標なし"
 }

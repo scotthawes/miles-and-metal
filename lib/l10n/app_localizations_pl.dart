@@ -7775,4 +7775,46 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'Z wcześniejszego dziennika cardio';
+
+  @override
+  String get runPurpose => 'Cel';
+
+  @override
+  String get runPurposeSteady => 'Równe tempo';
+
+  @override
+  String get runPurposeSpeed => 'Szybkość';
+
+  @override
+  String get runPurposeLong => 'Długi bieg';
+
+  @override
+  String get runPurposeMarathonPace => 'Tempo maratonu';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Trening uzupełniający';
+
+  @override
+  String get runPaceEasy => 'Spokojny';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'Interwały';
+
+  @override
+  String get runPaceStrides => 'Przebieżki';
+
+  @override
+  String get runTargetPace => 'Zakres tempa';
+
+  @override
+  String get runTargetEffort => 'Wysiłek';
+
+  @override
+  String get runTargetNone => 'Brak celu';
 }

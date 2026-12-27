@@ -7680,4 +7680,46 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'Uit een eerder cardio-log';
+
+  @override
+  String get runPurpose => 'Doel';
+
+  @override
+  String get runPurposeSteady => 'Gelijkmatig';
+
+  @override
+  String get runPurposeSpeed => 'Snelheid';
+
+  @override
+  String get runPurposeLong => 'Lange duurloop';
+
+  @override
+  String get runPurposeMarathonPace => 'Marathontempo';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Cross-training';
+
+  @override
+  String get runPaceEasy => 'Makkelijk';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'Intervallen';
+
+  @override
+  String get runPaceStrides => 'Versnellingen';
+
+  @override
+  String get runTargetPace => 'Tempobereik';
+
+  @override
+  String get runTargetEffort => 'Inspanning';
+
+  @override
+  String get runTargetNone => 'Geen doel';
 }

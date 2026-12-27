@@ -7770,4 +7770,46 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'З попереднього журналу кардіо';
+
+  @override
+  String get runPurpose => 'Ціль';
+
+  @override
+  String get runPurposeSteady => 'Рівний';
+
+  @override
+  String get runPurposeSpeed => 'Швидкість';
+
+  @override
+  String get runPurposeLong => 'Довгий біг';
+
+  @override
+  String get runPurposeMarathonPace => 'Марафонський темп';
+
+  @override
+  String get runPurposeTest => 'Тест';
+
+  @override
+  String get runPurposeCrossTraining => 'Крос-тренінг';
+
+  @override
+  String get runPaceEasy => 'Легко';
+
+  @override
+  String get runPaceMp => 'МП';
+
+  @override
+  String get runPaceInterval => 'Інтервали';
+
+  @override
+  String get runPaceStrides => 'Прискорення';
+
+  @override
+  String get runTargetPace => 'Діапазон темпу';
+
+  @override
+  String get runTargetEffort => 'Зусилля';
+
+  @override
+  String get runTargetNone => 'Без цілі';
 }

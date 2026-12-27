@@ -2648,5 +2648,19 @@
   "runGoalNext": "Next {km} km",
   "@runGoalWeek": {"placeholders": {"n": {"type": "String"}}},
   "@runGoalNext": {"placeholders": {"km": {"type": "String"}}},
-  "runMigratedFrom": "From an earlier cardio log"
+  "runMigratedFrom": "From an earlier cardio log",
+  "runPurpose": "Purpose",
+  "runPurposeSteady": "Steady",
+  "runPurposeSpeed": "Speed",
+  "runPurposeLong": "Long run",
+  "runPurposeMarathonPace": "Marathon pace",
+  "runPurposeTest": "Test",
+  "runPurposeCrossTraining": "Cross-training",
+  "runPaceEasy": "Easy",
+  "runPaceMp": "MP",
+  "runPaceInterval": "Intervals",
+  "runPaceStrides": "Strides",
+  "runTargetPace": "Pace range",
+  "runTargetEffort": "Effort",
+  "runTargetNone": "No target"
 }

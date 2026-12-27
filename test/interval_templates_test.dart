@@ -78,4 +78,64 @@ void main() {
 
     expect((fit.toJson()['intervalTemplates'] as List).single['id'], 'tpl-1');
   });
+
+  test('purpose, notes, provenance and step targets round-trip through a reload and backup', () {
+    final rich = IntervalTemplate(
+      id: 'rich',
+      name: 'Cruise 4 x 6',
+      purpose: RunSessionPurpose.threshold,
+      notes: 'Stay controlled on the first rep',
+      source: 'GymMane runner pack',
+      licence: 'Original structure',
+      blocks: const [
+        IntervalBlock(repeat: 1, steps: [
+          IntervalStep(kind: IntervalKind.warmup, seconds: 600, target: StepTarget(racePace: RacePace.easy)),
+        ]),
+        IntervalBlock(repeat: 4, steps: [
+          IntervalStep(
+            kind: IntervalKind.work,
+            meters: 1000,
+            zone: 4,
+            target: StepTarget(racePace: RacePace.threshold, effort: 'comfortably hard'),
+          ),
+          IntervalStep(kind: IntervalKind.recover, seconds: 60, target: StepTarget(paceLowSec: 360, paceHighSec: 390)),
+        ]),
+      ],
+    );
+    fit.saveIntervalTemplate(rich);
+    fit.persistNow();
+    fit.loadFromStore();
+
+    final back = fit.intervalTemplateById('rich')!;
+    expect(back.purpose, RunSessionPurpose.threshold);
+    expect(back.notes, 'Stay controlled on the first rep');
+    expect(back.source, 'GymMane runner pack');
+    expect(back.licence, 'Original structure');
+    expect(back.steps[1].target, const StepTarget(racePace: RacePace.threshold, effort: 'comfortably hard'));
+    expect(back.steps[2].target, const StepTarget(paceLowSec: 360, paceHighSec: 390));
+
+    final backup = fit.toJson();
+    fit.resetAllData();
+    fit.applyBackup(backup);
+    final restored = fit.intervalTemplateById('rich')!;
+    expect(restored.purpose, RunSessionPurpose.threshold);
+    expect(restored.steps[2].target, const StepTarget(paceLowSec: 360, paceHighSec: 390));
+  });
+
+  test('a legacy template without purpose, notes or targets stays valid with no target', () {
+    final legacy = IntervalTemplate.fromJson({
+      'id': 'legacy',
+      'name': 'Legacy 4 x 4',
+      'blocks': [
+        {'repeat': 4, 'steps': [{'kind': 'work', 'sec': 240, 'zone': 5}, {'kind': 'recover', 'sec': 60}]},
+      ],
+    });
+    expect(legacy.isValid, isTrue);
+    expect(legacy.purpose, isNull);
+    expect(legacy.notes, '');
+    expect(legacy.source, isNull);
+    expect(legacy.licence, isNull);
+    expect(legacy.steps.first.target, isNull);
+    expect(legacy.toJson().containsKey('target'), isFalse);
+  });
 }

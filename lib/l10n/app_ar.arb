@@ -1967,5 +1967,19 @@
   "runGoalSet": "تحديد مسافة أسبوعية",
   "runGoalWeek": "الأسبوع {n} من 4",
   "runGoalNext": "التالي {km} كم",
-  "runMigratedFrom": "من سجل كارديو سابق"
+  "runMigratedFrom": "من سجل كارديو سابق",
+  "runPurpose": "الغرض",
+  "runPurposeSteady": "ثابت",
+  "runPurposeSpeed": "سرعة",
+  "runPurposeLong": "جري طويل",
+  "runPurposeMarathonPace": "إيقاع الماراثون",
+  "runPurposeTest": "اختبار",
+  "runPurposeCrossTraining": "تدريب متقاطع",
+  "runPaceEasy": "سهل",
+  "runPaceMp": "MP",
+  "runPaceInterval": "فترات",
+  "runPaceStrides": "اندفاعات",
+  "runTargetPace": "نطاق الإيقاع",
+  "runTargetEffort": "الجهد",
+  "runTargetNone": "بلا هدف"
 }

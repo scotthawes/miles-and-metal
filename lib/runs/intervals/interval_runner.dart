@@ -33,6 +33,9 @@ class IntervalRecord {
       seconds: (json['plannedSec'] as num?)?.toInt(),
       meters: (json['plannedM'] as num?)?.toInt(),
       zone: (json['zone'] as num?)?.toInt(),
+      target: json['target'] is Map
+          ? StepTarget.fromJson((json['target'] as Map).cast<String, dynamic>())
+          : null,
     ))
       ..reached = json['reached'] as bool? ?? true
       ..actualSec = (json['actualSec'] as num?)?.toInt() ?? 0
@@ -45,6 +48,7 @@ class IntervalRecord {
         if (step.seconds != null) 'plannedSec': step.seconds,
         if (step.meters != null) 'plannedM': step.meters,
         if (step.zone != null) 'zone': step.zone,
+        if (step.target != null && !step.target!.isEmpty) 'target': step.target!.toJson(),
         'reached': reached,
         if (reached) 'actualSec': actualSec,
         if (reached) 'actualM': actualM.round(),
@@ -168,8 +172,10 @@ class IntervalRunner {
     _finished = true;
   }
 
-  Map<String, dynamic> snapshot({String? templateId}) => {
+  Map<String, dynamic> snapshot({String? templateId, String? purpose, String? notes}) => {
         'templateId': ?templateId,
+        if (purpose != null && purpose.isNotEmpty) 'purpose': purpose,
+        if (notes != null && notes.trim().isNotEmpty) 'notes': notes.trim(),
         'steps': [for (final record in _records) record.toJson()],
       };
 }

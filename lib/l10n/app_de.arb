@@ -1967,5 +1967,19 @@
   "runGoalSet": "Wöchentliche Distanz festlegen",
   "runGoalWeek": "Woche {n} von 4",
   "runGoalNext": "Nächste {km} km",
-  "runMigratedFrom": "Aus einem früheren Cardio-Log"
+  "runMigratedFrom": "Aus einem früheren Cardio-Log",
+  "runPurpose": "Zweck",
+  "runPurposeSteady": "Gleichmäßig",
+  "runPurposeSpeed": "Schnelligkeit",
+  "runPurposeLong": "Langer Lauf",
+  "runPurposeMarathonPace": "Marathontempo",
+  "runPurposeTest": "Test",
+  "runPurposeCrossTraining": "Cross-Training",
+  "runPaceEasy": "Locker",
+  "runPaceMp": "MP",
+  "runPaceInterval": "Intervalle",
+  "runPaceStrides": "Steigerungen",
+  "runTargetPace": "Tempobereich",
+  "runTargetEffort": "Anstrengung",
+  "runTargetNone": "Kein Ziel"
 }

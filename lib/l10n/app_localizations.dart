@@ -13455,6 +13455,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From an earlier cardio log'**
   String get runMigratedFrom;
+
+  /// No description provided for @runPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get runPurpose;
+
+  /// No description provided for @runPurposeSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get runPurposeSteady;
+
+  /// No description provided for @runPurposeSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get runPurposeSpeed;
+
+  /// No description provided for @runPurposeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long run'**
+  String get runPurposeLong;
+
+  /// No description provided for @runPurposeMarathonPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon pace'**
+  String get runPurposeMarathonPace;
+
+  /// No description provided for @runPurposeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get runPurposeTest;
+
+  /// No description provided for @runPurposeCrossTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-training'**
+  String get runPurposeCrossTraining;
+
+  /// No description provided for @runPaceEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get runPaceEasy;
+
+  /// No description provided for @runPaceMp.
+  ///
+  /// In en, this message translates to:
+  /// **'MP'**
+  String get runPaceMp;
+
+  /// No description provided for @runPaceInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals'**
+  String get runPaceInterval;
+
+  /// No description provided for @runPaceStrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Strides'**
+  String get runPaceStrides;
+
+  /// No description provided for @runTargetPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace range'**
+  String get runTargetPace;
+
+  /// No description provided for @runTargetEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort'**
+  String get runTargetEffort;
+
+  /// No description provided for @runTargetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No target'**
+  String get runTargetNone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

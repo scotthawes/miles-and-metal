@@ -116,7 +116,11 @@ class RunController extends ChangeNotifier {
       run = run.withZoneSec(zones.zoneTime(run.hr));
     }
     if (intervals != null) {
-      run = run.withInterval(intervals.snapshot(templateId: template?.id));
+      run = run.withInterval(intervals.snapshot(
+        templateId: template?.id,
+        purpose: template?.purpose?.wire,
+        notes: template?.notes,
+      ));
     }
     notifyListeners();
     return run;

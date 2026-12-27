@@ -7603,4 +7603,46 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'از گزارش کاردیوی قبلی';
+
+  @override
+  String get runPurpose => 'هدف';
+
+  @override
+  String get runPurposeSteady => 'یکنواخت';
+
+  @override
+  String get runPurposeSpeed => 'سرعت';
+
+  @override
+  String get runPurposeLong => 'دوی طولانی';
+
+  @override
+  String get runPurposeMarathonPace => 'ریتم ماراتن';
+
+  @override
+  String get runPurposeTest => 'آزمون';
+
+  @override
+  String get runPurposeCrossTraining => 'تمرین ترکیبی';
+
+  @override
+  String get runPaceEasy => 'آسان';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'اینتروال‌ها';
+
+  @override
+  String get runPaceStrides => 'شتاب‌ها';
+
+  @override
+  String get runTargetPace => 'بازه ریتم';
+
+  @override
+  String get runTargetEffort => 'تلاش';
+
+  @override
+  String get runTargetNone => 'بدون هدف';
 }

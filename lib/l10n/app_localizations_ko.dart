@@ -7473,4 +7473,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runMigratedFrom => '이전 유산소 기록에서';
+
+  @override
+  String get runPurpose => '목적';
+
+  @override
+  String get runPurposeSteady => '일정한';
+
+  @override
+  String get runPurposeSpeed => '속도';
+
+  @override
+  String get runPurposeLong => '롱런';
+
+  @override
+  String get runPurposeMarathonPace => '마라톤 페이스';
+
+  @override
+  String get runPurposeTest => '테스트';
+
+  @override
+  String get runPurposeCrossTraining => '크로스 트레이닝';
+
+  @override
+  String get runPaceEasy => '이지';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => '인터벌';
+
+  @override
+  String get runPaceStrides => '스트라이드';
+
+  @override
+  String get runTargetPace => '페이스 범위';
+
+  @override
+  String get runTargetEffort => '강도';
+
+  @override
+  String get runTargetNone => '목표 없음';
 }

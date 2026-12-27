@@ -10,6 +10,7 @@ import '../../widgets/svg_icon.dart';
 import '../../widgets/ui_kit.dart';
 import '../analysis/zones.dart';
 import '../intervals/interval_model.dart';
+import '../intervals/interval_names.dart';
 import '../model/run_session.dart';
 import '../recorder/hr_source.dart';
 import '../recorder/location_source.dart';
@@ -285,6 +286,32 @@ class _RunStartSheetState extends State<_RunStartSheet> {
                   onTap: () => setState(() => _interval = _interval?.id == template.id ? null : template),
                 ),
             ]),
+            if (_interval case final template?
+                when template.purpose != null ||
+                    template.notes.trim().isNotEmpty ||
+                    templateTargetSummary(template).isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (template.purpose != null || templateTargetSummary(template).isNotEmpty)
+                    Text(
+                      [
+                        if (template.purpose != null) runSessionPurposeName(template.purpose!),
+                        if (templateTargetSummary(template).isNotEmpty) templateTargetSummary(template),
+                      ].join(' · '),
+                      style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary),
+                    ),
+                  if (template.notes.trim().isNotEmpty) ...[
+                    if (template.purpose != null || templateTargetSummary(template).isNotEmpty)
+                      const SizedBox(height: 4),
+                    Text(template.notes.trim(),
+                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
+                  ],
+                ]),
+              ),
+            ],
           ],
           const SizedBox(height: 10),
           GhostButton(

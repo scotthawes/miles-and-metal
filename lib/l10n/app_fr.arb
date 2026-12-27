@@ -1967,5 +1967,19 @@
   "runGoalSet": "Définir la distance hebdomadaire",
   "runGoalWeek": "Semaine {n} sur 4",
   "runGoalNext": "Suivant {km} km",
-  "runMigratedFrom": "D’un ancien journal cardio"
+  "runMigratedFrom": "D’un ancien journal cardio",
+  "runPurpose": "Objectif",
+  "runPurposeSteady": "Régulier",
+  "runPurposeSpeed": "Vitesse",
+  "runPurposeLong": "Sortie longue",
+  "runPurposeMarathonPace": "Allure marathon",
+  "runPurposeTest": "Test",
+  "runPurposeCrossTraining": "Entraînement croisé",
+  "runPaceEasy": "Facile",
+  "runPaceMp": "MP",
+  "runPaceInterval": "Fractionné",
+  "runPaceStrides": "Lignes droites",
+  "runTargetPace": "Plage d'allure",
+  "runTargetEffort": "Effort",
+  "runTargetNone": "Sans cible"
 }

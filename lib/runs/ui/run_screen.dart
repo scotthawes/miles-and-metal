@@ -441,6 +441,8 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                                 [
                                   intervalKindName(step.step.kind),
                                   if (step.step.zone != null) t.hrZoneShort(step.step.zone!),
+                                  if (stepTargetName(step.step.target).isNotEmpty)
+                                    stepTargetName(step.step.target),
                                 ].join(' · ').toUpperCase(),
                                 style: AppTheme.f(10.5,
                                       weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
@@ -465,6 +467,23 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                             ),
                         ]),
                       ),
+                      if (_run.template case final template?
+                          when template.purpose != null || template.notes.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            if (template.purpose != null)
+                              Text(runSessionPurposeName(template.purpose!).toUpperCase(),
+                                  style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
+                            if (template.purpose != null && template.notes.trim().isNotEmpty)
+                              const SizedBox(width: 10),
+                            if (template.notes.trim().isNotEmpty)
+                              Expanded(
+                                child: Text(template.notes.trim(),
+                                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
+                              ),
+                          ]),
+                        ),
                     ],
                   ],
                   const SizedBox(height: 28),

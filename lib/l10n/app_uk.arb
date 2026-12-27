@@ -1967,5 +1967,19 @@
   "runGoalSet": "Задати тижневу дистанцію",
   "runGoalWeek": "Тиждень {n} з 4",
   "runGoalNext": "Далі {km} км",
-  "runMigratedFrom": "З попереднього журналу кардіо"
+  "runMigratedFrom": "З попереднього журналу кардіо",
+  "runPurpose": "Ціль",
+  "runPurposeSteady": "Рівний",
+  "runPurposeSpeed": "Швидкість",
+  "runPurposeLong": "Довгий біг",
+  "runPurposeMarathonPace": "Марафонський темп",
+  "runPurposeTest": "Тест",
+  "runPurposeCrossTraining": "Крос-тренінг",
+  "runPaceEasy": "Легко",
+  "runPaceMp": "МП",
+  "runPaceInterval": "Інтервали",
+  "runPaceStrides": "Прискорення",
+  "runTargetPace": "Діапазон темпу",
+  "runTargetEffort": "Зусилля",
+  "runTargetNone": "Без цілі"
 }

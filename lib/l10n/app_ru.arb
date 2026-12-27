@@ -2077,5 +2077,19 @@
   "runGoalSet": "Задать недельную дистанцию",
   "runGoalWeek": "Неделя {n} из 4",
   "runGoalNext": "Далее {km} км",
-  "runMigratedFrom": "Из прежнего журнала кардио"
+  "runMigratedFrom": "Из прежнего журнала кардио",
+  "runPurpose": "Цель",
+  "runPurposeSteady": "Ровный",
+  "runPurposeSpeed": "Скорость",
+  "runPurposeLong": "Длительный бег",
+  "runPurposeMarathonPace": "Марафонский темп",
+  "runPurposeTest": "Тест",
+  "runPurposeCrossTraining": "Кросс-тренинг",
+  "runPaceEasy": "Легко",
+  "runPaceMp": "МП",
+  "runPaceInterval": "Интервалы",
+  "runPaceStrides": "Ускорения",
+  "runTargetPace": "Диапазон темпа",
+  "runTargetEffort": "Усилие",
+  "runTargetNone": "Без цели"
 }

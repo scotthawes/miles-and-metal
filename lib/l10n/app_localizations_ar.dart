@@ -7670,4 +7670,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'من سجل كارديو سابق';
+
+  @override
+  String get runPurpose => 'الغرض';
+
+  @override
+  String get runPurposeSteady => 'ثابت';
+
+  @override
+  String get runPurposeSpeed => 'سرعة';
+
+  @override
+  String get runPurposeLong => 'جري طويل';
+
+  @override
+  String get runPurposeMarathonPace => 'إيقاع الماراثون';
+
+  @override
+  String get runPurposeTest => 'اختبار';
+
+  @override
+  String get runPurposeCrossTraining => 'تدريب متقاطع';
+
+  @override
+  String get runPaceEasy => 'سهل';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'فترات';
+
+  @override
+  String get runPaceStrides => 'اندفاعات';
+
+  @override
+  String get runTargetPace => 'نطاق الإيقاع';
+
+  @override
+  String get runTargetEffort => 'الجهد';
+
+  @override
+  String get runTargetNone => 'بلا هدف';
 }

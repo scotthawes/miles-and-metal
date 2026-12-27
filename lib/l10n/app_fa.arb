@@ -1967,5 +1967,19 @@
   "runGoalSet": "تعیین مسافت هفتگی",
   "runGoalWeek": "هفته {n} از 4",
   "runGoalNext": "بعدی {km} کیلومتر",
-  "runMigratedFrom": "از گزارش کاردیوی قبلی"
+  "runMigratedFrom": "از گزارش کاردیوی قبلی",
+  "runPurpose": "هدف",
+  "runPurposeSteady": "یکنواخت",
+  "runPurposeSpeed": "سرعت",
+  "runPurposeLong": "دوی طولانی",
+  "runPurposeMarathonPace": "ریتم ماراتن",
+  "runPurposeTest": "آزمون",
+  "runPurposeCrossTraining": "تمرین ترکیبی",
+  "runPaceEasy": "آسان",
+  "runPaceMp": "MP",
+  "runPaceInterval": "اینتروال‌ها",
+  "runPaceStrides": "شتاب‌ها",
+  "runTargetPace": "بازه ریتم",
+  "runTargetEffort": "تلاش",
+  "runTargetNone": "بدون هدف"
 }

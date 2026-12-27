@@ -1967,5 +1967,19 @@
   "runGoalSet": "Wekelijkse afstand instellen",
   "runGoalWeek": "Week {n} van 4",
   "runGoalNext": "Volgende {km} km",
-  "runMigratedFrom": "Uit een eerder cardio-log"
+  "runMigratedFrom": "Uit een eerder cardio-log",
+  "runPurpose": "Doel",
+  "runPurposeSteady": "Gelijkmatig",
+  "runPurposeSpeed": "Snelheid",
+  "runPurposeLong": "Lange duurloop",
+  "runPurposeMarathonPace": "Marathontempo",
+  "runPurposeTest": "Test",
+  "runPurposeCrossTraining": "Cross-training",
+  "runPaceEasy": "Makkelijk",
+  "runPaceMp": "MP",
+  "runPaceInterval": "Intervallen",
+  "runPaceStrides": "Versnellingen",
+  "runTargetPace": "Tempobereik",
+  "runTargetEffort": "Inspanning",
+  "runTargetNone": "Geen doel"
 }

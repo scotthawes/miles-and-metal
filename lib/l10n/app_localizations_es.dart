@@ -7685,4 +7685,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'De un registro de cardio anterior';
+
+  @override
+  String get runPurpose => 'Propósito';
+
+  @override
+  String get runPurposeSteady => 'Constante';
+
+  @override
+  String get runPurposeSpeed => 'Velocidad';
+
+  @override
+  String get runPurposeLong => 'Tirada larga';
+
+  @override
+  String get runPurposeMarathonPace => 'Ritmo de maratón';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Entrenamiento cruzado';
+
+  @override
+  String get runPaceEasy => 'Suave';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'Series';
+
+  @override
+  String get runPaceStrides => 'Rectas';
+
+  @override
+  String get runTargetPace => 'Rango de ritmo';
+
+  @override
+  String get runTargetEffort => 'Esfuerzo';
+
+  @override
+  String get runTargetNone => 'Sin objetivo';
 }

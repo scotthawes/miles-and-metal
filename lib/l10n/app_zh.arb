@@ -1967,5 +1967,19 @@
   "runGoalSet": "设置每周距离目标",
   "runGoalWeek": "第 {n} 周 / 共 4 周",
   "runGoalNext": "下周 {km} km",
-  "runMigratedFrom": "来自较早的有氧记录"
+  "runMigratedFrom": "来自较早的有氧记录",
+  "runPurpose": "目的",
+  "runPurposeSteady": "稳定",
+  "runPurposeSpeed": "速度",
+  "runPurposeLong": "长距离跑",
+  "runPurposeMarathonPace": "马拉松配速",
+  "runPurposeTest": "测试",
+  "runPurposeCrossTraining": "交叉训练",
+  "runPaceEasy": "轻松",
+  "runPaceMp": "MP",
+  "runPaceInterval": "间歇",
+  "runPaceStrides": "冲刺跑",
+  "runTargetPace": "配速范围",
+  "runTargetEffort": "努力程度",
+  "runTargetNone": "无目标"
 }

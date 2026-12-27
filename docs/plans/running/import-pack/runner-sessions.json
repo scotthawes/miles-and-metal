@@ -1,296 +1,316 @@
 {
-  "name": "Runner strength and running sessions",
-  "routines": [
+ "name": "Runner strength and running sessions",
+ "routines": [
+  {
+   "name": "Runner Strength A · Hinge & Single Leg",
+   "group": "Runner S&C",
+   "exercises": [
     {
-      "name": "Runner Strength A · Hinge & Single Leg",
-      "group": "Runner S&C",
-      "exercises": [
-        {
-          "name": "Barbell Romanian Deadlift",
-          "sets": 3,
-          "reps": 6,
-          "rest": 120
-        },
-        {
-          "name": "Front-Foot Elevated Split Squat",
-          "sets": 3,
-          "reps": 6,
-          "rest": 120
-        },
-        {
-          "name": "Hip Thrust",
-          "sets": 3,
-          "reps": 8,
-          "rest": 90
-        },
-        {
-          "name": "Nordic Curl",
-          "sets": 3,
-          "reps": 5,
-          "rest": 90
-        },
-        {
-          "name": "Barbell Standing Calf Raise",
-          "sets": 3,
-          "reps": 12,
-          "rest": 60
-        },
-        {
-          "name": "Plank",
-          "sets": 3,
-          "plan": [
-            {
-              "sec": 40
-            },
-            {
-              "sec": 40
-            },
-            {
-              "sec": 40
-            }
-          ],
-          "rest": 45
-        }
-      ]
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": 6,
+     "rest": 120
     },
     {
-      "name": "Runner Strength B · Power & Control",
-      "group": "Runner S&C",
-      "exercises": [
-        {
-          "name": "Bodyweight Drop Jump Squat",
-          "sets": 3,
-          "reps": 5,
-          "rest": 90
-        },
-        {
-          "name": "Dumbbell Step-up",
-          "sets": 3,
-          "reps": 8,
-          "rest": 90
-        },
-        {
-          "name": "Dumbbell Romanian Deadlift",
-          "sets": 3,
-          "reps": 8,
-          "rest": 90
-        },
-        {
-          "name": "Side Plank Hip Adduction",
-          "sets": 3,
-          "reps": 10,
-          "rest": 60
-        },
-        {
-          "name": "Banded Lateral Walk",
-          "sets": 2,
-          "reps": 15,
-          "rest": 45
-        },
-        {
-          "name": "Dead Bug",
-          "sets": 3,
-          "reps": 8,
-          "rest": 45
-        }
-      ]
+     "name": "Front-Foot Elevated Split Squat",
+     "sets": 3,
+     "reps": 6,
+     "rest": 120
     },
     {
-      "name": "Runner Core & Calves",
-      "group": "Runner S&C",
-      "exercises": [
-        {
-          "name": "Glute Bridge",
-          "sets": 3,
-          "reps": 10,
-          "rest": 45
-        },
-        {
-          "name": "Clamshell",
-          "sets": 2,
-          "reps": 15,
-          "rest": 45
-        },
-        {
-          "name": "Barbell Seated Calf Raise",
-          "sets": 3,
-          "reps": 12,
-          "rest": 45
-        },
-        {
-          "name": "Side Plank",
-          "sets": 2,
-          "plan": [
-            {
-              "sec": 30
-            },
-            {
-              "sec": 30
-            }
-          ],
-          "rest": 30
-        },
-        {
-          "name": "Dead Bug",
-          "sets": 2,
-          "reps": 8,
-          "rest": 30
-        }
-      ]
+     "name": "Hip Thrust",
+     "sets": 3,
+     "reps": 8,
+     "rest": 90
+    },
+    {
+     "name": "Nordic Curl",
+     "sets": 3,
+     "reps": 5,
+     "rest": 90
+    },
+    {
+     "name": "Barbell Standing Calf Raise",
+     "sets": 3,
+     "reps": 12,
+     "rest": 60
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "plan": [
+      {
+       "sec": 40
+      },
+      {
+       "sec": 40
+      },
+      {
+       "sec": 40
+      }
+     ],
+     "rest": 45
     }
-  ],
-  "intervalTemplates": [
+   ]
+  },
+  {
+   "name": "Runner Strength B · Power & Control",
+   "group": "Runner S&C",
+   "exercises": [
     {
-      "id": "r-tempo20",
-      "name": "Tempo 20 min",
-      "sport": "run",
-      "blocks": [
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "warmup",
-              "sec": 600
-            }
-          ]
-        },
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "work",
-              "sec": 1200,
-              "zone": 4
-            }
-          ]
-        },
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "cooldown",
-              "sec": 600
-            }
-          ]
-        }
-      ]
+     "name": "Bodyweight Drop Jump Squat",
+     "sets": 3,
+     "reps": 5,
+     "rest": 90
     },
     {
-      "id": "r-cruise4x6",
-      "name": "Cruise intervals 4 x 6 min",
-      "sport": "run",
-      "blocks": [
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "warmup",
-              "sec": 600
-            }
-          ]
-        },
-        {
-          "repeat": 4,
-          "steps": [
-            {
-              "kind": "work",
-              "sec": 360,
-              "zone": 4
-            },
-            {
-              "kind": "recover",
-              "sec": 60
-            }
-          ]
-        },
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "cooldown",
-              "sec": 600
-            }
-          ]
-        }
-      ]
+     "name": "Dumbbell Step-up",
+     "sets": 3,
+     "reps": 8,
+     "rest": 90
     },
     {
-      "id": "r-vo2-5x4",
-      "name": "VO2 intervals 5 x 4 min",
-      "sport": "run",
-      "blocks": [
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "warmup",
-              "sec": 900
-            }
-          ]
-        },
-        {
-          "repeat": 5,
-          "steps": [
-            {
-              "kind": "work",
-              "zone": 5,
-              "sec": 240
-            },
-            {
-              "kind": "recover",
-              "sec": 120
-            }
-          ]
-        },
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "cooldown",
-              "sec": 600
-            }
-          ]
-        }
-      ]
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": 8,
+     "rest": 90
     },
     {
-      "id": "r-easy-strides",
-      "name": "Easy with strides",
-      "sport": "run",
-      "blocks": [
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "warmup",
-              "sec": 1800,
-              "zone": 2
-            }
-          ]
-        },
-        {
-          "repeat": 6,
-          "steps": [
-            {
-              "kind": "work",
-              "sec": 20
-            },
-            {
-              "kind": "recover",
-              "sec": 80
-            }
-          ]
-        },
-        {
-          "repeat": 1,
-          "steps": [
-            {
-              "kind": "cooldown",
-              "sec": 300
-            }
-          ]
-        }
-      ]
+     "name": "Side Plank Hip Adduction",
+     "sets": 3,
+     "reps": 10,
+     "rest": 60
+    },
+    {
+     "name": "Banded Lateral Walk",
+     "sets": 2,
+     "reps": 15,
+     "rest": 45
+    },
+    {
+     "name": "Dead Bug",
+     "sets": 3,
+     "reps": 8,
+     "rest": 45
     }
-  ]
+   ]
+  },
+  {
+   "name": "Runner Core & Calves",
+   "group": "Runner S&C",
+   "exercises": [
+    {
+     "name": "Glute Bridge",
+     "sets": 3,
+     "reps": 10,
+     "rest": 45
+    },
+    {
+     "name": "Clamshell",
+     "sets": 2,
+     "reps": 15,
+     "rest": 45
+    },
+    {
+     "name": "Barbell Seated Calf Raise",
+     "sets": 3,
+     "reps": 12,
+     "rest": 45
+    },
+    {
+     "name": "Side Plank",
+     "sets": 2,
+     "plan": [
+      {
+       "sec": 30
+      },
+      {
+       "sec": 30
+      }
+     ],
+     "rest": 30
+    },
+    {
+     "name": "Dead Bug",
+     "sets": 2,
+     "reps": 8,
+     "rest": 30
+    }
+   ]
+  }
+ ],
+ "intervalTemplates": [
+  {
+   "id": "r-tempo20",
+   "name": "Tempo 20 min",
+   "sport": "run",
+   "blocks": [
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "warmup",
+       "sec": 600
+      }
+     ]
+    },
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "work",
+       "sec": 1200,
+       "zone": 4,
+       "target": {
+        "racePace": "threshold"
+       }
+      }
+     ]
+    },
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "cooldown",
+       "sec": 600
+      }
+     ]
+    }
+   ],
+   "purpose": "threshold",
+   "notes": "Comfortably hard and even; sustainable for about an hour."
+  },
+  {
+   "id": "r-cruise4x6",
+   "name": "Cruise intervals 4 x 6 min",
+   "sport": "run",
+   "blocks": [
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "warmup",
+       "sec": 600
+      }
+     ]
+    },
+    {
+     "repeat": 4,
+     "steps": [
+      {
+       "kind": "work",
+       "sec": 360,
+       "zone": 4,
+       "target": {
+        "racePace": "threshold"
+       }
+      },
+      {
+       "kind": "recover",
+       "sec": 60
+      }
+     ]
+    },
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "cooldown",
+       "sec": 600
+      }
+     ]
+    }
+   ],
+   "purpose": "threshold",
+   "notes": "Threshold blocks with easy jog recoveries; start controlled."
+  },
+  {
+   "id": "r-vo2-5x4",
+   "name": "VO2 intervals 5 x 4 min",
+   "sport": "run",
+   "blocks": [
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "warmup",
+       "sec": 900
+      }
+     ]
+    },
+    {
+     "repeat": 5,
+     "steps": [
+      {
+       "kind": "work",
+       "zone": 5,
+       "sec": 240,
+       "target": {
+        "racePace": "interval"
+       }
+      },
+      {
+       "kind": "recover",
+       "sec": 120
+      }
+     ]
+    },
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "cooldown",
+       "sec": 600
+      }
+     ]
+    }
+   ],
+   "purpose": "vo2max",
+   "notes": "Hard but even 4-minute reps; easy jog between."
+  },
+  {
+   "id": "r-easy-strides",
+   "name": "Easy with strides",
+   "sport": "run",
+   "blocks": [
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "warmup",
+       "sec": 1800,
+       "zone": 2
+      }
+     ]
+    },
+    {
+     "repeat": 6,
+     "steps": [
+      {
+       "kind": "work",
+       "sec": 20,
+       "target": {
+        "racePace": "strides"
+       }
+      },
+      {
+       "kind": "recover",
+       "sec": 80
+      }
+     ]
+    },
+    {
+     "repeat": 1,
+     "steps": [
+      {
+       "kind": "cooldown",
+       "sec": 300
+      }
+     ]
+    }
+   ],
+   "purpose": "easy",
+   "notes": "Conversational easy run; strides fast and relaxed."
+  }
+ ]
 }

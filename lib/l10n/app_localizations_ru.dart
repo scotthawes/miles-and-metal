@@ -7909,4 +7909,46 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runMigratedFrom => 'Из прежнего журнала кардио';
+
+  @override
+  String get runPurpose => 'Цель';
+
+  @override
+  String get runPurposeSteady => 'Ровный';
+
+  @override
+  String get runPurposeSpeed => 'Скорость';
+
+  @override
+  String get runPurposeLong => 'Длительный бег';
+
+  @override
+  String get runPurposeMarathonPace => 'Марафонский темп';
+
+  @override
+  String get runPurposeTest => 'Тест';
+
+  @override
+  String get runPurposeCrossTraining => 'Кросс-тренинг';
+
+  @override
+  String get runPaceEasy => 'Легко';
+
+  @override
+  String get runPaceMp => 'МП';
+
+  @override
+  String get runPaceInterval => 'Интервалы';
+
+  @override
+  String get runPaceStrides => 'Ускорения';
+
+  @override
+  String get runTargetPace => 'Диапазон темпа';
+
+  @override
+  String get runTargetEffort => 'Усилие';
+
+  @override
+  String get runTargetNone => 'Без цели';
 }
