@@ -1,9 +1,11 @@
 # Running-centric programmes: session library and multi-week schedules
 
-Status: proposed 2026-12-27. Research: [`training-research.md`](training-research.md).
-Tracked in GitHub under parent issue
-[scotthawes/GymMane#21](https://github.com/scotthawes/GymMane/issues/21); this
-file is the design contract for the tickets.
+Status: implemented 2026-12-27 (#21–#25). Research:
+[`training-research.md`](training-research.md). The next slice (catalogue,
+tailoring, unified schedule, editor and adaptive progression) is specified in
+[`programme-tailoring.md`](programme-tailoring.md), which supersedes this
+file's weekly-plan independence, standalone Running block, and no-generator
+clauses.
 
 ## Problem
 
