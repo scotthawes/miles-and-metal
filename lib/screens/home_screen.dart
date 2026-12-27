@@ -68,7 +68,7 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 14),
             ],
-            if (fit.hasRunningGoal) ...[
+            if (fit.hasRunningGoal || fit.hasProgrammeRunGoal) ...[
               _away(const RunGoalCard()),
               const SizedBox(height: 14),
             ],
@@ -307,9 +307,13 @@ class HomeScreen extends StatelessWidget {
       if (fit.disciplines.contains('run')) t.runSportRun,
       if (fit.disciplines.contains('ride')) t.runSportRide,
     ].join(' · ');
-    final goalHero = runLed && fit.hasRunningGoal && rest == null;
-    final runDone = goalHero ? fit.weeklyRunDoneKm : 0.0;
-    final runTarget = goalHero ? fit.weeklyRunTargetKm! : 0.0;
+    final goalHero = runLed && (fit.hasRunningGoal || fit.hasProgrammeRunGoal) && rest == null;
+    final programmeRunTarget = goalHero ? fit.activeProgrammeRunTargetKm() : null;
+    final programmeRunNext = goalHero ? fit.activeProgrammeRunNextKm() : null;
+    final runDone = goalHero
+        ? (programmeRunTarget != null ? fit.activeProgrammeRunDoneKm() : fit.weeklyRunDoneKm)
+        : 0.0;
+    final runTarget = goalHero ? (programmeRunTarget ?? fit.weeklyRunTargetKm ?? 0.0) : 0.0;
     final runBlock = fit.runningBlock;
     final label = goalHero
         ? t.runGoalTitle
@@ -338,7 +342,9 @@ class HomeScreen extends StatelessWidget {
     final todayEntries = TrainingLog.instance.activitiesOn(DateTime.now());
     final hasRunToday = todayEntries.any((e) => e.kind == ActivityKind.cardio);
     final equalStarts = rest != null || (rest == null && !isRoutine && !runLed && !hasRunToday && todayEntries.isEmpty);
-    final subtitle = goalHero && runBlock != null
+    final subtitle = goalHero && programmeRunTarget != null
+        ? '${t.programmeWeek(fit.activeProgrammeRunWeekNumber() ?? 1)} · ${t.runGoalNext((programmeRunNext ?? programmeRunTarget).toStringAsFixed(1))}'
+        : goalHero && runBlock != null
         ? '${t.runGoalWeek('${runBlock.week}')} · ${t.runGoalNext((fit.weeklyRunNextKm ?? runTarget).toStringAsFixed(1))}'
         : healthLed && rest == null
         ? t.weeklyGoal

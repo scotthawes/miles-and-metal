@@ -343,6 +343,9 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     final weekIndex = (programme.weeks.isEmpty ? 0 : (_weekOverride ?? currentWeek))
         .clamp(0, programme.weeks.isEmpty ? 0 : programme.weeks.length - 1);
     final isActive = fit.activeProgrammeId == programme.id;
+    final weekTarget = programme.weeks.isEmpty
+        ? null
+        : fit.programmeWeekTargetKm(programme, weekIndex);
     final phases = [
       for (final week in programme.weeks)
         if (week.phase.trim().isNotEmpty) week.phase.trim(),
@@ -467,6 +470,45 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                   ),
                 ],
               ),
+              if (weekTarget != null) ...[
+                const SizedBox(height: 10),
+                Container(
+                  key: const ValueKey('programme-week-target'),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(children: [
+                        Icon(PhosphorIconsRegular.personSimpleRun, size: 14, color: gc.accent),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            weekIndex == currentWeek
+                                ? '${fit.activeProgrammeRunDoneKm().toStringAsFixed(1)} / ${weekTarget.toStringAsFixed(1)} ${t.runKm}'
+                                : '${weekTarget.toStringAsFixed(1)} ${t.runKm}',
+                            style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text),
+                          ),
+                        ),
+                      ]),
+                      if (weekIndex == currentWeek) ...[
+                        const SizedBox(height: 6),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(100),
+                          child: LinearProgressIndicator(
+                            value: weekTarget <= 0
+                                ? 0
+                                : (fit.activeProgrammeRunDoneKm() / weekTarget).clamp(0.0, 1.0),
+                            minHeight: 6,
+                            backgroundColor: gc.bgRaised,
+                            valueColor: AlwaysStoppedAnimation<Color>(gc.accent),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
               if (programme.weeks.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 Container(

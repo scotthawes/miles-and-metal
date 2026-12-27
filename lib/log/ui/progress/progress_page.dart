@@ -709,7 +709,7 @@ class ProgressScreen extends StatelessWidget {
         if (fit.structuralBalance != null) const BalanceCard(),
         if (prs.isNotEmpty) PrCard(prs),
       ],
-      if (kind != ProgressView.strength && fit.hasRunningGoal)
+      if (kind != ProgressView.strength && (fit.hasRunningGoal || fit.hasProgrammeRunGoal))
         const RunGoalCard(compact: true),
       if (kind != ProgressView.strength) const CardioProgressCard(),
       if (fit.readinessRecent.rated > 0) ReadinessCard(),

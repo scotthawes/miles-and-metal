@@ -316,6 +316,7 @@ class SettingsScreen extends StatelessWidget {
                       if (!turningOn ||
                           !fit.trainsDistance ||
                           fit.weeklyRunTargetKm != null ||
+                          fit.hasProgrammeRunGoal ||
                           fit.runGoalAsked) {
                         return;
                       }

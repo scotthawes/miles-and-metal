@@ -68,6 +68,7 @@ class _AdaptiveOptOutSheetState extends State<AdaptiveOptOutSheet> {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () async {
+                if (fit.hasProgrammeRunGoal) return;
                 final target = fit.weeklyRunTargetKm;
                 final text = await askText(
                   context,
@@ -85,9 +86,11 @@ class _AdaptiveOptOutSheetState extends State<AdaptiveOptOutSheet> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      fit.weeklyRunTargetKm == null
-                          ? t.runGoalSet
-                          : '${t.runGoalTitle} · ${fit.weeklyRunTargetKm!.toStringAsFixed(1)} km',
+                      fit.hasProgrammeRunGoal
+                          ? '${t.programmeWeek(fit.activeProgrammeRunWeekNumber() ?? 1)} · ${fit.activeProgrammeRunTargetKm()!.toStringAsFixed(1)} ${t.runKm}'
+                          : fit.weeklyRunTargetKm == null
+                              ? t.runGoalSet
+                              : '${t.runGoalTitle} · ${fit.weeklyRunTargetKm!.toStringAsFixed(1)} km',
                       style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
                     ),
                   ),

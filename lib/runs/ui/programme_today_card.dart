@@ -35,6 +35,8 @@ class ProgrammeTodayCard extends StatelessWidget {
           t.programmeWeek(current.weekIndex + 1),
           if (week.phase.trim().isNotEmpty) week.phase.trim(),
         ].join(' · ');
+        final target = fit.programmeWeekTargetKm(programme, current.weekIndex);
+        final nextTarget = fit.programmeWeekTargetKm(programme, current.weekIndex + 1);
         return Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
@@ -70,6 +72,10 @@ class ProgrammeTodayCard extends StatelessWidget {
                   ),
                 ],
               ),
+              if (target != null) ...[
+                const SizedBox(height: 10),
+                _runTarget(gc, target, fit.activeProgrammeRunDoneKm(now: today), nextTarget),
+              ],
               const SizedBox(height: 12),
               if (slots.isEmpty)
                 Text(t.restDayShort,
@@ -89,6 +95,47 @@ class ProgrammeTodayCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _runTarget(GymColors gc, double target, double done, double? next) {
+    final pct = target <= 0 ? 0.0 : (done / target).clamp(0.0, 1.0);
+    final nextText = next != null && (next - target).abs() > 0.05
+        ? t.runGoalNext(next.toStringAsFixed(1))
+        : null;
+    return Container(
+      key: const ValueKey('programme-run-target'),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(children: [
+            Icon(PhosphorIconsRegular.personSimpleRun, size: 14, color: gc.accent),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                '${done.toStringAsFixed(1)} / ${target.toStringAsFixed(1)} ${t.runKm}',
+                key: const ValueKey('programme-run-target-text'),
+                style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text),
+              ),
+            ),
+            if (nextText != null)
+              Text(nextText,
+                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary)),
+          ]),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(100),
+            child: LinearProgressIndicator(
+              value: pct,
+              minHeight: 6,
+              backgroundColor: gc.bgRaised,
+              valueColor: AlwaysStoppedAnimation<Color>(gc.accent),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

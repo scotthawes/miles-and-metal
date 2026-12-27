@@ -21,7 +21,7 @@ mixin AdaptiveFlags on FitCore {
 }
 
 mixin ProgressionState
-    on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile {
+    on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile, ProgrammeState {
   /// The routine exercises the engine can advance: the lift-mode ones the
   /// routines plan, named and sorted for the opt-out list.
   List<String> get adaptiveCandidates {
@@ -53,7 +53,231 @@ mixin ProgressionState
     return RunningBlock(startKm: start, week: runBlockWeek.clamp(1, RunningBlock.span));
   }
 
-  bool get hasRunningGoal => adaptiveOn && trainsDistance && runningBlock != null;
+  /// True when the active programme owns running volume, so the legacy
+  /// four-week Running block is suppressed for that user.
+  bool get activeProgrammeRuns {
+    final programme = activeProgramme;
+    if (programme == null) return false;
+    for (final week in programme.weeks) {
+      if (week.targetKm != null) return true;
+      for (final slots in week.days.values) {
+        if (slots.any((slot) => slot.isRun)) return true;
+      }
+    }
+    return false;
+  }
+
+  bool get hasRunningGoal =>
+      adaptiveOn && trainsDistance && runningBlock != null && !activeProgrammeRuns;
+
+  ({Programme programme, int weekIndex})? _activeRunWeek({DateTime? now}) {
+    final programme = activeProgramme;
+    if (programme == null || programme.weeks.isEmpty) return null;
+    final day = now ?? DateTime.now();
+    final start = programme.startDate;
+    if (start == null) return (programme: programme, weekIndex: 0);
+    final diff = daysBetween(start, day);
+    if (diff < 0) return null;
+    final index = diff ~/ 7;
+    if (index >= programme.weeks.length) return null;
+    return (programme: programme, weekIndex: index);
+  }
+
+  double? programmeWeekTargetKm(Programme programme, int weekIndex) {
+    if (weekIndex < 0 || weekIndex >= programme.weeks.length) return null;
+    final base = programme.weeks[weekIndex].targetKm;
+    if (base == null) return null;
+    final scale = adaptiveOn
+        ? ((programmeAdaptive[programme.id]?['scale'] as num?)?.toDouble() ?? 1.0)
+        : 1.0;
+    return ((base * scale) * 10).round() / 10;
+  }
+
+  double? activeProgrammeRunTargetKm({DateTime? now}) {
+    final current = _activeRunWeek(now: now);
+    if (current == null) return null;
+    return programmeWeekTargetKm(current.programme, current.weekIndex);
+  }
+
+  double? activeProgrammeRunNextKm({DateTime? now}) {
+    final current = _activeRunWeek(now: now);
+    if (current == null) return null;
+    final target = programmeWeekTargetKm(current.programme, current.weekIndex);
+    if (target == null) return null;
+    return programmeWeekTargetKm(current.programme, current.weekIndex + 1) ?? target;
+  }
+
+  int? activeProgrammeRunWeekNumber({DateTime? now}) {
+    final current = _activeRunWeek(now: now);
+    if (current == null) return null;
+    return current.weekIndex + 1;
+  }
+
+  double activeProgrammeRunDoneKm({DateTime? now}) {
+    final current = _activeRunWeek(now: now);
+    if (current == null) return 0;
+    final programme = current.programme;
+    final start = programme.startDate;
+    final nowDay = _dayKey(now ?? DateTime.now());
+    final from = start == null
+        ? _runWeekStart(nowDay)
+        : start.add(Duration(days: current.weekIndex * 7));
+    final normalized = _dayKey(from);
+    return _runKmBetween(normalized, normalized.add(const Duration(days: 7)));
+  }
+
+  bool get hasProgrammeRunGoal => activeProgrammeRunTargetKm() != null;
+
+  static bool _isVolumeOverridePhase(String phase) {
+    final value = phase.trim().toLowerCase();
+    return value == 'recovery' || value == 'deload' || value == 'taper';
+  }
+
+  /// Evaluates completed programme weeks against their adaptive run-volume
+  /// targets. A met week keeps/raises the adaptive scale; a missed week scales
+  /// future normal weeks back. Recovery/deload/taper weeks keep their planned
+  /// reduced target and never change the scale.
+  void syncProgrammeRunningAdaptive({DateTime? now}) {
+    if (!adaptiveOn || !trainsDistance) return;
+    final programme = activeProgramme;
+    if (programme == null || programme.weeks.isEmpty) return;
+    final start = programme.startDate;
+    if (start == null) return;
+    final today = _dayKey(now ?? DateTime.now());
+    final completed = daysBetween(start, today) ~/ 7;
+    if (completed <= 0) return;
+    final rawState = programmeAdaptive[programme.id] ?? const <String, dynamic>{};
+    final state = Map<String, dynamic>.from(rawState);
+    var scale = (state['scale'] as num?)?.toDouble() ?? 1.0;
+    var evaluatedThrough = (state['evaluatedThrough'] as num?)?.toInt() ?? -1;
+    final history = <String, dynamic>{
+      for (final entry in ((state['history'] as Map?) ?? const {}).entries)
+        entry.key.toString(): Map<String, dynamic>.from(entry.value as Map),
+    };
+    var changed = false;
+    final lastWeek = completed > programme.weeks.length ? programme.weeks.length : completed;
+    for (var weekIndex = evaluatedThrough + 1; weekIndex < lastWeek; weekIndex++) {
+      final week = programme.weeks[weekIndex];
+      final generated = week.targetKm;
+      if (generated == null) {
+        evaluatedThrough = weekIndex;
+        changed = true;
+        continue;
+      }
+      final effective = ((generated * scale) * 10).round() / 10;
+      final from = _dayKey(start).add(Duration(days: weekIndex * 7));
+      final actual = _runKmBetween(from, from.add(const Duration(days: 7)));
+      final met = actual + 0.05 >= effective;
+      final overridePhase = _isVolumeOverridePhase(week.phase);
+      if (!overridePhase) {
+        if (met) {
+          scale = (scale * 1.05).clamp(0.5, 1.0).toDouble();
+        } else {
+          scale = (scale * 0.9).clamp(0.5, 1.0).toDouble();
+        }
+      }
+      history['$weekIndex'] = {
+        'phase': week.phase,
+        'target': effective,
+        'actual': (actual * 10).round() / 10,
+        'met': met,
+      };
+      evaluatedThrough = weekIndex;
+      changed = true;
+    }
+    if (!changed) return;
+    state['scale'] = ((scale * 1000).round() / 1000);
+    state['evaluatedThrough'] = evaluatedThrough;
+    state['history'] = history;
+    programmeAdaptive[programme.id] = state;
+    _persist();
+    notifyListeners();
+  }
+
+  /// Updates future non-manual strength slot targets in a programme after the
+  /// existing adaptive lifting rule has advanced the routine default.
+  void propagateAdaptiveLiftToProgramme(ProgrammeSlotRef? ref, LoggedSession entry) {
+    if (ref == null || !adaptiveOn || !trainsLift) return;
+    final routineId = entry.routineId;
+    if (routineId == null) return;
+    final routine = routineById(routineId);
+    final programme = programmeById(ref.programmeId);
+    if (routine == null || programme == null) return;
+    final updated = <String, List<PlannedSet>>{};
+    for (final exercise in entry.exercises) {
+      if (!adaptiveFor(exercise.id) || !routine.exerciseIds.contains(exercise.id)) continue;
+      final mode = modeOf(exercise.id);
+      if (mode == 'cardio' || mode == 'time') continue;
+      final planned = routine.plan[exercise.id];
+      if (planned == null || planned.isEmpty) continue;
+      updated[exercise.id] = [...planned];
+    }
+    if (updated.isEmpty) return;
+    var changed = false;
+    final weeks = <ProgrammeWeek>[];
+    for (var weekIndex = 0; weekIndex < programme.weeks.length; weekIndex++) {
+      final week = programme.weeks[weekIndex];
+      final days = <int, List<ProgrammeSlot>>{};
+      for (final dayEntry in week.days.entries) {
+        final weekday = dayEntry.key;
+        final slots = <ProgrammeSlot>[];
+        for (var slotIndex = 0; slotIndex < dayEntry.value.length; slotIndex++) {
+          final slot = dayEntry.value[slotIndex];
+          final isFuture = weekIndex > ref.weekIndex ||
+              (weekIndex == ref.weekIndex &&
+                  (weekday > ref.weekday || (weekday == ref.weekday && slotIndex > ref.slotIndex)));
+          if (!isFuture || !slot.isStrength) {
+            slots.add(slot);
+            continue;
+          }
+          final slotRoutine = routineById(slot.routineId!);
+          final overrides = <String, List<PlannedSet>>{
+            for (final entry in slot.plannedOverrides.entries) entry.key: [...entry.value],
+          };
+          final manual = {...slot.manualTargets};
+          var slotChanged = false;
+          for (final target in updated.entries) {
+            final exerciseId = target.key;
+            final relevant =
+                (slotRoutine?.exerciseIds.contains(exerciseId) ?? false) || overrides.containsKey(exerciseId);
+            if (!relevant || manual.contains(exerciseId)) continue;
+            if (_samePlanned(overrides[exerciseId], target.value)) continue;
+            overrides[exerciseId] = [...target.value];
+            slotChanged = true;
+          }
+          if (slotChanged) {
+            slots.add(slot.copyWith(plannedOverrides: overrides));
+            changed = true;
+          } else {
+            slots.add(slot);
+          }
+        }
+        days[weekday] = slots;
+      }
+      weeks.add(week.copyWith(days: days));
+    }
+    if (!changed) return;
+    final index = programmes.indexWhere((item) => item.id == programme.id);
+    if (index < 0) return;
+    programmes[index] = programme.copyWith(weeks: weeks);
+    _persist();
+    notifyListeners();
+  }
+
+  bool _samePlanned(List<PlannedSet>? a, List<PlannedSet> b) {
+    if (a == null || a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final x = a[i], y = b[i];
+      if (x.reps != y.reps ||
+          x.kind != y.kind ||
+          x.sec != y.sec ||
+          x.km != y.km ||
+          ((x.weightKg ?? 0) - (y.weightKg ?? 0)).abs() > 0.0005) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   double? get weeklyRunTargetKm => hasRunningGoal ? runningBlock!.targetKm : null;
 
@@ -110,6 +334,7 @@ mixin ProgressionState
   }
 
   void syncRunningBlock({DateTime? now}) {
+    syncProgrammeRunningAdaptive(now: now);
     final start = runBlockStartKm;
     final stored = runBlockWeekKey;
     if (start == null || start <= 0 || stored == null) return;

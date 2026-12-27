@@ -1787,6 +1787,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       slotIndex: ref.slotIndex,
       linkedId: 'strength:${entry.day.millisecondsSinceEpoch}',
     );
+    propagateAdaptiveLiftToProgramme(ref, entry);
   }
 
   void _storeSession(LoggedSession entry) {

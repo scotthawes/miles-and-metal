@@ -14,13 +14,21 @@ class RunGoalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final target = fit.weeklyRunTargetKm;
-    final next = fit.weeklyRunNextKm;
+    final programmeTarget = fit.activeProgrammeRunTargetKm();
+    final useProgramme = programmeTarget != null;
+    if (!useProgramme && !fit.hasRunningGoal) return const SizedBox.shrink();
     final block = fit.runningBlock;
-    if (!fit.hasRunningGoal || target == null || next == null || block == null) {
+    if (!useProgramme && (block == null || fit.weeklyRunTargetKm == null || fit.weeklyRunNextKm == null)) {
       return const SizedBox.shrink();
     }
-    final done = fit.weeklyRunDoneKm;
+    final target = useProgramme ? programmeTarget : fit.weeklyRunTargetKm!;
+    final next = useProgramme
+        ? (fit.activeProgrammeRunNextKm() ?? programmeTarget)
+        : fit.weeklyRunNextKm!;
+    final done = useProgramme ? fit.activeProgrammeRunDoneKm() : fit.weeklyRunDoneKm;
+    final weekLabel = useProgramme
+        ? t.programmeWeek(fit.activeProgrammeRunWeekNumber() ?? 1)
+        : t.runGoalWeek('${block!.week}');
     final pct = target <= 0 ? 0.0 : (done / target).clamp(0.0, 1.0);
     String km(double v) => v.toStringAsFixed(1);
     return Container(
@@ -36,7 +44,7 @@ class RunGoalCard extends StatelessWidget {
               child: Text(t.runGoalTitle.toUpperCase(),
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
             ),
-            Text(t.runGoalWeek('${block.week}'),
+            Text(weekLabel,
                 style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
           ]),
           const SizedBox(height: 10),
