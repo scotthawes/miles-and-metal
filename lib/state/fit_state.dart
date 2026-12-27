@@ -338,6 +338,7 @@ class FitState extends FitCore
     runBlockStartKm = (data['runStartKm'] as num?)?.toDouble();
     runBlockWeek = (data['runWeek'] as num?)?.toInt() ?? 1;
     runBlockWeekKey = data['runWeekKey'] as String?;
+    runGoalAsked = data['runGoalAsked'] as bool? ?? false;
     disciplines
       ..clear()
       ..addAll(((data['disciplines'] as List?) ?? const ['lift']).whereType<String>().where(TrainingProfile.disciplineIds.contains));
@@ -613,6 +614,7 @@ class FitState extends FitCore
         if (runBlockStartKm != null) 'runStartKm': runBlockStartKm,
         if (runBlockWeek != 1) 'runWeek': runBlockWeek,
         if (runBlockWeekKey != null) 'runWeekKey': runBlockWeekKey,
+        if (runGoalAsked) 'runGoalAsked': true,
         if (!setEquals(disciplines, const {'lift'})) 'disciplines': disciplines.toList(),
         if (aim != 'strength') 'aim': aim,
         'heatLabels': heatmapLabels,
@@ -910,6 +912,7 @@ class FitState extends FitCore
     runBlockStartKm = null;
     runBlockWeek = 1;
     runBlockWeekKey = null;
+    runGoalAsked = false;
     disciplines
       ..clear()
       ..add('lift');

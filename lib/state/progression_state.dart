@@ -45,6 +45,7 @@ mixin ProgressionState
   double? runBlockStartKm;
   int runBlockWeek = 1;
   String? runBlockWeekKey;
+  bool runGoalAsked = false;
 
   RunningBlock? get runningBlock {
     final start = runBlockStartKm;
@@ -81,9 +82,17 @@ mixin ProgressionState
     return _runKmBetween(start, start.add(const Duration(days: 7)));
   }
 
+  void markRunGoalAsked() {
+    if (runGoalAsked) return;
+    runGoalAsked = true;
+    _persist();
+    notifyListeners();
+  }
+
   void setWeeklyRunTarget(double km, {DateTime? now}) {
     final rounded = (km * 10).round() / 10;
     if (rounded < 1) return;
+    runGoalAsked = true;
     runBlockStartKm = rounded;
     runBlockWeek = 1;
     runBlockWeekKey = _runKey(_runWeekStart(now ?? DateTime.now()));
@@ -95,6 +104,7 @@ mixin ProgressionState
     runBlockStartKm = null;
     runBlockWeek = 1;
     runBlockWeekKey = null;
+    runGoalAsked = false;
     _persist();
     notifyListeners();
   }

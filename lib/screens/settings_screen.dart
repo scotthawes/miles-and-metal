@@ -310,7 +310,24 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => fit.setAdaptive(!fit.adaptiveOn),
+                    onTap: () async {
+                      final turningOn = !fit.adaptiveOn;
+                      fit.setAdaptive(turningOn);
+                      if (!turningOn ||
+                          !fit.trainsDistance ||
+                          fit.weeklyRunTargetKm != null ||
+                          fit.runGoalAsked) {
+                        return;
+                      }
+                      fit.markRunGoalAsked();
+                      final text = await askText(
+                        context,
+                        title: t.runGoalSet,
+                        initial: '20',
+                      );
+                      final km = double.tryParse((text ?? '').replaceAll(',', '.'));
+                      if (km != null) fit.setWeeklyRunTarget(km);
+                    },
                     child: _prefRow(gc, PhosphorIconsRegular.trendUp, t.adaptiveSetting,
                         TinySwitch(on: fit.adaptiveOn), hint: t.adaptiveRowHint),
                   ),

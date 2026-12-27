@@ -92,6 +92,33 @@ void main() {
     await flushPersist(tester);
   });
 
+  testWidgets('a runner is asked for the weekly target once when adaptive is switched on', (tester) async {
+    fit.toggleDiscipline('run');
+    await pumpTraining(tester);
+    await tester.ensureVisible(find.text(t.adaptiveSetting));
+    await tester.tap(find.text(t.adaptiveSetting));
+    await tester.pumpAndSettle();
+
+    expect(fit.runGoalAsked, isTrue);
+    expect(find.text(t.runGoalSet), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '25');
+    await tester.tap(find.text(t.save));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(fit.weeklyRunTargetKm, 25);
+
+    await tester.ensureVisible(find.text(t.adaptiveSetting));
+    await tester.tap(find.text(t.adaptiveSetting));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(t.adaptiveSetting));
+    await tester.tap(find.text(t.adaptiveSetting));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TextField), findsNothing, reason: 'the target is asked once');
+    expect(fit.weeklyRunTargetKm, 25);
+    await flushPersist(tester);
+  });
+
   testWidgets('the opt-out list offers the routine lift exercises', (tester) async {
     routineWith([bench, 'rowing']);
     fit.setAdaptive(true);

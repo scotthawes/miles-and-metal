@@ -55,6 +55,20 @@ void main() {
     expect(fit.runBlockWeekKey, isNotNull);
   });
 
+  test('the first-target prompt is recorded once and cleared by reset', () {
+    fit.markRunGoalAsked();
+    fit.persistNow();
+    fit.runGoalAsked = false;
+    fit.loadFromStore();
+    expect(fit.runGoalAsked, isTrue);
+
+    fit.setWeeklyRunTarget(12, now: DateTime(2026, 11, 4));
+    expect(fit.runGoalAsked, isTrue);
+
+    fit.resetAllData();
+    expect(fit.runGoalAsked, isFalse);
+  });
+
   test('a met week advances, a short week holds, and week four starts a new block', () {
     fit.setWeeklyRunTarget(30, now: DateTime(2026, 11, 4));
     useRuns([
