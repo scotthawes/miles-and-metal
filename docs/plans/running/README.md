@@ -34,7 +34,10 @@ Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com
   clear/reset, auto-backup trigger over both kinds).
 - **Restore correctness:** a restored run excludes the dead gap from elapsed,
   moving and split time, preserves pre-restore HR and pause timing, and a
-  one-time `runTimingsV1` repair fixes run records saved under the old bloat.
+  one-time `runTimingsV2` repair fixes run records saved under the old bloat,
+  including sparse-route runs where the dead restore gap sits inside one split.
+  Verified on device 2026-12-27: November totals went from 43h54 to 4h22 and the
+  four bloated runs repaired to 35:56–44:11.
 - **Adaptive progression:** strength targets ride with the routine/session and
   the session header shows the routine target; four-week running distance
   blocks are persisted, evaluated on completed weeks, and shown on Home and

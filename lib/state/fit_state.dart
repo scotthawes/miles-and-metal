@@ -749,7 +749,7 @@ class FitState extends FitCore
       );
 
   Future<int> repairRunTimingsOnce() async {
-    if (Store.instance.note('runTimingsV1') == '1') return 0;
+    if (Store.instance.note('runTimingsV2') == '1') return 0;
     var fixed = 0;
     for (final summary in await RunStore.instance.list()) {
       final run = await RunStore.instance.load(summary.id);
@@ -757,7 +757,7 @@ class FitState extends FitCore
       final repaired = repairRunTiming(run);
       if (repaired != null && await RunStore.instance.save(repaired)) fixed++;
     }
-    Store.instance.setNote('runTimingsV1', '1');
+    Store.instance.setNote('runTimingsV2', '1');
     return fixed;
   }
 
@@ -949,6 +949,7 @@ class FitState extends FitCore
     trainStep = 'select';
     Store.instance.removeNote('runsMigratedV1');
     Store.instance.removeNote('runTimingsV1');
+    Store.instance.removeNote('runTimingsV2');
     persistNow();
     for (final s in oldSessions) {
       healthForget(s);
