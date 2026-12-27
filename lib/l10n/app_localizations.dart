@@ -13419,6 +13419,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Easy run'**
   String get restEasyRun;
+
+  /// No description provided for @sessionTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get sessionTarget;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

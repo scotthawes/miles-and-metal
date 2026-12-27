@@ -7887,4 +7887,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Спокойная пробежка';
+
+  @override
+  String get sessionTarget => 'Цель';
 }

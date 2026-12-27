@@ -1961,5 +1961,6 @@
   "widgetRunRest": "استراحت",
   "restIsFine": "استراحت اشکالی ندارد. فقط اگر دوست داشتی حرکت کن.",
   "restLightLift": "تمرین سبک",
-  "restEasyRun": "دویدن آرام"
+  "restEasyRun": "دویدن آرام",
+  "sessionTarget": "هدف"
 }

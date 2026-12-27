@@ -7658,4 +7658,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Rustige loop';
+
+  @override
+  String get sessionTarget => 'Doel';
 }

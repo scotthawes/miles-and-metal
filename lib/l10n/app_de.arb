@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Pause",
   "restIsFine": "Ruhe ist in Ordnung. Bewege dich nur, wenn du magst.",
   "restLightLift": "Leichtes Training",
-  "restEasyRun": "Lockerer Lauf"
+  "restEasyRun": "Lockerer Lauf",
+  "sessionTarget": "Ziel"
 }

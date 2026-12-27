@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Rust",
   "restIsFine": "Rust is prima. Beweeg alleen als je zin hebt.",
   "restLightLift": "Lichte training",
-  "restEasyRun": "Rustige loop"
+  "restEasyRun": "Rustige loop",
+  "sessionTarget": "Doel"
 }

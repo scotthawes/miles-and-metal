@@ -7648,4 +7648,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restEasyRun => 'جري خفيف';
+
+  @override
+  String get sessionTarget => 'الهدف';
 }

@@ -2305,5 +2305,6 @@
   "widgetRunRest": "Descanso",
   "restIsFine": "Descansar está bien. Muévete solo si te apetece.",
   "restLightLift": "Entreno suave",
-  "restEasyRun": "Carrera fácil"
+  "restEasyRun": "Carrera fácil",
+  "sessionTarget": "Objetivo"
 }

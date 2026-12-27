@@ -7651,4 +7651,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Rahat koşu';
+
+  @override
+  String get sessionTarget => 'Hedef';
 }

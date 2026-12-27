@@ -2640,5 +2640,6 @@
   "widgetRunRest": "Rest",
   "restIsFine": "Rest is fine. Move only if you feel like it.",
   "restLightLift": "Light lift",
-  "restEasyRun": "Easy run"
+  "restEasyRun": "Easy run",
+  "sessionTarget": "Target"
 }

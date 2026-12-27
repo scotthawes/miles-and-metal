@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Odpoczynek",
   "restIsFine": "Odpoczynek jest w porządku. Ruszaj się tylko, jeśli masz ochotę.",
   "restLightLift": "Lekki trening",
-  "restEasyRun": "Spokojny bieg"
+  "restEasyRun": "Spokojny bieg",
+  "sessionTarget": "Cel"
 }

@@ -7678,4 +7678,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Footing facile';
+
+  @override
+  String get sessionTarget => 'Cible';
 }

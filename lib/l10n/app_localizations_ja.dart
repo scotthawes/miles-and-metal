@@ -7440,4 +7440,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get restEasyRun => 'ゆっくりラン';
+
+  @override
+  String get sessionTarget => '目標';
 }

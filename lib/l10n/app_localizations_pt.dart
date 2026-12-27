@@ -7648,4 +7648,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Corrida leve';
+
+  @override
+  String get sessionTarget => 'Alvo';
 }

@@ -7667,4 +7667,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Corsa facile';
+
+  @override
+  String get sessionTarget => 'Obiettivo';
 }

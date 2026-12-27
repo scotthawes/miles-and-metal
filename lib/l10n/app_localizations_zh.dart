@@ -7378,6 +7378,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restEasyRun => '轻松跑';
+
+  @override
+  String get sessionTarget => '目标';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13784,4 +13787,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get restEasyRun => '輕鬆跑';
+
+  @override
+  String get sessionTarget => '目標';
 }

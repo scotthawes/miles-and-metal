@@ -2071,5 +2071,6 @@
   "widgetRunRest": "Отдых",
   "restIsFine": "Отдых — это нормально. Двигайся, только если хочется.",
   "restLightLift": "Лёгкая тренировка",
-  "restEasyRun": "Спокойная пробежка"
+  "restEasyRun": "Спокойная пробежка",
+  "sessionTarget": "Цель"
 }

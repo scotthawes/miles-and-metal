@@ -471,6 +471,17 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     };
   }
 
+  String? sessionTargetLabel(SessionExercise ex) {
+    final s = session;
+    if (s == null || s.routineId == null) return null;
+    if (modeOf(ex.id).isNotEmpty) return null;
+    final reps = ex.targetReps;
+    if (reps == null || reps <= 0) return null;
+    if (isRepsOnly(ex.id) || (ex.targetWeight ?? 0) <= 0) return '$reps ${t.repsCol.toLowerCase()}';
+    final kg = ex.targetWeight!;
+    return '$reps × ${weightValueFor(ex.id, kg)} ${unitsFor(ex.id)}';
+  }
+
   String? nextTargetLabel(String id) {
     final hold = nextHoldSeconds(id);
     if (hold != null) return durationLabel(hold);

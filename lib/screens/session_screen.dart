@@ -838,15 +838,21 @@ class SessionScreen extends StatelessWidget {
         Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
             style: AppTheme.f(26, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 8),
-        Row(children: [
+        Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
             child: Text(muscleLabel(ex?.primary ?? ''),
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.ember)),
           ),
-          if (ex != null && !fit.sessionPaused && fit.session?.manual != true) ...[
-            const SizedBox(width: 8),
+          if (ex != null && fit.sessionTargetLabel(ex) != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+              child: Text('${t.sessionTarget} · ${fit.sessionTargetLabel(ex)}',
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
+          if (ex != null && !fit.sessionPaused && fit.session?.manual != true)
             _guard(
               locked,
               Semantics(
@@ -870,7 +876,6 @@ class SessionScreen extends StatelessWidget {
               ),
             ),
             ),
-          ],
         ]),
         if (ex != null && WorkoutNoteStrip.offers(ex.id)) ...[
           const SizedBox(height: 12),

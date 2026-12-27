@@ -7616,4 +7616,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Easy run';
+
+  @override
+  String get sessionTarget => 'Target';
 }

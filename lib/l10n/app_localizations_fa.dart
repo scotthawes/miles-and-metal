@@ -7581,4 +7581,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get restEasyRun => 'دویدن آرام';
+
+  @override
+  String get sessionTarget => 'هدف';
 }

@@ -7672,4 +7672,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Lockerer Lauf';
+
+  @override
+  String get sessionTarget => 'Ziel';
 }

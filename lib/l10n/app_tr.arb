@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Dinlenme",
   "restIsFine": "Dinlenmek sorun değil. Sadece canın isterse hareket et.",
   "restLightLift": "Hafif antrenman",
-  "restEasyRun": "Rahat koşu"
+  "restEasyRun": "Rahat koşu",
+  "sessionTarget": "Hedef"
 }

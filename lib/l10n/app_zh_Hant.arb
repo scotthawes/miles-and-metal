@@ -1961,5 +1961,6 @@
   "widgetRunRest": "休息",
   "restIsFine": "休息也沒關係。想動的時候再動。",
   "restLightLift": "輕量訓練",
-  "restEasyRun": "輕鬆跑"
+  "restEasyRun": "輕鬆跑",
+  "sessionTarget": "目標"
 }

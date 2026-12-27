@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Riposo",
   "restIsFine": "Riposare va bene. Muoviti solo se ti va.",
   "restLightLift": "Allenamento leggero",
-  "restEasyRun": "Corsa facile"
+  "restEasyRun": "Corsa facile",
+  "sessionTarget": "Obiettivo"
 }

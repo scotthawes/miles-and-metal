@@ -7451,4 +7451,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get restEasyRun => '편한 러닝';
+
+  @override
+  String get sessionTarget => '목표';
 }

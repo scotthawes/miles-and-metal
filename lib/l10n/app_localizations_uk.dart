@@ -7748,4 +7748,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Спокійна пробіжка';
+
+  @override
+  String get sessionTarget => 'Ціль';
 }

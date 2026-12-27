@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Відпочинок",
   "restIsFine": "Відпочинок — це добре. Рухайся, лише якщо хочеться.",
   "restLightLift": "Легке тренування",
-  "restEasyRun": "Спокійна пробіжка"
+  "restEasyRun": "Спокійна пробіжка",
+  "sessionTarget": "Ціль"
 }

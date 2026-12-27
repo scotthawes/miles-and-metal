@@ -7753,4 +7753,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get restEasyRun => 'Spokojny bieg';
+
+  @override
+  String get sessionTarget => 'Cel';
 }

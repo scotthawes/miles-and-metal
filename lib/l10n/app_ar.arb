@@ -1961,5 +1961,6 @@
   "widgetRunRest": "راحة",
   "restIsFine": "الراحة لا بأس بها. تحرك فقط إن كنت ترغب.",
   "restLightLift": "تمرين خفيف",
-  "restEasyRun": "جري خفيف"
+  "restEasyRun": "جري خفيف",
+  "sessionTarget": "الهدف"
 }

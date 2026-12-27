@@ -1961,5 +1961,6 @@
   "widgetRunRest": "Repos",
   "restIsFine": "Le repos, c’est bien. Bouge seulement si tu en as envie.",
   "restLightLift": "Séance légère",
-  "restEasyRun": "Footing facile"
+  "restEasyRun": "Footing facile",
+  "sessionTarget": "Cible"
 }
