@@ -7,7 +7,6 @@ import '../../screens/start_sheet.dart' show showStartSheet;
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
-import '../../widgets/svg_icon.dart' show Ic;
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
 import '../activity_entry.dart';
@@ -39,69 +38,54 @@ class TodaySummaryCard extends StatelessWidget {
             _Entry(entry: entries[i]),
           ],
           const SizedBox(height: 16),
-          if (hasLift && !hasRun)
+          if ((fit.trainsLift && !hasLift) || (fit.trainsDistance && !hasRun))
             Row(children: [
-              Expanded(
-                child: PrimaryButton(
-                  label: t.runStartTitle,
-                  height: 48,
-                  onTap: () => showRunStartSheet(context),
+              if (fit.trainsLift && !hasLift)
+                Expanded(
+                  child: PrimaryButton(
+                    label: hasRun ? t.startWorkout : t.trainAgain,
+                    height: 48,
+                    bg: hasRun ? gc.bgRaised2 : null,
+                    fg: hasRun ? gc.text : null,
+                    onTap: () => showStartSheet(context),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: PrimaryButton(
-                  label: t.trainAgain,
-                  height: 48,
-                  bg: gc.bgRaised2,
-                  fg: gc.text,
-                  onTap: () => showStartSheet(context),
+              if (fit.trainsLift && !hasLift && fit.trainsDistance && !hasRun)
+                const SizedBox(width: 10),
+              if (fit.trainsDistance && !hasRun)
+                Expanded(
+                  child: PrimaryButton(
+                    label: t.runStartTitle,
+                    height: 48,
+                    bg: hasRun ? gc.bgRaised2 : null,
+                    fg: hasRun ? gc.text : null,
+                    onTap: () => showRunStartSheet(context),
+                  ),
                 ),
-              ),
             ])
-          else if (hasRun && !hasLift)
+          else if (fit.trainsLift || fit.trainsDistance)
             Row(children: [
-              Expanded(
-                child: PrimaryButton(
-                  label: t.startWorkout,
-                  icon: Ic.play,
-                  height: 48,
-                  onTap: () => showStartSheet(context),
+              if (fit.trainsLift)
+                Expanded(
+                  child: PrimaryButton(
+                    label: t.startWorkout,
+                    height: 48,
+                    bg: gc.bgRaised2,
+                    fg: gc.text,
+                    onTap: () => showStartSheet(context),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: PrimaryButton(
-                  label: t.runStartTitle,
-                  height: 48,
-                  bg: gc.bgRaised2,
-                  fg: gc.text,
-                  onTap: () => showRunStartSheet(context),
+              if (fit.trainsLift && fit.trainsDistance) const SizedBox(width: 10),
+              if (fit.trainsDistance)
+                Expanded(
+                  child: PrimaryButton(
+                    label: t.runStartTitle,
+                    height: 48,
+                    bg: gc.bgRaised2,
+                    fg: gc.text,
+                    onTap: () => showRunStartSheet(context),
+                  ),
                 ),
-              ),
-            ])
-          else
-            Row(children: [
-              Expanded(
-                child: PrimaryButton(
-                  label: t.startWorkout,
-                  icon: Ic.play,
-                  height: 48,
-                  bg: gc.bgRaised2,
-                  fg: gc.text,
-                  onTap: () => showStartSheet(context),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: PrimaryButton(
-                  label: t.runStartTitle,
-                  height: 48,
-                  bg: gc.bgRaised2,
-                  fg: gc.text,
-                  onTap: () => showRunStartSheet(context),
-                ),
-              ),
             ]),
         ],
       ),

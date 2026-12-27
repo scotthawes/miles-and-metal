@@ -179,12 +179,14 @@ class RoutinesScreen extends StatelessWidget {
               label: t.newRoutine,
               onTap: () => fit.openRoutine(fit.createRoutine()),
             ),
-            const SizedBox(height: 10),
-            GhostButton(
-              label: t.templates,
-              icon: PhosphorIconsRegular.stack,
-              onTap: () => _openTemplates(context),
-            ),
+            if (fit.trainsLift) ...[
+              const SizedBox(height: 10),
+              GhostButton(
+                label: t.templates,
+                icon: PhosphorIconsRegular.stack,
+                onTap: () => _openTemplates(context),
+              ),
+            ],
             const SizedBox(height: 10),
             GhostButton(
               label: t.importRoutines,
@@ -433,8 +435,9 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.templates, subtitle: t.templatesHint),
               const SizedBox(height: 16),
-              for (final template in kProgramTemplates)
-                _templateCard(context, gc, sheet, template),
+              if (fit.trainsLift)
+                for (final template in kProgramTemplates)
+                  _templateCard(context, gc, sheet, template),
             ],
           ),
         ),

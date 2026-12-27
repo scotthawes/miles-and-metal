@@ -51,24 +51,26 @@ class StartSheet extends StatelessWidget {
             const SizedBox(height: 12),
             Text(t.logHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
           ],
-          const SizedBox(height: 18),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => showRunStartSheet(context),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-              child: Row(children: [
-                Icon(PhosphorIconsRegular.personSimpleRun, size: 22, color: gc.accent),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(t.runStartTitle,
-                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                ),
-                Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-              ]),
+          if (fit.trainsDistance) ...[
+            const SizedBox(height: 18),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showRunStartSheet(context),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+                child: Row(children: [
+                  Icon(PhosphorIconsRegular.personSimpleRun, size: 22, color: gc.accent),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(t.runStartTitle,
+                        style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  ),
+                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                ]),
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: 12),
           Flexible(
             child: SingleChildScrollView(

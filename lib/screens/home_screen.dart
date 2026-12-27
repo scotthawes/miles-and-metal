@@ -282,8 +282,10 @@ class HomeScreen extends StatelessWidget {
     final rest = !resting ? null : next?.routine ?? fit.rotationUpcoming;
     final routine = fit.rotating ? rest ?? fit.todayRoutine : fit.todayRoutine;
     final focus = fit.suggestedFocus;
+    final healthLed = fit.leadsWithHealth;
     final isRoutine = routine != null && routine.exerciseIds.isNotEmpty;
     final runLed = rest == null && !isRoutine && fit.trainsDistance && !fit.showsStrength;
+    final runPrimary = runLed || !fit.trainsLift;
     final now = DateTime.now();
     final weekStart = DateTime(now.year, now.month, now.day)
         .subtract(Duration(days: (now.weekday - fit.weekStartDay + 7) % 7));
@@ -295,14 +297,18 @@ class HomeScreen extends StatelessWidget {
       if (fit.disciplines.contains('run')) t.runSportRun,
       if (fit.disciplines.contains('ride')) t.runSportRide,
     ].join(' · ');
-    final label = rest != null
+    final label = healthLed && rest == null
+        ? t.thisWeek
+        : rest != null
         ? (fit.rotating ? t.rotationTitle : t.weeklyPlan)
         : isRoutine
             ? t.todaysRoutine
             : runLed
                 ? t.thisWeek
                 : t.todaysFocus;
-    final title = rest != null
+    final title = healthLed && rest == null
+        ? t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget)
+        : rest != null
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
@@ -314,7 +320,9 @@ class HomeScreen extends StatelessWidget {
     final todayEntries = TrainingLog.instance.activitiesOn(DateTime.now());
     final hasRunToday = todayEntries.any((e) => e.kind == ActivityKind.cardio);
     final equalStarts = rest != null || (rest == null && !isRoutine && !runLed && !hasRunToday && todayEntries.isEmpty);
-    final subtitle = runLed
+    final subtitle = healthLed && rest == null
+        ? t.weeklyGoal
+        : runLed
         ? (weekKm > 0 ? fit.distanceLabel(weekKm) : t.runsEmpty)
         : rest != null
         ? t.restIsFine
@@ -402,7 +410,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 7),
                   Row(children: [
-                    if (isRoutine && rest == null && fit.showMiniBody) ...[
+                    if (isRoutine && rest == null && !healthLed && fit.showMiniBody) ...[
                       MiniBody(sets: fit.routineMuscleSets(routine), height: 38),
                       const SizedBox(width: 10),
                     ],
@@ -417,8 +425,8 @@ class HomeScreen extends StatelessWidget {
                   Row(children: [
                     Expanded(
                       child: PrimaryButton(
-                        label: runLed
-                            ? t.runStartTitle
+                        label: runPrimary
+                            ? (rest != null ? t.restEasyRun : t.runStartTitle)
                             : rest != null
                                 ? t.restLightLift
                                 : done
@@ -428,7 +436,7 @@ class HomeScreen extends StatelessWidget {
                         height: 52,
                         bg: done || equalStarts ? gc.bgRaised2 : null,
                         fg: done || equalStarts ? gc.text : null,
-                        onTap: runLed
+                        onTap: runPrimary
                             ? () => showRunStartSheet(context)
                             : next != null
                                 ? () => showStartSheet(context)
@@ -437,22 +445,24 @@ class HomeScreen extends StatelessWidget {
                                     : fit.startFocusWorkout,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: PrimaryButton(
-                        label: runLed
-                            ? t.startWorkout
-                            : rest != null
-                                ? t.restEasyRun
-                                : t.runStartTitle,
-                        height: 52,
-                        bg: gc.bgRaised2,
-                        fg: gc.text,
-                        onTap: runLed
-                            ? () => showStartSheet(context)
-                            : () => showRunStartSheet(context),
+                    if (fit.trainsLift && fit.trainsDistance) ...[
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: PrimaryButton(
+                          label: runPrimary
+                              ? t.startWorkout
+                              : rest != null
+                                  ? t.restEasyRun
+                                  : t.runStartTitle,
+                          height: 52,
+                          bg: gc.bgRaised2,
+                          fg: gc.text,
+                          onTap: runPrimary
+                              ? () => showStartSheet(context)
+                              : () => showRunStartSheet(context),
+                        ),
                       ),
-                    ),
+                    ],
                     if (isRoutine && !done && rest == null) ...[
                       const SizedBox(width: 10),
                       RoundAction(

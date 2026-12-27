@@ -4,6 +4,7 @@ import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -100,5 +101,74 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.todaysFocus.toUpperCase()), findsWidgets);
+  });
+
+  testWidgets('a health aim leads with consistency and hides the muscle focus', (tester) async {
+    fit.onboarded = true;
+    fit.toggleDiscipline('run');
+    fit.setAim('health');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget)), findsWidgets);
+    expect(find.text(t.todaysFocus.toUpperCase()), findsNothing);
+    expect(find.text(titleCase(t.startWorkout)), findsOneWidget);
+    expect(find.text(titleCase(t.runStartTitle)), findsOneWidget);
+  });
+
+  testWidgets('a runner-only profile gets run starts and no strength templates', (tester) async {
+    fit.onboarded = true;
+    fit.toggleDiscipline('run');
+    fit.toggleDiscipline('lift');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+    expect(find.text(titleCase(t.runStartTitle)), findsWidgets);
+    expect(find.text(titleCase(t.startWorkout)), findsNothing);
+
+    fit.goRoutines();
+    await tester.pumpAndSettle();
+    expect(find.text(t.templates), findsNothing);
+  });
+
+  testWidgets('a lifter-only profile gets no run starts', (tester) async {
+    fit.onboarded = true;
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+    expect(find.text(titleCase(t.startWorkout)), findsWidgets);
+    expect(find.text(titleCase(t.runStartTitle)), findsNothing);
+
+    fit.goRoutines();
+    await tester.pumpAndSettle();
+    expect(find.text(t.templates), findsWidgets);
+  });
+
+  testWidgets('a hybrid profile gets both starts and templates', (tester) async {
+    fit.onboarded = true;
+    fit.toggleDiscipline('run');
+    fit.setAim('both');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+    expect(find.text(titleCase(t.startWorkout)), findsWidgets);
+    expect(find.text(titleCase(t.runStartTitle)), findsWidgets);
+
+    fit.goRoutines();
+    await tester.pumpAndSettle();
+    expect(find.text(t.templates), findsWidgets);
   });
 }
