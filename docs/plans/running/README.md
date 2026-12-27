@@ -24,30 +24,24 @@ Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com
 
 ## Where it stands
 
-- **Done:** 01 model/store/migration, 02 GPS recorder, 03 heart-rate strap,
-  04 zones and HR settings, 05 live run screen and cues.
-- **Left in 05:** notification lap action, whole-screen widget test (needs a
-  controller seam on `RunScreen`); in 02, the adaptive GPS interval (fixed 1 Hz
-  today).
-- **07 partly built:** a runs list (Settings → Runs) and a run detail screen —
-  stats, route polyline, splits, laps, rename, delete with undo. Still open in
-  07: HR chart, zone bars, elevation gain, share sticker.
-- **The app now has one training log.** `TrainingLog` (`lib/log/`, ADR 0001)
-  answers day and month questions over gym sessions and run summaries, and runs
-  count as workouts and moving time, never as sets or tonnage. History is one
-  interleaved month list; a run-only day is a training day.
-- **Next:** 06 intervals, finish 07 (HR chart, zone bars, elevation, sticker),
-  then the rest of 08 (heatmap, streak, Progress totals, Timeline, share and
-  Health Connect still read `fit.sessions`); 09 and 11 before calling it done;
-  10 whenever.
-- A run recorded today already carries distance, splits, laps and heart rate
-  (strap, else Health Connect).
-- **The Android half compiles and packages, and has still never run.**
-  `HrBridge.kt`, `LocationBridge.kt` and `RunService.kt` pass
-  `:app:compileDebugKotlin`, and `:app:assembleDebug` produces an installable
-  APK. What remains unproven is behaviour: permissions, locked-screen
-  recording, strap drop/recovery and a saved run all need a phone.
-
+- **Done in code:** model/store/migration, GPS recorder with sparse-fix distance,
+  adaptive sampling, foreground service + notice/lap action, BLE HR strap,
+  zones/HR settings, live screen + cues, intervals, run detail (HR chart, zone
+  bars, elevation, route, splits/laps, rename, delete/undo, migrated-source
+  note), GPX + FIT + sticker sharing, run list and History/Timeline/Progress
+  integration through `TrainingLog`, Health Connect write-back/backfill/delete,
+  sleep card, and the hybrid lifecycle (versioned backup/restore, symmetric
+  clear/reset, auto-backup trigger over both kinds).
+- **Restore correctness:** a restored run excludes the dead gap from elapsed,
+  moving and split time, preserves pre-restore HR and pause timing, and a
+  one-time `runTimingsV1` repair fixes run records saved under the old bloat.
+- **Adaptive progression:** strength targets ride with the routine/session and
+  the session header shows the routine target; four-week running distance
+  blocks are persisted, evaluated on completed weeks, and shown on Home and
+  Progress.
+- **Still to verify on hardware (#19):** one lift through an adaptive phase
+  and one running week with the latest build. The automated suite is green
+  except the known pre-existing `health_test` #281 sleep-total check.
 ## Order of work
 
 1. 01 → 02 → 05 → 06 (the recorder spine, one vertical slice at a time)
