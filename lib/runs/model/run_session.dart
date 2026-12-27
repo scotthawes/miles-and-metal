@@ -1,3 +1,5 @@
+import '../programmes/programme_model.dart';
+
 enum RunSport { run, ride }
 
 enum RunType { base, threshold, vo2max, anaerobic, sprint, free }
@@ -100,6 +102,7 @@ class RunSession {
     this.note = '',
     this.hcRecordId,
     this.migratedFrom,
+    this.programmeSlot,
   });
 
   static const schemaVersion = 1;
@@ -126,6 +129,7 @@ class RunSession {
   final String note;
   final String? hcRecordId;
   final String? migratedFrom;
+  final ProgrammeSlotRef? programmeSlot;
 
   Map<String, dynamic> toJson() => {
         'v': schemaVersion,
@@ -151,6 +155,7 @@ class RunSession {
         if (note.isNotEmpty) 'note': note,
         if (hcRecordId != null) 'hcRecordId': hcRecordId,
         if (migratedFrom != null) 'migratedFrom': migratedFrom,
+        if (programmeSlot != null) 'programmeSlot': programmeSlot!.toJson(),
       };
 
   factory RunSession.fromJson(Map<String, dynamic> json) => RunSession(
@@ -188,6 +193,7 @@ class RunSession {
         note: json['note'] as String? ?? '',
         hcRecordId: json['hcRecordId'] as String?,
         migratedFrom: json['migratedFrom'] as String?,
+        programmeSlot: ProgrammeSlotRef.tryParse(json['programmeSlot']),
       );
 
   RunSession withHr({required int? avgHr, required int? maxHr, List<HrSample>? hr}) => RunSession(
@@ -213,6 +219,7 @@ class RunSession {
         note: note,
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
+        programmeSlot: programmeSlot,
       );
 
   RunSession withZoneSec(List<int> zoneSec) => RunSession(
@@ -238,6 +245,7 @@ class RunSession {
         note: note,
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
+        programmeSlot: programmeSlot,
       );
 
   RunSession withName(String value) => _copy(name: value);
@@ -247,6 +255,8 @@ class RunSession {
   RunSession withInterval(Map<String, dynamic> value) => _copy(newInterval: value);
 
   RunSession withHcRecordId(String value) => _copy(newHcRecordId: value);
+
+  RunSession withProgrammeSlot(ProgrammeSlotRef? value) => _copy(newProgrammeSlot: value, replaceProgrammeSlot: true);
 
   RunSession withTiming({required int elapsedSec, required int movingSec, List<RunSplit>? splits}) => RunSession(
         id: id,
@@ -271,9 +281,18 @@ class RunSession {
         note: note,
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
+        programmeSlot: programmeSlot,
       );
 
-  RunSession _copy({String? name, RunType? type, Map<String, dynamic>? newInterval, String? newHcRecordId}) => RunSession(
+  RunSession _copy({
+    String? name,
+    RunType? type,
+    Map<String, dynamic>? newInterval,
+    String? newHcRecordId,
+    ProgrammeSlotRef? newProgrammeSlot,
+    bool replaceProgrammeSlot = false,
+  }) =>
+      RunSession(
         id: id,
         start: start,
         end: end,
@@ -296,5 +315,6 @@ class RunSession {
         note: note,
         hcRecordId: newHcRecordId ?? hcRecordId,
         migratedFrom: migratedFrom,
+        programmeSlot: replaceProgrammeSlot ? newProgrammeSlot : programmeSlot,
       );
 }

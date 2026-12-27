@@ -279,6 +279,7 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
     RunSetup.treadmill = false;
     RunSetup.interval = template;
     RunSetup.checkpoint = null;
+    RunSetup.programmeSlot = null;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }

@@ -13551,6 +13551,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weeks: {n}'**
   String programmeWeekCount(int n);
+
+  /// No description provided for @programmeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n}'**
+  String programmeWeek(int n);
+
+  /// No description provided for @programmeActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make active'**
+  String get programmeActivate;
+
+  /// No description provided for @programmeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No programmes yet. Import a pack to add one.'**
+  String get programmeEmpty;
+
+  /// No description provided for @programmeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Session not found'**
+  String get programmeMissing;
+
+  /// No description provided for @programmeMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get programmeMarkDone;
+
+  /// No description provided for @programmeStartToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Start today'**
+  String get programmeStartToday;
+
+  /// No description provided for @programmeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s programme'**
+  String get programmeTodayTitle;
+
+  /// No description provided for @programmeStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String programmeStartDate(String date);
+
+  /// No description provided for @programmePrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get programmePrevWeek;
+
+  /// No description provided for @programmeNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get programmeNextWeek;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

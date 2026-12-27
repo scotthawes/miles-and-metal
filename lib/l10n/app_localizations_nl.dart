@@ -7730,4 +7730,38 @@ class AppLocalizationsNl extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'Weken: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get programmeActivate => 'Activeren';
+
+  @override
+  String get programmeEmpty => 'Nog geen programma\'s. Importeer een pakket om er een toe te voegen.';
+
+  @override
+  String get programmeMissing => 'Sessie niet gevonden';
+
+  @override
+  String get programmeMarkDone => 'Markeren als gedaan';
+
+  @override
+  String get programmeStartToday => 'Vandaag starten';
+
+  @override
+  String get programmeTodayTitle => 'Programma van vandaag';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Start op $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Vorige week';
+
+  @override
+  String get programmeNextWeek => 'Volgende week';
 }

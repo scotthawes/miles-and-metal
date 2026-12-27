@@ -1983,5 +1983,15 @@
   "runTargetEffort": "تلاش",
   "runTargetNone": "بدون هدف",
   "programmesTitle": "برنامه‌ها",
-  "programmeWeekCount": "هفته‌ها: {n}"
+  "programmeWeekCount": "هفته‌ها: {n}",
+  "programmeWeek": "هفته {n}",
+  "programmeActivate": "فعال‌سازی",
+  "programmeEmpty": "هنوز برنامه‌ای نیست. برای افزودن یکی یک بسته وارد کنید.",
+  "programmeMissing": "جلسه پیدا نشد",
+  "programmeMarkDone": "علامت‌گذاری به‌عنوان انجام‌شده",
+  "programmeStartToday": "امروز شروع کن",
+  "programmeTodayTitle": "برنامه امروز",
+  "programmeStartDate": "شروع از {date}",
+  "programmePrevWeek": "هفته قبل",
+  "programmeNextWeek": "هفته بعد"
 }

@@ -7653,4 +7653,38 @@ class AppLocalizationsFa extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'هفته‌ها: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'هفته $n';
+  }
+
+  @override
+  String get programmeActivate => 'فعال‌سازی';
+
+  @override
+  String get programmeEmpty => 'هنوز برنامه‌ای نیست. برای افزودن یکی یک بسته وارد کنید.';
+
+  @override
+  String get programmeMissing => 'جلسه پیدا نشد';
+
+  @override
+  String get programmeMarkDone => 'علامت‌گذاری به‌عنوان انجام‌شده';
+
+  @override
+  String get programmeStartToday => 'امروز شروع کن';
+
+  @override
+  String get programmeTodayTitle => 'برنامه امروز';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'شروع از $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'هفته قبل';
+
+  @override
+  String get programmeNextWeek => 'هفته بعد';
 }

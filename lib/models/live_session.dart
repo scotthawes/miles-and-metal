@@ -1,3 +1,4 @@
+import '../runs/programmes/programme_model.dart';
 import 'workout.dart';
 
 class SessionSet {
@@ -89,6 +90,7 @@ class WorkoutSession {
   bool manual = false;
   bool deload = false;
   String? routineId;
+  ProgrammeSlotRef? programmeSlot;
   String? name;
   DateTime? loggedAt;
   DateTime? restEndsAt;
@@ -118,6 +120,7 @@ class WorkoutSession {
         if (manual) 'm': true,
         if (deload) 'dl': true,
         if (routineId != null) 'r': routineId,
+        if (programmeSlot != null) 'ps': programmeSlot!.toJson(),
         if (name != null) 'n': name,
         'at': loggedAt?.toIso8601String(),
         if (restEndsAt != null) 're': restEndsAt!.toIso8601String(),
@@ -135,6 +138,7 @@ class WorkoutSession {
     ..manual = j['m'] as bool? ?? false
     ..deload = j['dl'] as bool? ?? false
     ..routineId = j['r'] as String?
+    ..programmeSlot = ProgrammeSlotRef.tryParse(j['ps'])
     ..name = j['n'] as String?
     ..loggedAt = DateTime.tryParse((j['at'] as String?) ?? '')
     ..restEndsAt = DateTime.tryParse((j['re'] as String?) ?? '')

@@ -7720,4 +7720,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'الأسابيع: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'الأسبوع $n';
+  }
+
+  @override
+  String get programmeActivate => 'تفعيل';
+
+  @override
+  String get programmeEmpty => 'لا توجد برامج بعد. استورد حزمة لإضافة واحد.';
+
+  @override
+  String get programmeMissing => 'الجلسة غير موجودة';
+
+  @override
+  String get programmeMarkDone => 'وضع علامة تم';
+
+  @override
+  String get programmeStartToday => 'ابدأ اليوم';
+
+  @override
+  String get programmeTodayTitle => 'برنامج اليوم';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'يبدأ في $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'الأسبوع السابق';
+
+  @override
+  String get programmeNextWeek => 'الأسبوع التالي';
 }

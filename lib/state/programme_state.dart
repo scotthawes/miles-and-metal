@@ -9,6 +9,47 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
 
   Programme? get activeProgramme => activeProgrammeId.isEmpty ? null : programmeById(activeProgrammeId);
 
+  /// Week index the programme is currently in (from its start date), clamped
+  /// to the available weeks. A programme without a start date shows week 1.
+  int programmeCurrentWeekIndex(Programme programme, {DateTime? now}) {
+    if (programme.weeks.isEmpty) return 0;
+    final start = programme.startDate;
+    if (start == null) return 0;
+    final diff = daysBetween(start, now ?? DateTime.now());
+    if (diff <= 0) return 0;
+    return (diff ~/ 7).clamp(0, programme.weeks.length - 1);
+  }
+
+  /// The active programme and week covering [day], or null when there is no
+  /// active programme, the day is before the start date, or the programme has
+  /// finished. A programme without a start date uses week 1.
+  ({Programme programme, int weekIndex})? activeProgrammeForDay(DateTime day) {
+    final programme = activeProgramme;
+    if (programme == null || programme.weeks.isEmpty) return null;
+    final start = programme.startDate;
+    if (start == null) return (programme: programme, weekIndex: 0);
+    final diff = daysBetween(start, day);
+    if (diff < 0) return null;
+    final week = diff ~/ 7;
+    if (week >= programme.weeks.length) return null;
+    return (programme: programme, weekIndex: week);
+  }
+
+  /// Links a saved run to the programme slot carried on it. Re-saving/editing
+  /// the run calls this with the same run id, which is idempotent.
+  bool linkSavedRunToProgrammeSlot(RunSession run, {DateTime? at}) {
+    final ref = run.programmeSlot;
+    if (ref == null) return false;
+    return linkRunToProgrammeSlot(
+      programmeId: ref.programmeId,
+      weekIndex: ref.weekIndex,
+      weekday: ref.weekday,
+      slotIndex: ref.slotIndex,
+      runId: run.id,
+      at: at,
+    );
+  }
+
   Programme? programmeById(String id) {
     for (final programme in programmes) {
       if (programme.id == id) return programme;
@@ -283,6 +324,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
   ({int added, int updated, List<String> missing}) applyProgrammes(List<Programme> list) {
     var added = 0;
     var updated = 0;
+    String? firstAdded;
     final missing = <String>[];
     for (final programme in list) {
       final existing = existingProgrammeFor(programme);
@@ -294,10 +336,12 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
       saveProgramme(resolved);
       if (existing == null) {
         added++;
+        firstAdded ??= resolved.id;
       } else {
         updated++;
       }
     }
+    if (activeProgrammeId.isEmpty && firstAdded != null) setActiveProgramme(firstAdded);
     return (added: added, updated: updated, missing: missing);
   }
 

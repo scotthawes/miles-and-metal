@@ -7450,6 +7450,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String programmeWeekCount(int n) {
     return '周数: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n周';
+  }
+
+  @override
+  String get programmeActivate => '启用';
+
+  @override
+  String get programmeEmpty => '还没有计划。导入一个包来添加。';
+
+  @override
+  String get programmeMissing => '未找到训练';
+
+  @override
+  String get programmeMarkDone => '标记为已完成';
+
+  @override
+  String get programmeStartToday => '今天开始';
+
+  @override
+  String get programmeTodayTitle => '今日计划';
+
+  @override
+  String programmeStartDate(String date) {
+    return '开始于 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '上一周';
+
+  @override
+  String get programmeNextWeek => '下一周';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13928,4 +13962,38 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String programmeWeekCount(int n) {
     return '週數: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n週';
+  }
+
+  @override
+  String get programmeActivate => '啟用';
+
+  @override
+  String get programmeEmpty => '還沒有計畫。匯入一個包來新增。';
+
+  @override
+  String get programmeMissing => '找不到訓練';
+
+  @override
+  String get programmeMarkDone => '標記為已完成';
+
+  @override
+  String get programmeStartToday => '今天開始';
+
+  @override
+  String get programmeTodayTitle => '今日計畫';
+
+  @override
+  String programmeStartDate(String date) {
+    return '開始於 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '上一週';
+
+  @override
+  String get programmeNextWeek => '下一週';
 }

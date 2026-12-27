@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Зусилля",
   "runTargetNone": "Без цілі",
   "programmesTitle": "Програми",
-  "programmeWeekCount": "Тижні: {n}"
+  "programmeWeekCount": "Тижні: {n}",
+  "programmeWeek": "Тиждень {n}",
+  "programmeActivate": "Активувати",
+  "programmeEmpty": "Програм ще немає. Імпортуйте пакет, щоб додати.",
+  "programmeMissing": "Тренування не знайдено",
+  "programmeMarkDone": "Позначити виконаним",
+  "programmeStartToday": "Почати сьогодні",
+  "programmeTodayTitle": "Програма на сьогодні",
+  "programmeStartDate": "Початок {date}",
+  "programmePrevWeek": "Попередній тиждень",
+  "programmeNextWeek": "Наступний тиждень"
 }

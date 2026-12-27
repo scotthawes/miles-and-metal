@@ -2665,5 +2665,17 @@
   "runTargetNone": "No target",
   "programmesTitle": "Programmes",
   "programmeWeekCount": "Weeks: {n}",
-  "@programmeWeekCount": {"placeholders": {"n": {"type": "int"}}}
+  "@programmeWeekCount": {"placeholders": {"n": {"type": "int"}}},
+  "programmeWeek": "Week {n}",
+  "@programmeWeek": {"placeholders": {"n": {"type": "int"}}},
+  "programmeActivate": "Make active",
+  "programmeEmpty": "No programmes yet. Import a pack to add one.",
+  "programmeMissing": "Session not found",
+  "programmeMarkDone": "Mark done",
+  "programmeStartToday": "Start today",
+  "programmeTodayTitle": "Today's programme",
+  "programmeStartDate": "Starts {date}",
+  "@programmeStartDate": {"placeholders": {"date": {"type": "String"}}},
+  "programmePrevWeek": "Previous week",
+  "programmeNextWeek": "Next week"
 }

@@ -1983,5 +1983,15 @@
   "runTargetEffort": "努力程度",
   "runTargetNone": "無目標",
   "programmesTitle": "計畫",
-  "programmeWeekCount": "週數: {n}"
+  "programmeWeekCount": "週數: {n}",
+  "programmeWeek": "第{n}週",
+  "programmeActivate": "啟用",
+  "programmeEmpty": "還沒有計畫。匯入一個包來新增。",
+  "programmeMissing": "找不到訓練",
+  "programmeMarkDone": "標記為已完成",
+  "programmeStartToday": "今天開始",
+  "programmeTodayTitle": "今日計畫",
+  "programmeStartDate": "開始於 {date}",
+  "programmePrevWeek": "上一週",
+  "programmeNextWeek": "下一週"
 }

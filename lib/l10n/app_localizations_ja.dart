@@ -7512,4 +7512,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String programmeWeekCount(int n) {
     return '週数: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n週';
+  }
+
+  @override
+  String get programmeActivate => '有効にする';
+
+  @override
+  String get programmeEmpty => 'プログラムはまだありません。パックをインポートして追加してください。';
+
+  @override
+  String get programmeMissing => 'セッションが見つかりません';
+
+  @override
+  String get programmeMarkDone => '完了にする';
+
+  @override
+  String get programmeStartToday => '今日開始';
+
+  @override
+  String get programmeTodayTitle => '今日のプログラム';
+
+  @override
+  String programmeStartDate(String date) {
+    return '開始日 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '前の週';
+
+  @override
+  String get programmeNextWeek => '次の週';
 }

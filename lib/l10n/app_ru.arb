@@ -2093,5 +2093,15 @@
   "runTargetEffort": "Усилие",
   "runTargetNone": "Без цели",
   "programmesTitle": "Программы",
-  "programmeWeekCount": "Недели: {n}"
+  "programmeWeekCount": "Недели: {n}",
+  "programmeWeek": "Неделя {n}",
+  "programmeActivate": "Активировать",
+  "programmeEmpty": "Программ пока нет. Импортируйте пакет, чтобы добавить.",
+  "programmeMissing": "Тренировка не найдена",
+  "programmeMarkDone": "Отметить выполненной",
+  "programmeStartToday": "Начать сегодня",
+  "programmeTodayTitle": "Программа на сегодня",
+  "programmeStartDate": "Начало {date}",
+  "programmePrevWeek": "Предыдущая неделя",
+  "programmeNextWeek": "Следующая неделя"
 }

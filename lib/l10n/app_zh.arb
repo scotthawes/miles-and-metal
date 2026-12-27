@@ -1983,5 +1983,15 @@
   "runTargetEffort": "努力程度",
   "runTargetNone": "无目标",
   "programmesTitle": "计划",
-  "programmeWeekCount": "周数: {n}"
+  "programmeWeekCount": "周数: {n}",
+  "programmeWeek": "第{n}周",
+  "programmeActivate": "启用",
+  "programmeEmpty": "还没有计划。导入一个包来添加。",
+  "programmeMissing": "未找到训练",
+  "programmeMarkDone": "标记为已完成",
+  "programmeStartToday": "今天开始",
+  "programmeTodayTitle": "今日计划",
+  "programmeStartDate": "开始于 {date}",
+  "programmePrevWeek": "上一周",
+  "programmeNextWeek": "下一周"
 }

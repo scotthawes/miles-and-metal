@@ -7959,4 +7959,38 @@ class AppLocalizationsRu extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'Недели: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Неделя $n';
+  }
+
+  @override
+  String get programmeActivate => 'Активировать';
+
+  @override
+  String get programmeEmpty => 'Программ пока нет. Импортируйте пакет, чтобы добавить.';
+
+  @override
+  String get programmeMissing => 'Тренировка не найдена';
+
+  @override
+  String get programmeMarkDone => 'Отметить выполненной';
+
+  @override
+  String get programmeStartToday => 'Начать сегодня';
+
+  @override
+  String get programmeTodayTitle => 'Программа на сегодня';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Начало $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Предыдущая неделя';
+
+  @override
+  String get programmeNextWeek => 'Следующая неделя';
 }

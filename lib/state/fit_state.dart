@@ -80,7 +80,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgressionState, WorkoutState, ProgrammeState {
+    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgressionState, ProgrammeState, WorkoutState {
   FitState() {
     TrainingLog.instance = TrainingLog(
       sessions: () => sessions,

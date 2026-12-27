@@ -7820,4 +7820,38 @@ class AppLocalizationsUk extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'Тижні: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Тиждень $n';
+  }
+
+  @override
+  String get programmeActivate => 'Активувати';
+
+  @override
+  String get programmeEmpty => 'Програм ще немає. Імпортуйте пакет, щоб додати.';
+
+  @override
+  String get programmeMissing => 'Тренування не знайдено';
+
+  @override
+  String get programmeMarkDone => 'Позначити виконаним';
+
+  @override
+  String get programmeStartToday => 'Почати сьогодні';
+
+  @override
+  String get programmeTodayTitle => 'Програма на сьогодні';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Початок $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Попередній тиждень';
+
+  @override
+  String get programmeNextWeek => 'Наступний тиждень';
 }

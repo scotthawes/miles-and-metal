@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Zorluk",
   "runTargetNone": "Hedef yok",
   "programmesTitle": "Programlar",
-  "programmeWeekCount": "Haftalar: {n}"
+  "programmeWeekCount": "Haftalar: {n}",
+  "programmeWeek": "Hafta {n}",
+  "programmeActivate": "Etkinleştir",
+  "programmeEmpty": "Henüz program yok. Eklemek için bir paket içe aktar.",
+  "programmeMissing": "Oturum bulunamadı",
+  "programmeMarkDone": "Tamamlandı olarak işaretle",
+  "programmeStartToday": "Bugün başla",
+  "programmeTodayTitle": "Bugünün programı",
+  "programmeStartDate": "Başlangıç {date}",
+  "programmePrevWeek": "Önceki hafta",
+  "programmeNextWeek": "Sonraki hafta"
 }

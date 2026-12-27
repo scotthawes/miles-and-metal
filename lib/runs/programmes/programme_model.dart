@@ -173,6 +173,62 @@ class ProgrammeCompletion {
 String programmeSlotKey(String programmeId, int weekIndex, int weekday, int slotIndex) =>
     '$programmeId|$weekIndex|$weekday|$slotIndex';
 
+/// Reference to one scheduled programme slot. Carried on a run or an active
+/// strength session so saving it can link the completion once.
+class ProgrammeSlotRef {
+  const ProgrammeSlotRef({
+    required this.programmeId,
+    required this.weekIndex,
+    required this.weekday,
+    required this.slotIndex,
+  });
+
+  final String programmeId;
+  final int weekIndex;
+  final int weekday;
+  final int slotIndex;
+
+  String get key => programmeSlotKey(programmeId, weekIndex, weekday, slotIndex);
+
+  Map<String, dynamic> toJson() => {
+        'programmeId': programmeId,
+        'weekIndex': weekIndex,
+        'weekday': weekday,
+        'slotIndex': slotIndex,
+      };
+
+  static ProgrammeSlotRef? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final pid = raw['programmeId'];
+    final week = raw['weekIndex'];
+    final day = raw['weekday'];
+    final slot = raw['slotIndex'];
+    if (pid is! String || pid.isEmpty || week is! num || day is! num || slot is! num) {
+      return null;
+    }
+    return ProgrammeSlotRef(
+      programmeId: pid,
+      weekIndex: week.toInt(),
+      weekday: day.toInt(),
+      slotIndex: slot.toInt(),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProgrammeSlotRef &&
+      other.programmeId == programmeId &&
+      other.weekIndex == weekIndex &&
+      other.weekday == weekday &&
+      other.slotIndex == slotIndex;
+
+  @override
+  int get hashCode => Object.hash(programmeId, weekIndex, weekday, slotIndex);
+
+  @override
+  String toString() => 'ProgrammeSlotRef($key)';
+}
+
 String programmeDayString(DateTime day) =>
     '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
 

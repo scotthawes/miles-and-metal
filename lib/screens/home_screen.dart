@@ -9,6 +9,7 @@ import '../log/ui/run_goal_card.dart';
 import '../log/ui/today_summary.dart';
 import '../log/ui/week_summary.dart';
 import '../models/exercise.dart';
+import '../runs/ui/programme_today_card.dart';
 import '../runs/ui/run_start_sheet.dart' show showRunStartSheet;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -51,6 +52,10 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: riseAll([
             _topBar(gc),
+            if (fit.activeProgramme != null) ...[
+              const SizedBox(height: 14),
+              const ProgrammeTodayCard(),
+            ],
             const SizedBox(height: 20),
             if (today.isNotEmpty ||
                 fit.showFocus ||

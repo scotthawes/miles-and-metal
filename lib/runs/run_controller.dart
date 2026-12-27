@@ -20,6 +20,7 @@ class RunController extends ChangeNotifier {
     this.zoneModel,
     this.template,
     this.onSave,
+    this.onSaved,
     this.onForget,
     this.checkpointEvery = const Duration(seconds: 30),
   }) : _interval = template == null ? null : IntervalRunner(template.steps);
@@ -30,6 +31,7 @@ class RunController extends ChangeNotifier {
   final ZoneModel? zoneModel;
   final IntervalTemplate? template;
   final Future<RunSession> Function(RunSession run)? onSave;
+  final void Function(RunSession run)? onSaved;
   final Future<void> Function(RunSession run)? onForget;
   final Duration checkpointEvery;
 
@@ -130,6 +132,7 @@ class RunController extends ChangeNotifier {
     final saved = onSave == null ? run : await onSave!(run);
     final ok = await TrainingLog.instance.saveRun(saved);
     if (!ok) await onForget?.call(saved);
+    if (ok) onSaved?.call(saved);
     await store.clearCheckpoint();
     _saved = saved;
     notifyListeners();

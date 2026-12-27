@@ -1983,5 +1983,15 @@
   "runTargetEffort": "الجهد",
   "runTargetNone": "بلا هدف",
   "programmesTitle": "البرامج",
-  "programmeWeekCount": "الأسابيع: {n}"
+  "programmeWeekCount": "الأسابيع: {n}",
+  "programmeWeek": "الأسبوع {n}",
+  "programmeActivate": "تفعيل",
+  "programmeEmpty": "لا توجد برامج بعد. استورد حزمة لإضافة واحد.",
+  "programmeMissing": "الجلسة غير موجودة",
+  "programmeMarkDone": "وضع علامة تم",
+  "programmeStartToday": "ابدأ اليوم",
+  "programmeTodayTitle": "برنامج اليوم",
+  "programmeStartDate": "يبدأ في {date}",
+  "programmePrevWeek": "الأسبوع السابق",
+  "programmeNextWeek": "الأسبوع التالي"
 }

@@ -7688,4 +7688,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'Weeks: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get programmeActivate => 'Make active';
+
+  @override
+  String get programmeEmpty => 'No programmes yet. Import a pack to add one.';
+
+  @override
+  String get programmeMissing => 'Session not found';
+
+  @override
+  String get programmeMarkDone => 'Mark done';
+
+  @override
+  String get programmeStartToday => 'Start today';
+
+  @override
+  String get programmeTodayTitle => 'Today\'s programme';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Previous week';
+
+  @override
+  String get programmeNextWeek => 'Next week';
 }

@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Anstrengung",
   "runTargetNone": "Kein Ziel",
   "programmesTitle": "Programme",
-  "programmeWeekCount": "Wochen: {n}"
+  "programmeWeekCount": "Wochen: {n}",
+  "programmeWeek": "Woche {n}",
+  "programmeActivate": "Aktivieren",
+  "programmeEmpty": "Noch keine Programme. Importiere ein Paket, um eines hinzuzufügen.",
+  "programmeMissing": "Einheit nicht gefunden",
+  "programmeMarkDone": "Als erledigt markieren",
+  "programmeStartToday": "Heute starten",
+  "programmeTodayTitle": "Heutiges Programm",
+  "programmeStartDate": "Beginnt am {date}",
+  "programmePrevWeek": "Vorherige Woche",
+  "programmeNextWeek": "Nächste Woche"
 }

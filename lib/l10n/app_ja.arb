@@ -1983,5 +1983,15 @@
   "runTargetEffort": "強度",
   "runTargetNone": "目標なし",
   "programmesTitle": "プログラム",
-  "programmeWeekCount": "週数: {n}"
+  "programmeWeekCount": "週数: {n}",
+  "programmeWeek": "第{n}週",
+  "programmeActivate": "有効にする",
+  "programmeEmpty": "プログラムはまだありません。パックをインポートして追加してください。",
+  "programmeMissing": "セッションが見つかりません",
+  "programmeMarkDone": "完了にする",
+  "programmeStartToday": "今日開始",
+  "programmeTodayTitle": "今日のプログラム",
+  "programmeStartDate": "開始日 {date}",
+  "programmePrevWeek": "前の週",
+  "programmeNextWeek": "次の週"
 }

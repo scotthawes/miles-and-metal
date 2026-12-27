@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState, ProgressionState {
+mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState, ProgressionState, ProgrammeState {
   final List<String> selectedMuscles = [];
   final Set<String> sessionPicks = {};
   final Set<String> pickSeed = {};
@@ -199,7 +199,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     popRoute();
   }
 
-  void startRoutine(Routine r, {DateTime? on}) {
+  void startRoutine(Routine r, {DateTime? on, ProgrammeSlotRef? programmeSlot}) {
     if (_backToParked()) return;
     final exs = routineExercises(r);
     if (exs.isEmpty) return;
@@ -208,7 +208,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         planned: {for (final ex in exs) if (hasPlan(r, ex.id)) ex.id: plannedSets(r, ex.id)},
         chained: {for (final ex in exs) if (chainsToNext(r, ex.id)) ex.id},
         routineId: r.id,
-        on: on);
+        on: on,
+        programmeSlot: programmeSlot);
   }
 
   void startSession() {
@@ -500,8 +501,11 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       Map<String, List<PlannedSet>> planned = const {},
       Set<String> chained = const {},
       String? routineId,
-      DateTime? on}) {
-    final s = WorkoutSession()..routineId = routineId;
+      DateTime? on,
+      ProgrammeSlotRef? programmeSlot}) {
+    final s = WorkoutSession()
+      ..routineId = routineId
+      ..programmeSlot = programmeSlot;
     if (on != null) {
       s.loggedAt = DateTime(on.year, on.month, on.day, 12);
       s.manual = true;
@@ -1763,7 +1767,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       _photosFrom = null;
       _computeSummaryHighlights(entry);
       _offerLevelUp(entry);
-      TrainingLog.instance.saveSession(entry);
+      if (TrainingLog.instance.saveSession(entry)) _linkProgrammeSession(s.programmeSlot, entry);
     } else {
       _filed = null;
       summaryPrs = 0;
@@ -1772,6 +1776,17 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       summaryLevelUp = null;
       _finishSessionTail();
     }
+  }
+
+  void _linkProgrammeSession(ProgrammeSlotRef? ref, LoggedSession entry) {
+    if (ref == null) return;
+    markProgrammeSlotDone(
+      programmeId: ref.programmeId,
+      weekIndex: ref.weekIndex,
+      weekday: ref.weekday,
+      slotIndex: ref.slotIndex,
+      linkedId: 'strength:${entry.day.millisecondsSinceEpoch}',
+    );
   }
 
   void _storeSession(LoggedSession entry) {

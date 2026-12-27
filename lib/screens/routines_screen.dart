@@ -44,6 +44,16 @@ class RoutinesScreen extends StatelessWidget {
               actions: [
                 Semantics(
                   button: true,
+                  label: t.programmesTitle,
+                  child: RoundAction(
+                    key: const ValueKey('routines-programmes'),
+                    onTap: () => fit.pushRoute('programmes'),
+                    child: Icon(PhosphorIconsRegular.calendarDots, size: 17, color: gc.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Semantics(
+                  button: true,
                   label: t.importRoutines,
                   child: RoundAction(
                     onTap: () => showPlanImportSheet(context),

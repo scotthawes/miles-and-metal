@@ -7523,4 +7523,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String programmeWeekCount(int n) {
     return '주 수: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return '$n주차';
+  }
+
+  @override
+  String get programmeActivate => '활성화';
+
+  @override
+  String get programmeEmpty => '아직 프로그램이 없습니다. 패키지를 가져와 추가하세요.';
+
+  @override
+  String get programmeMissing => '세션을 찾을 수 없습니다';
+
+  @override
+  String get programmeMarkDone => '완료 표시';
+
+  @override
+  String get programmeStartToday => '오늘 시작';
+
+  @override
+  String get programmeTodayTitle => '오늘의 프로그램';
+
+  @override
+  String programmeStartDate(String date) {
+    return '시작 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '이전 주';
+
+  @override
+  String get programmeNextWeek => '다음 주';
 }

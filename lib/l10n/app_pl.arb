@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Wysiłek",
   "runTargetNone": "Brak celu",
   "programmesTitle": "Programy",
-  "programmeWeekCount": "Tygodnie: {n}"
+  "programmeWeekCount": "Tygodnie: {n}",
+  "programmeWeek": "Tydzień {n}",
+  "programmeActivate": "Aktywuj",
+  "programmeEmpty": "Brak programów. Zaimportuj pakiet, aby dodać jeden.",
+  "programmeMissing": "Nie znaleziono sesji",
+  "programmeMarkDone": "Oznacz jako wykonane",
+  "programmeStartToday": "Zacznij dziś",
+  "programmeTodayTitle": "Dzisiejszy program",
+  "programmeStartDate": "Zaczyna się {date}",
+  "programmePrevWeek": "Poprzedni tydzień",
+  "programmeNextWeek": "Następny tydzień"
 }

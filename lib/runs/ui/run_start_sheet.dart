@@ -12,6 +12,7 @@ import '../analysis/zones.dart';
 import '../intervals/interval_model.dart';
 import '../intervals/interval_names.dart';
 import '../model/run_session.dart';
+import '../programmes/programme_model.dart';
 import '../recorder/hr_source.dart';
 import '../recorder/location_source.dart';
 import '../recorder/run_recorder.dart';
@@ -25,6 +26,7 @@ class RunSetup {
   static bool treadmill = false;
   static IntervalTemplate? interval;
   static Map<String, dynamic>? checkpoint;
+  static ProgrammeSlotRef? programmeSlot;
 
   static RunRecorder recorder({required LocationSource location, HrSource? hr}) {
     final pause = treadmill ? false : autoPause;
@@ -58,6 +60,7 @@ class RunSetup {
     treadmill = false;
     interval = null;
     checkpoint = null;
+    programmeSlot = null;
   }
 }
 
@@ -70,17 +73,38 @@ String runTypeName(RunType type) => switch (type) {
       RunType.free => t.runTypeFree,
     };
 
-void showRunStartSheet(BuildContext context) {
+/// Maps a run session's purpose to the recorder's RunType prefill.
+RunType runTypeForPurpose(RunSessionPurpose? purpose) => switch (purpose) {
+      RunSessionPurpose.recovery ||
+      RunSessionPurpose.easy ||
+      RunSessionPurpose.steady ||
+      RunSessionPurpose.longRun ||
+      RunSessionPurpose.marathonPace =>
+        RunType.base,
+      RunSessionPurpose.threshold => RunType.threshold,
+      RunSessionPurpose.vo2max || RunSessionPurpose.speed => RunType.vo2max,
+      RunSessionPurpose.test ||
+      RunSessionPurpose.crossTraining ||
+      RunSessionPurpose.strength ||
+      RunSessionPurpose.other ||
+      null =>
+        RunType.free,
+    };
+
+void showRunStartSheet(BuildContext context, {IntervalTemplate? template, ProgrammeSlotRef? programmeSlot}) {
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
-    builder: (_) => const _RunStartSheet(),
+    builder: (_) => _RunStartSheet(template: template, programmeSlot: programmeSlot),
   );
 }
 
 class _RunStartSheet extends StatefulWidget {
-  const _RunStartSheet();
+  const _RunStartSheet({this.template, this.programmeSlot});
+
+  final IntervalTemplate? template;
+  final ProgrammeSlotRef? programmeSlot;
 
   @override
   State<_RunStartSheet> createState() => _RunStartSheetState();
@@ -97,6 +121,12 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   @override
   void initState() {
     super.initState();
+    final template = widget.template;
+    if (template != null) {
+      _interval = template;
+      _sport = template.sport == 'ride' ? RunSport.ride : RunSport.run;
+      _type = runTypeForPurpose(template.purpose);
+    }
     _loadCheckpoint();
   }
 
@@ -112,12 +142,14 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     RunSetup.treadmill = _treadmill;
     RunSetup.interval = _interval;
     RunSetup.checkpoint = null;
+    RunSetup.programmeSlot = widget.programmeSlot;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }
 
   void _resume() {
     RunSetup.interval = null;
+    RunSetup.programmeSlot = null;
     RunSetup.checkpoint = _checkpoint;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');

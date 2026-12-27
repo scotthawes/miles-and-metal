@@ -7723,4 +7723,38 @@ class AppLocalizationsTr extends AppLocalizations {
   String programmeWeekCount(int n) {
     return 'Haftalar: $n';
   }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Hafta $n';
+  }
+
+  @override
+  String get programmeActivate => 'Etkinleştir';
+
+  @override
+  String get programmeEmpty => 'Henüz program yok. Eklemek için bir paket içe aktar.';
+
+  @override
+  String get programmeMissing => 'Oturum bulunamadı';
+
+  @override
+  String get programmeMarkDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get programmeStartToday => 'Bugün başla';
+
+  @override
+  String get programmeTodayTitle => 'Bugünün programı';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Başlangıç $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Önceki hafta';
+
+  @override
+  String get programmeNextWeek => 'Sonraki hafta';
 }

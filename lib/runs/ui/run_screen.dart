@@ -19,6 +19,7 @@ import '../intervals/interval_names.dart';
 import '../cues/run_cue_lines.dart';
 import '../cues/run_cues.dart';
 import '../model/run_session.dart';
+import '../programmes/programme_model.dart';
 import '../recorder/android_location.dart';
 import '../recorder/ble_hr_transport.dart';
 import '../recorder/hr_fallback.dart';
@@ -90,6 +91,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   bool _muted = false;
   bool _locationDenied = false;
   LocationSource? _source;
+  ProgrammeSlotRef? _programmeSlot;
 
   RunRecorder get _recorder => _run.recorder;
 
@@ -113,12 +115,17 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     _source = location;
     final recorder = RunSetup.recorder(location: location, hr: hr);
     RunSetup.checkpoint = null;
+    _programmeSlot = RunSetup.programmeSlot;
+    RunSetup.programmeSlot = null;
     _run = RunController(
       recorder: recorder,
       store: RunStore.instance,
       zoneModel: fit.zoneModel,
       template: RunSetup.interval,
       onSave: fit.healthSaveRun,
+      onSaved: (saved) {
+        if (saved.programmeSlot != null) fit.linkSavedRunToProgrammeSlot(saved);
+      },
       onForget: fit.healthForgetRun,
       fallback: HealthHrFallback(
         read: (from, to) => HealthMetrics.readKey('workoutHr', from, to),
@@ -307,7 +314,8 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   Future<void> _finish() async {
     if (_finishing) return;
     setState(() => _finishing = true);
-    final run = await _run.stop();
+    var run = await _run.stop();
+    if (_programmeSlot != null) run = run.withProgrammeSlot(_programmeSlot);
     RunService.onAction = null;
     await RunService.stop();
     if (!mounted) return;

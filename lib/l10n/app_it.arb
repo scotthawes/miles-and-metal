@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Sforzo",
   "runTargetNone": "Nessun obiettivo",
   "programmesTitle": "Programmi",
-  "programmeWeekCount": "Settimane: {n}"
+  "programmeWeekCount": "Settimane: {n}",
+  "programmeWeek": "Settimana {n}",
+  "programmeActivate": "Attiva",
+  "programmeEmpty": "Nessun programma. Importa un pacchetto per aggiungerne uno.",
+  "programmeMissing": "Sessione non trovata",
+  "programmeMarkDone": "Segna come fatto",
+  "programmeStartToday": "Inizia oggi",
+  "programmeTodayTitle": "Programma di oggi",
+  "programmeStartDate": "Inizia il {date}",
+  "programmePrevWeek": "Settimana precedente",
+  "programmeNextWeek": "Settimana successiva"
 }

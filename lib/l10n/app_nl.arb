@@ -1983,5 +1983,15 @@
   "runTargetEffort": "Inspanning",
   "runTargetNone": "Geen doel",
   "programmesTitle": "Programma's",
-  "programmeWeekCount": "Weken: {n}"
+  "programmeWeekCount": "Weken: {n}",
+  "programmeWeek": "Week {n}",
+  "programmeActivate": "Activeren",
+  "programmeEmpty": "Nog geen programma's. Importeer een pakket om er een toe te voegen.",
+  "programmeMissing": "Sessie niet gevonden",
+  "programmeMarkDone": "Markeren als gedaan",
+  "programmeStartToday": "Vandaag starten",
+  "programmeTodayTitle": "Programma van vandaag",
+  "programmeStartDate": "Start op {date}",
+  "programmePrevWeek": "Vorige week",
+  "programmeNextWeek": "Volgende week"
 }
