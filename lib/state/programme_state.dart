@@ -332,7 +332,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
         }
         days[entry.key] = slots;
       }
-      weeks.add(ProgrammeWeek(phase: week.phase, days: days));
+      weeks.add(ProgrammeWeek(phase: week.phase, days: days, targetKm: week.targetKm));
     }
     return Programme(
       id: id,
@@ -435,6 +435,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     final source = programme.weeks[weekIndex];
     final copy = ProgrammeWeek(
       phase: source.phase,
+      targetKm: source.targetKm,
       days: {
         for (final entry in source.days.entries)
           entry.key: [

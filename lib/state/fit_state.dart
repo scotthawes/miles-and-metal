@@ -31,6 +31,8 @@ import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
+import '../runs/programmes/programme_catalogue.dart';
+import '../runs/programmes/programme_generator.dart';
 import '../runs/programmes/programme_model.dart';
 import '../runs/recorder/hr_tracker.dart';
 import '../runs/migration/outdoor_cardio.dart';
@@ -66,6 +68,7 @@ part 'measures_state.dart';
 part 'moments_state.dart';
 part 'notes_state.dart';
 part 'programme_state.dart';
+part 'programme_generation_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
 part 'training_state.dart';
@@ -80,7 +83,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgressionState, ProgrammeState, WorkoutState {
+    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgressionState, ProgrammeState, ProgrammeGenerationState, WorkoutState {
   FitState() {
     TrainingLog.instance = TrainingLog(
       sessions: () => sessions,

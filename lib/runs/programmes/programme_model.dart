@@ -111,7 +111,7 @@ class Programme {
 }
 
 class ProgrammeWeek {
-  const ProgrammeWeek({this.phase = '', this.days = const {}});
+  const ProgrammeWeek({this.phase = '', this.days = const {}, this.targetKm});
 
   /// Phase label, e.g. base, build, peak or taper. Named "phase" rather than
   /// "block" so it does not collide with the adaptive Running block.
@@ -120,13 +120,18 @@ class ProgrammeWeek {
   /// Ordered weekday (1 = Monday .. 7 = Sunday) to ordered slots.
   final Map<int, List<ProgrammeSlot>> days;
 
+  /// Optional weekly running distance target in kilometres, used by generated
+  /// running/hybrid programmes and adaptive volume progression.
+  final double? targetKm;
+
   List<ProgrammeSlot> slotsOn(int weekday) => days[weekday] ?? const [];
 
-  ProgrammeWeek copyWith({String? phase, Map<int, List<ProgrammeSlot>>? days}) =>
-      ProgrammeWeek(phase: phase ?? this.phase, days: days ?? this.days);
+  ProgrammeWeek copyWith({String? phase, Map<int, List<ProgrammeSlot>>? days, double? targetKm}) =>
+      ProgrammeWeek(phase: phase ?? this.phase, days: days ?? this.days, targetKm: targetKm ?? this.targetKm);
 
   Map<String, dynamic> toJson() => {
         if (phase.trim().isNotEmpty) 'phase': phase.trim(),
+        if (targetKm != null) 'targetKm': targetKm,
         'days': {
           for (final entry in days.entries)
             if (entry.key >= 1 && entry.key <= 7)
@@ -149,7 +154,11 @@ class ProgrammeWeek {
         ];
       }
     }
-    return ProgrammeWeek(phase: json['phase'] as String? ?? '', days: days);
+    return ProgrammeWeek(
+      phase: json['phase'] as String? ?? '',
+      days: days,
+      targetKm: (json['targetKm'] as num?)?.toDouble(),
+    );
   }
 }
 

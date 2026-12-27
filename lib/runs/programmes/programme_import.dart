@@ -58,7 +58,12 @@ List<ProgrammeWeek> _weeks(Object? raw) {
     final phase = _string(_value(map, const ['phase', 'fase', 'name', 'title']));
     final days = _days(_value(map, const ['days', 'dias']));
     if (days.isEmpty) continue;
-    out.add(ProgrammeWeek(phase: phase, days: days));
+    final targetRaw = _value(map, const ['targetkm', 'km']);
+    out.add(ProgrammeWeek(
+      phase: phase,
+      days: days,
+      targetKm: targetRaw is num ? targetRaw.toDouble() : null,
+    ));
   }
   return out;
 }
