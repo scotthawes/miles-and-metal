@@ -1962,5 +1962,9 @@
   "restIsFine": "الراحة لا بأس بها. تحرك فقط إن كنت ترغب.",
   "restLightLift": "تمرين خفيف",
   "restEasyRun": "جري خفيف",
-  "sessionTarget": "الهدف"
+  "sessionTarget": "الهدف",
+  "runGoalTitle": "هدف الجري",
+  "runGoalSet": "تحديد مسافة أسبوعية",
+  "runGoalWeek": "الأسبوع {n} من 4",
+  "runGoalNext": "التالي {km} كم"
 }

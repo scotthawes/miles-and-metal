@@ -1962,5 +1962,9 @@
   "restIsFine": "Descansar é bom. Movimente-se só se quiser.",
   "restLightLift": "Treino leve",
   "restEasyRun": "Corrida leve",
-  "sessionTarget": "Alvo"
+  "sessionTarget": "Alvo",
+  "runGoalTitle": "Meta de corrida",
+  "runGoalSet": "Definir distância semanal",
+  "runGoalWeek": "Semana {n} de 4",
+  "runGoalNext": "Próximo {km} km"
 }

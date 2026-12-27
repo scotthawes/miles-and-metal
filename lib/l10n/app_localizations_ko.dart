@@ -7454,4 +7454,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sessionTarget => '목표';
+
+  @override
+  String get runGoalTitle => '러닝 목표';
+
+  @override
+  String get runGoalSet => '주간 거리 목표 설정';
+
+  @override
+  String runGoalWeek(String n) {
+    return '$n주차 / 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '다음 $km km';
+  }
 }

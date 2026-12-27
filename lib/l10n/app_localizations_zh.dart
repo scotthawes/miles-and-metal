@@ -7381,6 +7381,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sessionTarget => '目标';
+
+  @override
+  String get runGoalTitle => '跑步目标';
+
+  @override
+  String get runGoalSet => '设置每周距离目标';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第 $n 周 / 共 4 周';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '下周 $km km';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13790,4 +13806,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sessionTarget => '目標';
+
+  @override
+  String get runGoalTitle => '跑步目標';
+
+  @override
+  String get runGoalSet => '設定每週距離目標';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第 $n 週 / 共 4 週';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '下週 $km km';
+  }
 }

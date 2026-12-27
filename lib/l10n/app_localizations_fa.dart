@@ -7584,4 +7584,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sessionTarget => 'هدف';
+
+  @override
+  String get runGoalTitle => 'هدف دویدن';
+
+  @override
+  String get runGoalSet => 'تعیین مسافت هفتگی';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'هفته $n از 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'بعدی $km کیلومتر';
+  }
 }

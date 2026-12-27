@@ -2306,5 +2306,9 @@
   "restIsFine": "Descansar está bien. Muévete solo si te apetece.",
   "restLightLift": "Entreno suave",
   "restEasyRun": "Carrera fácil",
-  "sessionTarget": "Objetivo"
+  "sessionTarget": "Objetivo",
+  "runGoalTitle": "Meta de carrera",
+  "runGoalSet": "Definir distancia semanal",
+  "runGoalWeek": "Semana {n} de 4",
+  "runGoalNext": "Siguiente {km} km"
 }

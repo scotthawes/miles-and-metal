@@ -10,6 +10,7 @@ import '../../../log/activity_entry.dart';
 import '../../../log/metrics.dart';
 import '../../../log/training_log.dart';
 import '../../../log/ui/cardio_progress.dart';
+import '../../../log/ui/run_goal_card.dart';
 import '../../../models/progress_shot.dart';
 import '../../../models/workout.dart';
 import '../../../screens/progress_screen.dart' show showBodyweightSheet, showDaySheet;
@@ -708,6 +709,8 @@ class ProgressScreen extends StatelessWidget {
         if (fit.structuralBalance != null) const BalanceCard(),
         if (prs.isNotEmpty) PrCard(prs),
       ],
+      if (kind != ProgressView.strength && fit.hasRunningGoal)
+        const RunGoalCard(compact: true),
       if (kind != ProgressView.strength) const CardioProgressCard(),
       if (fit.readinessRecent.rated > 0) ReadinessCard(),
       if (fit.shotCount > 0) _timelineCard(gc),

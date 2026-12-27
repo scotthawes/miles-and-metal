@@ -7675,4 +7675,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Ziel';
+
+  @override
+  String get runGoalTitle => 'Laufziel';
+
+  @override
+  String get runGoalSet => 'Wöchentliche Distanz festlegen';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Woche $n von 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Nächste $km km';
+  }
 }

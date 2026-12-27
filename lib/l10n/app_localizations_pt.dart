@@ -7651,4 +7651,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Alvo';
+
+  @override
+  String get runGoalTitle => 'Meta de corrida';
+
+  @override
+  String get runGoalSet => 'Definir distância semanal';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Semana $n de 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Próximo $km km';
+  }
 }

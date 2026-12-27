@@ -13425,6 +13425,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Target'**
   String get sessionTarget;
+
+  /// No description provided for @runGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Running goal'**
+  String get runGoalTitle;
+
+  /// No description provided for @runGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set weekly distance target'**
+  String get runGoalSet;
+
+  /// No description provided for @runGoalWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of 4'**
+  String runGoalWeek(String n);
+
+  /// No description provided for @runGoalNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {km} km'**
+  String runGoalNext(String km);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

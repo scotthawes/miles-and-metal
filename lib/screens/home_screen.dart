@@ -5,6 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../log/activity_entry.dart';
 import '../log/training_log.dart';
+import '../log/ui/run_goal_card.dart';
 import '../log/ui/today_summary.dart';
 import '../log/ui/week_summary.dart';
 import '../models/exercise.dart';
@@ -60,6 +61,10 @@ class HomeScreen extends StatelessWidget {
                     ? TodaySummaryCard(entries: today)
                     : _hero(context, gc),
               ),
+              const SizedBox(height: 14),
+            ],
+            if (fit.hasRunningGoal) ...[
+              _away(const RunGoalCard()),
               const SizedBox(height: 14),
             ],
             if (fit.sleepAvailable) ...[
@@ -297,7 +302,13 @@ class HomeScreen extends StatelessWidget {
       if (fit.disciplines.contains('run')) t.runSportRun,
       if (fit.disciplines.contains('ride')) t.runSportRide,
     ].join(' · ');
-    final label = healthLed && rest == null
+    final goalHero = runLed && fit.hasRunningGoal && rest == null;
+    final runDone = goalHero ? fit.weeklyRunDoneKm : 0.0;
+    final runTarget = goalHero ? fit.weeklyRunTargetKm! : 0.0;
+    final runBlock = fit.runningBlock;
+    final label = goalHero
+        ? t.runGoalTitle
+        : healthLed && rest == null
         ? t.thisWeek
         : rest != null
         ? (fit.rotating ? t.rotationTitle : t.weeklyPlan)
@@ -306,7 +317,9 @@ class HomeScreen extends StatelessWidget {
             : runLed
                 ? t.thisWeek
                 : t.todaysFocus;
-    final title = healthLed && rest == null
+    final title = goalHero
+        ? '${runDone.toStringAsFixed(1)} / ${runTarget.toStringAsFixed(1)} ${t.runKm}'
+        : healthLed && rest == null
         ? t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget)
         : rest != null
         ? t.restDayShort
@@ -320,7 +333,9 @@ class HomeScreen extends StatelessWidget {
     final todayEntries = TrainingLog.instance.activitiesOn(DateTime.now());
     final hasRunToday = todayEntries.any((e) => e.kind == ActivityKind.cardio);
     final equalStarts = rest != null || (rest == null && !isRoutine && !runLed && !hasRunToday && todayEntries.isEmpty);
-    final subtitle = healthLed && rest == null
+    final subtitle = goalHero && runBlock != null
+        ? '${t.runGoalWeek('${runBlock.week}')} · ${t.runGoalNext((fit.weeklyRunNextKm ?? runTarget).toStringAsFixed(1))}'
+        : healthLed && rest == null
         ? t.weeklyGoal
         : runLed
         ? (weekKm > 0 ? fit.distanceLabel(weekKm) : t.runsEmpty)

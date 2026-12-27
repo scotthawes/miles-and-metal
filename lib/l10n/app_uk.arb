@@ -1962,5 +1962,9 @@
   "restIsFine": "Відпочинок — це добре. Рухайся, лише якщо хочеться.",
   "restLightLift": "Легке тренування",
   "restEasyRun": "Спокійна пробіжка",
-  "sessionTarget": "Ціль"
+  "sessionTarget": "Ціль",
+  "runGoalTitle": "Ціль з бігу",
+  "runGoalSet": "Задати тижневу дистанцію",
+  "runGoalWeek": "Тиждень {n} з 4",
+  "runGoalNext": "Далі {km} км"
 }

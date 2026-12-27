@@ -1962,5 +1962,9 @@
   "restIsFine": "休息也没关系。想动的时候再动。",
   "restLightLift": "轻量训练",
   "restEasyRun": "轻松跑",
-  "sessionTarget": "目标"
+  "sessionTarget": "目标",
+  "runGoalTitle": "跑步目标",
+  "runGoalSet": "设置每周距离目标",
+  "runGoalWeek": "第 {n} 周 / 共 4 周",
+  "runGoalNext": "下周 {km} km"
 }

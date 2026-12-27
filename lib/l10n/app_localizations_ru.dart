@@ -7890,4 +7890,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Цель';
+
+  @override
+  String get runGoalTitle => 'Цель по бегу';
+
+  @override
+  String get runGoalSet => 'Задать недельную дистанцию';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Неделя $n из 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Далее $km км';
+  }
 }

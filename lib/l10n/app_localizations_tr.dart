@@ -7654,4 +7654,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Hedef';
+
+  @override
+  String get runGoalTitle => 'Koşu hedefi';
+
+  @override
+  String get runGoalSet => 'Haftalık mesafe hedefi belirle';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Hafta $n/4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Sonraki $km km';
+  }
 }

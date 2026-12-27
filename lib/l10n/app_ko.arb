@@ -1962,5 +1962,9 @@
   "restIsFine": "쉬어도 괜찮아요. 원할 때만 움직이세요.",
   "restLightLift": "가벼운 운동",
   "restEasyRun": "편한 러닝",
-  "sessionTarget": "목표"
+  "sessionTarget": "목표",
+  "runGoalTitle": "러닝 목표",
+  "runGoalSet": "주간 거리 목표 설정",
+  "runGoalWeek": "{n}주차 / 4",
+  "runGoalNext": "다음 {km} km"
 }

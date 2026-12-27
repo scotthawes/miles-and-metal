@@ -334,6 +334,9 @@ class FitState extends FitCore
       ..clear()
       ..addAll(((data['adaptivePhase'] as Map?) ?? const {})
           .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(1, 60))));
+    runBlockStartKm = (data['runStartKm'] as num?)?.toDouble();
+    runBlockWeek = (data['runWeek'] as num?)?.toInt() ?? 1;
+    runBlockWeekKey = data['runWeekKey'] as String?;
     disciplines
       ..clear()
       ..addAll(((data['disciplines'] as List?) ?? const ['lift']).whereType<String>().where(TrainingProfile.disciplineIds.contains));
@@ -606,6 +609,9 @@ class FitState extends FitCore
         if (adaptiveOn) 'adaptive': true,
         if (adaptiveOptOut.isNotEmpty) 'adaptiveOptOut': adaptiveOptOut.toList(),
         if (adaptivePhase.isNotEmpty) 'adaptivePhase': Map.of(adaptivePhase),
+        if (runBlockStartKm != null) 'runStartKm': runBlockStartKm,
+        if (runBlockWeek != 1) 'runWeek': runBlockWeek,
+        if (runBlockWeekKey != null) 'runWeekKey': runBlockWeekKey,
         if (!setEquals(disciplines, const {'lift'})) 'disciplines': disciplines.toList(),
         if (aim != 'strength') 'aim': aim,
         'heatLabels': heatmapLabels,
@@ -887,6 +893,9 @@ class FitState extends FitCore
     adaptiveOn = false;
     adaptiveOptOut.clear();
     adaptivePhase.clear();
+    runBlockStartKm = null;
+    runBlockWeek = 1;
+    runBlockWeekKey = null;
     disciplines
       ..clear()
       ..add('lift');

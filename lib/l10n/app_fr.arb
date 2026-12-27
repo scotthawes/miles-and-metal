@@ -1962,5 +1962,9 @@
   "restIsFine": "Le repos, c’est bien. Bouge seulement si tu en as envie.",
   "restLightLift": "Séance légère",
   "restEasyRun": "Footing facile",
-  "sessionTarget": "Cible"
+  "sessionTarget": "Cible",
+  "runGoalTitle": "Objectif course",
+  "runGoalSet": "Définir la distance hebdomadaire",
+  "runGoalWeek": "Semaine {n} sur 4",
+  "runGoalNext": "Suivant {km} km"
 }

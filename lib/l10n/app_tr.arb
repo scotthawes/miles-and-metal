@@ -1962,5 +1962,9 @@
   "restIsFine": "Dinlenmek sorun değil. Sadece canın isterse hareket et.",
   "restLightLift": "Hafif antrenman",
   "restEasyRun": "Rahat koşu",
-  "sessionTarget": "Hedef"
+  "sessionTarget": "Hedef",
+  "runGoalTitle": "Koşu hedefi",
+  "runGoalSet": "Haftalık mesafe hedefi belirle",
+  "runGoalWeek": "Hafta {n}/4",
+  "runGoalNext": "Sonraki {km} km"
 }

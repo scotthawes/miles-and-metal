@@ -42,6 +42,90 @@ mixin ProgressionState
   /// How many of the candidates the user has opted out of.
   int get adaptiveOptOutCount => adaptiveCandidates.where(adaptiveOptOut.contains).length;
 
+  double? runBlockStartKm;
+  int runBlockWeek = 1;
+  String? runBlockWeekKey;
+
+  RunningBlock? get runningBlock {
+    final start = runBlockStartKm;
+    if (start == null || start <= 0) return null;
+    return RunningBlock(startKm: start, week: runBlockWeek.clamp(1, RunningBlock.span));
+  }
+
+  bool get hasRunningGoal => adaptiveOn && trainsDistance && runningBlock != null;
+
+  double? get weeklyRunTargetKm => hasRunningGoal ? runningBlock!.targetKm : null;
+
+  double? get weeklyRunNextKm {
+    final block = runningBlock;
+    if (!hasRunningGoal || block == null) return null;
+    final next = block.after(block.targetKm);
+    return next?.targetKm ?? block.targetKm;
+  }
+
+  DateTime _runWeekStart(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    return d.subtract(Duration(days: (d.weekday - weekStartDay + 7) % 7));
+  }
+
+  String _runKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+  double _runKmBetween(DateTime from, DateTime to) {
+    final m = SummaryMetrics.of(
+        TrainingLog.instance.activitiesInRange(from, to).where((e) => e.kind == ActivityKind.cardio));
+    return (m[ActivityMetric.distance] ?? 0).toDouble() / 1000;
+  }
+
+  double get weeklyRunDoneKm {
+    final start = _runWeekStart(DateTime.now());
+    return _runKmBetween(start, start.add(const Duration(days: 7)));
+  }
+
+  void setWeeklyRunTarget(double km, {DateTime? now}) {
+    final rounded = (km * 10).round() / 10;
+    if (rounded < 1) return;
+    runBlockStartKm = rounded;
+    runBlockWeek = 1;
+    runBlockWeekKey = _runKey(_runWeekStart(now ?? DateTime.now()));
+    _persist();
+    notifyListeners();
+  }
+
+  void clearWeeklyRunTarget() {
+    runBlockStartKm = null;
+    runBlockWeek = 1;
+    runBlockWeekKey = null;
+    _persist();
+    notifyListeners();
+  }
+
+  void syncRunningBlock({DateTime? now}) {
+    final start = runBlockStartKm;
+    final stored = runBlockWeekKey;
+    if (start == null || start <= 0 || stored == null) return;
+    final cur = _runWeekStart(now ?? DateTime.now());
+    final parts = stored.split('-').map(int.tryParse).toList();
+    if (parts.length != 3 || parts.any((x) => x == null)) {
+      runBlockWeekKey = _runKey(cur);
+      _persist();
+      return;
+    }
+    var key = DateTime(parts[0]!, parts[1]!, parts[2]!);
+    if (!key.isBefore(cur)) return;
+    var block = RunningBlock(startKm: start, week: runBlockWeek.clamp(1, RunningBlock.span));
+    while (key.isBefore(cur)) {
+      final next = key.add(const Duration(days: 7));
+      final km = _runKmBetween(key, next);
+      block = block.after(km) ?? block;
+      key = next;
+    }
+    runBlockStartKm = block.startKm;
+    runBlockWeek = block.week;
+    runBlockWeekKey = _runKey(key);
+    _persist();
+    notifyListeners();
+  }
+
   void applyAdaptive(LoggedSession entry) {
     final id = entry.routineId;
     if (id == null || entry.deload || !adaptiveOn || !trainsLift) return;

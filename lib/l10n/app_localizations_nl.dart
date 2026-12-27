@@ -7661,4 +7661,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Doel';
+
+  @override
+  String get runGoalTitle => 'Hardloopdoel';
+
+  @override
+  String get runGoalSet => 'Wekelijkse afstand instellen';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Week $n van 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Volgende $km km';
+  }
 }

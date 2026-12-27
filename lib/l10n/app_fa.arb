@@ -1962,5 +1962,9 @@
   "restIsFine": "استراحت اشکالی ندارد. فقط اگر دوست داشتی حرکت کن.",
   "restLightLift": "تمرین سبک",
   "restEasyRun": "دویدن آرام",
-  "sessionTarget": "هدف"
+  "sessionTarget": "هدف",
+  "runGoalTitle": "هدف دویدن",
+  "runGoalSet": "تعیین مسافت هفتگی",
+  "runGoalWeek": "هفته {n} از 4",
+  "runGoalNext": "بعدی {km} کیلومتر"
 }

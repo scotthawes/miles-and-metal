@@ -2641,5 +2641,11 @@
   "restIsFine": "Rest is fine. Move only if you feel like it.",
   "restLightLift": "Light lift",
   "restEasyRun": "Easy run",
-  "sessionTarget": "Target"
+  "sessionTarget": "Target",
+  "runGoalTitle": "Running goal",
+  "runGoalSet": "Set weekly distance target",
+  "runGoalWeek": "Week {n} of 4",
+  "runGoalNext": "Next {km} km",
+  "@runGoalWeek": {"placeholders": {"n": {"type": "String"}}},
+  "@runGoalNext": {"placeholders": {"km": {"type": "String"}}}
 }

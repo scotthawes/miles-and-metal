@@ -7443,4 +7443,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sessionTarget => '目標';
+
+  @override
+  String get runGoalTitle => 'ランニング目標';
+
+  @override
+  String get runGoalSet => '週間距離を設定';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第$n週 / 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '次回 $km km';
+  }
 }

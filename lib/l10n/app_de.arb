@@ -1962,5 +1962,9 @@
   "restIsFine": "Ruhe ist in Ordnung. Bewege dich nur, wenn du magst.",
   "restLightLift": "Leichtes Training",
   "restEasyRun": "Lockerer Lauf",
-  "sessionTarget": "Ziel"
+  "sessionTarget": "Ziel",
+  "runGoalTitle": "Laufziel",
+  "runGoalSet": "Wöchentliche Distanz festlegen",
+  "runGoalWeek": "Woche {n} von 4",
+  "runGoalNext": "Nächste {km} km"
 }

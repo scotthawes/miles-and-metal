@@ -37,6 +37,8 @@ Future<void> main() async {
   await fit.migrateOutdoorCardioOnce();
 
   await TrainingLog.instance.hydrate();
+  fit.syncRunningBlock();
+  TrainingLog.instance.addListener(() => fit.syncRunningBlock());
   fit.syncPhotoReminder();
   fit.syncMeasureReminder();
   fit.syncTrainReminder();

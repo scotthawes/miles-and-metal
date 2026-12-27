@@ -7666,4 +7666,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Objetivo';
+
+  @override
+  String get runGoalTitle => 'Meta de carrera';
+
+  @override
+  String get runGoalSet => 'Definir distancia semanal';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Semana $n de 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Siguiente $km km';
+  }
 }

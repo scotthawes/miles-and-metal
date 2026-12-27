@@ -7756,4 +7756,20 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Cel';
+
+  @override
+  String get runGoalTitle => 'Cel biegania';
+
+  @override
+  String get runGoalSet => 'Ustaw tygodniowy dystans';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Tydzień $n z 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Następny $km km';
+  }
 }

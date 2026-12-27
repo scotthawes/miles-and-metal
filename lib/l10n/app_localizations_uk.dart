@@ -7751,4 +7751,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sessionTarget => 'Ціль';
+
+  @override
+  String get runGoalTitle => 'Ціль з бігу';
+
+  @override
+  String get runGoalSet => 'Задати тижневу дистанцію';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Тиждень $n з 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Далі $km км';
+  }
 }

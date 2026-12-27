@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 
@@ -62,6 +63,39 @@ class _AdaptiveOptOutSheetState extends State<AdaptiveOptOutSheet> {
             t.adaptiveOptOutHint,
             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
           ),
+          if (fit.trainsDistance) ...[
+            const SizedBox(height: 14),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () async {
+                final target = fit.weeklyRunTargetKm;
+                final text = await askText(
+                  context,
+                  title: t.runGoalSet,
+                  initial: target == null ? '20' : target.toStringAsFixed(1),
+                );
+                final km = double.tryParse((text ?? '').replaceAll(',', '.'));
+                if (km != null) fit.setWeeklyRunTarget(km);
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                child: Row(children: [
+                  Icon(PhosphorIconsRegular.personSimpleRun, size: 18, color: gc.accent),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      fit.weeklyRunTargetKm == null
+                          ? t.runGoalSet
+                          : '${t.runGoalTitle} · ${fit.weeklyRunTargetKm!.toStringAsFixed(1)} km',
+                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                    ),
+                  ),
+                  Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+                ]),
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           if (ids.isEmpty)
             Padding(

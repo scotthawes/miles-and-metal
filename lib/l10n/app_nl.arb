@@ -1962,5 +1962,9 @@
   "restIsFine": "Rust is prima. Beweeg alleen als je zin hebt.",
   "restLightLift": "Lichte training",
   "restEasyRun": "Rustige loop",
-  "sessionTarget": "Doel"
+  "sessionTarget": "Doel",
+  "runGoalTitle": "Hardloopdoel",
+  "runGoalSet": "Wekelijkse afstand instellen",
+  "runGoalWeek": "Week {n} van 4",
+  "runGoalNext": "Volgende {km} km"
 }
