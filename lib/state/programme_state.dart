@@ -1,13 +1,26 @@
 part of 'fit_state.dart';
 
 mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
-  static const programmeSchemaVersion = 1;
+  static const programmeSchemaVersion = 2;
 
   final List<Programme> programmes = [];
   String activeProgrammeId = '';
   final Map<String, ProgrammeCompletion> programmeProgress = {};
+  final Map<String, Map<String, dynamic>> programmeAdaptive = {};
+  bool _weeklyPlanMigrated = false;
 
   Programme? get activeProgramme => activeProgrammeId.isEmpty ? null : programmeById(activeProgrammeId);
+
+  @override
+  bool get hasOtherActiveProgramme {
+    final programme = activeProgramme;
+    return programme != null && programme.id != myWeeklyPlanProgrammeId;
+  }
+
+  Programme? get myWeeklyPlan => programmeById(myWeeklyPlanProgrammeId);
+
+  @override
+  void syncWeeklyPlanToProgramme() => _syncMyWeeklyPlanFromLegacy();
 
   /// Week index the programme is currently in (from its start date), clamped
   /// to the available weeks. A programme without a start date shows week 1.
@@ -66,7 +79,15 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
   }
 
   void saveProgramme(Programme programme) {
-    final copy = programme.copyWith(name: programme.name.trim());
+    var copy = programme.copyWith(name: programme.name.trim());
+    if (copy.id == myWeeklyPlanProgrammeId) {
+      copy = copy.copyWith(
+        name: copy.name.isEmpty ? t.myWeeklyPlanName : copy.name,
+        clearStartDate: true,
+        weeks: copy.weeks.length == 1 ? copy.weeks : (copy.weeks.isEmpty ? const [ProgrammeWeek()] : [copy.weeks.first]),
+      );
+      _syncLegacyFromMyWeeklyPlan(copy);
+    }
     final index = programmes.indexWhere((existing) => existing.id == copy.id);
     if (index < 0) {
       programmes.add(copy);
@@ -81,8 +102,14 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     final before = programmes.length;
     programmes.removeWhere((programme) => programme.id == id);
     clearProgrammeProgress(id);
+    programmeAdaptive.remove(id);
     final changedActive = activeProgrammeId == id;
     if (changedActive) activeProgrammeId = '';
+    if (id == myWeeklyPlanProgrammeId) {
+      weeklyPlan.clear();
+      planExtras.clear();
+      _weeklyPlanMigrated = true;
+    }
     if (before != programmes.length || changedActive) {
       _persist();
       notifyListeners();
@@ -285,7 +312,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
             final ref = slot.runSessionId!;
             final template = _runSessionByRef(ref);
             if (template != null) {
-              slots.add(ProgrammeSlot.run(template.id, label: slot.label));
+              slots.add(slot.copyWith(runSessionId: template.id, clearRoutine: true));
             } else {
               if (!missing.contains(ref)) missing.add(ref);
               slots.add(slot);
@@ -294,7 +321,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
             final ref = slot.routineId!;
             final routine = _routineByRef(ref);
             if (routine != null) {
-              slots.add(ProgrammeSlot.routine(routine.id, label: slot.label));
+              slots.add(slot.copyWith(routineId: routine.id, clearRun: true));
             } else {
               if (!missing.contains(ref)) missing.add(ref);
               slots.add(slot);
@@ -315,6 +342,11 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
       licence: programme.licence,
       weeks: weeks,
       startDate: programme.startDate,
+      familyId: programme.familyId,
+      goal: programme.goal,
+      level: programme.level,
+      setup: programme.setup,
+      generatedAt: programme.generatedAt,
     );
   }
 
@@ -345,6 +377,416 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     return (added: added, updated: updated, missing: missing);
   }
 
+  Programme? _programmeForEdit(String id) => programmeById(id);
+
+  bool _updateProgramme(String id, Programme Function(Programme) change) {
+    final index = programmes.indexWhere((programme) => programme.id == id);
+    if (index < 0) return false;
+    var updated = change(programmes[index]);
+    if (updated.id == myWeeklyPlanProgrammeId) {
+      updated = updated.copyWith(
+        name: updated.name.trim().isEmpty ? t.myWeeklyPlanName : updated.name.trim(),
+        clearStartDate: true,
+        weeks: updated.weeks.length == 1 ? updated.weeks : (updated.weeks.isEmpty ? const [ProgrammeWeek()] : [updated.weeks.first]),
+      );
+      _syncLegacyFromMyWeeklyPlan(updated);
+    }
+    programmes[index] = updated;
+    _persist();
+    notifyListeners();
+    return true;
+  }
+
+  bool renameProgramme(String id, String name) {
+    final next = name.trim();
+    if (next.isEmpty) return false;
+    return _updateProgramme(id, (programme) => programme.copyWith(name: next));
+  }
+
+  bool setProgrammeNotes(String id, String notes) =>
+      _updateProgramme(id, (programme) => programme.copyWith(notes: notes));
+
+  ProgrammeWeek _weekWithSlots(ProgrammeWeek week, int weekday, List<ProgrammeSlot> slots) {
+    final days = <int, List<ProgrammeSlot>>{
+      for (final entry in week.days.entries) entry.key: List<ProgrammeSlot>.of(entry.value),
+    };
+    if (slots.isEmpty) {
+      days.remove(weekday);
+    } else {
+      days[weekday] = slots;
+    }
+    return week.copyWith(days: days);
+  }
+
+  bool addProgrammeWeek(String id, {String phase = ''}) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || programme.isMyWeeklyPlan) return false;
+    return _updateProgramme(
+      id,
+      (programme) => programme.copyWith(weeks: [...programme.weeks, ProgrammeWeek(phase: phase)]),
+    );
+  }
+
+  bool duplicateProgrammeWeek(String id, int weekIndex) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || programme.isMyWeeklyPlan || weekIndex < 0 || weekIndex >= programme.weeks.length) {
+      return false;
+    }
+    final source = programme.weeks[weekIndex];
+    final copy = ProgrammeWeek(
+      phase: source.phase,
+      days: {
+        for (final entry in source.days.entries)
+          entry.key: [
+            for (final slot in entry.value)
+              slot.copyWith(
+                plannedOverrides: {
+                  for (final override in slot.plannedOverrides.entries) override.key: [...override.value],
+                },
+                manualTargets: {...slot.manualTargets},
+              ),
+          ],
+      },
+    );
+    return _updateProgramme(id, (programme) {
+      final weeks = [...programme.weeks]..insert(weekIndex + 1, copy);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool deleteProgrammeWeek(String id, int weekIndex) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || programme.isMyWeeklyPlan || programme.weeks.length <= 1) return false;
+    if (weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    return _updateProgramme(id, (programme) {
+      final weeks = [...programme.weeks]..removeAt(weekIndex);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool setProgrammeWeekPhase(String id, int weekIndex, String phase) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    return _updateProgramme(id, (programme) {
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = weeks[weekIndex].copyWith(phase: phase.trim());
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool moveProgrammeWeek(String id, int from, int to) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || programme.isMyWeeklyPlan) return false;
+    if (from < 0 || from >= programme.weeks.length || to < 0 || to >= programme.weeks.length) return false;
+    if (from == to) return false;
+    return _updateProgramme(id, (programme) {
+      final weeks = [...programme.weeks];
+      final week = weeks.removeAt(from);
+      weeks.insert(to, week);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool addProgrammeSlot(String id, int weekIndex, int weekday, ProgrammeSlot slot, {int? index}) {
+    if (weekday < 1 || weekday > 7) return false;
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    return _updateProgramme(id, (programme) {
+      final week = programme.weeks[weekIndex];
+      final slots = [...week.slotsOn(weekday)];
+      if (index == null || index < 0 || index > slots.length) {
+        slots.add(slot);
+      } else {
+        slots.insert(index, slot);
+      }
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool removeProgrammeSlot(String id, int weekIndex, int weekday, int slotIndex) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      slots.removeAt(slotIndex);
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool moveProgrammeSlot(String id, int weekIndex, int weekday, int from, int to) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (from < 0 || from >= slots.length || to < 0 || to > slots.length || from == to) return false;
+    return _updateProgramme(id, (programme) {
+      final slot = slots.removeAt(from);
+      var target = to;
+      if (target > from) target -= 1;
+      slots.insert(target.clamp(0, slots.length), slot);
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool assignProgrammeSlotRoutine(
+    String id,
+    int weekIndex,
+    int weekday,
+    int slotIndex,
+    String routineId, {
+    String? label,
+  }) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      final old = slots[slotIndex];
+      slots[slotIndex] = ProgrammeSlot.routine(routineId, label: label ?? old.label);
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool assignProgrammeSlotRunSession(
+    String id,
+    int weekIndex,
+    int weekday,
+    int slotIndex,
+    String runSessionId, {
+    String? label,
+  }) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      final old = slots[slotIndex];
+      slots[slotIndex] = ProgrammeSlot.run(runSessionId, label: label ?? old.label);
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool setProgrammeSlotLabel(String id, int weekIndex, int weekday, int slotIndex, String label) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      slots[slotIndex] = slots[slotIndex].copyWith(label: label.trim());
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool setProgrammeSlotPlanned(
+    String id,
+    int weekIndex,
+    int weekday,
+    int slotIndex,
+    String exerciseId,
+    List<PlannedSet> sets, {
+    bool manual = true,
+  }) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    if (exerciseId.trim().isEmpty) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      final old = slots[slotIndex];
+      final overrides = {
+        for (final entry in old.plannedOverrides.entries) entry.key: [...entry.value],
+      };
+      final manualTargets = {...old.manualTargets};
+      if (sets.isEmpty) {
+        overrides.remove(exerciseId);
+        manualTargets.remove(exerciseId);
+      } else {
+        overrides[exerciseId] = [...sets];
+        if (manual) {
+          manualTargets.add(exerciseId);
+        } else {
+          manualTargets.remove(exerciseId);
+        }
+      }
+      slots[slotIndex] = old.copyWith(plannedOverrides: overrides, manualTargets: manualTargets);
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool setProgrammeSlotTargets(
+    String id,
+    int weekIndex,
+    int weekday,
+    int slotIndex,
+    Map<String, List<PlannedSet>> overrides, {
+    Set<String> manualTargets = const {},
+  }) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    return _updateProgramme(id, (programme) {
+      final clean = <String, List<PlannedSet>>{
+        for (final entry in overrides.entries)
+          if (entry.key.trim().isNotEmpty && entry.value.isNotEmpty) entry.key: [...entry.value],
+      };
+      slots[slotIndex] = slots[slotIndex].copyWith(
+        plannedOverrides: clean,
+        manualTargets: {...manualTargets.where((id) => clean.containsKey(id))},
+      );
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  bool clearProgrammeSlotTargets(String id, int weekIndex, int weekday, int slotIndex) =>
+      setProgrammeSlotTargets(id, weekIndex, weekday, slotIndex, const {});
+
+  bool clearProgrammeSlotManualTarget(String id, int weekIndex, int weekday, int slotIndex, String exerciseId) {
+    final programme = _programmeForEdit(id);
+    if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
+    final week = programme.weeks[weekIndex];
+    final slots = [...week.slotsOn(weekday)];
+    if (slotIndex < 0 || slotIndex >= slots.length) return false;
+    final old = slots[slotIndex];
+    if (!old.manualTargets.contains(exerciseId)) return false;
+    return _updateProgramme(id, (programme) {
+      slots[slotIndex] = old.copyWith(manualTargets: {...old.manualTargets}..remove(exerciseId));
+      final weeks = [...programme.weeks];
+      weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
+      return programme.copyWith(weeks: weeks);
+    });
+  }
+
+  Map<String, dynamic>? programmeAdaptiveState(String programmeId) => programmeAdaptive[programmeId];
+
+  void setProgrammeAdaptiveState(String programmeId, Map<String, dynamic>? state) {
+    if (programmeId.isEmpty) return;
+    if (state == null || state.isEmpty) {
+      if (programmeAdaptive.remove(programmeId) == null) return;
+    } else {
+      programmeAdaptive[programmeId] = Map<String, dynamic>.from(state);
+    }
+    _persist();
+    notifyListeners();
+  }
+
+  ProgrammeWeek _legacyWeeklyPlanWeek() {
+    final days = <int, List<ProgrammeSlot>>{};
+    for (var day = 1; day <= 7; day++) {
+      final main = weeklyPlan[day];
+      final ids = <String>[
+        if (main != null && main.isNotEmpty) main,
+        ...?planExtras[day]?.where((id) => id.isNotEmpty),
+      ];
+      final seen = <String>{};
+      final slots = <ProgrammeSlot>[];
+      for (final id in ids) {
+        if (seen.add(id)) slots.add(ProgrammeSlot.routine(id));
+      }
+      if (slots.isNotEmpty) days[day] = slots;
+    }
+    return ProgrammeWeek(days: days);
+  }
+
+  bool get _hasLegacyWeeklyAssignments =>
+      weeklyPlan.values.any((id) => id.isNotEmpty) ||
+      planExtras.values.any((ids) => ids.any((id) => id.isNotEmpty));
+
+  void _syncLegacyFromMyWeeklyPlan(Programme programme) {
+    weeklyPlan.clear();
+    planExtras.clear();
+    final week = programme.weeks.isEmpty ? const ProgrammeWeek() : programme.weeks.first;
+    for (var day = 1; day <= 7; day++) {
+      final ids = <String>[];
+      for (final slot in week.slotsOn(day)) {
+        final id = slot.isStrength ? slot.routineId : null;
+        if (id != null && id.isNotEmpty && !ids.contains(id)) ids.add(id);
+      }
+      if (ids.isEmpty) continue;
+      weeklyPlan[day] = ids.first;
+      if (ids.length > 1) {
+        planExtras[day] = ids.sublist(1);
+        multiPlan = true;
+      }
+    }
+    _weeklyPlanMigrated = true;
+  }
+
+  void _syncMyWeeklyPlanFromLegacy() {
+    final week = _legacyWeeklyPlanWeek();
+    final existing = programmeById(myWeeklyPlanProgrammeId);
+    if (existing == null && week.days.isEmpty) return;
+    final base = existing ?? Programme(id: myWeeklyPlanProgrammeId, name: t.myWeeklyPlanName);
+    final updated = base.copyWith(
+      name: base.name.trim().isEmpty ? t.myWeeklyPlanName : base.name.trim(),
+      clearStartDate: true,
+      weeks: [week],
+    );
+    final index = programmes.indexWhere((programme) => programme.id == myWeeklyPlanProgrammeId);
+    if (index < 0) {
+      programmes.add(updated);
+    } else {
+      programmes[index] = updated;
+    }
+    _weeklyPlanMigrated = true;
+    if (activeProgrammeId.isEmpty) activeProgrammeId = myWeeklyPlanProgrammeId;
+  }
+
+  /// Runs once after loading/restoring: legacy weekday assignments become the
+  /// built-in undated My weekly plan, and existing saved programmes without a
+  /// legacy plan mirror back to the weekday storage for existing screens.
+  void reconcileWeeklyPlanProgramme() {
+    final existing = programmeById(myWeeklyPlanProgrammeId);
+    final hasLegacy = _hasLegacyWeeklyAssignments;
+    final wasMigrated = _weeklyPlanMigrated;
+    if (hasLegacy) {
+      final week = _legacyWeeklyPlanWeek();
+      final base = existing ?? Programme(id: myWeeklyPlanProgrammeId, name: t.myWeeklyPlanName);
+      final updated = base.copyWith(
+        name: base.name.trim().isEmpty ? t.myWeeklyPlanName : base.name.trim(),
+        clearStartDate: true,
+        weeks: [week],
+      );
+      final index = programmes.indexWhere((programme) => programme.id == myWeeklyPlanProgrammeId);
+      if (index < 0) {
+        programmes.add(updated);
+      } else {
+        programmes[index] = updated;
+      }
+      if (!wasMigrated && activeProgrammeId.isEmpty) {
+        activeProgrammeId = myWeeklyPlanProgrammeId;
+      }
+      _weeklyPlanMigrated = true;
+    } else if (existing != null) {
+      _syncLegacyFromMyWeeklyPlan(existing);
+    } else {
+      _weeklyPlanMigrated = true;
+    }
+  }
+
   /// Export programme slots with routine references written as routine names,
   /// so the pack can round-trip to another phone where routine ids differ.
   Map<String, dynamic> programmeExportJson(Programme programme) {
@@ -359,8 +801,8 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
                 for (final slot in entry.value)
                   if (slot.isStrength && routineById(slot.routineId!) != null)
                     {
+                      ...slot.toJson()..remove('routineId'),
                       'routine': routineTitle(routineById(slot.routineId!)!),
-                      if (slot.label.trim().isNotEmpty) 'label': slot.label.trim(),
                     }
                   else
                     slot.toJson(),
@@ -371,21 +813,31 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     return base;
   }
 
-  Map<String, dynamic> programmeJson() => {
-        if (programmes.isNotEmpty || programmeProgress.isNotEmpty)
-          'programmeSchema': programmeSchemaVersion,
-        if (programmes.isNotEmpty) 'programmes': [for (final p in programmes) p.toJson()],
-        if (activeProgrammeId.isNotEmpty) 'activeProgramme': activeProgrammeId,
-        if (programmeProgress.isNotEmpty)
-          'programmeProgress': {
-            for (final entry in programmeProgress.entries) entry.key: entry.value.toJson(),
-          },
-      };
+  Map<String, dynamic> programmeJson() {
+    if (_hasLegacyWeeklyAssignments) _syncMyWeeklyPlanFromLegacy();
+    return {
+      if (programmes.isNotEmpty ||
+          programmeProgress.isNotEmpty ||
+          programmeAdaptive.isNotEmpty ||
+          _weeklyPlanMigrated)
+        'programmeSchema': programmeSchemaVersion,
+      if (programmes.isNotEmpty) 'programmes': [for (final p in programmes) p.toJson()],
+      if (activeProgrammeId.isNotEmpty) 'activeProgramme': activeProgrammeId,
+      if (programmeProgress.isNotEmpty)
+        'programmeProgress': {
+          for (final entry in programmeProgress.entries) entry.key: entry.value.toJson(),
+        },
+      if (programmeAdaptive.isNotEmpty) 'programmeAdaptive': programmeAdaptive,
+      if (_weeklyPlanMigrated) 'weeklyPlanMigrated': true,
+    };
+  }
 
   void _loadProgrammes(Map<dynamic, dynamic> data) {
     programmes.clear();
     activeProgrammeId = '';
     programmeProgress.clear();
+    programmeAdaptive.clear();
+    _weeklyPlanMigrated = data['weeklyPlanMigrated'] == true;
     final rawList = data['programmes'];
     if (rawList is List) {
       for (final entry in rawList) {
@@ -418,11 +870,21 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
         }
       }
     }
+    final rawAdaptive = data['programmeAdaptive'];
+    if (rawAdaptive is Map) {
+      for (final entry in rawAdaptive.entries) {
+        if (entry.value is! Map) continue;
+        programmeAdaptive[entry.key.toString()] =
+            (entry.value as Map).map((k, v) => MapEntry(k.toString(), v));
+      }
+    }
   }
 
   void _clearProgrammes() {
     programmes.clear();
     activeProgrammeId = '';
     programmeProgress.clear();
+    programmeAdaptive.clear();
+    _weeklyPlanMigrated = false;
   }
 }

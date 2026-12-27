@@ -13611,6 +13611,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next week'**
   String get programmeNextWeek;
+
+  /// No description provided for @myWeeklyPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'My weekly plan'**
+  String get myWeeklyPlanName;
+
+  /// No description provided for @myWeeklyPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active programme is different. Day changes here update My weekly plan.'**
+  String get myWeeklyPlanHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

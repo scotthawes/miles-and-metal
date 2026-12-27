@@ -21,6 +21,11 @@ List<Programme> parseProgrammes(String raw) {
       final note = _string(_value(map, const ['notes', 'note', 'notas']));
       final source = _nullable(_value(map, const ['source', 'fuente']));
       final licence = _nullable(_value(map, const ['licence', 'license', 'licencia']));
+      final setupRaw = _value(map, const ['setup']);
+      final familyId = _string(_value(map, const ['familyid', 'family']));
+      final goal = _string(_value(map, const ['goal']));
+      final level = _string(_value(map, const ['level']));
+      final generatedRaw = _value(map, const ['generatedat', 'generated']);
       out.add(Programme(
         id: id.isNotEmpty ? id : 'programme-${_slug(name.isEmpty ? '$n' : name)}',
         name: name.isEmpty ? 'Programme $n' : name,
@@ -29,6 +34,13 @@ List<Programme> parseProgrammes(String raw) {
         licence: licence,
         weeks: weeks,
         startDate: programmeParseDay(_value(map, const ['startdate', 'start'])),
+        familyId: familyId,
+        goal: goal,
+        level: level,
+        setup: setupRaw is Map
+            ? <String, dynamic>{for (final e in setupRaw.entries) e.key.toString(): e.value}
+            : const {},
+        generatedAt: generatedRaw is String ? DateTime.tryParse(generatedRaw) : null,
       ));
     } catch (_) {
       continue;
@@ -87,14 +99,26 @@ List<ProgrammeSlot> _slots(Object? raw) {
     final label = _string(_value(map, const ['label', 'name', 'title', 'note', 'nota']));
     final runRef = _string(
         _value(map, const ['runsessionid', 'run', 'runsession', 'session', 'sessionid']));
+    final parsed = ProgrammeSlot.fromJson(
+        {for (final e in map.entries) e.key.toString(): e.value});
     if (runRef.isNotEmpty) {
-      out.add(ProgrammeSlot.run(runRef, label: label));
+      out.add(ProgrammeSlot(
+        runSessionId: runRef,
+        label: label,
+        plannedOverrides: parsed.plannedOverrides,
+        manualTargets: parsed.manualTargets,
+      ));
       continue;
     }
     final routineRef = _string(
         _value(map, const ['routineid', 'routine', 'routinename', 'routineref', 'strength']));
     if (routineRef.isNotEmpty) {
-      out.add(ProgrammeSlot.routine(routineRef, label: label));
+      out.add(ProgrammeSlot(
+        routineId: routineRef,
+        label: label,
+        plannedOverrides: parsed.plannedOverrides,
+        manualTargets: parsed.manualTargets,
+      ));
     }
   }
   return out;

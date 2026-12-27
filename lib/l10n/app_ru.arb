@@ -2103,5 +2103,7 @@
   "programmeTodayTitle": "Программа на сегодня",
   "programmeStartDate": "Начало {date}",
   "programmePrevWeek": "Предыдущая неделя",
-  "programmeNextWeek": "Следующая неделя"
+  "programmeNextWeek": "Следующая неделя",
+  "myWeeklyPlanName": "Мой недельный план",
+  "myWeeklyPlanHint": "У вас активна другая программа. Изменения дней здесь обновляют Мой недельный план."
 }

@@ -7687,4 +7687,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'هفته بعد';
+
+  @override
+  String get myWeeklyPlanName => 'برنامه هفتگی من';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'برنامه فعال شما متفاوت است. تغییرات روزها در اینجا برنامه هفتگی من را به‌روز می‌کند.';
 }

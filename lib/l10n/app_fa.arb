@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "برنامه امروز",
   "programmeStartDate": "شروع از {date}",
   "programmePrevWeek": "هفته قبل",
-  "programmeNextWeek": "هفته بعد"
+  "programmeNextWeek": "هفته بعد",
+  "myWeeklyPlanName": "برنامه هفتگی من",
+  "myWeeklyPlanHint": "برنامه فعال شما متفاوت است. تغییرات روزها در اینجا برنامه هفتگی من را به‌روز می‌کند."
 }

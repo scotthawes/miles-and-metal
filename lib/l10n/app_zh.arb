@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "今日计划",
   "programmeStartDate": "开始于 {date}",
   "programmePrevWeek": "上一周",
-  "programmeNextWeek": "下一周"
+  "programmeNextWeek": "下一周",
+  "myWeeklyPlanName": "我的每周计划",
+  "myWeeklyPlanHint": "你当前启用的计划不同。此处更改星期会更新我的每周计划。"
 }

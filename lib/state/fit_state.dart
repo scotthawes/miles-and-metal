@@ -153,7 +153,6 @@ class FitState extends FitCore
       restingHr = (data['restHr'] as num?)?.toInt();
       _readZoneBands(data['zoneBands']);
       _loadIntervalTemplates(data['intervalTemplates']);
-      _loadProgrammes(data);
       final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
       hrStrapId = strap?['id'] as String?;
       hrStrapName = strap?['name'] as String?;
@@ -196,6 +195,8 @@ class FitState extends FitCore
         ..addAll(((data['weeklyPlan'] as Map?) ?? {})
             .map((k, v) => MapEntry(int.parse(k as String), v as String)));
       _loadPlanExtras(data);
+      _loadProgrammes(data);
+      reconcileWeeklyPlanProgramme();
       customExercises
         ..clear()
         ..addAll(((data['custom'] as List?) ?? [])
@@ -1078,6 +1079,7 @@ class FitState extends FitCore
     loadCircuits(map['circuits'] as List?);
     _loadIntervalTemplates(map['intervalTemplates']);
     _loadProgrammes(map);
+    reconcileWeeklyPlanProgramme();
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();
@@ -1183,6 +1185,7 @@ class FitState extends FitCore
       made++;
     }
     if (made == 0) return 0;
+    syncWeeklyPlanToProgramme();
     persistNow();
     syncTrainReminder();
     notifyListeners();
@@ -1360,6 +1363,7 @@ class FitState extends FitCore
       }
     }
     if (added > 0 || schedule) {
+      syncWeeklyPlanToProgramme();
       persistNow();
       syncTrainReminder();
       notifyListeners();

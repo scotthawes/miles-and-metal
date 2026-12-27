@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "오늘의 프로그램",
   "programmeStartDate": "시작 {date}",
   "programmePrevWeek": "이전 주",
-  "programmeNextWeek": "다음 주"
+  "programmeNextWeek": "다음 주",
+  "myWeeklyPlanName": "내 주간 계획",
+  "myWeeklyPlanHint": "활성 프로그램이 다릅니다. 여기서 요일을 변경하면 내 주간 계획이 업데이트됩니다."
 }

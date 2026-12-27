@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "Програма на сьогодні",
   "programmeStartDate": "Початок {date}",
   "programmePrevWeek": "Попередній тиждень",
-  "programmeNextWeek": "Наступний тиждень"
+  "programmeNextWeek": "Наступний тиждень",
+  "myWeeklyPlanName": "Мій тижневий план",
+  "myWeeklyPlanHint": "У вас активна інша програма. Зміни днів тут оновлюють Мій тижневий план."
 }

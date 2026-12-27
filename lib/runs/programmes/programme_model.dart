@@ -1,7 +1,12 @@
-/// A multi-week running-centric programme: ordered weeks of phases, each
-/// holding ordered day slots that reference a run session or a strength
-/// routine. Distinct from the repeating weekday `weeklyPlan` and the adaptive
-/// `RunningBlock`.
+import '../../models/workout.dart';
+
+/// Stable id for the built-in undated programme holding the old weekday
+/// routine plan. One week repeats every week.
+const String myWeeklyPlanProgrammeId = 'my-weekly-plan';
+
+/// A multi-week programme: ordered weeks of phases, each holding ordered day
+/// slots that reference a run session or a strength routine. Undated
+/// programmes (no startDate, one week) repeat weekly — My weekly plan is one.
 class Programme {
   const Programme({
     required this.id,
@@ -11,6 +16,11 @@ class Programme {
     this.licence,
     this.weeks = const [],
     this.startDate,
+    this.familyId = '',
+    this.goal = '',
+    this.level = '',
+    this.setup = const {},
+    this.generatedAt,
   });
 
   final String id;
@@ -21,7 +31,19 @@ class Programme {
   final List<ProgrammeWeek> weeks;
   final DateTime? startDate;
 
+  /// Optional generator metadata; imported and manual programmes leave these
+  /// empty/default.
+  final String familyId;
+  final String goal;
+  final String level;
+  final Map<String, dynamic> setup;
+  final DateTime? generatedAt;
+
   String get startDay => startDate == null ? '' : programmeDayString(startDate!);
+
+  bool get isMyWeeklyPlan => id == myWeeklyPlanProgrammeId;
+
+  bool get repeatsWeekly => startDate == null && weeks.length == 1;
 
   Programme copyWith({
     String? name,
@@ -31,6 +53,12 @@ class Programme {
     List<ProgrammeWeek>? weeks,
     DateTime? startDate,
     bool clearStartDate = false,
+    String? familyId,
+    String? goal,
+    String? level,
+    Map<String, dynamic>? setup,
+    DateTime? generatedAt,
+    bool clearGeneratedAt = false,
   }) =>
       Programme(
         id: id,
@@ -40,6 +68,11 @@ class Programme {
         licence: licence ?? this.licence,
         weeks: weeks ?? this.weeks,
         startDate: clearStartDate ? null : (startDate ?? this.startDate),
+        familyId: familyId ?? this.familyId,
+        goal: goal ?? this.goal,
+        level: level ?? this.level,
+        setup: setup ?? this.setup,
+        generatedAt: clearGeneratedAt ? null : (generatedAt ?? this.generatedAt),
       );
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +84,11 @@ class Programme {
         if (licence != null && licence!.trim().isNotEmpty) 'licence': licence!.trim(),
         'weeks': [for (final week in weeks) week.toJson()],
         if (startDate != null) 'startDate': startDay,
+        if (familyId.trim().isNotEmpty) 'familyId': familyId.trim(),
+        if (goal.trim().isNotEmpty) 'goal': goal.trim(),
+        if (level.trim().isNotEmpty) 'level': level.trim(),
+        if (setup.isNotEmpty) 'setup': setup,
+        if (generatedAt != null) 'generatedAt': generatedAt!.toIso8601String(),
       };
 
   factory Programme.fromJson(Map<String, dynamic> json) => Programme(
@@ -64,6 +102,11 @@ class Programme {
             if (week is Map) ProgrammeWeek.fromJson(week.cast<String, dynamic>()),
         ],
         startDate: programmeParseDay(json['startDate']),
+        familyId: json['familyId'] as String? ?? '',
+        goal: json['goal'] as String? ?? '',
+        level: json['level'] as String? ?? '',
+        setup: ((json['setup'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v)),
+        generatedAt: DateTime.tryParse(json['generatedAt'] as String? ?? ''),
       );
 }
 
@@ -78,6 +121,9 @@ class ProgrammeWeek {
   final Map<int, List<ProgrammeSlot>> days;
 
   List<ProgrammeSlot> slotsOn(int weekday) => days[weekday] ?? const [];
+
+  ProgrammeWeek copyWith({String? phase, Map<int, List<ProgrammeSlot>>? days}) =>
+      ProgrammeWeek(phase: phase ?? this.phase, days: days ?? this.days);
 
   Map<String, dynamic> toJson() => {
         if (phase.trim().isNotEmpty) 'phase': phase.trim(),
@@ -111,37 +157,105 @@ class ProgrammeWeek {
 /// missing reference is kept as an empty slot rather than crashing loading;
 /// [isValid] and the state helpers report it as missing.
 class ProgrammeSlot {
-  const ProgrammeSlot({this.runSessionId, this.routineId, this.label = ''});
+  const ProgrammeSlot({
+    this.runSessionId,
+    this.routineId,
+    this.label = '',
+    this.plannedOverrides = const {},
+    this.manualTargets = const {},
+  });
 
   const ProgrammeSlot.run(String id, {this.label = ''})
       : runSessionId = id,
-        routineId = null;
+        routineId = null,
+        plannedOverrides = const {},
+        manualTargets = const {};
 
-  const ProgrammeSlot.routine(String id, {this.label = ''})
-      : runSessionId = null,
-        routineId = id;
+  const ProgrammeSlot.routine(
+    String id, {
+    this.label = '',
+    this.plannedOverrides = const {},
+    this.manualTargets = const {},
+  }) : runSessionId = null,
+       routineId = id;
 
   final String? runSessionId;
   final String? routineId;
   final String label;
 
+  /// Planned strength sets for this slot, keyed by exercise id. Overrides the
+  /// referenced routine's plan for this week/phase without mutating it.
+  final Map<String, List<PlannedSet>> plannedOverrides;
+
+  /// Exercise ids whose targets were edited by hand and must not be
+  /// overwritten by adaptive progression.
+  final Set<String> manualTargets;
+
   bool get isRun => runSessionId != null && runSessionId!.isNotEmpty;
   bool get isStrength => routineId != null && routineId!.isNotEmpty;
   bool get isValid => isRun || isStrength;
+  bool get hasOverrides => plannedOverrides.isNotEmpty || manualTargets.isNotEmpty;
+
+  ProgrammeSlot copyWith({
+    String? runSessionId,
+    String? routineId,
+    String? label,
+    Map<String, List<PlannedSet>>? plannedOverrides,
+    Set<String>? manualTargets,
+    bool clearRun = false,
+    bool clearRoutine = false,
+  }) =>
+      ProgrammeSlot(
+        runSessionId: clearRun ? null : (runSessionId ?? this.runSessionId),
+        routineId: clearRoutine ? null : (routineId ?? this.routineId),
+        label: label ?? this.label,
+        plannedOverrides: plannedOverrides ?? this.plannedOverrides,
+        manualTargets: manualTargets ?? this.manualTargets,
+      );
 
   Map<String, dynamic> toJson() => {
         if (isRun) 'runSessionId': runSessionId,
         if (isStrength) 'routineId': routineId,
         if (label.trim().isNotEmpty) 'label': label.trim(),
+        if (plannedOverrides.isNotEmpty)
+          'plannedOverrides': {
+            for (final entry in plannedOverrides.entries)
+              entry.key: [for (final p in entry.value) p.toJson()],
+          },
+        if (manualTargets.isNotEmpty) 'manualTargets': manualTargets.toList()..sort(),
       };
 
   factory ProgrammeSlot.fromJson(Map<String, dynamic> json) {
     final run = json['runSessionId'] as String?;
     final routine = json['routineId'] as String?;
+    final overrides = <String, List<PlannedSet>>{};
+    final rawOverrides = json['plannedOverrides'];
+    if (rawOverrides is Map) {
+      for (final entry in rawOverrides.entries) {
+        final list = entry.value;
+        if (list is! List) continue;
+        final sets = <PlannedSet>[];
+        for (final raw in list) {
+          if (raw is! Map) continue;
+          try {
+            sets.add(PlannedSet.fromJson(raw.cast<String, dynamic>()));
+          } catch (_) {
+            continue;
+          }
+        }
+        if (sets.isNotEmpty) overrides[entry.key.toString()] = sets;
+      }
+    }
+    final manual = <String>{
+      for (final raw in (json['manualTargets'] as List?) ?? const [])
+        if (raw is String && raw.isNotEmpty) raw,
+    };
     return ProgrammeSlot(
       runSessionId: run == null || run.isEmpty ? null : run,
       routineId: routine == null || routine.isEmpty ? null : routine,
       label: json['label'] as String? ?? '',
+      plannedOverrides: overrides,
+      manualTargets: manual,
     );
   }
 }

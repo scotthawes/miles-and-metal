@@ -7764,4 +7764,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'Volgende week';
+
+  @override
+  String get myWeeklyPlanName => 'Mijn weekplan';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'Je actieve programma is anders. Dagwijzigingen hier werken Mijn weekplan bij.';
 }

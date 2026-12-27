@@ -7484,6 +7484,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get programmeNextWeek => '下一周';
+
+  @override
+  String get myWeeklyPlanName => '我的每周计划';
+
+  @override
+  String get myWeeklyPlanHint => '你当前启用的计划不同。此处更改星期会更新我的每周计划。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13996,4 +14002,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get programmeNextWeek => '下一週';
+
+  @override
+  String get myWeeklyPlanName => '我的每週計畫';
+
+  @override
+  String get myWeeklyPlanHint => '你目前啟用的計畫不同。此處變更星期會更新我的每週計畫。';
 }

@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "Heutiges Programm",
   "programmeStartDate": "Beginnt am {date}",
   "programmePrevWeek": "Vorherige Woche",
-  "programmeNextWeek": "Nächste Woche"
+  "programmeNextWeek": "Nächste Woche",
+  "myWeeklyPlanName": "Mein Wochenplan",
+  "myWeeklyPlanHint": "Dein aktives Programm ist anders. Tagänderungen hier aktualisieren Mein Wochenplan."
 }

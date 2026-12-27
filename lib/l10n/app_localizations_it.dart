@@ -7773,4 +7773,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'Settimana successiva';
+
+  @override
+  String get myWeeklyPlanName => 'Il mio piano settimanale';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'Il tuo programma attivo è diverso. Le modifiche ai giorni qui aggiornano Il mio piano settimanale.';
 }

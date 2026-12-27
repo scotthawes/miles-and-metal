@@ -38,6 +38,14 @@ abstract class FitCore extends ChangeNotifier {
 
   void healthSave(LoggedSession s) {}
 
+  /// True when an active programme other than the built-in undated weekly
+  /// plan owns the schedule. Overridden by ProgrammeState.
+  bool get hasOtherActiveProgramme => false;
+
+  /// Hook called after legacy weekly-plan assignments change, so the built-in
+  /// My weekly plan programme can mirror them. Overridden by ProgrammeState.
+  void syncWeeklyPlanToProgramme() {}
+
   void healthForget(LoggedSession s) {}
 
   Future<void> stepsAllowed() async {}

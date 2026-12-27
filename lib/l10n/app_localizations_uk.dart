@@ -7854,4 +7854,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'Наступний тиждень';
+
+  @override
+  String get myWeeklyPlanName => 'Мій тижневий план';
+
+  @override
+  String get myWeeklyPlanHint => 'У вас активна інша програма. Зміни днів тут оновлюють Мій тижневий план.';
 }

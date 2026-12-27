@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "Bugünün programı",
   "programmeStartDate": "Başlangıç {date}",
   "programmePrevWeek": "Önceki hafta",
-  "programmeNextWeek": "Sonraki hafta"
+  "programmeNextWeek": "Sonraki hafta",
+  "myWeeklyPlanName": "Haftalık planım",
+  "myWeeklyPlanHint": "Etkin programın farklı. Buradaki gün değişiklikleri Haftalık planım'ı günceller."
 }

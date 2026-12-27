@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "Programma van vandaag",
   "programmeStartDate": "Start op {date}",
   "programmePrevWeek": "Vorige week",
-  "programmeNextWeek": "Volgende week"
+  "programmeNextWeek": "Volgende week",
+  "myWeeklyPlanName": "Mijn weekplan",
+  "myWeeklyPlanHint": "Je actieve programma is anders. Dagwijzigingen hier werken Mijn weekplan bij."
 }

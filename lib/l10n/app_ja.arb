@@ -1993,5 +1993,7 @@
   "programmeTodayTitle": "今日のプログラム",
   "programmeStartDate": "開始日 {date}",
   "programmePrevWeek": "前の週",
-  "programmeNextWeek": "次の週"
+  "programmeNextWeek": "次の週",
+  "myWeeklyPlanName": "マイ週間プラン",
+  "myWeeklyPlanHint": "有効なプログラムは別です。ここでの曜日変更はマイ週間プランを更新します。"
 }

@@ -7557,4 +7557,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get programmeNextWeek => '다음 주';
+
+  @override
+  String get myWeeklyPlanName => '내 주간 계획';
+
+  @override
+  String get myWeeklyPlanHint => '활성 프로그램이 다릅니다. 여기서 요일을 변경하면 내 주간 계획이 업데이트됩니다.';
 }

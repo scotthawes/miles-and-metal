@@ -7993,4 +7993,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'Следующая неделя';
+
+  @override
+  String get myWeeklyPlanName => 'Мой недельный план';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'У вас активна другая программа. Изменения дней здесь обновляют Мой недельный план.';
 }

@@ -266,6 +266,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         _colors(gc, routine),
         const SizedBox(height: 22),
         _label(gc, t.schedule),
+        if (fit.hasOtherActiveProgramme) ...[
+          const SizedBox(height: 6),
+          Text(t.myWeeklyPlanHint,
+              style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+        ],
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

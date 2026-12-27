@@ -7546,4 +7546,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get programmeNextWeek => '次の週';
+
+  @override
+  String get myWeeklyPlanName => 'マイ週間プラン';
+
+  @override
+  String get myWeeklyPlanHint => '有効なプログラムは別です。ここでの曜日変更はマイ週間プランを更新します。';
 }

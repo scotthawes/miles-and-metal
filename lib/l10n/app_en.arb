@@ -2677,5 +2677,7 @@
   "programmeStartDate": "Starts {date}",
   "@programmeStartDate": {"placeholders": {"date": {"type": "String"}}},
   "programmePrevWeek": "Previous week",
-  "programmeNextWeek": "Next week"
+  "programmeNextWeek": "Next week",
+  "myWeeklyPlanName": "My weekly plan",
+  "myWeeklyPlanHint": "Your active programme is different. Day changes here update My weekly plan."
 }

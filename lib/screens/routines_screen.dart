@@ -74,6 +74,13 @@ class RoutinesScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 22),
+            if (fit.hasOtherActiveProgramme) ...[
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 10),
+                child: Text(t.myWeeklyPlanHint,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              ),
+            ],
             Row(children: [
               Expanded(
                 child: AnimatedSwitcher(
@@ -921,7 +928,7 @@ class RoutinesScreen extends StatelessWidget {
   Widget _dayRow(BuildContext context, GymColors gc, int i) {
     final weekday = fit.weekdayAt(i);
     final day = fit.dateForWeekday(i);
-    final assigned = fit.routinesOn(day);
+    final assigned = fit.myWeeklyPlanRoutinesOn(day);
     final isToday = DateTime.now().weekday == weekday;
     final moved = fit.movedOn(day);
     return Pressable(
@@ -1115,7 +1122,7 @@ class RoutinesScreen extends StatelessWidget {
                 OptionItem(
                   t.backToPlan,
                   icon: PhosphorIconsRegular.arrowCounterClockwise,
-                  detail: fit.routinesOn(day).map(fit.routineTitle).join(' + '),
+                  detail: fit.myWeeklyPlanRoutinesOn(day).map(fit.routineTitle).join(' + '),
                   onTap: () {
                     fit.undoMoves(day);
                     Navigator.pop(sheet);
@@ -1234,7 +1241,7 @@ void showMoveDaySheet(BuildContext context, Routine r) {
                     i == 0 ? t.tomorrow : '${titleCase(t.weekday(d.weekday))} ${d.day}',
                     icon: PhosphorIconsRegular.calendarBlank,
                     detail: () {
-                      final there = fit.routinesOn(d);
+                      final there = fit.myWeeklyPlanRoutinesOn(d);
                       return there.isEmpty ? t.restDayShort : there.map(fit.routineTitle).join(' + ');
                     }(),
                     onTap: () {

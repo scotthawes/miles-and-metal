@@ -7757,4 +7757,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'Sonraki hafta';
+
+  @override
+  String get myWeeklyPlanName => 'Haftalık planım';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'Etkin programın farklı. Buradaki gün değişiklikleri Haftalık planım\'ı günceller.';
 }

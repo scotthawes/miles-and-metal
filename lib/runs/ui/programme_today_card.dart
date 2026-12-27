@@ -6,6 +6,7 @@ import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/ui_kit.dart';
+import '../programmes/programme_model.dart';
 import 'programme_slot_card.dart';
 
 /// Active programme sessions scheduled for today, shown on Home alongside the
@@ -23,7 +24,9 @@ class ProgrammeTodayCard extends StatelessWidget {
       builder: (context, _) {
         final today = now ?? DateTime.now();
         final current = fit.activeProgrammeForDay(today);
-        if (current == null) return const SizedBox.shrink();
+        if (current == null || current.programme.id == myWeeklyPlanProgrammeId) {
+          return const SizedBox.shrink();
+        }
         final gc = context.gc;
         final programme = current.programme;
         final week = programme.weeks[current.weekIndex];

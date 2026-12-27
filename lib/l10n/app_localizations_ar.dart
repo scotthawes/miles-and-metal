@@ -7754,4 +7754,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get programmeNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get myWeeklyPlanName => 'خطتي الأسبوعية';
+
+  @override
+  String get myWeeklyPlanHint => 'برنامجك النشط مختلف. تغييرات الأيام هنا تحدث خطتي الأسبوعية.';
 }
