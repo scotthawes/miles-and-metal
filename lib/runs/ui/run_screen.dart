@@ -64,7 +64,10 @@ double? currentPaceOf(RunRecorder recorder) {
 }
 
 class RunScreen extends StatefulWidget {
-  const RunScreen({super.key});
+  const RunScreen({super.key, this.location});
+
+  /// Test hook; production uses the treadmill/manual or platform source.
+  final LocationSource? location;
 
   @override
   State<RunScreen> createState() => _RunScreenState();
@@ -106,7 +109,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
       hr = link;
     }
     final treadmill = RunSetup.treadmill;
-    final location = treadmill ? ManualLocation() : AndroidLocation();
+    final location = widget.location ?? (treadmill ? ManualLocation() : AndroidLocation());
     _source = location;
     final recorder = RunSetup.recorder(location: location, hr: hr);
     RunSetup.checkpoint = null;
