@@ -2647,5 +2647,6 @@
   "runGoalWeek": "Week {n} of 4",
   "runGoalNext": "Next {km} km",
   "@runGoalWeek": {"placeholders": {"n": {"type": "String"}}},
-  "@runGoalNext": {"placeholders": {"km": {"type": "String"}}}
+  "@runGoalNext": {"placeholders": {"km": {"type": "String"}}},
+  "runMigratedFrom": "From an earlier cardio log"
 }

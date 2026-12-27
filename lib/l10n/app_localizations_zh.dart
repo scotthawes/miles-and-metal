@@ -7397,6 +7397,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String runGoalNext(String km) {
     return '下周 $km km';
   }
+
+  @override
+  String get runMigratedFrom => '来自较早的有氧记录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13822,4 +13825,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String runGoalNext(String km) {
     return '下週 $km km';
   }
+
+  @override
+  String get runMigratedFrom => '來自較早的有氧紀錄';
 }

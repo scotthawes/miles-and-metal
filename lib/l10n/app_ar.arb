@@ -1966,5 +1966,6 @@
   "runGoalTitle": "هدف الجري",
   "runGoalSet": "تحديد مسافة أسبوعية",
   "runGoalWeek": "الأسبوع {n} من 4",
-  "runGoalNext": "التالي {km} كم"
+  "runGoalNext": "التالي {km} كم",
+  "runMigratedFrom": "من سجل كارديو سابق"
 }

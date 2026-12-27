@@ -116,4 +116,43 @@ void main() {
     expect(saved, [entry]);
     expect(deleted, [entry]);
   });
+
+  test('malformed session writes are rejected and do not notify', () {
+    final saved = <LoggedSession>[];
+    final existing = LoggedSession(
+      DateTime(2026, 11, 6, 18),
+      1800,
+      [LoggedExercise('bench', 'Bench', 'chest', [LoggedSet(8, 60)])],
+    );
+    final log = TrainingLog(
+      sessions: () => [existing],
+      saveSession: saved.add,
+    );
+    final clash = LoggedSession(
+      existing.date,
+      existing.durationSec,
+      [LoggedExercise('squat', 'Squat', 'quads', [LoggedSet(8, 80)])],
+    );
+    expect(log.saveSession(clash), isFalse);
+    expect(saved, isEmpty);
+    expect(log.saveSession(existing), isTrue);
+    expect(saved, [existing]);
+  });
+
+  test('a failed store save leaves the cache untouched', () async {
+    final failing = _FailingStore();
+    final log = TrainingLog(store: failing, sessions: () => const [], isCardio: (_) => false);
+    expect(await log.saveRun(run()), isFalse);
+    expect(log.runs, isEmpty);
+    expect(await log.deleteRun('run-1'), isFalse);
+    expect(log.runs, isEmpty);
+  });
+}
+
+class _FailingStore extends RunStore {
+  @override
+  Future<bool> save(RunSession run) async => false;
+
+  @override
+  Future<bool> delete(String id) async => false;
 }

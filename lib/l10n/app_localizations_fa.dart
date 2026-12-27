@@ -7600,4 +7600,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String runGoalNext(String km) {
     return 'بعدی $km کیلومتر';
   }
+
+  @override
+  String get runMigratedFrom => 'از گزارش کاردیوی قبلی';
 }

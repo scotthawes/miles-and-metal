@@ -123,7 +123,23 @@ class TrainingLog extends ChangeNotifier {
           '${run.id}:${run.start.millisecondsSinceEpoch}:${run.movingSec}:${run.distanceM}',
       ].join('|');
 
-  void saveSession(LoggedSession session) => _saveSession?.call(session);
+  bool saveSession(LoggedSession session) {
+    final kind = kindOfSession(session);
+    final start = session.day.millisecondsSinceEpoch;
+    for (final existing in _sessions()) {
+      if (identical(existing, session)) continue;
+      if (existing.day.millisecondsSinceEpoch == start && kindOfSession(existing) == kind) {
+        return false;
+      }
+    }
+    if (kind == ActivityKind.cardio) {
+      for (final run in _runs) {
+        if (run.start.millisecondsSinceEpoch == start) return false;
+      }
+    }
+    _saveSession?.call(session);
+    return true;
+  }
 
   void deleteSession(LoggedSession session) => _deleteSession?.call(session);
 

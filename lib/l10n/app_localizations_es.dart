@@ -7682,4 +7682,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Siguiente $km km';
   }
+
+  @override
+  String get runMigratedFrom => 'De un registro de cardio anterior';
 }

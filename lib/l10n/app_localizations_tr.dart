@@ -7670,4 +7670,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Sonraki $km km';
   }
+
+  @override
+  String get runMigratedFrom => 'Önceki bir kardiyo kaydından';
 }

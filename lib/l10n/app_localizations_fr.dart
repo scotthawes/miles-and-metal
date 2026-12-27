@@ -7697,4 +7697,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Suivant $km km';
   }
+
+  @override
+  String get runMigratedFrom => 'D’un ancien journal cardio';
 }

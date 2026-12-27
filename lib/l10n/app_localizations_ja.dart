@@ -7459,4 +7459,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String runGoalNext(String km) {
     return '次回 $km km';
   }
+
+  @override
+  String get runMigratedFrom => '以前の有酸素ログから';
 }

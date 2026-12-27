@@ -1966,5 +1966,6 @@
   "runGoalTitle": "Ціль з бігу",
   "runGoalSet": "Задати тижневу дистанцію",
   "runGoalWeek": "Тиждень {n} з 4",
-  "runGoalNext": "Далі {km} км"
+  "runGoalNext": "Далі {km} км",
+  "runMigratedFrom": "З попереднього журналу кардіо"
 }

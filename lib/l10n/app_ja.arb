@@ -1966,5 +1966,6 @@
   "runGoalTitle": "ランニング目標",
   "runGoalSet": "週間距離を設定",
   "runGoalWeek": "第{n}週 / 4",
-  "runGoalNext": "次回 {km} km"
+  "runGoalNext": "次回 {km} km",
+  "runMigratedFrom": "以前の有酸素ログから"
 }

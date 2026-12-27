@@ -1966,5 +1966,6 @@
   "runGoalTitle": "Cel biegania",
   "runGoalSet": "Ustaw tygodniowy dystans",
   "runGoalWeek": "Tydzień {n} z 4",
-  "runGoalNext": "Następny {km} km"
+  "runGoalNext": "Następny {km} km",
+  "runMigratedFrom": "Z wcześniejszego dziennika cardio"
 }

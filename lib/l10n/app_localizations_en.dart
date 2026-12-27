@@ -7635,4 +7635,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Next $km km';
   }
+
+  @override
+  String get runMigratedFrom => 'From an earlier cardio log';
 }

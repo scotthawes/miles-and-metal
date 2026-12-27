@@ -13449,6 +13449,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next {km} km'**
   String runGoalNext(String km);
+
+  /// No description provided for @runMigratedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From an earlier cardio log'**
+  String get runMigratedFrom;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

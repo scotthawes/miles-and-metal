@@ -7906,4 +7906,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Далее $km км';
   }
+
+  @override
+  String get runMigratedFrom => 'Из прежнего журнала кардио';
 }

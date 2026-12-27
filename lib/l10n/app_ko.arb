@@ -1966,5 +1966,6 @@
   "runGoalTitle": "러닝 목표",
   "runGoalSet": "주간 거리 목표 설정",
   "runGoalWeek": "{n}주차 / 4",
-  "runGoalNext": "다음 {km} km"
+  "runGoalNext": "다음 {km} km",
+  "runMigratedFrom": "이전 유산소 기록에서"
 }

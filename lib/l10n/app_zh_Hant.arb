@@ -1966,5 +1966,6 @@
   "runGoalTitle": "跑步目標",
   "runGoalSet": "設定每週距離目標",
   "runGoalWeek": "第 {n} 週 / 共 4 週",
-  "runGoalNext": "下週 {km} km"
+  "runGoalNext": "下週 {km} km",
+  "runMigratedFrom": "來自較早的有氧紀錄"
 }

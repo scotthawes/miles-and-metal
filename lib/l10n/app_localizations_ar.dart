@@ -7667,4 +7667,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String runGoalNext(String km) {
     return 'التالي $km كم';
   }
+
+  @override
+  String get runMigratedFrom => 'من سجل كارديو سابق';
 }

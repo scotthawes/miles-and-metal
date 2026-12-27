@@ -7767,4 +7767,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String runGoalNext(String km) {
     return 'Далі $km км';
   }
+
+  @override
+  String get runMigratedFrom => 'З попереднього журналу кардіо';
 }

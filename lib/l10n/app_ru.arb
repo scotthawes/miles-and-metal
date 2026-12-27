@@ -2076,5 +2076,6 @@
   "runGoalTitle": "Цель по бегу",
   "runGoalSet": "Задать недельную дистанцию",
   "runGoalWeek": "Неделя {n} из 4",
-  "runGoalNext": "Далее {km} км"
+  "runGoalNext": "Далее {km} км",
+  "runMigratedFrom": "Из прежнего журнала кардио"
 }

@@ -7470,4 +7470,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String runGoalNext(String km) {
     return '다음 $km km';
   }
+
+  @override
+  String get runMigratedFrom => '이전 유산소 기록에서';
 }

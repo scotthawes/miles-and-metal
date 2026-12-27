@@ -1966,5 +1966,6 @@
   "runGoalTitle": "هدف دویدن",
   "runGoalSet": "تعیین مسافت هفتگی",
   "runGoalWeek": "هفته {n} از 4",
-  "runGoalNext": "بعدی {km} کیلومتر"
+  "runGoalNext": "بعدی {km} کیلومتر",
+  "runMigratedFrom": "از گزارش کاردیوی قبلی"
 }

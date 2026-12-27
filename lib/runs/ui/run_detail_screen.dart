@@ -219,6 +219,14 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             const SizedBox(height: 8),
             _line(gc, PhosphorIconsRegular.mountains, '${t.healthElevation} · $gain ${t.runM}'),
           ],
+          if (run.migratedFrom case final from?) ...[
+            const SizedBox(height: 8),
+            _line(
+              gc,
+              PhosphorIconsRegular.clockCounterClockwise,
+              '${t.runMigratedFrom} · ${t.longDate(DateTime.tryParse(from)?.toLocal() ?? run.start.toLocal())}',
+            ),
+          ],
         ],
       ),
     );
