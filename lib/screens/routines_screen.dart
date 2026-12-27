@@ -73,7 +73,9 @@ class RoutinesScreen extends StatelessWidget {
                 ],
               ],
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 16),
+            _programmeCard(context, gc),
+            const SizedBox(height: 20),
             if (fit.hasOtherActiveProgramme) ...[
               Padding(
                 padding: const EdgeInsets.only(left: 4, bottom: 10),
@@ -221,6 +223,48 @@ class RoutinesScreen extends StatelessWidget {
           ]),
         ),
       ),
+      ),
+    );
+  }
+
+  Widget _programmeCard(BuildContext context, GymColors gc) {
+    final active = fit.activeProgramme;
+    final subtitle = active == null
+        ? t.programmeBrowseFamilies
+        : [
+            active.name,
+            if (fit.programmes.length > 1) t.programmeWeekCount(fit.programmes.length),
+          ].join(' · ');
+    return Pressable(
+      key: const ValueKey('routines-programmes-card'),
+      onTap: () => fit.pushRoute('programmes'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Row(children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(12)),
+            child: Icon(PhosphorIconsRegular.calendarDots, size: 18, color: gc.accent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.programmesTitle,
+                    style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                const SizedBox(height: 2),
+                Text(subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
+            ),
+          ),
+          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+        ]),
       ),
     );
   }

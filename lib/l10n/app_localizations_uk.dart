@@ -7860,4 +7860,116 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get myWeeklyPlanHint => 'У вас активна інша програма. Зміни днів тут оновлюють Мій тижневий план.';
+
+  @override
+  String get programmeBrowseFamilies => 'Доступні програми';
+
+  @override
+  String get programmeSaved => 'Збережені програми';
+
+  @override
+  String get programmeGoalHybrid => 'Гібрид';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Півмарафон';
+
+  @override
+  String get programmeDistanceMarathon => 'Марафон';
+
+  @override
+  String get programmeTailor => 'Налаштувати';
+
+  @override
+  String get programmeWizardTitle => 'Налаштувати програму';
+
+  @override
+  String get programmeEventDate => 'Дата події (необов’язково)';
+
+  @override
+  String get programmeStartDateTitle => 'Дата початку';
+
+  @override
+  String get programmeRecentRace => 'Нещодавній забіг (необов’язково)';
+
+  @override
+  String get programmeRaceMinutes => 'Час забігу (хв)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Дистанція (км)';
+
+  @override
+  String get programmeWeeklyVolume => 'Поточний тижневий обсяг';
+
+  @override
+  String get programmeWeeklyRunKm => 'Км бігу на тиждень';
+
+  @override
+  String get programmeRunDays => 'Днів бігу на тиждень';
+
+  @override
+  String get programmeLiftDays => 'Днів силових на тиждень';
+
+  @override
+  String get programmeAvailableDays => 'Доступні дні';
+
+  @override
+  String get programmeLongDay => 'Довгий / ключовий день';
+
+  @override
+  String get programmeStrengthDays => 'Бажані дні силових';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Макс. тренування (хв)';
+
+  @override
+  String get programmeEquipmentFull => 'Повний зал';
+
+  @override
+  String get programmeEquipmentHome => 'Гантелі вдома';
+
+  @override
+  String get programmePreviewAction => 'Попередній перегляд плану';
+
+  @override
+  String get programmeEditSetup => 'Змінити налаштування';
+
+  @override
+  String get programmeRegenerate => 'Згенерувати знову';
+
+  @override
+  String get programmeSaveActivate => 'Зберегти й активувати';
+
+  @override
+  String get programmeSavedToast => 'Програму збережено й активовано';
+
+  @override
+  String get programmeWarnings => 'Попередження';
+
+  @override
+  String get programmeSource => 'Джерело';
+
+  @override
+  String get programmeInvalidNumbers => 'Перевірте числові поля: використовуйте лише цифри.';
+
+  @override
+  String get programmeNeedDay => 'Виберіть принаймні один доступний день.';
+
+  @override
+  String get programmeClear => 'Очистити';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n хв';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n дн./тиж.';
+  }
 }

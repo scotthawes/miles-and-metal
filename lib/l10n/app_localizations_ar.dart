@@ -7760,4 +7760,116 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myWeeklyPlanHint => 'برنامجك النشط مختلف. تغييرات الأيام هنا تحدث خطتي الأسبوعية.';
+
+  @override
+  String get programmeBrowseFamilies => 'البرامج المتاحة';
+
+  @override
+  String get programmeSaved => 'البرامج المحفوظة';
+
+  @override
+  String get programmeGoalHybrid => 'هجين';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'نصف ماراثون';
+
+  @override
+  String get programmeDistanceMarathon => 'ماراثون';
+
+  @override
+  String get programmeTailor => 'إعداد';
+
+  @override
+  String get programmeWizardTitle => 'تخصيص البرنامج';
+
+  @override
+  String get programmeEventDate => 'تاريخ الحدث (اختياري)';
+
+  @override
+  String get programmeStartDateTitle => 'تاريخ البدء';
+
+  @override
+  String get programmeRecentRace => 'سباق حديث (اختياري)';
+
+  @override
+  String get programmeRaceMinutes => 'زمن السباق (دقيقة)';
+
+  @override
+  String get programmeRaceDistanceKm => 'المسافة (كم)';
+
+  @override
+  String get programmeWeeklyVolume => 'الحجم الأسبوعي الحالي';
+
+  @override
+  String get programmeWeeklyRunKm => 'كم جري أسبوعياً';
+
+  @override
+  String get programmeRunDays => 'أيام الجري أسبوعياً';
+
+  @override
+  String get programmeLiftDays => 'أيام القوة أسبوعياً';
+
+  @override
+  String get programmeAvailableDays => 'الأيام المتاحة';
+
+  @override
+  String get programmeLongDay => 'اليوم الطويل / الرئيسي';
+
+  @override
+  String get programmeStrengthDays => 'أيام القوة المفضلة';
+
+  @override
+  String get programmeMaxSessionMinutes => 'أقصى جلسة (دقيقة)';
+
+  @override
+  String get programmeEquipmentFull => 'صالة كاملة';
+
+  @override
+  String get programmeEquipmentHome => 'أوزان في المنزل';
+
+  @override
+  String get programmePreviewAction => 'معاينة الخطة';
+
+  @override
+  String get programmeEditSetup => 'تعديل الإعدادات';
+
+  @override
+  String get programmeRegenerate => 'إعادة التوليد';
+
+  @override
+  String get programmeSaveActivate => 'حفظ وتفعيل';
+
+  @override
+  String get programmeSavedToast => 'تم حفظ البرنامج وتفعيله';
+
+  @override
+  String get programmeWarnings => 'تحذيرات';
+
+  @override
+  String get programmeSource => 'المصدر';
+
+  @override
+  String get programmeInvalidNumbers => 'تحقق من الحقول الرقمية: استخدم الأرقام فقط.';
+
+  @override
+  String get programmeNeedDay => 'اختر يوماً متاحاً واحداً على الأقل.';
+
+  @override
+  String get programmeClear => 'مسح';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n أيام/أسبوع';
+  }
 }

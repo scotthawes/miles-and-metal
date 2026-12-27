@@ -7729,4 +7729,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myWeeklyPlanHint =>
       'Your active programme is different. Day changes here update My weekly plan.';
+
+  @override
+  String get programmeBrowseFamilies => 'Available programmes';
+
+  @override
+  String get programmeSaved => 'Saved programmes';
+
+  @override
+  String get programmeGoalHybrid => 'Hybrid';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Half marathon';
+
+  @override
+  String get programmeDistanceMarathon => 'Marathon';
+
+  @override
+  String get programmeTailor => 'Set up';
+
+  @override
+  String get programmeWizardTitle => 'Tailor programme';
+
+  @override
+  String get programmeEventDate => 'Event date (optional)';
+
+  @override
+  String get programmeStartDateTitle => 'Start date';
+
+  @override
+  String get programmeRecentRace => 'Recent race (optional)';
+
+  @override
+  String get programmeRaceMinutes => 'Race time (min)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Distance (km)';
+
+  @override
+  String get programmeWeeklyVolume => 'Current weekly volume';
+
+  @override
+  String get programmeWeeklyRunKm => 'Run km per week';
+
+  @override
+  String get programmeRunDays => 'Run days per week';
+
+  @override
+  String get programmeLiftDays => 'Lift days per week';
+
+  @override
+  String get programmeAvailableDays => 'Available days';
+
+  @override
+  String get programmeLongDay => 'Long / key day';
+
+  @override
+  String get programmeStrengthDays => 'Preferred strength days';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Max session (min)';
+
+  @override
+  String get programmeEquipmentFull => 'Full gym';
+
+  @override
+  String get programmeEquipmentHome => 'Home weights';
+
+  @override
+  String get programmePreviewAction => 'Preview plan';
+
+  @override
+  String get programmeEditSetup => 'Edit setup';
+
+  @override
+  String get programmeRegenerate => 'Regenerate';
+
+  @override
+  String get programmeSaveActivate => 'Save and activate';
+
+  @override
+  String get programmeSavedToast => 'Programme saved and activated';
+
+  @override
+  String get programmeWarnings => 'Warnings';
+
+  @override
+  String get programmeSource => 'Source';
+
+  @override
+  String get programmeInvalidNumbers => 'Check the numeric fields: use numbers only.';
+
+  @override
+  String get programmeNeedDay => 'Pick at least one available day.';
+
+  @override
+  String get programmeClear => 'Clear';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n days/week';
+  }
 }

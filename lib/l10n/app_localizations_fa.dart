@@ -7694,4 +7694,116 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get myWeeklyPlanHint =>
       'برنامه فعال شما متفاوت است. تغییرات روزها در اینجا برنامه هفتگی من را به‌روز می‌کند.';
+
+  @override
+  String get programmeBrowseFamilies => 'برنامه‌های موجود';
+
+  @override
+  String get programmeSaved => 'برنامه‌های ذخیره‌شده';
+
+  @override
+  String get programmeGoalHybrid => 'ترکیبی';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'نیمه‌ماراتن';
+
+  @override
+  String get programmeDistanceMarathon => 'ماراتن';
+
+  @override
+  String get programmeTailor => 'تنظیم';
+
+  @override
+  String get programmeWizardTitle => 'سفارشی‌سازی برنامه';
+
+  @override
+  String get programmeEventDate => 'تاریخ رویداد (اختیاری)';
+
+  @override
+  String get programmeStartDateTitle => 'تاریخ شروع';
+
+  @override
+  String get programmeRecentRace => 'مسابقه اخیر (اختیاری)';
+
+  @override
+  String get programmeRaceMinutes => 'زمان مسابقه (دقیقه)';
+
+  @override
+  String get programmeRaceDistanceKm => 'فاصله (کیلومتر)';
+
+  @override
+  String get programmeWeeklyVolume => 'حجم هفتگی فعلی';
+
+  @override
+  String get programmeWeeklyRunKm => 'کیلومتر دویدن در هفته';
+
+  @override
+  String get programmeRunDays => 'روزهای دویدن در هفته';
+
+  @override
+  String get programmeLiftDays => 'روزهای قدرتی در هفته';
+
+  @override
+  String get programmeAvailableDays => 'روزهای موجود';
+
+  @override
+  String get programmeLongDay => 'روز طولانی / کلیدی';
+
+  @override
+  String get programmeStrengthDays => 'روزهای قدرتی ترجیحی';
+
+  @override
+  String get programmeMaxSessionMinutes => 'حداکثر جلسه (دقیقه)';
+
+  @override
+  String get programmeEquipmentFull => 'باشگاه کامل';
+
+  @override
+  String get programmeEquipmentHome => 'وزنه در خانه';
+
+  @override
+  String get programmePreviewAction => 'پیش‌نمایش برنامه';
+
+  @override
+  String get programmeEditSetup => 'ویرایش تنظیمات';
+
+  @override
+  String get programmeRegenerate => 'تولید مجدد';
+
+  @override
+  String get programmeSaveActivate => 'ذخیره و فعال‌سازی';
+
+  @override
+  String get programmeSavedToast => 'برنامه ذخیره و فعال شد';
+
+  @override
+  String get programmeWarnings => 'هشدارها';
+
+  @override
+  String get programmeSource => 'منبع';
+
+  @override
+  String get programmeInvalidNumbers => 'فیلدهای عددی را بررسی کنید: فقط عدد وارد کنید.';
+
+  @override
+  String get programmeNeedDay => 'حداقل یک روز موجود انتخاب کنید.';
+
+  @override
+  String get programmeClear => 'پاک کردن';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n دقیقه';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n روز/هفته';
+  }
 }

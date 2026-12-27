@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../runs/programmes/programme_catalogue.dart';
 import '../runs/programmes/programme_model.dart';
 import '../runs/ui/programme_slot_card.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
+import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
 import 'plan_import_sheet.dart';
+import 'programme_wizard_sheet.dart';
 
 class ProgrammeScreen extends StatefulWidget {
   const ProgrammeScreen({super.key});
@@ -21,6 +24,17 @@ class ProgrammeScreen extends StatefulWidget {
 class _ProgrammeScreenState extends State<ProgrammeScreen> {
   String? _selectedId;
   int? _weekOverride;
+  late ProgrammeGoalType _goalFilter;
+  RunDistanceGoal _runGoalFilter = RunDistanceGoal.generalBase;
+
+  @override
+  void initState() {
+    super.initState();
+    _goalFilter = ProgrammeCatalogue.suggestGoalForProfile(
+      disciplines: fit.disciplines,
+      aim: fit.aim,
+    );
+  }
 
   Programme? _selectedProgramme() {
     final id = _selectedId;
@@ -70,27 +84,32 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 20),
                   if (fit.programmes.isEmpty)
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 42),
-                      child: Column(
-                        children: [
-                          Icon(PhosphorIconsRegular.calendarDots, size: 34, color: gc.textTertiary),
-                          const SizedBox(height: 14),
-                          Text(
-                            t.programmeEmpty,
-                            textAlign: TextAlign.center,
-                            style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary),
-                          ),
-                        ],
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Text(
+                        t.programmeEmpty,
+                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
                       ),
                     )
                   else ...[
+                    _sectionTitle(gc, t.programmeSaved),
+                    const SizedBox(height: 10),
                     _picker(gc, selected),
                     const SizedBox(height: 16),
                     if (selected != null) _detail(context, gc, selected),
+                    const SizedBox(height: 28),
                   ],
+                  _sectionTitle(gc, t.programmeBrowseFamilies),
+                  const SizedBox(height: 10),
+                  _goalFilters(gc),
+                  if (_goalFilter != ProgrammeGoalType.strength) ...[
+                    const SizedBox(height: 8),
+                    _distanceFilters(gc),
+                  ],
+                  const SizedBox(height: 12),
+                  _familyList(context, gc),
                 ]),
               ),
             );
@@ -98,6 +117,185 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         ),
       ),
     );
+  }
+
+  Widget _sectionTitle(GymColors gc, String text) => Text(
+        text.toUpperCase(),
+        style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+      );
+
+  String _goalLabel(ProgrammeGoalType goal) => switch (goal) {
+        ProgrammeGoalType.strength => t.kindStrength,
+        ProgrammeGoalType.running => t.trainRunning,
+        ProgrammeGoalType.hybrid => t.programmeGoalHybrid,
+      };
+
+  String _distanceLabel(RunDistanceGoal goal) => switch (goal) {
+        RunDistanceGoal.generalBase => t.runTypeBase,
+        RunDistanceGoal.fiveK => t.programmeDistance5k,
+        RunDistanceGoal.tenK => t.programmeDistance10k,
+        RunDistanceGoal.halfMarathon => t.programmeDistanceHalf,
+        RunDistanceGoal.marathon => t.programmeDistanceMarathon,
+      };
+
+  Widget _goalFilters(GymColors gc) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final goal in ProgrammeGoalType.values)
+            Pill(
+              key: ValueKey('programme-goal-${goal.name}'),
+              label: _goalLabel(goal),
+              bg: _goalFilter == goal ? gc.ember : gc.bgRaised,
+              fg: _goalFilter == goal ? gc.onEmber : gc.textSecondary,
+              fontSize: 12,
+              hPad: 12,
+              vPad: 7,
+              onTap: () => setState(() => _goalFilter = goal),
+            ),
+        ],
+      );
+
+  Widget _distanceFilters(GymColors gc) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final goal in RunDistanceGoal.values)
+            Pill(
+              key: ValueKey('programme-distance-${goal.name}'),
+              label: _distanceLabel(goal),
+              bg: _runGoalFilter == goal ? gc.emberSoft : gc.bgRaised,
+              fg: _runGoalFilter == goal ? gc.text : gc.textSecondary,
+              fontSize: 11.5,
+              hPad: 11,
+              vPad: 6,
+              onTap: () => setState(() => _runGoalFilter = goal),
+            ),
+        ],
+      );
+
+  Widget _familyList(BuildContext context, GymColors gc) {
+    final families = ProgrammeCatalogue.rankedFamilies(
+      goalType: _goalFilter,
+      runGoal: _runGoalFilter,
+      preferredDays: 3,
+      disciplines: fit.disciplines,
+      aim: fit.aim,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final family in families) _familyCard(context, gc, family),
+      ],
+    );
+  }
+
+  Widget _familyCard(BuildContext context, GymColors gc, ProgrammeFamily family) {
+    final meta = family.isGym
+        ? [
+            t.kindStrength,
+            if (family.template case final template?) t.programmeDaysPerWeek(template.days.length),
+          ].join(' · ')
+        : [
+            _goalLabel(_goalFilter),
+            if (_goalFilter != ProgrammeGoalType.strength) _distanceLabel(_runGoalFilter),
+            family.shortName,
+          ].join(' · ');
+    return Pressable(
+      key: ValueKey('programme-family-${family.id}'),
+      onTap: () => _openWizard(family),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(12)),
+              child: Icon(
+                family.isGym ? PhosphorIconsRegular.barbell : PhosphorIconsRegular.personSimpleRun,
+                size: 19,
+                color: family.isGym ? gc.info : gc.accent,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    Expanded(
+                      child: Text(family.name,
+                          style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+                      child: Text(t.programmeTailor,
+                          style: AppTheme.f(11, weight: FontWeight.w700, color: gc.accent)),
+                    ),
+                  ]),
+                  const SizedBox(height: 3),
+                  Text(meta, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  const SizedBox(height: 5),
+                  Text(family.description,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                  const SizedBox(height: 5),
+                  Text(family.sourceNote,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(10.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openWizard(ProgrammeFamily family) async {
+    final result = await showProgrammeWizard(
+      context,
+      family: family,
+      goalType: _goalFilter,
+      runGoal: _runGoalFilter,
+    );
+    if (!mounted || result == null) return;
+    setState(() {
+      _selectedId = result.programme.id;
+      _weekOverride = null;
+    });
+    showNotchToast(
+      context,
+      t.programmeSavedToast,
+      icon: PhosphorIconsFill.checkCircle,
+      accent: context.gc.sage,
+    );
+  }
+
+  Future<void> _pickProgrammeStart(BuildContext context, Programme programme) async {
+    final initial = programme.startDate ?? DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2040),
+    );
+    if (picked == null || !mounted) return;
+    fit.setProgrammeStartDate(programme.id, picked);
+    setState(() => _weekOverride = null);
   }
 
   Widget _picker(GymColors gc, Programme? selected) => Wrap(
@@ -207,16 +405,21 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 children: [
                   if (programme.startDate != null)
                     Expanded(
-                      child: Row(children: [
-                        Icon(PhosphorIconsRegular.calendarBlank, size: 14, color: gc.textTertiary),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            t.programmeStartDate(t.longDate(programme.startDate!)),
-                            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+                      child: GestureDetector(
+                        key: const ValueKey('programme-start-date'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _pickProgrammeStart(context, programme),
+                        child: Row(children: [
+                          Icon(PhosphorIconsRegular.calendarBlank, size: 14, color: gc.textTertiary),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              t.programmeStartDate(t.longDate(programme.startDate!)),
+                              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+                            ),
                           ),
-                        ),
-                      ]),
+                        ]),
+                      ),
                     )
                   else
                     const Spacer(),

@@ -7563,4 +7563,116 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myWeeklyPlanHint => '활성 프로그램이 다릅니다. 여기서 요일을 변경하면 내 주간 계획이 업데이트됩니다.';
+
+  @override
+  String get programmeBrowseFamilies => '사용 가능한 프로그램';
+
+  @override
+  String get programmeSaved => '저장된 프로그램';
+
+  @override
+  String get programmeGoalHybrid => '하이브리드';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => '하프 마라톤';
+
+  @override
+  String get programmeDistanceMarathon => '마라톤';
+
+  @override
+  String get programmeTailor => '설정';
+
+  @override
+  String get programmeWizardTitle => '프로그램 맞춤 설정';
+
+  @override
+  String get programmeEventDate => '이벤트 날짜(선택)';
+
+  @override
+  String get programmeStartDateTitle => '시작 날짜';
+
+  @override
+  String get programmeRecentRace => '최근 레이스(선택)';
+
+  @override
+  String get programmeRaceMinutes => '레이스 시간(분)';
+
+  @override
+  String get programmeRaceDistanceKm => '거리(km)';
+
+  @override
+  String get programmeWeeklyVolume => '현재 주간 볼륨';
+
+  @override
+  String get programmeWeeklyRunKm => '주간 달리기 km';
+
+  @override
+  String get programmeRunDays => '주간 달리기 일수';
+
+  @override
+  String get programmeLiftDays => '주간 근력 일수';
+
+  @override
+  String get programmeAvailableDays => '가능한 요일';
+
+  @override
+  String get programmeLongDay => '긴 / 핵심 요일';
+
+  @override
+  String get programmeStrengthDays => '선호 근력 요일';
+
+  @override
+  String get programmeMaxSessionMinutes => '최대 세션(분)';
+
+  @override
+  String get programmeEquipmentFull => '전체 헬스장';
+
+  @override
+  String get programmeEquipmentHome => '집 웨이트';
+
+  @override
+  String get programmePreviewAction => '계획 미리보기';
+
+  @override
+  String get programmeEditSetup => '설정 편집';
+
+  @override
+  String get programmeRegenerate => '다시 생성';
+
+  @override
+  String get programmeSaveActivate => '저장 및 활성화';
+
+  @override
+  String get programmeSavedToast => '프로그램이 저장되고 활성화되었습니다';
+
+  @override
+  String get programmeWarnings => '경고';
+
+  @override
+  String get programmeSource => '출처';
+
+  @override
+  String get programmeInvalidNumbers => '숫자 필드를 확인하세요: 숫자만 입력하세요.';
+
+  @override
+  String get programmeNeedDay => '가능한 요일을 하나 이상 선택하세요.';
+
+  @override
+  String get programmeClear => '지우기';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '주 $n일';
+  }
 }

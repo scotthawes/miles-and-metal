@@ -7490,6 +7490,118 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myWeeklyPlanHint => '你当前启用的计划不同。此处更改星期会更新我的每周计划。';
+
+  @override
+  String get programmeBrowseFamilies => '可用计划';
+
+  @override
+  String get programmeSaved => '已保存计划';
+
+  @override
+  String get programmeGoalHybrid => '混合';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => '半程马拉松';
+
+  @override
+  String get programmeDistanceMarathon => '马拉松';
+
+  @override
+  String get programmeTailor => '设置';
+
+  @override
+  String get programmeWizardTitle => '调整计划';
+
+  @override
+  String get programmeEventDate => '活动日期（可选）';
+
+  @override
+  String get programmeStartDateTitle => '开始日期';
+
+  @override
+  String get programmeRecentRace => '近期比赛（可选）';
+
+  @override
+  String get programmeRaceMinutes => '比赛时间（分钟）';
+
+  @override
+  String get programmeRaceDistanceKm => '距离（公里）';
+
+  @override
+  String get programmeWeeklyVolume => '当前每周量';
+
+  @override
+  String get programmeWeeklyRunKm => '每周跑步公里';
+
+  @override
+  String get programmeRunDays => '每周跑步天数';
+
+  @override
+  String get programmeLiftDays => '每周力量天数';
+
+  @override
+  String get programmeAvailableDays => '可用星期';
+
+  @override
+  String get programmeLongDay => '长跑 / 关键日';
+
+  @override
+  String get programmeStrengthDays => '偏好的力量日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最长训练（分钟）';
+
+  @override
+  String get programmeEquipmentFull => '完整健身房';
+
+  @override
+  String get programmeEquipmentHome => '家用哑铃';
+
+  @override
+  String get programmePreviewAction => '预览计划';
+
+  @override
+  String get programmeEditSetup => '编辑设置';
+
+  @override
+  String get programmeRegenerate => '重新生成';
+
+  @override
+  String get programmeSaveActivate => '保存并启用';
+
+  @override
+  String get programmeSavedToast => '计划已保存并启用';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '来源';
+
+  @override
+  String get programmeInvalidNumbers => '请检查数字字段：只能输入数字。';
+
+  @override
+  String get programmeNeedDay => '至少选择一个可用星期。';
+
+  @override
+  String get programmeClear => '清除';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '每周 $n 天';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14008,4 +14120,116 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myWeeklyPlanHint => '你目前啟用的計畫不同。此處變更星期會更新我的每週計畫。';
+
+  @override
+  String get programmeBrowseFamilies => '可用計畫';
+
+  @override
+  String get programmeSaved => '已儲存計畫';
+
+  @override
+  String get programmeGoalHybrid => '混合';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => '半程馬拉松';
+
+  @override
+  String get programmeDistanceMarathon => '馬拉松';
+
+  @override
+  String get programmeTailor => '設定';
+
+  @override
+  String get programmeWizardTitle => '調整計畫';
+
+  @override
+  String get programmeEventDate => '活動日期（選填）';
+
+  @override
+  String get programmeStartDateTitle => '開始日期';
+
+  @override
+  String get programmeRecentRace => '近期比賽（選填）';
+
+  @override
+  String get programmeRaceMinutes => '比賽時間（分鐘）';
+
+  @override
+  String get programmeRaceDistanceKm => '距離（公里）';
+
+  @override
+  String get programmeWeeklyVolume => '目前每週量';
+
+  @override
+  String get programmeWeeklyRunKm => '每週跑步公里';
+
+  @override
+  String get programmeRunDays => '每週跑步天數';
+
+  @override
+  String get programmeLiftDays => '每週力量天數';
+
+  @override
+  String get programmeAvailableDays => '可用星期';
+
+  @override
+  String get programmeLongDay => '長跑 / 關鍵日';
+
+  @override
+  String get programmeStrengthDays => '偏好的力量日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最長訓練（分鐘）';
+
+  @override
+  String get programmeEquipmentFull => '完整健身房';
+
+  @override
+  String get programmeEquipmentHome => '家用啞鈴';
+
+  @override
+  String get programmePreviewAction => '預覽計畫';
+
+  @override
+  String get programmeEditSetup => '編輯設定';
+
+  @override
+  String get programmeRegenerate => '重新產生';
+
+  @override
+  String get programmeSaveActivate => '儲存並啟用';
+
+  @override
+  String get programmeSavedToast => '計畫已儲存並啟用';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '來源';
+
+  @override
+  String get programmeInvalidNumbers => '請檢查數字欄位：只能輸入數字。';
+
+  @override
+  String get programmeNeedDay => '至少選擇一個可用星期。';
+
+  @override
+  String get programmeClear => '清除';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分鐘';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '每週 $n 天';
+  }
 }

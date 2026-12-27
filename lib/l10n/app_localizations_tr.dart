@@ -7764,4 +7764,116 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get myWeeklyPlanHint =>
       'Etkin programın farklı. Buradaki gün değişiklikleri Haftalık planım\'ı günceller.';
+
+  @override
+  String get programmeBrowseFamilies => 'Kullanılabilir programlar';
+
+  @override
+  String get programmeSaved => 'Kayıtlı programlar';
+
+  @override
+  String get programmeGoalHybrid => 'Hibrit';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Yarı maraton';
+
+  @override
+  String get programmeDistanceMarathon => 'Maraton';
+
+  @override
+  String get programmeTailor => 'Ayarla';
+
+  @override
+  String get programmeWizardTitle => 'Programı özelleştir';
+
+  @override
+  String get programmeEventDate => 'Etkinlik tarihi (isteğe bağlı)';
+
+  @override
+  String get programmeStartDateTitle => 'Başlangıç tarihi';
+
+  @override
+  String get programmeRecentRace => 'Son yarış (isteğe bağlı)';
+
+  @override
+  String get programmeRaceMinutes => 'Yarış süresi (dk)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Mesafe (km)';
+
+  @override
+  String get programmeWeeklyVolume => 'Güncel haftalık hacim';
+
+  @override
+  String get programmeWeeklyRunKm => 'Haftalık koşu km';
+
+  @override
+  String get programmeRunDays => 'Haftalık koşu günü';
+
+  @override
+  String get programmeLiftDays => 'Haftalık ağırlık günü';
+
+  @override
+  String get programmeAvailableDays => 'Kullanılabilir günler';
+
+  @override
+  String get programmeLongDay => 'Uzun / ana gün';
+
+  @override
+  String get programmeStrengthDays => 'Tercih edilen ağırlık günleri';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Maks. seans (dk)';
+
+  @override
+  String get programmeEquipmentFull => 'Tam salon';
+
+  @override
+  String get programmeEquipmentHome => 'Ev ağırlıkları';
+
+  @override
+  String get programmePreviewAction => 'Plan önizlemesi';
+
+  @override
+  String get programmeEditSetup => 'Ayarları düzenle';
+
+  @override
+  String get programmeRegenerate => 'Yeniden üret';
+
+  @override
+  String get programmeSaveActivate => 'Kaydet ve etkinleştir';
+
+  @override
+  String get programmeSavedToast => 'Program kaydedildi ve etkinleştirildi';
+
+  @override
+  String get programmeWarnings => 'Uyarılar';
+
+  @override
+  String get programmeSource => 'Kaynak';
+
+  @override
+  String get programmeInvalidNumbers => 'Sayısal alanları kontrol et: yalnızca sayı kullan.';
+
+  @override
+  String get programmeNeedDay => 'En az bir kullanılabilir gün seç.';
+
+  @override
+  String get programmeClear => 'Temizle';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n dk';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n gün/hafta';
+  }
 }

@@ -7552,4 +7552,116 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myWeeklyPlanHint => '有効なプログラムは別です。ここでの曜日変更はマイ週間プランを更新します。';
+
+  @override
+  String get programmeBrowseFamilies => '利用可能なプログラム';
+
+  @override
+  String get programmeSaved => '保存済みプログラム';
+
+  @override
+  String get programmeGoalHybrid => 'ハイブリッド';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'ハーフマラソン';
+
+  @override
+  String get programmeDistanceMarathon => 'マラソン';
+
+  @override
+  String get programmeTailor => '設定';
+
+  @override
+  String get programmeWizardTitle => 'プログラムを調整';
+
+  @override
+  String get programmeEventDate => 'イベント日（任意）';
+
+  @override
+  String get programmeStartDateTitle => '開始日';
+
+  @override
+  String get programmeRecentRace => '最近のレース（任意）';
+
+  @override
+  String get programmeRaceMinutes => 'レースタイム（分）';
+
+  @override
+  String get programmeRaceDistanceKm => '距離（km）';
+
+  @override
+  String get programmeWeeklyVolume => '現在の週間ボリューム';
+
+  @override
+  String get programmeWeeklyRunKm => '週間ラン km';
+
+  @override
+  String get programmeRunDays => '週間ラン日数';
+
+  @override
+  String get programmeLiftDays => '週間筋トレ日数';
+
+  @override
+  String get programmeAvailableDays => '利用可能な曜日';
+
+  @override
+  String get programmeLongDay => 'ロング／重要日';
+
+  @override
+  String get programmeStrengthDays => '希望する筋トレ日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最大セッション（分）';
+
+  @override
+  String get programmeEquipmentFull => 'フルジム';
+
+  @override
+  String get programmeEquipmentHome => '自宅ウェイト';
+
+  @override
+  String get programmePreviewAction => 'プランをプレビュー';
+
+  @override
+  String get programmeEditSetup => '設定を編集';
+
+  @override
+  String get programmeRegenerate => '再生成';
+
+  @override
+  String get programmeSaveActivate => '保存して有効化';
+
+  @override
+  String get programmeSavedToast => 'プログラムを保存して有効化しました';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '出典';
+
+  @override
+  String get programmeInvalidNumbers => '数値欄を確認してください：数字のみ入力してください。';
+
+  @override
+  String get programmeNeedDay => '利用可能な曜日を1つ以上選択してください。';
+
+  @override
+  String get programmeClear => 'クリア';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '週$n日';
+  }
 }

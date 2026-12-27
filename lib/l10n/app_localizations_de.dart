@@ -7785,4 +7785,116 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get myWeeklyPlanHint =>
       'Dein aktives Programm ist anders. Tagänderungen hier aktualisieren Mein Wochenplan.';
+
+  @override
+  String get programmeBrowseFamilies => 'Verfügbare Programme';
+
+  @override
+  String get programmeSaved => 'Gespeicherte Programme';
+
+  @override
+  String get programmeGoalHybrid => 'Hybrid';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Halbmarathon';
+
+  @override
+  String get programmeDistanceMarathon => 'Marathon';
+
+  @override
+  String get programmeTailor => 'Einrichten';
+
+  @override
+  String get programmeWizardTitle => 'Programm anpassen';
+
+  @override
+  String get programmeEventDate => 'Veranstaltungsdatum (optional)';
+
+  @override
+  String get programmeStartDateTitle => 'Startdatum';
+
+  @override
+  String get programmeRecentRace => 'Letzter Lauf/Wettkampf (optional)';
+
+  @override
+  String get programmeRaceMinutes => 'Wettkampfzeit (min)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Distanz (km)';
+
+  @override
+  String get programmeWeeklyVolume => 'Aktuelles Wochenvolumen';
+
+  @override
+  String get programmeWeeklyRunKm => 'Lauf-km pro Woche';
+
+  @override
+  String get programmeRunDays => 'Lauftage pro Woche';
+
+  @override
+  String get programmeLiftDays => 'Krafttage pro Woche';
+
+  @override
+  String get programmeAvailableDays => 'Verfügbare Tage';
+
+  @override
+  String get programmeLongDay => 'Langer / wichtiger Tag';
+
+  @override
+  String get programmeStrengthDays => 'Bevorzugte Krafttage';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Max. Einheit (min)';
+
+  @override
+  String get programmeEquipmentFull => 'Volles Gym';
+
+  @override
+  String get programmeEquipmentHome => 'Hanteln zu Hause';
+
+  @override
+  String get programmePreviewAction => 'Planvorschau';
+
+  @override
+  String get programmeEditSetup => 'Einstellungen bearbeiten';
+
+  @override
+  String get programmeRegenerate => 'Neu generieren';
+
+  @override
+  String get programmeSaveActivate => 'Speichern und aktivieren';
+
+  @override
+  String get programmeSavedToast => 'Programm gespeichert und aktiviert';
+
+  @override
+  String get programmeWarnings => 'Hinweise';
+
+  @override
+  String get programmeSource => 'Quelle';
+
+  @override
+  String get programmeInvalidNumbers => 'Prüfe die Zahlenfelder: nur Zahlen verwenden.';
+
+  @override
+  String get programmeNeedDay => 'Wähle mindestens einen verfügbaren Tag.';
+
+  @override
+  String get programmeClear => 'Leeren';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n Min.';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n Tage/Woche';
+  }
 }
