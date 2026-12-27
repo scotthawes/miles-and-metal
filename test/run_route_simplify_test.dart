@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/analysis/route_simplify.dart';
 import 'package:gymmane/runs/model/run_session.dart';
@@ -58,5 +60,31 @@ void main() {
       expect(point.ms, greaterThan(lastMs));
       lastMs = point.ms;
     }
+  });
+
+  test('a 10 km 1 Hz curvy route simplifies within the render budget', () {
+    const kx = 111320.0;
+    final ky = 111320.0;
+    final points = [
+      for (var i = 0; i <= 3600; i++)
+        at(
+          51.5 + (15 * math.sin(i * 2.78 / 25)) / ky,
+          -0.12 + (i * 2.78) / (kx * math.cos(51.5 * math.pi / 180)),
+          i * 1000,
+        ),
+    ];
+    // Warm the JIT before timing so a cold first call does not dominate.
+    final warm = simplifyRoute(points);
+    expect(warm.length, greaterThan(2));
+    final samples = <int>[];
+    for (var run = 0; run < 3; run++) {
+      final watch = Stopwatch()..start();
+      final simplified = simplifyRoute(points);
+      watch.stop();
+      expect(simplified.length, warm.length);
+      samples.add(watch.elapsedMicroseconds);
+    }
+    samples.sort();
+    expect(samples.first, lessThan(const Duration(milliseconds: 100).inMicroseconds));
   });
 }
