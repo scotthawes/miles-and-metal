@@ -1981,5 +1981,7 @@
   "runPaceStrides": "اندفاعات",
   "runTargetPace": "نطاق الإيقاع",
   "runTargetEffort": "الجهد",
-  "runTargetNone": "بلا هدف"
+  "runTargetNone": "بلا هدف",
+  "programmesTitle": "البرامج",
+  "programmeWeekCount": "الأسابيع: {n}"
 }

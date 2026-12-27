@@ -7645,4 +7645,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get runTargetNone => 'بدون هدف';
+
+  @override
+  String get programmesTitle => 'برنامه‌ها';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'هفته‌ها: $n';
+  }
 }

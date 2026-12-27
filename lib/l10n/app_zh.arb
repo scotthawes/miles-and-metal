@@ -1981,5 +1981,7 @@
   "runPaceStrides": "冲刺跑",
   "runTargetPace": "配速范围",
   "runTargetEffort": "努力程度",
-  "runTargetNone": "无目标"
+  "runTargetNone": "无目标",
+  "programmesTitle": "计划",
+  "programmeWeekCount": "周数: {n}"
 }

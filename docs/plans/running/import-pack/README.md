@@ -50,6 +50,14 @@ The sessions are structured from published evidence and coaching, not invented:
   (~1 hour race effort), cruise intervals (4 × 5–6 min at T with short jogs),
   5 × 1000 m at I-pace with equal jog recovery, and short R-pace strides.
 
+## Starter programme fixture
+
+`starter-programme.json` is a self-contained original four-week sample for the
+programme importer: two maintenance strength routines, three run sessions
+(easy + strides, tempo, long run) and a Base → Base → Build → Recovery
+programme with three runs and two lifts per week. It carries its own source
+and licence metadata; it is not a copy of any coach's paid plan.
+
 ## How to import
 
 1. Send `runner-sessions.json` to the phone (email, Drive, a cable).

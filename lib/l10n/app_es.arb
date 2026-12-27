@@ -2325,5 +2325,7 @@
   "runPaceStrides": "Rectas",
   "runTargetPace": "Rango de ritmo",
   "runTargetEffort": "Esfuerzo",
-  "runTargetNone": "Sin objetivo"
+  "runTargetNone": "Sin objetivo",
+  "programmesTitle": "Programas",
+  "programmeWeekCount": "Semanas: {n}"
 }

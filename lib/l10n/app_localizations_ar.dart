@@ -7712,4 +7712,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get runTargetNone => 'بلا هدف';
+
+  @override
+  String get programmesTitle => 'البرامج';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'الأسابيع: $n';
+  }
 }

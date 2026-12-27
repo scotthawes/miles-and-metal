@@ -2662,5 +2662,8 @@
   "runPaceStrides": "Strides",
   "runTargetPace": "Pace range",
   "runTargetEffort": "Effort",
-  "runTargetNone": "No target"
+  "runTargetNone": "No target",
+  "programmesTitle": "Programmes",
+  "programmeWeekCount": "Weeks: {n}",
+  "@programmeWeekCount": {"placeholders": {"n": {"type": "int"}}}
 }

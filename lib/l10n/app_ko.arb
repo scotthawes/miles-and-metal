@@ -1981,5 +1981,7 @@
   "runPaceStrides": "스트라이드",
   "runTargetPace": "페이스 범위",
   "runTargetEffort": "강도",
-  "runTargetNone": "목표 없음"
+  "runTargetNone": "목표 없음",
+  "programmesTitle": "프로그램",
+  "programmeWeekCount": "주 수: {n}"
 }

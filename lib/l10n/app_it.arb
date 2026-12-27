@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Allunghi",
   "runTargetPace": "Intervallo di ritmo",
   "runTargetEffort": "Sforzo",
-  "runTargetNone": "Nessun obiettivo"
+  "runTargetNone": "Nessun obiettivo",
+  "programmesTitle": "Programmi",
+  "programmeWeekCount": "Settimane: {n}"
 }

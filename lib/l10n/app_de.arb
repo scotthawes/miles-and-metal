@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Steigerungen",
   "runTargetPace": "Tempobereich",
   "runTargetEffort": "Anstrengung",
-  "runTargetNone": "Kein Ziel"
+  "runTargetNone": "Kein Ziel",
+  "programmesTitle": "Programme",
+  "programmeWeekCount": "Wochen: {n}"
 }

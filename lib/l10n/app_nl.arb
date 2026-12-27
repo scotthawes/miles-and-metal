@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Versnellingen",
   "runTargetPace": "Tempobereik",
   "runTargetEffort": "Inspanning",
-  "runTargetNone": "Geen doel"
+  "runTargetNone": "Geen doel",
+  "programmesTitle": "Programma's",
+  "programmeWeekCount": "Weken: {n}"
 }

@@ -7442,6 +7442,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runTargetNone => '无目标';
+
+  @override
+  String get programmesTitle => '计划';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '周数: $n';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13912,4 +13920,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runTargetNone => '無目標';
+
+  @override
+  String get programmesTitle => '計畫';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '週數: $n';
+  }
 }

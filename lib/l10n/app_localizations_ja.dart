@@ -7504,4 +7504,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get runTargetNone => '目標なし';
+
+  @override
+  String get programmesTitle => 'プログラム';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '週数: $n';
+  }
 }

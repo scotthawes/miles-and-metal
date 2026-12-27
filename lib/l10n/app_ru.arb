@@ -2091,5 +2091,7 @@
   "runPaceStrides": "Ускорения",
   "runTargetPace": "Диапазон темпа",
   "runTargetEffort": "Усилие",
-  "runTargetNone": "Без цели"
+  "runTargetNone": "Без цели",
+  "programmesTitle": "Программы",
+  "programmeWeekCount": "Недели: {n}"
 }

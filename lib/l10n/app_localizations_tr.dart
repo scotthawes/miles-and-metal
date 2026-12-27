@@ -7715,4 +7715,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Hedef yok';
+
+  @override
+  String get programmesTitle => 'Programlar';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Haftalar: $n';
+  }
 }

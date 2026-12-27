@@ -7742,4 +7742,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Sans cible';
+
+  @override
+  String get programmesTitle => 'Programmes';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Semaines : $n';
+  }
 }

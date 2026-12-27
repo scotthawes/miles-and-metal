@@ -12,6 +12,8 @@ import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../runs/intervals/interval_import.dart';
 import '../runs/intervals/interval_model.dart';
+import '../runs/programmes/programme_import.dart';
+import '../runs/programmes/programme_model.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -71,6 +73,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
   late bool _field = widget.initial == null;
   List<PlanRoutine> _plans = const [];
   List<IntervalTemplate> _intervals = const [];
+  List<Programme> _programmes = const [];
   bool _schedule = false;
 
   @override
@@ -89,9 +92,11 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
     final empty = _text.text.trim().isEmpty;
     final plans = empty ? const <PlanRoutine>[] : parsePlan(_text.text);
     final intervals = empty ? const <IntervalTemplate>[] : parseIntervalTemplates(_text.text);
+    final programmes = empty ? const <Programme>[] : parseProgrammes(_text.text);
     setState(() {
       _plans = plans;
       _intervals = intervals;
+      _programmes = programmes;
       _schedule = plans.any((p) => p.days.isNotEmpty) && fit.weeklyPlan.isEmpty;
     });
   }
@@ -129,15 +134,19 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
       fit.saveIntervalTemplate(template);
       saved++;
     }
+    final programmes = fit.applyProgrammes(_programmes);
+    final programmeCount = programmes.added + programmes.updated;
     final gc = context.gc;
-    final ok = result.routines > 0 || saved > 0;
+    final ok = result.routines > 0 || saved > 0 || programmeCount > 0;
     showNotchToast(
       context,
       result.routines > 0
           ? t.routinesAdded(result.routines)
-          : saved > 0
-              ? '${t.intervalTitle} · $saved'
-              : t.nothingToImport,
+          : programmeCount > 0
+              ? '${t.programmesTitle} · $programmeCount'
+              : saved > 0
+                  ? '${t.intervalTitle} · $saved'
+                  : t.nothingToImport,
       subtitle: result.routines > 0 ? t.exerciseCount(result.added) : null,
       icon: ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
       accent: ok ? gc.sage : gc.warn,
@@ -151,8 +160,10 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final preview = _plans.isEmpty ? null : fit.previewPlan(_plans);
+    final hasRoutines = preview != null && preview.routines > 0;
     final hasDays = _plans.any((p) => p.days.isNotEmpty);
-    final allOwned = preview != null && preview.routines > 0 && preview.owned == preview.routines;
+    final allOwned = hasRoutines && _programmes.isEmpty && preview.owned == preview.routines;
+    final canImport = hasRoutines || _intervals.isNotEmpty || _programmes.isNotEmpty;
     return Container(
       padding: sheetPad(context).add(EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom)),
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
@@ -202,57 +213,72 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ],
-            if (preview != null && preview.routines > 0) ...[
-              const SizedBox(height: 18),
-              Text('${t.routineCount(preview.routines)} · ${t.exerciseCount(preview.added)}'.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              const SizedBox(height: 10),
-              for (final p in _plans)
-                if (p.items.isNotEmpty) _planCard(gc, p),
-              if (preview.missed.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(t.aiMissing(preview.missed.length),
-                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.warn)),
-                const SizedBox(height: 4),
-                Text(preview.missed.join(' · '),
-                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
-              ],
-              if (hasDays) ...[
-                const SizedBox(height: 12),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _schedule = !_schedule),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Row(children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(t.useTheirSchedule,
-                                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                            const SizedBox(height: 2),
-                            Text(t.useTheirScheduleHint,
-                                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
-                          ],
+            if (canImport) ...[
+              if (hasRoutines) ...[
+                const SizedBox(height: 18),
+                Text('${t.routineCount(preview.routines)} · ${t.exerciseCount(preview.added)}'.toUpperCase(),
+                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                const SizedBox(height: 10),
+                for (final p in _plans)
+                  if (p.items.isNotEmpty) _planCard(gc, p),
+                if (preview.missed.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(t.aiMissing(preview.missed.length),
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.warn)),
+                  const SizedBox(height: 4),
+                  Text(preview.missed.join(' · '),
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+                ],
+                if (hasDays) ...[
+                  const SizedBox(height: 12),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _schedule = !_schedule),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(t.useTheirSchedule,
+                                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+                              const SizedBox(height: 2),
+                              Text(t.useTheirScheduleHint,
+                                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      TinySwitch(on: _schedule),
-                    ]),
+                        const SizedBox(width: 12),
+                        TinySwitch(on: _schedule),
+                      ]),
+                    ),
                   ),
-                ),
+                ],
+                if (allOwned) ...[
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    Icon(PhosphorIconsRegular.checkCircle, size: 16, color: gc.sage),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(t.importAlreadyHave,
+                          style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+                    ),
+                  ]),
+                ],
               ],
-              if (allOwned) ...[
-                const SizedBox(height: 12),
-                Row(children: [
-                  Icon(PhosphorIconsRegular.checkCircle, size: 16, color: gc.sage),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(t.importAlreadyHave,
-                        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+              if (_programmes.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                Text('${t.programmesTitle} · ${_programmes.length}'.toUpperCase(),
+                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                const SizedBox(height: 10),
+                for (final programme in _programmes)
+                  _programmeCard(
+                    gc,
+                    programme,
+                    extraRunRefs: [for (final template in _intervals) ...[template.id, template.name]],
+                    extraRoutineRefs: [for (final plan in _plans) plan.name],
                   ),
-                ]),
               ],
               const SizedBox(height: 16),
               if (allOwned)
@@ -262,7 +288,10 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
                   onTap: () => _apply(copies: true),
                 )
               else
-                PrimaryButton(label: t.addToMyRoutines, onTap: _apply),
+                PrimaryButton(
+                  label: hasRoutines && _programmes.isEmpty ? t.addToMyRoutines : t.importAction,
+                  onTap: _apply,
+                ),
             ] else if (_text.text.trim().isNotEmpty) ...[
               const SizedBox(height: 16),
               Row(children: [
@@ -341,6 +370,73 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
           ),
         ),
         if (fit.ownsPlan(p)) ...[
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+            decoration: BoxDecoration(color: gc.sageSoft, borderRadius: BorderRadius.circular(100)),
+            child: Text(t.importOwned, style: AppTheme.f(11, weight: FontWeight.w700, color: gc.sage)),
+          ),
+        ],
+      ]),
+    );
+  }
+
+  Widget _programmeCard(
+    GymColors gc,
+    Programme programme, {
+    required List<String> extraRunRefs,
+    required List<String> extraRoutineRefs,
+  }) {
+    final missing = fit.missingProgrammeReferences(
+      programme,
+      extraRunRefs: extraRunRefs,
+      extraRoutineRefs: extraRoutineRefs,
+    );
+    final phases = [
+      for (final week in programme.weeks)
+        if (week.phase.trim().isNotEmpty) week.phase.trim(),
+    ];
+    final meta = [
+      t.programmeWeekCount(programme.weeks.length),
+      if (phases.isNotEmpty) phases.join(' → '),
+      if (programme.source?.trim().isNotEmpty ?? false) programme.source!.trim(),
+    ].join(' · ');
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(11)),
+          child: Icon(PhosphorIconsRegular.personSimpleRun, size: 19, color: gc.ember),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(programme.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+            const SizedBox(height: 2),
+            Text(meta,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+            if (missing.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(t.aiMissing(missing.length),
+                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.warn)),
+              const SizedBox(height: 2),
+              Text(missing.join(' · '),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+            ],
+          ]),
+        ),
+        if (fit.ownsProgramme(programme)) ...[
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),

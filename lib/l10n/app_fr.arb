@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Lignes droites",
   "runTargetPace": "Plage d'allure",
   "runTargetEffort": "Effort",
-  "runTargetNone": "Sans cible"
+  "runTargetNone": "Sans cible",
+  "programmesTitle": "Programmes",
+  "programmeWeekCount": "Semaines : {n}"
 }

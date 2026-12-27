@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Hızlanmalar",
   "runTargetPace": "Tempo aralığı",
   "runTargetEffort": "Zorluk",
-  "runTargetNone": "Hedef yok"
+  "runTargetNone": "Hedef yok",
+  "programmesTitle": "Programlar",
+  "programmeWeekCount": "Haftalar: {n}"
 }

@@ -7722,4 +7722,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Geen doel';
+
+  @override
+  String get programmesTitle => 'Programma\'s';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Weken: $n';
+  }
 }

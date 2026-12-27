@@ -7812,4 +7812,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Без цілі';
+
+  @override
+  String get programmesTitle => 'Програми';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Тижні: $n';
+  }
 }

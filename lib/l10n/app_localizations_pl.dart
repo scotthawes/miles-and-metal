@@ -7817,4 +7817,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Brak celu';
+
+  @override
+  String get programmesTitle => 'Programy';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Tygodnie: $n';
+  }
 }

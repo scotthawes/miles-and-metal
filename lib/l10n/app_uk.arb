@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Прискорення",
   "runTargetPace": "Діапазон темпу",
   "runTargetEffort": "Зусилля",
-  "runTargetNone": "Без цілі"
+  "runTargetNone": "Без цілі",
+  "programmesTitle": "Програми",
+  "programmeWeekCount": "Тижні: {n}"
 }

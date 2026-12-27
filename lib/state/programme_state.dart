@@ -158,6 +158,175 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     return routineById(slot.routineId!) == null;
   }
 
+  Programme? existingProgrammeFor(Programme programme) {
+    final byId = programmeById(programme.id);
+    if (byId != null) return byId;
+    final name = programme.name.trim().toLowerCase();
+    if (name.isEmpty) return null;
+    for (final existing in programmes) {
+      if (existing.name.trim().toLowerCase() == name) return existing;
+    }
+    return null;
+  }
+
+  bool ownsProgramme(Programme programme) => existingProgrammeFor(programme) != null;
+
+  IntervalTemplate? _runSessionByRef(String ref) {
+    final needle = ref.trim().toLowerCase();
+    for (final template in intervalTemplates) {
+      if (template.id.toLowerCase() == needle || template.name.trim().toLowerCase() == needle) {
+        return template;
+      }
+    }
+    return null;
+  }
+
+  Routine? _routineByRef(String ref) {
+    final byId = routineById(ref);
+    if (byId != null) return byId;
+    final needle = ref.trim().toLowerCase();
+    for (final routine in routines) {
+      if (routine.id.toLowerCase() == needle ||
+          routine.name.trim().toLowerCase() == needle ||
+          routineTitle(routine).trim().toLowerCase() == needle) {
+        return routine;
+      }
+    }
+    return null;
+  }
+
+  /// Missing run-session/routine references for preview, including references
+  /// provided by the same pack being imported.
+  List<String> missingProgrammeReferences(
+    Programme programme, {
+    Iterable<String> extraRunRefs = const [],
+    Iterable<String> extraRoutineRefs = const [],
+  }) {
+    final runRefs = {
+      for (final template in intervalTemplates) ...[
+        template.id.trim().toLowerCase(),
+        template.name.trim().toLowerCase(),
+      ],
+      for (final ref in extraRunRefs) ref.trim().toLowerCase(),
+    };
+    final routineRefs = {
+      for (final routine in routines) ...[
+        routine.id.trim().toLowerCase(),
+        routine.name.trim().toLowerCase(),
+        routineTitle(routine).trim().toLowerCase(),
+      ],
+      for (final ref in extraRoutineRefs) ref.trim().toLowerCase(),
+    };
+    final missing = <String>[];
+    for (final week in programme.weeks) {
+      for (final slots in week.days.values) {
+        for (final slot in slots) {
+          final ref = slot.isRun ? slot.runSessionId : (slot.isStrength ? slot.routineId : null);
+          if (ref == null || ref.trim().isEmpty) continue;
+          final known = slot.isRun
+              ? runRefs.contains(ref.trim().toLowerCase())
+              : routineRefs.contains(ref.trim().toLowerCase());
+          if (!known && !missing.contains(ref)) missing.add(ref);
+        }
+      }
+    }
+    return missing;
+  }
+
+  Programme _resolveProgramme(Programme programme, {required String id, required List<String> missing}) {
+    final weeks = <ProgrammeWeek>[];
+    for (final week in programme.weeks) {
+      final days = <int, List<ProgrammeSlot>>{};
+      for (final entry in week.days.entries) {
+        final slots = <ProgrammeSlot>[];
+        for (final slot in entry.value) {
+          if (slot.isRun) {
+            final ref = slot.runSessionId!;
+            final template = _runSessionByRef(ref);
+            if (template != null) {
+              slots.add(ProgrammeSlot.run(template.id, label: slot.label));
+            } else {
+              if (!missing.contains(ref)) missing.add(ref);
+              slots.add(slot);
+            }
+          } else if (slot.isStrength) {
+            final ref = slot.routineId!;
+            final routine = _routineByRef(ref);
+            if (routine != null) {
+              slots.add(ProgrammeSlot.routine(routine.id, label: slot.label));
+            } else {
+              if (!missing.contains(ref)) missing.add(ref);
+              slots.add(slot);
+            }
+          } else {
+            slots.add(slot);
+          }
+        }
+        days[entry.key] = slots;
+      }
+      weeks.add(ProgrammeWeek(phase: week.phase, days: days));
+    }
+    return Programme(
+      id: id,
+      name: programme.name,
+      notes: programme.notes,
+      source: programme.source,
+      licence: programme.licence,
+      weeks: weeks,
+      startDate: programme.startDate,
+    );
+  }
+
+  /// Applies parsed programmes after routines and run sessions have been
+  /// imported. Re-importing the same fixture replaces the programme by id or
+  /// name instead of duplicating it; unresolved references are reported.
+  ({int added, int updated, List<String> missing}) applyProgrammes(List<Programme> list) {
+    var added = 0;
+    var updated = 0;
+    final missing = <String>[];
+    for (final programme in list) {
+      final existing = existingProgrammeFor(programme);
+      final resolved = _resolveProgramme(
+        programme,
+        id: existing?.id ?? programme.id,
+        missing: missing,
+      );
+      saveProgramme(resolved);
+      if (existing == null) {
+        added++;
+      } else {
+        updated++;
+      }
+    }
+    return (added: added, updated: updated, missing: missing);
+  }
+
+  /// Export programme slots with routine references written as routine names,
+  /// so the pack can round-trip to another phone where routine ids differ.
+  Map<String, dynamic> programmeExportJson(Programme programme) {
+    final base = programme.toJson();
+    base['weeks'] = [
+      for (final week in programme.weeks)
+        {
+          if (week.phase.trim().isNotEmpty) 'phase': week.phase.trim(),
+          'days': {
+            for (final entry in week.days.entries)
+              '${entry.key}': [
+                for (final slot in entry.value)
+                  if (slot.isStrength && routineById(slot.routineId!) != null)
+                    {
+                      'routine': routineTitle(routineById(slot.routineId!)!),
+                      if (slot.label.trim().isNotEmpty) 'label': slot.label.trim(),
+                    }
+                  else
+                    slot.toJson(),
+              ],
+          },
+        },
+    ];
+    return base;
+  }
+
   Map<String, dynamic> programmeJson() => {
         if (programmes.isNotEmpty || programmeProgress.isNotEmpty)
           'programmeSchema': programmeSchemaVersion,

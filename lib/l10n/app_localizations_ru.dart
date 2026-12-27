@@ -7951,4 +7951,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Без цели';
+
+  @override
+  String get programmesTitle => 'Программы';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Недели: $n';
+  }
 }

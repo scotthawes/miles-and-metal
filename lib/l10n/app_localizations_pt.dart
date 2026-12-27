@@ -7712,4 +7712,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get runTargetNone => 'Sem meta';
+
+  @override
+  String get programmesTitle => 'Programas';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Semanas: $n';
+  }
 }

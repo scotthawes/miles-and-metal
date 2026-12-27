@@ -13539,6 +13539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No target'**
   String get runTargetNone;
+
+  /// No description provided for @programmesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Programmes'**
+  String get programmesTitle;
+
+  /// No description provided for @programmeWeekCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks: {n}'**
+  String programmeWeekCount(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

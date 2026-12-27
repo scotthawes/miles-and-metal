@@ -1981,5 +1981,7 @@
   "runPaceStrides": "شتاب‌ها",
   "runTargetPace": "بازه ریتم",
   "runTargetEffort": "تلاش",
-  "runTargetNone": "بدون هدف"
+  "runTargetNone": "بدون هدف",
+  "programmesTitle": "برنامه‌ها",
+  "programmeWeekCount": "هفته‌ها: {n}"
 }

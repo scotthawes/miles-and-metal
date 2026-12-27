@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Retas",
   "runTargetPace": "Faixa de ritmo",
   "runTargetEffort": "Esforço",
-  "runTargetNone": "Sem meta"
+  "runTargetNone": "Sem meta",
+  "programmesTitle": "Programas",
+  "programmeWeekCount": "Semanas: {n}"
 }

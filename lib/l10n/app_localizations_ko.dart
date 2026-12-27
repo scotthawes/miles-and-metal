@@ -7515,4 +7515,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get runTargetNone => '목표 없음';
+
+  @override
+  String get programmesTitle => '프로그램';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '주 수: $n';
+  }
 }

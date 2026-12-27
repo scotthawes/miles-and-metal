@@ -1981,5 +1981,7 @@
   "runPaceStrides": "Przebieżki",
   "runTargetPace": "Zakres tempa",
   "runTargetEffort": "Wysiłek",
-  "runTargetNone": "Brak celu"
+  "runTargetNone": "Brak celu",
+  "programmesTitle": "Programy",
+  "programmeWeekCount": "Tygodnie: {n}"
 }

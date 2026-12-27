@@ -1390,8 +1390,9 @@ class FitState extends FitCore
 
   static const _kindNames = ['normal', 'warmup', 'drop', 'failure', 'restpause', 'cluster'];
 
-  String exportPlanJson(List<Routine> list, {bool withSchedule = true}) {
-    return encodePlan({
+  String exportPlanJson(List<Routine> list,
+      {bool withSchedule = true, bool withProgrammes = false}) {
+    final map = <String, Object?>{
       'gymmane': 'plan',
       'v': 1,
       'unit': 'kg',
@@ -1437,8 +1438,16 @@ class FitState extends FitCore
             ],
           },
       ],
-    });
+    };
+    if (withProgrammes) {
+      map['intervalTemplates'] = intervalTemplatesJson();
+      map['programmes'] = [for (final programme in programmes) programmeExportJson(programme)];
+    }
+    return encodePlan(map);
   }
+
+  String exportProgrammePack({bool withSchedule = true}) =>
+      exportPlanJson(routines, withSchedule: withSchedule, withProgrammes: true);
 
   String planSummaryText(List<Routine> list) {
     final out = <String>[];
