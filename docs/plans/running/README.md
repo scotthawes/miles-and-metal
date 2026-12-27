@@ -44,8 +44,15 @@ Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com
   the session header shows the routine target; four-week running distance
   blocks are persisted, evaluated on completed weeks, and shown on Home and
   Progress.
-- **Still to verify on hardware (#19):** one lift through an adaptive phase
-  and one running week with the latest build. The automated suite is green.
+- **Running-centric programmes (#21):** session purposes/notes/targets,
+  multi-week programme model and completion state, pack import/export with an
+  original licence-clean starter fixture, programme schedule screen with
+  active switching and week phases, and Today integration for planned runs and
+  routines (prefilled start, linked completion, manual done/undo). Spec:
+  [`programmes.md`](programmes.md).
+- **Adaptive progression verified on hardware (#19):** one lift through an
+  adaptive phase and one running week with the latest build; all test data was
+  restored afterwards.
 ## Order of work
 
 1. 01 → 02 → 05 → 06 (the recorder spine, one vertical slice at a time)
