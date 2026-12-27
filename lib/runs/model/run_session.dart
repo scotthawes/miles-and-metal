@@ -248,6 +248,31 @@ class RunSession {
 
   RunSession withHcRecordId(String value) => _copy(newHcRecordId: value);
 
+  RunSession withTiming({required int elapsedSec, required int movingSec, List<RunSplit>? splits}) => RunSession(
+        id: id,
+        start: start,
+        end: end,
+        sport: sport,
+        type: type,
+        name: name,
+        elapsedSec: elapsedSec,
+        movingSec: movingSec,
+        distanceM: distanceM,
+        source: source,
+        avgHr: avgHr,
+        maxHr: maxHr,
+        kcal: kcal,
+        route: route,
+        hr: hr,
+        splits: splits ?? this.splits,
+        laps: laps,
+        interval: interval,
+        zoneSec: zoneSec,
+        note: note,
+        hcRecordId: hcRecordId,
+        migratedFrom: migratedFrom,
+      );
+
   RunSession _copy({String? name, RunType? type, Map<String, dynamic>? newInterval, String? newHcRecordId}) => RunSession(
         id: id,
         start: start,

@@ -35,6 +35,7 @@ Future<void> main() async {
   await RestAlarm.instance.init();
   fit.loadFromStore();
   await fit.migrateOutdoorCardioOnce();
+  await fit.repairRunTimingsOnce();
 
   await TrainingLog.instance.hydrate();
   fit.syncRunningBlock();

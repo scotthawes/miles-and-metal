@@ -33,6 +33,7 @@ import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
 import '../runs/recorder/hr_tracker.dart';
 import '../runs/migration/outdoor_cardio.dart';
+import '../runs/migration/timing_repair.dart';
 import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
@@ -745,6 +746,19 @@ class FitState extends FitCore
         restingHr: restingHr ?? 60,
       );
 
+  Future<int> repairRunTimingsOnce() async {
+    if (Store.instance.note('runTimingsV1') == '1') return 0;
+    var fixed = 0;
+    for (final summary in await RunStore.instance.list()) {
+      final run = await RunStore.instance.load(summary.id);
+      if (run == null) continue;
+      final repaired = repairRunTiming(run);
+      if (repaired != null && await RunStore.instance.save(repaired)) fixed++;
+    }
+    Store.instance.setNote('runTimingsV1', '1');
+    return fixed;
+  }
+
   Future<void> migrateOutdoorCardioOnce() async {
     if (Store.instance.note('runsMigratedV1') == '1') return;
     final result = migrateOutdoorCardio(sessions);
@@ -931,6 +945,7 @@ class FitState extends FitCore
     resetRoute('home');
     trainStep = 'select';
     Store.instance.removeNote('runsMigratedV1');
+    Store.instance.removeNote('runTimingsV1');
     persistNow();
     for (final s in oldSessions) {
       healthForget(s);
