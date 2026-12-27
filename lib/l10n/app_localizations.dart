@@ -13839,6 +13839,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} days/week'**
   String programmeDaysPerWeek(int n);
+
+  /// No description provided for @programmeEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit programme'**
+  String get programmeEditTitle;
+
+  /// No description provided for @programmeNewBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'New blank programme'**
+  String get programmeNewBlank;
+
+  /// No description provided for @programmeNewName.
+  ///
+  /// In en, this message translates to:
+  /// **'New programme'**
+  String get programmeNewName;
+
+  /// No description provided for @programmeAddWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Add week'**
+  String get programmeAddWeek;
+
+  /// No description provided for @programmeDuplicateWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate week'**
+  String get programmeDuplicateWeek;
+
+  /// No description provided for @programmeDeleteWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete week'**
+  String get programmeDeleteWeek;
+
+  /// No description provided for @programmeAddSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add session'**
+  String get programmeAddSlot;
+
+  /// No description provided for @programmeSlotEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit session'**
+  String get programmeSlotEdit;
+
+  /// No description provided for @programmeSlotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get programmeSlotLabel;
+
+  /// No description provided for @programmeSlotLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AM or PM'**
+  String get programmeSlotLabelHint;
+
+  /// No description provided for @programmeRunSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Run sessions'**
+  String get programmeRunSessions;
+
+  /// No description provided for @programmeRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get programmeRoutines;
+
+  /// No description provided for @programmeNewRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get programmeNewRoutine;
+
+  /// No description provided for @programmeEditRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get programmeEditRoutine;
+
+  /// No description provided for @programmeOpenIntervalBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval builder'**
+  String get programmeOpenIntervalBuilder;
+
+  /// No description provided for @programmeTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets'**
+  String get programmeTargets;
+
+  /// No description provided for @programmeEditTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit target'**
+  String get programmeEditTarget;
+
+  /// No description provided for @programmeManualTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get programmeManualTarget;
+
+  /// No description provided for @programmeResetTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Use routine target'**
+  String get programmeResetTarget;
+
+  /// No description provided for @programmePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get programmePhase;
+
+  /// No description provided for @programmeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get programmeNameLabel;
+
+  /// No description provided for @programmeDeleteProgrammeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete programme?'**
+  String get programmeDeleteProgrammeTitle;
+
+  /// No description provided for @programmeDeleteProgrammeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The programme and its schedule are deleted. Routines and activities stay.'**
+  String get programmeDeleteProgrammeBody;
+
+  /// No description provided for @programmeSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get programmeSeconds;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

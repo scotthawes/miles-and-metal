@@ -85,6 +85,23 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
+                  Row(children: [
+                    Expanded(child: _sectionTitle(gc, t.programmeSaved)),
+                    Pill(
+                      key: const ValueKey('programme-new-blank'),
+                      label: t.programmeNewBlank,
+                      bg: gc.bgRaised,
+                      fg: gc.accent,
+                      fontSize: 11.5,
+                      hPad: 11,
+                      vPad: 6,
+                      onTap: () {
+                        final programme = fit.createBlankProgramme();
+                        fit.openProgrammeEditor(programme.id);
+                      },
+                    ),
+                  ]),
+                  const SizedBox(height: 10),
                   if (fit.programmes.isEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 16),
@@ -94,8 +111,6 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                       ),
                     )
                   else ...[
-                    _sectionTitle(gc, t.programmeSaved),
-                    const SizedBox(height: 10),
                     _picker(gc, selected),
                     const SizedBox(height: 16),
                     if (selected != null) _detail(context, gc, selected),
@@ -400,6 +415,20 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 const SizedBox(height: 8),
                 Text(sourceLine, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
               ],
+              const SizedBox(height: 10),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Pill(
+                  key: const ValueKey('programme-edit'),
+                  label: t.editEntry,
+                  bg: gc.bgRaised2,
+                  fg: gc.accent,
+                  fontSize: 11.5,
+                  hPad: 11,
+                  vPad: 6,
+                  onTap: () => fit.openProgrammeEditor(programme.id),
+                ),
+              ),
               const SizedBox(height: 14),
               Row(
                 children: [

@@ -7978,4 +7978,77 @@ class AppLocalizationsPl extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n dni/tydzień';
   }
+
+  @override
+  String get programmeEditTitle => 'Edytuj program';
+
+  @override
+  String get programmeNewBlank => 'Nowy pusty program';
+
+  @override
+  String get programmeNewName => 'Nowy program';
+
+  @override
+  String get programmeAddWeek => 'Dodaj tydzień';
+
+  @override
+  String get programmeDuplicateWeek => 'Duplikuj tydzień';
+
+  @override
+  String get programmeDeleteWeek => 'Usuń tydzień';
+
+  @override
+  String get programmeAddSlot => 'Dodaj sesję';
+
+  @override
+  String get programmeSlotEdit => 'Edytuj sesję';
+
+  @override
+  String get programmeSlotLabel => 'Etykieta';
+
+  @override
+  String get programmeSlotLabelHint => 'np. AM lub PM';
+
+  @override
+  String get programmeRunSessions => 'Sesje biegowe';
+
+  @override
+  String get programmeRoutines => 'Rutyny';
+
+  @override
+  String get programmeNewRoutine => 'Nowa rutyna';
+
+  @override
+  String get programmeEditRoutine => 'Edytuj rutynę';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Kreator interwałów';
+
+  @override
+  String get programmeTargets => 'Cele';
+
+  @override
+  String get programmeEditTarget => 'Edytuj cel';
+
+  @override
+  String get programmeManualTarget => 'Ręczny';
+
+  @override
+  String get programmeResetTarget => 'Użyj celu rutyny';
+
+  @override
+  String get programmePhase => 'Faza';
+
+  @override
+  String get programmeNameLabel => 'Nazwa';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Usunąć program?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'Program i harmonogram zostaną usunięte. Rutyny i aktywności zostają.';
+
+  @override
+  String get programmeSeconds => 'Sekundy';
 }

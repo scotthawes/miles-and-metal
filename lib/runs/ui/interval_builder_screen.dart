@@ -14,12 +14,16 @@ import '../intervals/interval_names.dart';
 import '../model/run_session.dart';
 import 'run_start_sheet.dart';
 
-void showIntervalBuilder(BuildContext context) {
-  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const IntervalBuilderScreen()));
+void showIntervalBuilder(BuildContext context, {ValueChanged<IntervalTemplate>? onSaved}) {
+  Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (_) => IntervalBuilderScreen(onSaved: onSaved),
+  ));
 }
 
 class IntervalBuilderScreen extends StatefulWidget {
-  const IntervalBuilderScreen({super.key});
+  const IntervalBuilderScreen({super.key, this.onSaved});
+
+  final ValueChanged<IntervalTemplate>? onSaved;
 
   @override
   State<IntervalBuilderScreen> createState() => _IntervalBuilderScreenState();
@@ -82,6 +86,11 @@ class _IntervalBuilderScreenState extends State<IntervalBuilderScreen> {
       return;
     }
     fit.saveIntervalTemplate(template);
+    if (widget.onSaved != null) {
+      widget.onSaved!(template);
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
     setState(() {
       _editing = null;
       _invalid = false;

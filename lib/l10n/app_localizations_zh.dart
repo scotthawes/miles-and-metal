@@ -7602,6 +7602,78 @@ class AppLocalizationsZh extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '每周 $n 天';
   }
+
+  @override
+  String get programmeEditTitle => '编辑计划';
+
+  @override
+  String get programmeNewBlank => '新建空白计划';
+
+  @override
+  String get programmeNewName => '新计划';
+
+  @override
+  String get programmeAddWeek => '添加一周';
+
+  @override
+  String get programmeDuplicateWeek => '复制本周';
+
+  @override
+  String get programmeDeleteWeek => '删除本周';
+
+  @override
+  String get programmeAddSlot => '添加训练';
+
+  @override
+  String get programmeSlotEdit => '编辑训练';
+
+  @override
+  String get programmeSlotLabel => '标签';
+
+  @override
+  String get programmeSlotLabelHint => '例如 AM 或 PM';
+
+  @override
+  String get programmeRunSessions => '跑步训练';
+
+  @override
+  String get programmeRoutines => '训练动作';
+
+  @override
+  String get programmeNewRoutine => '新训练';
+
+  @override
+  String get programmeEditRoutine => '编辑训练';
+
+  @override
+  String get programmeOpenIntervalBuilder => '间歇构建器';
+
+  @override
+  String get programmeTargets => '目标';
+
+  @override
+  String get programmeEditTarget => '编辑目标';
+
+  @override
+  String get programmeManualTarget => '手动';
+
+  @override
+  String get programmeResetTarget => '使用训练目标';
+
+  @override
+  String get programmePhase => '阶段';
+
+  @override
+  String get programmeNameLabel => '名称';
+
+  @override
+  String get programmeDeleteProgrammeTitle => '删除计划？';
+
+  @override
+  String get programmeDeleteProgrammeBody => '计划和日程将被删除。训练和活动会保留。';
+
+  @override
+  String get programmeSeconds => '秒';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14232,4 +14304,76 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String programmeDaysPerWeek(int n) {
     return '每週 $n 天';
   }
+
+  @override
+  String get programmeEditTitle => '編輯計畫';
+
+  @override
+  String get programmeNewBlank => '新增空白計畫';
+
+  @override
+  String get programmeNewName => '新計畫';
+
+  @override
+  String get programmeAddWeek => '新增一週';
+
+  @override
+  String get programmeDuplicateWeek => '複製本週';
+
+  @override
+  String get programmeDeleteWeek => '刪除本週';
+
+  @override
+  String get programmeAddSlot => '新增訓練';
+
+  @override
+  String get programmeSlotEdit => '編輯訓練';
+
+  @override
+  String get programmeSlotLabel => '標籤';
+
+  @override
+  String get programmeSlotLabelHint => '例如 AM 或 PM';
+
+  @override
+  String get programmeRunSessions => '跑步訓練';
+
+  @override
+  String get programmeRoutines => '訓練動作';
+
+  @override
+  String get programmeNewRoutine => '新訓練';
+
+  @override
+  String get programmeEditRoutine => '編輯訓練';
+
+  @override
+  String get programmeOpenIntervalBuilder => '間歇建構器';
+
+  @override
+  String get programmeTargets => '目標';
+
+  @override
+  String get programmeEditTarget => '編輯目標';
+
+  @override
+  String get programmeManualTarget => '手動';
+
+  @override
+  String get programmeResetTarget => '使用訓練目標';
+
+  @override
+  String get programmePhase => '階段';
+
+  @override
+  String get programmeNameLabel => '名稱';
+
+  @override
+  String get programmeDeleteProgrammeTitle => '刪除計畫？';
+
+  @override
+  String get programmeDeleteProgrammeBody => '計畫和日程將被刪除。訓練和活動會保留。';
+
+  @override
+  String get programmeSeconds => '秒';
 }

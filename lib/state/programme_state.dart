@@ -5,6 +5,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
 
   final List<Programme> programmes = [];
   String activeProgrammeId = '';
+  String? editingProgrammeId;
   final Map<String, ProgrammeCompletion> programmeProgress = {};
   final Map<String, Map<String, dynamic>> programmeAdaptive = {};
   bool _weeklyPlanMigrated = false;
@@ -105,6 +106,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     programmeAdaptive.remove(id);
     final changedActive = activeProgrammeId == id;
     if (changedActive) activeProgrammeId = '';
+    if (editingProgrammeId == id) editingProgrammeId = null;
     if (id == myWeeklyPlanProgrammeId) {
       weeklyPlan.clear();
       planExtras.clear();
@@ -397,6 +399,32 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     return true;
   }
 
+  Programme createBlankProgramme({String? name, DateTime? startDate}) {
+    final id = newProgrammeId();
+    final day = startDate ?? DateTime.now();
+    final programme = Programme(
+      id: id,
+      name: (name ?? t.programmeNewName).trim().isEmpty ? t.programmeNewName : (name ?? t.programmeNewName).trim(),
+      startDate: DateTime(day.year, day.month, day.day),
+      weeks: const [ProgrammeWeek(phase: 'Base', days: {})],
+    );
+    programmes.add(programme);
+    _persist();
+    notifyListeners();
+    return programme;
+  }
+
+  void openProgrammeEditor(String id) {
+    if (programmeById(id) == null) return;
+    editingProgrammeId = id;
+    pushRoute('programme-edit');
+  }
+
+  void closeProgrammeEditor() {
+    editingProgrammeId = null;
+    popRoute(fallback: 'programmes');
+  }
+
   bool renameProgramme(String id, String name) {
     final next = name.trim();
     if (next.isEmpty) return false;
@@ -525,12 +553,10 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     if (programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length) return false;
     final week = programme.weeks[weekIndex];
     final slots = [...week.slotsOn(weekday)];
-    if (from < 0 || from >= slots.length || to < 0 || to > slots.length || from == to) return false;
+    if (from < 0 || from >= slots.length || to < 0 || to >= slots.length || from == to) return false;
     return _updateProgramme(id, (programme) {
       final slot = slots.removeAt(from);
-      var target = to;
-      if (target > from) target -= 1;
-      slots.insert(target.clamp(0, slots.length), slot);
+      slots.insert(to, slot);
       final weeks = [...programme.weeks];
       weeks[weekIndex] = _weekWithSlots(week, weekday, slots);
       return programme.copyWith(weeks: weeks);
@@ -796,6 +822,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
       for (final week in programme.weeks)
         {
           if (week.phase.trim().isNotEmpty) 'phase': week.phase.trim(),
+          if (week.targetKm != null) 'targetKm': week.targetKm,
           'days': {
             for (final entry in week.days.entries)
               '${entry.key}': [

@@ -24,6 +24,7 @@ import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
+import '../screens/programme_editor_screen.dart';
 import '../screens/programme_screen.dart';
 import '../screens/plan_import_sheet.dart';
 import '../screens/routine_edit_screen.dart';
@@ -600,6 +601,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'preferences' => t.settings,
         'routines' => t.routines,
         'programmes' => t.programmesTitle,
+        'programme-edit' => t.programmeEditTitle,
         'tools' => t.tools,
         'measures' => t.measures,
         'awards' => t.awardsTitle,
@@ -647,6 +649,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return RoutinesScreen();
       case 'programmes':
         return const ProgrammeScreen();
+      case 'programme-edit':
+        return const ProgrammeEditorScreen();
       case 'ai-plan':
         return AiPlanScreen();
       case 'routine-edit':

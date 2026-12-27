@@ -7876,4 +7876,76 @@ class AppLocalizationsTr extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n gün/hafta';
   }
+
+  @override
+  String get programmeEditTitle => 'Programı düzenle';
+
+  @override
+  String get programmeNewBlank => 'Yeni boş program';
+
+  @override
+  String get programmeNewName => 'Yeni program';
+
+  @override
+  String get programmeAddWeek => 'Hafta ekle';
+
+  @override
+  String get programmeDuplicateWeek => 'Haftayı çoğalt';
+
+  @override
+  String get programmeDeleteWeek => 'Haftayı sil';
+
+  @override
+  String get programmeAddSlot => 'Seans ekle';
+
+  @override
+  String get programmeSlotEdit => 'Seansı düzenle';
+
+  @override
+  String get programmeSlotLabel => 'Etiket';
+
+  @override
+  String get programmeSlotLabelHint => 'örn. AM veya PM';
+
+  @override
+  String get programmeRunSessions => 'Koşu seansları';
+
+  @override
+  String get programmeRoutines => 'Rutinler';
+
+  @override
+  String get programmeNewRoutine => 'Yeni rutin';
+
+  @override
+  String get programmeEditRoutine => 'Rutini düzenle';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Aralık oluşturucu';
+
+  @override
+  String get programmeTargets => 'Hedefler';
+
+  @override
+  String get programmeEditTarget => 'Hedefi düzenle';
+
+  @override
+  String get programmeManualTarget => 'Manuel';
+
+  @override
+  String get programmeResetTarget => 'Rutin hedefini kullan';
+
+  @override
+  String get programmePhase => 'Faz';
+
+  @override
+  String get programmeNameLabel => 'Ad';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Program silinsin mi?';
+
+  @override
+  String get programmeDeleteProgrammeBody => 'Program ve takvimi silinir. Rutinler ve aktiviteler kalır.';
+
+  @override
+  String get programmeSeconds => 'Saniye';
 }

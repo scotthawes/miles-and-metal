@@ -8112,4 +8112,77 @@ class AppLocalizationsRu extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n дн./нед.';
   }
+
+  @override
+  String get programmeEditTitle => 'Редактировать программу';
+
+  @override
+  String get programmeNewBlank => 'Новая пустая программа';
+
+  @override
+  String get programmeNewName => 'Новая программа';
+
+  @override
+  String get programmeAddWeek => 'Добавить неделю';
+
+  @override
+  String get programmeDuplicateWeek => 'Дублировать неделю';
+
+  @override
+  String get programmeDeleteWeek => 'Удалить неделю';
+
+  @override
+  String get programmeAddSlot => 'Добавить тренировку';
+
+  @override
+  String get programmeSlotEdit => 'Редактировать тренировку';
+
+  @override
+  String get programmeSlotLabel => 'Метка';
+
+  @override
+  String get programmeSlotLabelHint => 'напр. AM или PM';
+
+  @override
+  String get programmeRunSessions => 'Беговые тренировки';
+
+  @override
+  String get programmeRoutines => 'Рутины';
+
+  @override
+  String get programmeNewRoutine => 'Новая рутина';
+
+  @override
+  String get programmeEditRoutine => 'Редактировать рутину';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Конструктор интервалов';
+
+  @override
+  String get programmeTargets => 'Цели';
+
+  @override
+  String get programmeEditTarget => 'Изменить цель';
+
+  @override
+  String get programmeManualTarget => 'Вручную';
+
+  @override
+  String get programmeResetTarget => 'Использовать цель рутины';
+
+  @override
+  String get programmePhase => 'Фаза';
+
+  @override
+  String get programmeNameLabel => 'Название';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Удалить программу?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'Программа и расписание будут удалены. Рутины и активности останутся.';
+
+  @override
+  String get programmeSeconds => 'Секунды';
 }

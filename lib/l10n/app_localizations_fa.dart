@@ -7806,4 +7806,77 @@ class AppLocalizationsFa extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n روز/هفته';
   }
+
+  @override
+  String get programmeEditTitle => 'ویرایش برنامه';
+
+  @override
+  String get programmeNewBlank => 'برنامه خالی جدید';
+
+  @override
+  String get programmeNewName => 'برنامه جدید';
+
+  @override
+  String get programmeAddWeek => 'افزودن هفته';
+
+  @override
+  String get programmeDuplicateWeek => 'تکثیر هفته';
+
+  @override
+  String get programmeDeleteWeek => 'حذف هفته';
+
+  @override
+  String get programmeAddSlot => 'افزودن جلسه';
+
+  @override
+  String get programmeSlotEdit => 'ویرایش جلسه';
+
+  @override
+  String get programmeSlotLabel => 'برچسب';
+
+  @override
+  String get programmeSlotLabelHint => 'مثلاً AM یا PM';
+
+  @override
+  String get programmeRunSessions => 'جلسات دویدن';
+
+  @override
+  String get programmeRoutines => 'روتین‌ها';
+
+  @override
+  String get programmeNewRoutine => 'روتین جدید';
+
+  @override
+  String get programmeEditRoutine => 'ویرایش روتین';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'سازنده فاصله‌ها';
+
+  @override
+  String get programmeTargets => 'هدف‌ها';
+
+  @override
+  String get programmeEditTarget => 'ویرایش هدف';
+
+  @override
+  String get programmeManualTarget => 'دستی';
+
+  @override
+  String get programmeResetTarget => 'استفاده از هدف روتین';
+
+  @override
+  String get programmePhase => 'مرحله';
+
+  @override
+  String get programmeNameLabel => 'نام';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'حذف برنامه؟';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'برنامه و زمان‌بندی آن حذف می‌شود. روتین‌ها و فعالیت‌ها باقی می‌مانند.';
+
+  @override
+  String get programmeSeconds => 'ثانیه';
 }

@@ -1456,6 +1456,32 @@ class FitState extends FitCore
   String exportProgrammePack({bool withSchedule = true}) =>
       exportPlanJson(routines, withSchedule: withSchedule, withProgrammes: true);
 
+  /// Exports one programme with only the routines and run sessions it uses.
+  String exportSingleProgrammeJson(Programme programme) {
+    final routineIds = <String>{};
+    final templateIds = <String>{};
+    for (final week in programme.weeks) {
+      for (final slots in week.days.values) {
+        for (final slot in slots) {
+          if (slot.isStrength) routineIds.add(slot.routineId!);
+          if (slot.isRun) templateIds.add(slot.runSessionId!);
+        }
+      }
+    }
+    final selectedRoutines = [
+      for (final routine in routines)
+        if (routineIds.contains(routine.id)) routine,
+    ];
+    final map = jsonDecode(exportPlanJson(selectedRoutines, withSchedule: false))
+        as Map<String, dynamic>;
+    map['intervalTemplates'] = [
+      for (final template in intervalTemplates)
+        if (templateIds.contains(template.id)) template.toJson(),
+    ];
+    map['programmes'] = [programmeExportJson(programme)];
+    return encodePlan(map);
+  }
+
   String planSummaryText(List<Routine> list) {
     final out = <String>[];
     for (final r in list) {

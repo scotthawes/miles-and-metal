@@ -7664,4 +7664,76 @@ class AppLocalizationsJa extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '週$n日';
   }
+
+  @override
+  String get programmeEditTitle => 'プログラムを編集';
+
+  @override
+  String get programmeNewBlank => '新しい空のプログラム';
+
+  @override
+  String get programmeNewName => '新しいプログラム';
+
+  @override
+  String get programmeAddWeek => '週を追加';
+
+  @override
+  String get programmeDuplicateWeek => '週を複製';
+
+  @override
+  String get programmeDeleteWeek => '週を削除';
+
+  @override
+  String get programmeAddSlot => 'セッションを追加';
+
+  @override
+  String get programmeSlotEdit => 'セッションを編集';
+
+  @override
+  String get programmeSlotLabel => 'ラベル';
+
+  @override
+  String get programmeSlotLabelHint => '例：AM または PM';
+
+  @override
+  String get programmeRunSessions => 'ランニングセッション';
+
+  @override
+  String get programmeRoutines => 'ルーティン';
+
+  @override
+  String get programmeNewRoutine => '新しいルーティン';
+
+  @override
+  String get programmeEditRoutine => 'ルーティンを編集';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'インターバル作成';
+
+  @override
+  String get programmeTargets => 'ターゲット';
+
+  @override
+  String get programmeEditTarget => 'ターゲットを編集';
+
+  @override
+  String get programmeManualTarget => '手動';
+
+  @override
+  String get programmeResetTarget => 'ルーティンのターゲットを使う';
+
+  @override
+  String get programmePhase => 'フェーズ';
+
+  @override
+  String get programmeNameLabel => '名前';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'プログラムを削除？';
+
+  @override
+  String get programmeDeleteProgrammeBody => 'プログラムとスケジュールが削除されます。ルーティンとアクティビティは残ります。';
+
+  @override
+  String get programmeSeconds => '秒';
 }

@@ -7675,4 +7675,76 @@ class AppLocalizationsKo extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '주 $n일';
   }
+
+  @override
+  String get programmeEditTitle => '프로그램 편집';
+
+  @override
+  String get programmeNewBlank => '새 빈 프로그램';
+
+  @override
+  String get programmeNewName => '새 프로그램';
+
+  @override
+  String get programmeAddWeek => '주 추가';
+
+  @override
+  String get programmeDuplicateWeek => '주 복제';
+
+  @override
+  String get programmeDeleteWeek => '주 삭제';
+
+  @override
+  String get programmeAddSlot => '세션 추가';
+
+  @override
+  String get programmeSlotEdit => '세션 편집';
+
+  @override
+  String get programmeSlotLabel => '라벨';
+
+  @override
+  String get programmeSlotLabelHint => '예: AM 또는 PM';
+
+  @override
+  String get programmeRunSessions => '러닝 세션';
+
+  @override
+  String get programmeRoutines => '루틴';
+
+  @override
+  String get programmeNewRoutine => '새 루틴';
+
+  @override
+  String get programmeEditRoutine => '루틴 편집';
+
+  @override
+  String get programmeOpenIntervalBuilder => '인터벌 빌더';
+
+  @override
+  String get programmeTargets => '목표';
+
+  @override
+  String get programmeEditTarget => '목표 편집';
+
+  @override
+  String get programmeManualTarget => '수동';
+
+  @override
+  String get programmeResetTarget => '루틴 목표 사용';
+
+  @override
+  String get programmePhase => '단계';
+
+  @override
+  String get programmeNameLabel => '이름';
+
+  @override
+  String get programmeDeleteProgrammeTitle => '프로그램을 삭제할까요?';
+
+  @override
+  String get programmeDeleteProgrammeBody => '프로그램과 일정이 삭제됩니다. 루틴과 활동은 유지됩니다.';
+
+  @override
+  String get programmeSeconds => '초';
 }

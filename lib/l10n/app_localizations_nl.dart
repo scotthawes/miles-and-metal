@@ -7883,4 +7883,77 @@ class AppLocalizationsNl extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n dagen/week';
   }
+
+  @override
+  String get programmeEditTitle => 'Programma bewerken';
+
+  @override
+  String get programmeNewBlank => 'Nieuw leeg programma';
+
+  @override
+  String get programmeNewName => 'Nieuw programma';
+
+  @override
+  String get programmeAddWeek => 'Week toevoegen';
+
+  @override
+  String get programmeDuplicateWeek => 'Week dupliceren';
+
+  @override
+  String get programmeDeleteWeek => 'Week verwijderen';
+
+  @override
+  String get programmeAddSlot => 'Sessie toevoegen';
+
+  @override
+  String get programmeSlotEdit => 'Sessie bewerken';
+
+  @override
+  String get programmeSlotLabel => 'Label';
+
+  @override
+  String get programmeSlotLabelHint => 'bijv. AM of PM';
+
+  @override
+  String get programmeRunSessions => 'Loopsessies';
+
+  @override
+  String get programmeRoutines => 'Routines';
+
+  @override
+  String get programmeNewRoutine => 'Nieuwe routine';
+
+  @override
+  String get programmeEditRoutine => 'Routine bewerken';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Intervalbouwer';
+
+  @override
+  String get programmeTargets => 'Doelen';
+
+  @override
+  String get programmeEditTarget => 'Doel bewerken';
+
+  @override
+  String get programmeManualTarget => 'Handmatig';
+
+  @override
+  String get programmeResetTarget => 'Routinedoel gebruiken';
+
+  @override
+  String get programmePhase => 'Fase';
+
+  @override
+  String get programmeNameLabel => 'Naam';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Programma verwijderen?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'Het programma en de planning worden verwijderd. Routines en activiteiten blijven.';
+
+  @override
+  String get programmeSeconds => 'Seconden';
 }

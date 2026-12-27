@@ -7841,4 +7841,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String programmeDaysPerWeek(int n) {
     return '$n days/week';
   }
+
+  @override
+  String get programmeEditTitle => 'Edit programme';
+
+  @override
+  String get programmeNewBlank => 'New blank programme';
+
+  @override
+  String get programmeNewName => 'New programme';
+
+  @override
+  String get programmeAddWeek => 'Add week';
+
+  @override
+  String get programmeDuplicateWeek => 'Duplicate week';
+
+  @override
+  String get programmeDeleteWeek => 'Delete week';
+
+  @override
+  String get programmeAddSlot => 'Add session';
+
+  @override
+  String get programmeSlotEdit => 'Edit session';
+
+  @override
+  String get programmeSlotLabel => 'Label';
+
+  @override
+  String get programmeSlotLabelHint => 'e.g. AM or PM';
+
+  @override
+  String get programmeRunSessions => 'Run sessions';
+
+  @override
+  String get programmeRoutines => 'Routines';
+
+  @override
+  String get programmeNewRoutine => 'New routine';
+
+  @override
+  String get programmeEditRoutine => 'Edit routine';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Interval builder';
+
+  @override
+  String get programmeTargets => 'Targets';
+
+  @override
+  String get programmeEditTarget => 'Edit target';
+
+  @override
+  String get programmeManualTarget => 'Manual';
+
+  @override
+  String get programmeResetTarget => 'Use routine target';
+
+  @override
+  String get programmePhase => 'Phase';
+
+  @override
+  String get programmeNameLabel => 'Name';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Delete programme?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'The programme and its schedule are deleted. Routines and activities stay.';
+
+  @override
+  String get programmeSeconds => 'Seconds';
 }
