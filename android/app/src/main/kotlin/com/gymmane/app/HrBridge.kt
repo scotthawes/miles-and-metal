@@ -44,7 +44,7 @@ object HrBridge {
     private var pendingConnect: MethodChannel.Result? = null
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var pendingAction: (() -> Unit)? = null
-    private var suppressDrop = false
+    private var suppressDrop: BluetoothGatt? = null
     private val seen = mutableSetOf<String>()
 
     private val adapter: BluetoothAdapter?
@@ -134,14 +134,16 @@ object HrBridge {
         stopScan()
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
-                val address = result.device.address
-                if (!seen.add(address)) return
-                val name = result.scanRecord?.deviceName ?: result.device.name ?: return
-                emit(mapOf("event" to "found", "id" to address, "name" to name))
+                main.post {
+                    val address = result.device.address
+                    if (!seen.add(address)) return@post
+                    val name = result.scanRecord?.deviceName ?: result.device.name ?: return@post
+                    emit(mapOf("event" to "found", "id" to address, "name" to name))
+                }
             }
 
             override fun onScanFailed(errorCode: Int) {
-                emit(mapOf("event" to "drop", "reason" to "scan"))
+                main.post { emit(mapOf("event" to "drop", "reason" to "scan")) }
             }
         }
         scanning = callback
@@ -168,6 +170,9 @@ object HrBridge {
 
     private fun connect(address: String, result: MethodChannel.Result) {
         close()
+        val previous = pendingConnect
+        pendingConnect = null
+        previous?.success(null)
         val adapter = adapter
         if (adapter == null || !adapter.isEnabled) {
             result.success(null)
@@ -185,9 +190,14 @@ object HrBridge {
         } else {
             device.connectGatt(activity, false, gattCallback)
         }
+        if (transport == null) {
+            pendingConnect = null
+            result.success(null)
+            return
+        }
         gatt = transport
         main.postDelayed({
-            val pending = pendingConnect
+            val pending = if (this.gatt === transport) pendingConnect else null
             if (pending != null) {
                 pendingConnect = null
                 pending.success(null)
@@ -198,34 +208,54 @@ object HrBridge {
 
     private val gattCallback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
-            if (newState == BluetoothProfile.STATE_CONNECTED) {
-                gatt.discoverServices()
-            } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-                if (!suppressDrop) emit(mapOf("event" to "drop", "reason" to "disconnected"))
-                val pending = pendingConnect
-                pendingConnect = null
-                pending?.success(null)
-                gatt.close()
-                if (this@HrBridge.gatt === gatt) this@HrBridge.gatt = null
+            main.post {
+                if (newState == BluetoothProfile.STATE_CONNECTED) {
+                    if (this@HrBridge.gatt === gatt) gatt.discoverServices()
+                    return@post
+                }
+                if (newState != BluetoothProfile.STATE_DISCONNECTED) return@post
+                val active = this@HrBridge.gatt === gatt
+                val deliberate = suppressDrop === gatt
+                if (deliberate) suppressDrop = null
+                if (active) {
+                    if (!deliberate) emit(mapOf("event" to "drop", "reason" to "disconnected"))
+                    val pending = pendingConnect
+                    pendingConnect = null
+                    pending?.success(null)
+                    this@HrBridge.gatt = null
+                }
+                try {
+                    gatt.close()
+                } catch (_: SecurityException) {
+                }
             }
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
-            val service = gatt.getService(HR_SERVICE)
-            val measurement = service?.getCharacteristic(HR_MEASUREMENT)
-            if (measurement == null) {
+            main.post {
+                if (this@HrBridge.gatt !== gatt) {
+                    try {
+                        gatt.close()
+                    } catch (_: SecurityException) {
+                    }
+                    return@post
+                }
+                val service = gatt.getService(HR_SERVICE)
+                val measurement = service?.getCharacteristic(HR_MEASUREMENT)
+                if (measurement == null || status != BluetoothGatt.GATT_SUCCESS) {
+                    val pending = pendingConnect
+                    pendingConnect = null
+                    pending?.success(null)
+                    close()
+                    return@post
+                }
+                gatt.setCharacteristicNotification(measurement, true)
+                enableNotifications(gatt, measurement)
+                gatt.getService(BATTERY_SERVICE)?.getCharacteristic(BATTERY_LEVEL)?.let { gatt.readCharacteristic(it) }
                 val pending = pendingConnect
                 pendingConnect = null
-                pending?.success(null)
-                close()
-                return
+                pending?.success(mapOf("id" to gatt.device.address, "name" to (gatt.device.name ?: gatt.device.address)))
             }
-            gatt.setCharacteristicNotification(measurement, true)
-            enableNotifications(gatt, measurement)
-            gatt.getService(BATTERY_SERVICE)?.getCharacteristic(BATTERY_LEVEL)?.let { gatt.readCharacteristic(it) }
-            val pending = pendingConnect
-            pendingConnect = null
-            pending?.success(mapOf("id" to gatt.device.address, "name" to (gatt.device.name ?: gatt.device.address)))
         }
 
         @Deprecated("Deprecated in Java")
@@ -295,15 +325,21 @@ object HrBridge {
     private fun close() {
         stopScan()
         seen.clear()
+        val unanswered = pendingConnect
+        pendingConnect = null
+        unanswered?.success(null)
         val current = gatt
         gatt = null
         if (current != null) {
-            suppressDrop = true
+            suppressDrop = current
             try {
                 current.disconnect()
+            } catch (_: SecurityException) {
             } finally {
-                current.close()
-                suppressDrop = false
+                try {
+                    current.close()
+                } catch (_: SecurityException) {
+                }
             }
         }
     }
