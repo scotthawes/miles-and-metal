@@ -41,6 +41,6 @@ strap screen ignored the stream, so a denied scan left the button reading
 - `test/i18n_test.dart` for key parity and no hard-coded copy.
 - The device pass still checks the denial end to end: deny Bluetooth once, open
   the strap screen, scan, and use the card's shortcut.
-- A strap denial during a run is not surfaced on the live screen; it keeps
-  "Searching…". Runs record without a strap, so this is a follow-up, not a
-  blocker.
+- A `permission` or `scan` drop while a run is connecting now surfaces the same
+  copy on the live screen's HR row and stops further retries instead of
+  sitting on "Searching…". `test/run_hr_link_test.dart` covers both reasons.

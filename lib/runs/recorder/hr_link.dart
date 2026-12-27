@@ -23,6 +23,7 @@ class HrLink implements HrSource {
 
   final StreamController<HrSample> _samples = StreamController<HrSample>.broadcast();
   final StreamController<HrLinkState> _states = StreamController<HrLinkState>.broadcast();
+  final StreamController<String> _failureEvents = StreamController<String>.broadcast();
 
   HrLinkState _state = HrLinkState.off;
   HrDevice? _device;
@@ -30,9 +31,17 @@ class HrLink implements HrSource {
   StreamSubscription<Object>? _dropSub;
   bool _stopped = false;
   int _failures = 0;
+  String? _failure;
+  bool _blocked = false;
 
   @override
   HrLinkState get state => _state;
+
+  /// Why the last attempt stopped, when the platform reported a reason
+  /// (a denied Bluetooth permission or an adapter that is off).
+  String? get failure => _failure;
+
+  Stream<String> get failures => _failureEvents.stream;
 
   @override
   HrDevice? get device => _device;
@@ -48,12 +57,17 @@ class HrLink implements HrSource {
     if (_state == HrLinkState.connected || _state == HrLinkState.searching) return true;
     _stopped = false;
     _failures = 0;
+    _failure = null;
+    _blocked = false;
+    _listenDrops();
     return _attempt(reconnecting: false);
   }
 
   @override
   Future<void> disconnect() async {
     _stopped = true;
+    _blocked = false;
+    _failure = null;
     _unlisten();
     try {
       await transport.disconnect();
@@ -65,12 +79,17 @@ class HrLink implements HrSource {
 
   Future<void> dispose() async {
     await disconnect();
+    await _failureEvents.close();
     await _samples.close();
     await _states.close();
   }
 
   Future<bool> _attempt({required bool reconnecting}) async {
     if (_stopped) return false;
+    if (_blocked) {
+      _setState(HrLinkState.failed);
+      return false;
+    }
     _setState(reconnecting ? HrLinkState.reconnecting : HrLinkState.searching);
     HrDevice? device;
     try {
@@ -79,9 +98,14 @@ class HrLink implements HrSource {
       device = null;
     }
     if (_stopped) return false;
+    if (_blocked) {
+      _setState(HrLinkState.failed);
+      return false;
+    }
     if (device != null) {
       _device = device;
       _failures = 0;
+      _failure = null;
       _listen();
       _setState(HrLinkState.connected);
       return true;
@@ -91,6 +115,10 @@ class HrLink implements HrSource {
 
   Future<bool> _retry() async {
     if (_stopped) return false;
+    if (_blocked) {
+      _setState(HrLinkState.failed);
+      return false;
+    }
     if (_failures >= retryDelays.length) {
       _setState(HrLinkState.failed);
       return false;
@@ -98,11 +126,16 @@ class HrLink implements HrSource {
     final wait = retryDelays[_failures++];
     _setState(HrLinkState.reconnecting);
     await Future<void>.delayed(wait);
+    if (_stopped) return false;
     return _attempt(reconnecting: true);
   }
 
   void _listen() {
     _sampleSub ??= transport.samples.listen(_samples.add);
+    _listenDrops();
+  }
+
+  void _listenDrops() {
     _dropSub ??= transport.drops.listen(_onDrop);
   }
 
@@ -114,8 +147,18 @@ class HrLink implements HrSource {
   }
 
   void _onDrop(Object reason) {
-    if (_stopped || _state != HrLinkState.connected) return;
-    _unlisten();
+    if (_stopped) return;
+    if (_state != HrLinkState.connected) {
+      final text = reason is String ? reason : 'drop';
+      if (text == 'permission' || text == 'scan') {
+        _blocked = true;
+        _failure = text;
+        if (!_failureEvents.isClosed) _failureEvents.add(text);
+      }
+      return;
+    }
+    _sampleSub?.cancel();
+    _sampleSub = null;
     _failures = 0;
     _setState(HrLinkState.reconnecting);
     unawaited(_retry());

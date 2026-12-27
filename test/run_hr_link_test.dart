@@ -43,7 +43,7 @@ class FakeTransport implements HrTransport {
 
   void beat(int ms, int bpm) => _samples.add(HrSample(ms, bpm));
 
-  void drop() => _drops.add('lost');
+  void drop([String reason = 'lost']) => _drops.add(reason);
 }
 
 void main() {
@@ -113,6 +113,66 @@ void main() {
     transport.beat(1000, 140);
     await settle();
     expect(beats.single.bpm, 140);
+  });
+
+  test('a permission drop while connecting fails once with the reason', () async {
+    transport.succeed = false;
+    final hr = HrLink(
+      transport: transport,
+      connectTimeout: const Duration(milliseconds: 20),
+      retryDelays: const [Duration(milliseconds: 20), Duration(milliseconds: 20)],
+    );
+    final reasons = <String>[];
+    hr.failures.listen(reasons.add);
+
+    final pending = hr.connect();
+    await settle();
+    transport.drop('permission');
+
+    expect(await pending, isFalse);
+    await settle();
+    expect(hr.state, HrLinkState.failed);
+    expect(hr.failure, 'permission');
+    expect(reasons, ['permission']);
+    expect(transport.connects, 1, reason: 'no further attempt starts after the permission drop');
+  });
+
+  test('a scan drop while connecting fails with the bluetooth reason', () async {
+    transport.succeed = false;
+    final hr = HrLink(
+      transport: transport,
+      connectTimeout: const Duration(milliseconds: 20),
+      retryDelays: const [Duration(milliseconds: 20), Duration(milliseconds: 20)],
+    );
+    final reasons = <String>[];
+    hr.failures.listen(reasons.add);
+
+    final pending = hr.connect();
+    await settle();
+    transport.drop('scan');
+
+    expect(await pending, isFalse);
+    await settle();
+    expect(hr.state, HrLinkState.failed);
+    expect(hr.failure, 'scan');
+    expect(reasons, ['scan']);
+  });
+
+  test('a later successful connect clears the failure reason', () async {
+    transport.succeed = false;
+    final hr = HrLink(transport: transport, retryDelays: const [Duration(milliseconds: 20)]);
+    final pending = hr.connect();
+    await settle();
+    transport.drop('permission');
+    expect(await pending, isFalse);
+    await settle();
+    expect(hr.failure, 'permission');
+
+    transport.succeed = true;
+    expect(await hr.connect(), isTrue);
+    await settle();
+    expect(hr.state, HrLinkState.connected);
+    expect(hr.failure, isNull);
   });
 
   test('disconnecting goes quiet and off', () async {

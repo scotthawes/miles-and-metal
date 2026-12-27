@@ -80,7 +80,9 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   BleHrTransport? _transport;
   HrLink? _link;
   StreamSubscription<HrLinkState>? _hrStateSub;
+  StreamSubscription<String>? _hrFailureSub;
   HrLinkState _hrState = HrLinkState.off;
+  String? _hrFailure;
   bool _finishing = false;
   bool _muted = false;
   bool _locationDenied = false;
@@ -100,6 +102,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
       _link = link;
       _hrState = link.state;
       _hrStateSub = link.states.listen(_onHrState);
+      _hrFailureSub = link.failures.listen(_onHrFailure);
       hr = link;
     }
     final treadmill = RunSetup.treadmill;
@@ -146,6 +149,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _hrStateSub?.cancel();
+    _hrFailureSub?.cancel();
     RunService.onAction = null;
     unawaited(RunService.stop());
     _run.removeListener(_speakCues);
@@ -195,10 +199,28 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
 
   void _onHrState(HrLinkState state) {
     final was = _hrState;
-    if (mounted) setState(() => _hrState = state);
+    if (mounted) {
+      setState(() {
+        _hrState = state;
+        if (state == HrLinkState.connected) _hrFailure = null;
+      });
+    }
     if (state == HrLinkState.connected && was == HrLinkState.reconnecting) {
       _speak(t.hrStrapConnected);
     }
+  }
+
+  void _onHrFailure(String reason) {
+    if (!mounted) return;
+    setState(() => _hrFailure = reason);
+  }
+
+  String get _hrText {
+    if (_hrFailure == 'permission') return t.hrStrapPermission;
+    if (_hrFailure == 'scan') return t.hrStrapBluetoothOff;
+    if (_hrState == HrLinkState.reconnecting) return t.hrStrapReconnecting;
+    if (_hrState == HrLinkState.failed) return t.hrStrapFailed;
+    return t.hrStrapSearching;
   }
 
   void _speak(String text) {
@@ -390,9 +412,11 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                           Text(t.runZone(fit.zoneModel.zoneFor(bpm)),
                               style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
                         ] else
-                          Text(
-                            _hrState == HrLinkState.reconnecting ? t.hrStrapReconnecting : t.hrStrapSearching,
-                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
+                          Expanded(
+                            child: Text(
+                              _hrText,
+                              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
+                            ),
                           ),
                       ]),
                     ],
