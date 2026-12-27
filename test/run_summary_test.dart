@@ -93,6 +93,7 @@ void main() {
 
   testWidgets('starting a run closes the sheet that opened the setup sheet',
       (tester) async {
+    fit.toggleDiscipline('run');
     await pumpSheet(tester, (context) => showStartSheet(context));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();

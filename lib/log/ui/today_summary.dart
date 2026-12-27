@@ -40,19 +40,19 @@ class TodaySummaryCard extends StatelessWidget {
           const SizedBox(height: 16),
           if ((fit.trainsLift && !hasLift) || (fit.trainsDistance && !hasRun))
             Row(children: [
-              if (fit.trainsLift && !hasLift)
+              if (fit.trainsLift) ...[
                 Expanded(
                   child: PrimaryButton(
-                    label: hasRun ? t.startWorkout : t.trainAgain,
+                    label: hasLift ? t.trainAgain : t.startWorkout,
                     height: 48,
-                    bg: hasRun ? gc.bgRaised2 : null,
-                    fg: hasRun ? gc.text : null,
+                    bg: hasLift ? gc.bgRaised2 : null,
+                    fg: hasLift ? gc.text : null,
                     onTap: () => showStartSheet(context),
                   ),
                 ),
-              if (fit.trainsLift && !hasLift && fit.trainsDistance && !hasRun)
-                const SizedBox(width: 10),
-              if (fit.trainsDistance && !hasRun)
+                if (fit.trainsDistance) const SizedBox(width: 10),
+              ],
+              if (fit.trainsDistance)
                 Expanded(
                   child: PrimaryButton(
                     label: t.runStartTitle,

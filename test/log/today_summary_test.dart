@@ -15,6 +15,7 @@ void main() {
 
   setUp(() {
     fit.resetAllData();
+    fit.toggleDiscipline('run');
     setAppLanguage('en');
   });
 
