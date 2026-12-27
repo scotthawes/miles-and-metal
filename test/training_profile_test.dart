@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/screens/training_profile_sheet.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -170,5 +172,46 @@ void main() {
     fit.goRoutines();
     await tester.pumpAndSettle();
     expect(find.text(t.templates), findsWidgets);
+  });
+
+  Widget host(Widget body) => MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(body: SafeArea(child: body)),
+      );
+
+  testWidgets('#18 onboarding step writes disciplines and aim and keeps one discipline', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(host(const TrainingProfileChoices()));
+    await tester.tap(find.text(t.trainLifting));
+    await tester.pump();
+    expect(fit.disciplines, {'lift'}, reason: 'the last discipline cannot be removed');
+
+    await tester.tap(find.text(t.trainRunning));
+    await tester.pump();
+    await tester.tap(find.text(t.trainAimDistance));
+    await tester.pump();
+    expect(fit.disciplines, {'lift', 'run'});
+    expect(fit.aim, 'distance');
+    fit.persistNow();
+    await tester.pump();
+  });
+
+  testWidgets('#18 the settings sheet writes the same profile state', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(host(const TrainingProfileSheet()));
+    await tester.tap(find.text(t.trainRunning));
+    await tester.pump();
+    await tester.tap(find.text(t.trainAimDistance));
+    await tester.pump();
+    expect(fit.disciplines, {'lift', 'run'});
+    expect(fit.aim, 'distance');
+    fit.persistNow();
+    await tester.pump();
   });
 }
