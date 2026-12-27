@@ -192,7 +192,7 @@ void main() {
     expect(done.completedAt, at);
 
     final backup = fit.toJson();
-    expect(backup['programmeSchema'], 1);
+    expect(backup['programmeSchema'], 2);
     expect(backup.containsKey('programmes'), isTrue);
     expect(backup['activeProgramme'], 'p1');
     expect((backup['programmeProgress'] as Map), hasLength(1));

@@ -479,13 +479,16 @@ void main() {
     expect(find.byType(PrimaryButton), findsWidgets);
   });
 
-  test('an active programme leaves the repeating weekly plan independent', () {
+  test('routine weekday toggles edit My weekly plan even while another programme drives Today', () {
     importStarter();
     final planLift = addLift('Weekly Plan Lift');
     fit.togglePlanDay(DateTime.now().weekday, planLift);
 
-    expect(fit.activeProgramme, isNotNull);
-    expect(fit.routinesOn(DateTime.now()).map((r) => r.id), contains(planLift));
+    expect(fit.activeProgramme?.id, isNot(myWeeklyPlanProgrammeId));
+    expect(fit.myWeeklyPlan, isNotNull);
+    expect(fit.myWeeklyPlanRoutinesOn(DateTime.now()).map((r) => r.id), contains(planLift));
+    expect(fit.routinesOn(DateTime.now()), isEmpty,
+        reason: 'the active dated/imported programme owns the Today routine schedule');
   });
 }
 
