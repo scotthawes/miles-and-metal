@@ -8083,7 +8083,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get programmeSaveActivate => 'Сохранить и активировать';
 
   @override
-  String get programmeSavedToast => 'Программа сохранена и активирована';
+  String get programmeSavedToast => 'План запущен';
 
   @override
   String get programmeWarnings => 'Предупреждения';
@@ -8252,4 +8252,176 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get programmePrefilledHint =>
       'Некоторые значения заполнены из истории. Измените их перед предпросмотром.';
+
+  @override
+  String get programmeActivePlan => 'Активный план';
+
+  @override
+  String get programmeNoActivePlan => 'Нет активного плана';
+
+  @override
+  String get programmeStartPlan => 'Начать план';
+
+  @override
+  String get programmeStartPlanBody => 'Выберите план, следуйте ему неделя за неделей и завершите его.';
+
+  @override
+  String get programmeChoosePlan => 'Выбрать план';
+
+  @override
+  String get programmeSwitchPlan => 'Сменить план';
+
+  @override
+  String get programmeSwitchHint => 'Новый план заменит текущий.';
+
+  @override
+  String get programmeImportPack => 'Импортировать пакет';
+
+  @override
+  String get programmeFinishPlan => 'Завершить план';
+
+  @override
+  String get programmeFinishTitle => 'Завершить этот план?';
+
+  @override
+  String get programmeFinishBody =>
+      'Вы можете начать новый план в любой момент. Записанные тренировки останутся в истории.';
+
+  @override
+  String get programmeRepeating => 'Повторяющийся недельный план';
+
+  @override
+  String get programmeViewSchedule => 'Открыть расписание';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Изменить недельный план';
+
+  @override
+  String get programmeComplete => 'План завершён';
+
+  @override
+  String get programmeCompleteBody => 'Отличная работа. Начните новый план, когда будете готовы.';
+
+  @override
+  String get programmeStartNext => 'Начать следующий план';
+
+  @override
+  String get programmeStatWeeks => 'Недели';
+
+  @override
+  String get programmeStatSessions => 'Тренировки';
+
+  @override
+  String get programmeStatDistance => 'Дистанция';
+
+  @override
+  String get programmeRecommended => 'Рекомендовано для вас';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Показать все планы ($n)';
+  }
+
+  @override
+  String get programmeShowFewer => 'Показать меньше';
+
+  @override
+  String get programmeGoalGym => 'Зал';
+
+  @override
+  String get programmeGoalRunning => 'Бег';
+
+  @override
+  String get programmeGoalBoth => 'Оба';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max дней в неделю';
+  }
+
+  @override
+  String get programmeExperience => 'Опыт';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Дней в неделю';
+
+  @override
+  String get programmeMoreOptions => 'Больше настроек';
+
+  @override
+  String get programmeMoreOptionsHint => 'объём, забег, дни, инвентарь, даты';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Показать все недели ($n)';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Скрыть лишние недели';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n тренировок',
+      many: '$n тренировок',
+      few: '$n тренировки',
+      one: '1 тренировка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n пробежек',
+      many: '$n пробежек',
+      few: '$n пробежки',
+      one: '1 пробежка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n силовых',
+      many: '$n силовых',
+      few: '$n силовые',
+      one: '1 силовая',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'в неделю';
+
+  @override
+  String get programmeAboutPlan => 'Об этом плане';
+
+  @override
+  String get programmeScheduleTitle => 'Расписание';
+
+  @override
+  String get programmePlanSettings => 'Настройки плана';
+
+  @override
+  String get programmeNoSessionsWeek => 'На этой неделе тренировок нет.';
+
+  @override
+  String get programmeChangeSession => 'Сменить тренировку';
+
+  @override
+  String get programmeSessionLabel => 'Тренировка';
+
+  @override
+  String get programmeSelectDay => 'Выберите день';
+
+  @override
+  String get programmeTrainingSuggestion => 'Рекомендация по тренировкам — подстраивайте под самочувствие.';
 }

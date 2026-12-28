@@ -4,8 +4,9 @@ Fork of `InlitX/GymMane` at `7579501`, branch `feat/running`.
 Spec: [`spec.md`](spec.md) · Research: [`training-research.md`](training-research.md)
 (session catalogue, Scullion/Luis Orta deep dives, wider plans and GymMane
 programme implications) · Programme specs: [`programmes.md`](programmes.md),
-[`programme-tailoring.md`](programme-tailoring.md) and the UI polish pass
-[`programme-ui-polish.md`](programme-ui-polish.md).
+[`programme-tailoring.md`](programme-tailoring.md), the UI polish pass
+[`programme-ui-polish.md`](programme-ui-polish.md) and the simplification /
+start-finish pass [`programme-ui-simplify.md`](programme-ui-simplify.md).
 
 Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com/scotthawes/GymMane/issues/1);
 `issues/` keeps an archived copy of the original files.

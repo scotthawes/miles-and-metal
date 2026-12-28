@@ -7777,7 +7777,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get programmeSaveActivate => 'ذخیره و فعال‌سازی';
 
   @override
-  String get programmeSavedToast => 'برنامه ذخیره و فعال شد';
+  String get programmeSavedToast => 'برنامه شروع شد';
 
   @override
   String get programmeWarnings => 'هشدارها';
@@ -7942,4 +7942,155 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get programmePrefilledHint => 'برخی مقادیر از سابقه شما پر شده‌اند. پیش از پیش‌نمایش ویرایش کنید.';
+
+  @override
+  String get programmeActivePlan => 'برنامه فعال';
+
+  @override
+  String get programmeNoActivePlan => 'برنامه فعالی نیست';
+
+  @override
+  String get programmeStartPlan => 'شروع یک برنامه';
+
+  @override
+  String get programmeStartPlanBody => 'یک برنامه انتخاب کنید، هفته‌به‌هفته دنبالش کنید و تمامش کنید.';
+
+  @override
+  String get programmeChoosePlan => 'انتخاب برنامه';
+
+  @override
+  String get programmeSwitchPlan => 'تغییر برنامه';
+
+  @override
+  String get programmeSwitchHint => 'شروع برنامه جدید جای برنامه فعلی را می‌گیرد.';
+
+  @override
+  String get programmeImportPack => 'وارد کردن بسته';
+
+  @override
+  String get programmeFinishPlan => 'پایان برنامه';
+
+  @override
+  String get programmeFinishTitle => 'این برنامه تمام شود؟';
+
+  @override
+  String get programmeFinishBody =>
+      'هر زمان بخواهید می‌توانید برنامه جدیدی شروع کنید. جلسات ثبت‌شده در تاریخچه می‌مانند.';
+
+  @override
+  String get programmeRepeating => 'برنامه هفتگی تکرارشونده';
+
+  @override
+  String get programmeViewSchedule => 'مشاهده برنامه';
+
+  @override
+  String get programmeEditWeeklyPlan => 'ویرایش برنامه هفتگی';
+
+  @override
+  String get programmeComplete => 'برنامه کامل شد';
+
+  @override
+  String get programmeCompleteBody => 'کار خوبی بود. هر وقت آماده بودید برنامه دیگری شروع کنید.';
+
+  @override
+  String get programmeStartNext => 'شروع برنامه بعدی';
+
+  @override
+  String get programmeStatWeeks => 'هفته‌ها';
+
+  @override
+  String get programmeStatSessions => 'جلسات';
+
+  @override
+  String get programmeStatDistance => 'مسافت';
+
+  @override
+  String get programmeRecommended => 'پیشنهاد برای شما';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'نمایش همه $n برنامه';
+  }
+
+  @override
+  String get programmeShowFewer => 'نمایش کمتر';
+
+  @override
+  String get programmeGoalGym => 'باشگاه';
+
+  @override
+  String get programmeGoalRunning => 'دویدن';
+
+  @override
+  String get programmeGoalBoth => 'هر دو';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max روز در هفته';
+  }
+
+  @override
+  String get programmeExperience => 'تجربه';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'روزهای هفته';
+
+  @override
+  String get programmeMoreOptions => 'گزینه‌های بیشتر';
+
+  @override
+  String get programmeMoreOptionsHint => 'حجم، مسابقه، روزها، تجهیزات، تاریخ‌ها';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'نمایش همه $n هفته';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'پنهان کردن هفته‌های اضافه';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n جلسه', one: '۱ جلسه');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n دو', one: '۱ دو');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n جلسه قدرتی', one: '۱ جلسه قدرتی');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'در هفته';
+
+  @override
+  String get programmeAboutPlan => 'درباره این برنامه';
+
+  @override
+  String get programmeScheduleTitle => 'برنامه زمانی';
+
+  @override
+  String get programmePlanSettings => 'تنظیمات برنامه';
+
+  @override
+  String get programmeNoSessionsWeek => 'این هفته جلسه‌ای نیست.';
+
+  @override
+  String get programmeChangeSession => 'تغییر جلسه';
+
+  @override
+  String get programmeSessionLabel => 'جلسه';
+
+  @override
+  String get programmeSelectDay => 'یک روز انتخاب کنید';
+
+  @override
+  String get programmeTrainingSuggestion => 'پیشنهاد تمرینی — آن را بر اساس حال خود تنظیم کنید.';
 }

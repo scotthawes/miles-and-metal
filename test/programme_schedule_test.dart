@@ -18,6 +18,7 @@ import 'package:gymmane/runs/ui/programme_slot_card.dart';
 import 'package:gymmane/runs/ui/programme_today_card.dart';
 import 'package:gymmane/runs/ui/run_start_sheet.dart';
 import 'package:gymmane/screens/home_screen.dart';
+import 'package:gymmane/screens/programme_editor_screen.dart';
 import 'package:gymmane/screens/programme_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/plan_share.dart';
@@ -380,7 +381,7 @@ void main() {
     await settle(tester, 4);
   });
 
-  testWidgets('programme screen shows weeks, phases, missing slots and switches active programme', (tester) async {
+  testWidgets('programmes summary opens the schedule and switches saved active plans', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
@@ -424,40 +425,61 @@ void main() {
     ));
     await settle(tester);
 
+    // No active plan: the two saved plans are listed under Start a plan.
     expect(fit.activeProgrammeId, isEmpty);
-    expect(find.text('Screen Programme'), findsWidgets);
-    expect(find.textContaining('Weeks: 2'), findsOneWidget);
-    expect(find.textContaining('Base → Build'), findsOneWidget);
-    expect(find.text('Easy + strides'), findsOneWidget);
-    expect(find.text('Base Lift'), findsOneWidget);
-    expect(find.textContaining('Week 1'), findsOneWidget);
-    expect(find.byKey(const ValueKey('programme-activate')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-start-card')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-saved-p-screen')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-saved-p-other')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('programme-activate')));
+    await tester.tap(find.byKey(const ValueKey('programme-saved-p-screen')));
     await settle(tester);
     expect(fit.activeProgrammeId, 'p-screen');
+    expect(find.byKey(const ValueKey('programme-active-card')), findsOneWidget);
+    expect(find.text('Screen Programme'), findsOneWidget);
+    expect(find.textContaining(t.programmeWeekOf(1, 2)), findsOneWidget);
+    expect(find.textContaining('Base'), findsWidgets);
+    expect(find.byKey(const ValueKey('programme-view-schedule')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('programme-week-next')));
+    // Opening the schedule shows week phases, sessions and missing references.
+    await tester.tap(find.byKey(const ValueKey('programme-view-schedule')));
     await settle(tester);
-    expect(find.textContaining('Week 2'), findsOneWidget);
-    expect(find.text('BUILD'), findsWidgets);
-    expect(find.text('Missing Lift'), findsOneWidget);
-    expect(find.textContaining(t.programmeMissing), findsOneWidget);
-    final missingKey = programmeSlotKey('p-screen', 1, 1, 0);
-    await tester.tap(find.byKey(ValueKey('programme-done-$missingKey')));
+    expect(fit.route, 'programme-edit');
+    expect(fit.editingProgrammeId, 'p-screen');
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: ProgrammeEditorScreen()),
+    ));
     await settle(tester);
-    expect(fit.isProgrammeSlotDone('p-screen', 1, 1, 0), isTrue);
+    expect(find.text(t.programmeScheduleTitle), findsOneWidget);
+    expect(find.text(t.programmeWeekOf(1, 2)), findsOneWidget);
+    expect(find.text('Easy + strides'), findsOneWidget);
+    expect(find.text('Base Lift'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('programme-start-today')));
+    await tester.tap(find.byKey(const ValueKey('editor-week-next')));
     await settle(tester);
-    expect(fit.programmeById('p-screen')!.startDate, start);
-    expect(find.textContaining('Week 1'), findsOneWidget);
+    expect(find.text(t.programmeWeekOf(2, 2)), findsOneWidget);
+    expect(find.text('Missing Lift'), findsWidgets);
+    expect(find.textContaining(t.programmeMissing), findsWidgets);
 
-    await tester.tap(find.byKey(const ValueKey('programme-pick-p-other')));
+    // Back on the summary, switching goes through the overflow menu and saved plans.
+    fit.closeProgrammeEditor();
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: ProgrammeScreen()),
+    ));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('programme-overflow')));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('programme-menu-switch')));
+    await settle(tester);
+    expect(find.text(t.programmeSwitchHint), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('programme-saved-p-other')));
     await settle(tester);
     expect(fit.activeProgrammeId, 'p-other');
-    expect(find.textContaining('Other Programme'), findsWidgets);
-    expect(find.text('ACTIVE'), findsOneWidget);
+    expect(find.text('Other Programme'), findsOneWidget);
+    expect(find.text(t.actActive.toUpperCase()), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
   });
 
   testWidgets('Home shows the active programme sessions for today alongside ad hoc actions', (tester) async {

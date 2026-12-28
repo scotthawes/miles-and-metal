@@ -7573,7 +7573,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get programmeSaveActivate => '保存并启用';
 
   @override
-  String get programmeSavedToast => '计划已保存并启用';
+  String get programmeSavedToast => '计划已开始';
 
   @override
   String get programmeWarnings => '警告';
@@ -7731,6 +7731,156 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get programmePrefilledHint => '部分数值已根据历史记录预填。预览前可随意修改。';
+
+  @override
+  String get programmeActivePlan => '进行中的计划';
+
+  @override
+  String get programmeNoActivePlan => '没有进行中的计划';
+
+  @override
+  String get programmeStartPlan => '开始计划';
+
+  @override
+  String get programmeStartPlanBody => '选择一个计划，按周执行并完成它。';
+
+  @override
+  String get programmeChoosePlan => '选择计划';
+
+  @override
+  String get programmeSwitchPlan => '切换计划';
+
+  @override
+  String get programmeSwitchHint => '开始新计划会替换当前计划。';
+
+  @override
+  String get programmeImportPack => '导入包';
+
+  @override
+  String get programmeFinishPlan => '结束计划';
+
+  @override
+  String get programmeFinishTitle => '结束这个计划？';
+
+  @override
+  String get programmeFinishBody => '你可以随时开始新计划。已记录的课次会保留在历史中。';
+
+  @override
+  String get programmeRepeating => '每周重复计划';
+
+  @override
+  String get programmeViewSchedule => '查看日程';
+
+  @override
+  String get programmeEditWeeklyPlan => '编辑每周计划';
+
+  @override
+  String get programmeComplete => '计划已完成';
+
+  @override
+  String get programmeCompleteBody => '干得好。准备好后就开始下一个计划吧。';
+
+  @override
+  String get programmeStartNext => '开始下一个计划';
+
+  @override
+  String get programmeStatWeeks => '周数';
+
+  @override
+  String get programmeStatSessions => '课次';
+
+  @override
+  String get programmeStatDistance => '距离';
+
+  @override
+  String get programmeRecommended => '为你推荐';
+
+  @override
+  String programmeShowAll(int n) {
+    return '查看全部 $n 个计划';
+  }
+
+  @override
+  String get programmeShowFewer => '收起';
+
+  @override
+  String get programmeGoalGym => '健身房';
+
+  @override
+  String get programmeGoalRunning => '跑步';
+
+  @override
+  String get programmeGoalBoth => '两者';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '每周 $min–$max 天';
+  }
+
+  @override
+  String get programmeExperience => '经验';
+
+  @override
+  String get programmeDaysPerWeekLabel => '每周天数';
+
+  @override
+  String get programmeMoreOptions => '更多选项';
+
+  @override
+  String get programmeMoreOptionsHint => '训练量、比赛、星期、器械、日期';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '查看全部 $n 周';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '隐藏多余周';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 个课次');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次跑步');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次力量');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '每周';
+
+  @override
+  String get programmeAboutPlan => '关于此计划';
+
+  @override
+  String get programmeScheduleTitle => '日程';
+
+  @override
+  String get programmePlanSettings => '计划设置';
+
+  @override
+  String get programmeNoSessionsWeek => '本周没有课次。';
+
+  @override
+  String get programmeChangeSession => '更换课次';
+
+  @override
+  String get programmeSessionLabel => '课次';
+
+  @override
+  String get programmeSelectDay => '选择星期';
+
+  @override
+  String get programmeTrainingSuggestion => '训练建议——请根据身体感受调整。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14332,7 +14482,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get programmeSaveActivate => '儲存並啟用';
 
   @override
-  String get programmeSavedToast => '計畫已儲存並啟用';
+  String get programmeSavedToast => '計畫已開始';
 
   @override
   String get programmeWarnings => '警告';
@@ -14490,4 +14640,154 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get programmePrefilledHint => '部分數值已依歷史紀錄預填。預覽前可自由修改。';
+
+  @override
+  String get programmeActivePlan => '進行中的計畫';
+
+  @override
+  String get programmeNoActivePlan => '沒有進行中的計畫';
+
+  @override
+  String get programmeStartPlan => '開始計畫';
+
+  @override
+  String get programmeStartPlanBody => '選擇一個計畫，按週執行並完成它。';
+
+  @override
+  String get programmeChoosePlan => '選擇計畫';
+
+  @override
+  String get programmeSwitchPlan => '切換計畫';
+
+  @override
+  String get programmeSwitchHint => '開始新計畫會取代目前的計畫。';
+
+  @override
+  String get programmeImportPack => '匯入套件';
+
+  @override
+  String get programmeFinishPlan => '結束計畫';
+
+  @override
+  String get programmeFinishTitle => '結束這個計畫？';
+
+  @override
+  String get programmeFinishBody => '你可以隨時開始新計畫。已記錄的課次會保留在歷史中。';
+
+  @override
+  String get programmeRepeating => '每週重複計畫';
+
+  @override
+  String get programmeViewSchedule => '查看行程';
+
+  @override
+  String get programmeEditWeeklyPlan => '編輯每週計畫';
+
+  @override
+  String get programmeComplete => '計畫已完成';
+
+  @override
+  String get programmeCompleteBody => '做得好。準備好後就開始下一個計畫吧。';
+
+  @override
+  String get programmeStartNext => '開始下一個計畫';
+
+  @override
+  String get programmeStatWeeks => '週數';
+
+  @override
+  String get programmeStatSessions => '課次';
+
+  @override
+  String get programmeStatDistance => '距離';
+
+  @override
+  String get programmeRecommended => '為你推薦';
+
+  @override
+  String programmeShowAll(int n) {
+    return '查看全部 $n 個計畫';
+  }
+
+  @override
+  String get programmeShowFewer => '收合';
+
+  @override
+  String get programmeGoalGym => '健身房';
+
+  @override
+  String get programmeGoalRunning => '跑步';
+
+  @override
+  String get programmeGoalBoth => '兩者';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '每週 $min–$max 天';
+  }
+
+  @override
+  String get programmeExperience => '經驗';
+
+  @override
+  String get programmeDaysPerWeekLabel => '每週天數';
+
+  @override
+  String get programmeMoreOptions => '更多選項';
+
+  @override
+  String get programmeMoreOptionsHint => '訓練量、比賽、星期、器材、日期';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '查看全部 $n 週';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '隱藏多餘週';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個課次');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次跑步');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次力量');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '每週';
+
+  @override
+  String get programmeAboutPlan => '關於此計畫';
+
+  @override
+  String get programmeScheduleTitle => '行程';
+
+  @override
+  String get programmePlanSettings => '計畫設定';
+
+  @override
+  String get programmeNoSessionsWeek => '本週沒有課次。';
+
+  @override
+  String get programmeChangeSession => '更換課次';
+
+  @override
+  String get programmeSessionLabel => '課次';
+
+  @override
+  String get programmeSelectDay => '選擇星期';
+
+  @override
+  String get programmeTrainingSuggestion => '訓練建議——請依身體感受調整。';
 }

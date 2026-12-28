@@ -7855,7 +7855,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get programmeSaveActivate => 'Opslaan en activeren';
 
   @override
-  String get programmeSavedToast => 'Programma opgeslagen en geactiveerd';
+  String get programmeSavedToast => 'Plan gestart';
 
   @override
   String get programmeWarnings => 'Waarschuwingen';
@@ -8020,4 +8020,160 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get programmePrefilledHint =>
       'Sommige waarden zijn vooraf ingevuld uit je geschiedenis. Pas ze aan vóór de voorbeeldweergave.';
+
+  @override
+  String get programmeActivePlan => 'Actief plan';
+
+  @override
+  String get programmeNoActivePlan => 'Geen actief plan';
+
+  @override
+  String get programmeStartPlan => 'Start een plan';
+
+  @override
+  String get programmeStartPlanBody => 'Kies een plan, volg het week voor week en maak het af.';
+
+  @override
+  String get programmeChoosePlan => 'Kies een plan';
+
+  @override
+  String get programmeSwitchPlan => 'Wissel van plan';
+
+  @override
+  String get programmeSwitchHint => 'Een nieuw plan starten vervangt je huidige plan.';
+
+  @override
+  String get programmeImportPack => 'Pakket importeren';
+
+  @override
+  String get programmeFinishPlan => 'Plan afronden';
+
+  @override
+  String get programmeFinishTitle => 'Dit plan afronden?';
+
+  @override
+  String get programmeFinishBody =>
+      'Je kunt altijd een nieuw plan starten. Geregistreerde sessies blijven in je geschiedenis.';
+
+  @override
+  String get programmeRepeating => 'Herhalend weekplan';
+
+  @override
+  String get programmeViewSchedule => 'Schema bekijken';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Weekplan bewerken';
+
+  @override
+  String get programmeComplete => 'Plan voltooid';
+
+  @override
+  String get programmeCompleteBody => 'Goed gedaan. Start een nieuw plan wanneer je klaar bent.';
+
+  @override
+  String get programmeStartNext => 'Volgend plan starten';
+
+  @override
+  String get programmeStatWeeks => 'Weken';
+
+  @override
+  String get programmeStatSessions => 'Sessies';
+
+  @override
+  String get programmeStatDistance => 'Afstand';
+
+  @override
+  String get programmeRecommended => 'Aanbevolen voor jou';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Alle $n programma\'s tonen';
+  }
+
+  @override
+  String get programmeShowFewer => 'Minder tonen';
+
+  @override
+  String get programmeGoalGym => 'Sportschool';
+
+  @override
+  String get programmeGoalRunning => 'Hardlopen';
+
+  @override
+  String get programmeGoalBoth => 'Beide';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max dagen/week';
+  }
+
+  @override
+  String get programmeExperience => 'Ervaring';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Dagen per week';
+
+  @override
+  String get programmeMoreOptions => 'Meer opties';
+
+  @override
+  String get programmeMoreOptionsHint => 'omvang, race, dagen, materiaal, data';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Alle $n weken tonen';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Extra weken verbergen';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sessies', one: '1 sessie');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n loops', one: '1 loop');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n krachtsessies',
+      one: '1 krachtsessie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'per week';
+
+  @override
+  String get programmeAboutPlan => 'Over dit plan';
+
+  @override
+  String get programmeScheduleTitle => 'Schema';
+
+  @override
+  String get programmePlanSettings => 'Planinstellingen';
+
+  @override
+  String get programmeNoSessionsWeek => 'Geen sessies deze week.';
+
+  @override
+  String get programmeChangeSession => 'Sessie wijzigen';
+
+  @override
+  String get programmeSessionLabel => 'Sessie';
+
+  @override
+  String get programmeSelectDay => 'Kies een dag';
+
+  @override
+  String get programmeTrainingSuggestion => 'Trainingssuggestie — pas aan hoe je je voelt.';
 }

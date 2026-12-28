@@ -7646,7 +7646,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get programmeSaveActivate => '저장 및 활성화';
 
   @override
-  String get programmeSavedToast => '프로그램이 저장되고 활성화되었습니다';
+  String get programmeSavedToast => '플랜을 시작했습니다';
 
   @override
   String get programmeWarnings => '경고';
@@ -7804,4 +7804,154 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get programmePrefilledHint => '일부 값이 기록에서 미리 채워졌습니다. 미리 보기 전에 수정할 수 있습니다.';
+
+  @override
+  String get programmeActivePlan => '활성 플랜';
+
+  @override
+  String get programmeNoActivePlan => '활성 플랜 없음';
+
+  @override
+  String get programmeStartPlan => '플랜 시작';
+
+  @override
+  String get programmeStartPlanBody => '플랜을 고르고 매주 따라가며 완료하세요.';
+
+  @override
+  String get programmeChoosePlan => '플랜 선택';
+
+  @override
+  String get programmeSwitchPlan => '플랜 변경';
+
+  @override
+  String get programmeSwitchHint => '새 플랜을 시작하면 현재 플랜이 대체됩니다.';
+
+  @override
+  String get programmeImportPack => '패키지 가져오기';
+
+  @override
+  String get programmeFinishPlan => '플랜 종료';
+
+  @override
+  String get programmeFinishTitle => '이 플랜을 종료할까요?';
+
+  @override
+  String get programmeFinishBody => '언제든 새 플랜을 시작할 수 있습니다. 기록한 세션은 기록에 남습니다.';
+
+  @override
+  String get programmeRepeating => '반복 주간 플랜';
+
+  @override
+  String get programmeViewSchedule => '일정 보기';
+
+  @override
+  String get programmeEditWeeklyPlan => '주간 플랜 편집';
+
+  @override
+  String get programmeComplete => '플랜 완료';
+
+  @override
+  String get programmeCompleteBody => '수고했어요. 준비되면 다른 플랜을 시작하세요.';
+
+  @override
+  String get programmeStartNext => '다음 플랜 시작';
+
+  @override
+  String get programmeStatWeeks => '주';
+
+  @override
+  String get programmeStatSessions => '세션';
+
+  @override
+  String get programmeStatDistance => '거리';
+
+  @override
+  String get programmeRecommended => '맞춤 추천';
+
+  @override
+  String programmeShowAll(int n) {
+    return '전체 $n개 플랜 보기';
+  }
+
+  @override
+  String get programmeShowFewer => '간단히 보기';
+
+  @override
+  String get programmeGoalGym => '헬스장';
+
+  @override
+  String get programmeGoalRunning => '러닝';
+
+  @override
+  String get programmeGoalBoth => '둘 다';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '주 $min–$max일';
+  }
+
+  @override
+  String get programmeExperience => '경험';
+
+  @override
+  String get programmeDaysPerWeekLabel => '주당 일수';
+
+  @override
+  String get programmeMoreOptions => '추가 옵션';
+
+  @override
+  String get programmeMoreOptionsHint => '볼륨, 레이스, 요일, 장비, 날짜';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '전체 $n주 보기';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '추가 주 숨기기';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 세션');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 러닝');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 근력');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '주당';
+
+  @override
+  String get programmeAboutPlan => '이 플랜 정보';
+
+  @override
+  String get programmeScheduleTitle => '일정';
+
+  @override
+  String get programmePlanSettings => '플랜 설정';
+
+  @override
+  String get programmeNoSessionsWeek => '이번 주에는 세션이 없습니다.';
+
+  @override
+  String get programmeChangeSession => '세션 변경';
+
+  @override
+  String get programmeSessionLabel => '세션';
+
+  @override
+  String get programmeSelectDay => '요일 선택';
+
+  @override
+  String get programmeTrainingSuggestion => '훈련 제안 — 몸 상태에 맞게 조정하세요.';
 }

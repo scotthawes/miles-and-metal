@@ -7847,7 +7847,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get programmeSaveActivate => 'Kaydet ve etkinleştir';
 
   @override
-  String get programmeSavedToast => 'Program kaydedildi ve etkinleştirildi';
+  String get programmeSavedToast => 'Plan başlatıldı';
 
   @override
   String get programmeWarnings => 'Uyarılar';
@@ -8007,4 +8007,161 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get programmePrefilledHint =>
       'Bazı değerler geçmişinden dolduruldu. Önizlemeden önce düzenleyebilirsin.';
+
+  @override
+  String get programmeActivePlan => 'Aktif plan';
+
+  @override
+  String get programmeNoActivePlan => 'Aktif plan yok';
+
+  @override
+  String get programmeStartPlan => 'Plan başlat';
+
+  @override
+  String get programmeStartPlanBody => 'Bir plan seç, hafta hafta takip et ve tamamla.';
+
+  @override
+  String get programmeChoosePlan => 'Plan seç';
+
+  @override
+  String get programmeSwitchPlan => 'Plan değiştir';
+
+  @override
+  String get programmeSwitchHint => 'Yeni bir plan başlatmak mevcut planın yerine geçer.';
+
+  @override
+  String get programmeImportPack => 'Paketi içe aktar';
+
+  @override
+  String get programmeFinishPlan => 'Planı bitir';
+
+  @override
+  String get programmeFinishTitle => 'Bu plan bitirilsin mi?';
+
+  @override
+  String get programmeFinishBody =>
+      'İstediğin zaman yeni bir plan başlatabilirsin. Kayıtlı antrenmanlar geçmişinde kalır.';
+
+  @override
+  String get programmeRepeating => 'Tekrarlanan haftalık plan';
+
+  @override
+  String get programmeViewSchedule => 'Programı görüntüle';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Haftalık planı düzenle';
+
+  @override
+  String get programmeComplete => 'Plan tamamlandı';
+
+  @override
+  String get programmeCompleteBody => 'Aferin. Hazır olduğunda yeni bir plan başlat.';
+
+  @override
+  String get programmeStartNext => 'Sonraki planı başlat';
+
+  @override
+  String get programmeStatWeeks => 'Hafta';
+
+  @override
+  String get programmeStatSessions => 'Antrenman';
+
+  @override
+  String get programmeStatDistance => 'Mesafe';
+
+  @override
+  String get programmeRecommended => 'Sana önerilenler';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Tüm $n programı göster';
+  }
+
+  @override
+  String get programmeShowFewer => 'Daha az göster';
+
+  @override
+  String get programmeGoalGym => 'Spor salonu';
+
+  @override
+  String get programmeGoalRunning => 'Koşu';
+
+  @override
+  String get programmeGoalBoth => 'İkisi de';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return 'Haftada $min–$max gün';
+  }
+
+  @override
+  String get programmeExperience => 'Deneyim';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Haftalık gün sayısı';
+
+  @override
+  String get programmeMoreOptions => 'Daha fazla seçenek';
+
+  @override
+  String get programmeMoreOptionsHint => 'hacim, yarış, günler, ekipman, tarihler';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Tüm $n haftayı göster';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Ekstra haftaları gizle';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n antrenman', one: '1 antrenman');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n koşu', one: '1 koşu');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kuvvet antrenmanı',
+      one: '1 kuvvet antrenmanı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'haftada';
+
+  @override
+  String get programmeAboutPlan => 'Bu plan hakkında';
+
+  @override
+  String get programmeScheduleTitle => 'Program';
+
+  @override
+  String get programmePlanSettings => 'Plan ayarları';
+
+  @override
+  String get programmeNoSessionsWeek => 'Bu hafta antrenman yok.';
+
+  @override
+  String get programmeChangeSession => 'Antrenmanı değiştir';
+
+  @override
+  String get programmeSessionLabel => 'Antrenman';
+
+  @override
+  String get programmeSelectDay => 'Gün seç';
+
+  @override
+  String get programmeTrainingSuggestion =>
+      'Antrenman önerisi — kendini nasıl hissediyorsan ona göre ayarla.';
 }

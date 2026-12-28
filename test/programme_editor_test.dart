@@ -138,8 +138,8 @@ void main() {
       home: const Scaffold(body: ProgrammeScreen()),
     ));
     await settle(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-plan')));
-    await tapVisible(tester, find.byKey(const ValueKey('programme-new-blank')));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-overflow')));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-menu-new')));
     expect(fit.route, 'programme-edit');
     expect(fit.editingProgrammeId, isNotNull);
     final id = fit.editingProgrammeId!;
@@ -150,7 +150,18 @@ void main() {
       home: const Scaffold(body: ProgrammeEditorScreen()),
     ));
     await settle(tester);
+    expect(find.text(t.programmeScheduleTitle), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-plan-settings')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-name')), findsNothing);
+    expect(find.byKey(const ValueKey('editor-share')), findsNothing);
+    expect(find.text(t.programmeNoSessionsWeek), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-add-session')), findsOneWidget);
+    // No per-day plus buttons are rendered.
+    expect(find.byKey(const ValueKey('editor-add-slot-0-1')), findsNothing);
 
+    await tapVisible(tester, find.byKey(const ValueKey('editor-plan-settings')));
+    expect(find.byKey(const ValueKey('editor-name')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-share')), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('editor-name')), 'Autumn Base');
     await tester.enterText(find.byKey(const ValueKey('editor-notes')), 'Build steadily');
     await settle(tester, 3);
@@ -190,11 +201,15 @@ void main() {
     expect(find.byKey(const ValueKey('editor-week-1')), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const ValueKey('editor-week-prev')));
-    // Add a routine slot and a run slot to Monday.
-    await tapVisible(tester, find.byKey(const ValueKey('editor-add-slot-0-1')));
+    // Add a routine slot and a run slot to Monday via the Add session sheet.
+    await tapVisible(tester, find.byKey(const ValueKey('editor-add-session')));
+    await tapVisible(tester, find.byKey(const ValueKey('editor-add-day-1')));
     await tapVisible(tester, find.byKey(ValueKey('editor-pick-routine-$routineId')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1), hasLength(1));
-    await tapVisible(tester, find.byKey(const ValueKey('editor-add-slot-0-1')));
+    // Only Monday has sessions, so other weekdays are not rendered.
+    expect(find.text(t.weekday(2).toUpperCase()), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-add-session')));
+    await tapVisible(tester, find.byKey(const ValueKey('editor-add-day-1')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-pick-run-plan-run')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1), hasLength(2));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1).last.isRun, isTrue);
@@ -202,7 +217,6 @@ void main() {
     expect(find.byKey(const ValueKey('editor-slot-edit-0-1-0')), findsNothing);
     expect(find.byKey(const ValueKey('editor-slot-remove-0-1-0')), findsNothing);
     expect(tester.getSize(find.byKey(const ValueKey('editor-slot-0-1-0'))).height, greaterThanOrEqualTo(44));
-    expect(tester.getSize(find.byKey(const ValueKey('editor-add-slot-0-1'))).width, greaterThanOrEqualTo(40));
 
     // Reorder via the slot sheet: move run above routine then back.
     await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-1')));
@@ -346,7 +360,10 @@ void main() {
       home: const Scaffold(body: ProgrammeEditorScreen()),
     ));
     await settle(tester);
-    expect(find.textContaining(t.programmeEditTitle.toUpperCase()), findsNothing);
+    expect(find.text(t.programmeScheduleTitle), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-plan-settings')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-name')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-plan-settings')));
     expect(find.byKey(const ValueKey('editor-name')), findsOneWidget);
     expect(find.byKey(const ValueKey('editor-week-0')), findsOneWidget);
     expect(find.byKey(const ValueKey('editor-slot-0-1-0')), findsOneWidget);
@@ -418,6 +435,8 @@ void main() {
     }
     expect(day, isNotNull);
     await tapVisible(tester, find.byKey(ValueKey('editor-slot-0-$day-0')));
+    expect(find.byKey(const ValueKey('editor-pick-run-b-run')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-change-session')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-pick-run-b-run')));
     expect(fit.programmeById(id)!.weeks.first.slotsOn(day!).first.runSessionId, 'b-run');
     await tester.pumpWidget(const SizedBox());
@@ -436,6 +455,8 @@ void main() {
       home: const Scaffold(body: ProgrammeEditorScreen()),
     ));
     await settle(tester);
+    expect(find.byKey(const ValueKey('editor-delete')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-plan-settings')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-delete')));
     await settle(tester, 4);
     expect(find.text(t.programmeDeleteProgrammeTitle), findsOneWidget);

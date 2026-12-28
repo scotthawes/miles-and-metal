@@ -47,6 +47,7 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
   final Map<int, TextEditingController> _phaseControllers = {};
   String? _loadedId;
   int _selectedWeek = 0;
+  bool _planSettingsOpen = false;
 
   @override
   void dispose() {
@@ -64,6 +65,7 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     _name.text = programme.name;
     _notes.text = programme.notes;
     _selectedWeek = 0;
+    _planSettingsOpen = false;
     _resetPhaseControllers();
   }
 
@@ -152,24 +154,17 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: riseAll([
                   ScreenHeader(
-                    title: t.programmeEditTitle,
+                    title: t.programmeScheduleTitle,
                     onBack: fit.closeProgrammeEditor,
                     titleSize: 22,
-                    actions: [
-                      Semantics(
-                        button: true,
-                        label: t.share,
-                        child: RoundAction(
-                          key: const ValueKey('editor-share'),
-                          onTap: () => shareProgrammePack(programme),
-                          child: Icon(PhosphorIconsRegular.shareNetwork, size: 17, color: gc.text),
-                        ),
-                      ),
-                    ],
                   ),
-                  const SizedBox(height: 18),
-                  _settingsCard(context, gc, programme, active),
                   const SizedBox(height: 16),
+                  _settingsToggle(gc, programme),
+                  if (_planSettingsOpen) ...[
+                    const SizedBox(height: 8),
+                    _settingsCard(context, gc, programme, active),
+                  ],
+                  const SizedBox(height: 14),
                   if (weekCount > 0) ...[
                     _weekNavigator(gc, weekCount, selectedWeek),
                     const SizedBox(height: 10),
@@ -201,17 +196,61 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     );
   }
 
+  Widget _settingsToggle(GymColors gc, Programme programme) {
+    final name = programme.isMyWeeklyPlan
+        ? t.myWeeklyPlanName
+        : (programme.name.isEmpty ? t.programmeNewName : programme.name);
+    final start = programme.startDate == null
+        ? t.programmeStartDateTitle
+        : t.programmeStartDate(t.longDate(programme.startDate!));
+    return Pressable(
+      key: const ValueKey('editor-plan-settings'),
+      onTap: () => setState(() => _planSettingsOpen = !_planSettingsOpen),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+        child: Row(children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.programmePlanSettings,
+                    style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
+                const SizedBox(height: 2),
+                Text('$name · $start',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            _planSettingsOpen ? PhosphorIconsRegular.caretUp : PhosphorIconsRegular.caretRight,
+            size: 15,
+            color: gc.textSecondary,
+          ),
+        ]),
+      ),
+    );
+  }
+
   Widget _settingsCard(BuildContext context, GymColors gc, Programme programme, bool active) {
+    final sourceLine = [
+      if ((programme.source ?? '').trim().isNotEmpty) programme.source!.trim(),
+      if ((programme.licence ?? '').trim().isNotEmpty) programme.licence!.trim(),
+    ].join(' · ');
     return Container(
+      key: const ValueKey('editor-settings-panel'),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
             Expanded(
               child: Text(
-                programme.isMyWeeklyPlan ? t.programmeEditTitle : (programme.name.isEmpty ? t.programmeNewName : programme.name),
+                programme.isMyWeeklyPlan ? t.myWeeklyPlanName : (programme.name.isEmpty ? t.programmeNewName : programme.name),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary),
@@ -253,6 +292,11 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text),
             decoration: _fieldDecoration(gc, t.notes),
           ),
+          if (sourceLine.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(sourceLine,
+                style: AppTheme.f(10.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+          ],
           if (!programme.isMyWeeklyPlan) ...[
             const SizedBox(height: 10),
             GestureDetector(
@@ -277,22 +321,29 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
                 ]),
               ),
             ),
-          ],
-          if (!programme.isMyWeeklyPlan) ...[
             const SizedBox(height: 10),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Pill(
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              Pill(
+                key: const ValueKey('editor-share'),
+                label: t.share,
+                bg: gc.bgRaised2,
+                fg: gc.accent,
+                fontSize: 12,
+                hPad: 12,
+                vPad: 7,
+                onTap: () => shareProgrammePack(programme),
+              ),
+              Pill(
                 key: const ValueKey('editor-delete'),
                 label: t.delete,
                 bg: gc.danger.withValues(alpha: 0.14),
                 fg: gc.danger,
                 fontSize: 12,
                 hPad: 12,
-                vPad: 6,
+                vPad: 7,
                 onTap: () => _deleteProgramme(programme),
               ),
-            ),
+            ]),
           ],
         ],
       ),
@@ -357,6 +408,10 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
   Widget _weekCard(BuildContext context, GymColors gc, Programme programme, int weekIndex) {
     final week = programme.weeks[weekIndex];
     final canDeleteWeek = !programme.isMyWeeklyPlan && programme.weeks.length > 1;
+    final days = [
+      for (var weekday = 1; weekday <= 7; weekday++)
+        if (week.slotsOn(weekday).isNotEmpty) weekday,
+    ];
     return Container(
       key: ValueKey('editor-week-$weekIndex'),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -407,13 +462,51 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
             ],
           ]),
           const SizedBox(height: 8),
-          for (var weekday = 1; weekday <= 7; weekday++) ...[
-            _dayBlock(context, gc, programme, weekIndex, weekday, week.slotsOn(weekday)),
-            if (weekday < 7) const SizedBox(height: 6),
-          ],
+          if (days.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+              child: Text(t.programmeNoSessionsWeek,
+                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+            )
+          else
+            for (var i = 0; i < days.length; i++) ...[
+              if (i > 0) const SizedBox(height: 6),
+              _dayBlock(context, gc, programme, weekIndex, days[i], week.slotsOn(days[i])),
+            ],
+          const SizedBox(height: 10),
+          Pressable(
+            key: const ValueKey('editor-add-session'),
+            onTap: () => _addSession(context, programme, weekIndex),
+            child: Container(
+              height: 46,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(PhosphorIconsRegular.plus, size: 16, color: gc.ember),
+                  const SizedBox(width: 8),
+                  Text(titleCase(t.programmeAddSlot),
+                      style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  Future<void> _addSession(BuildContext context, Programme programme, int weekIndex) async {
+    final day = await showAppSheet<int>(
+      context: context,
+      builder: (sheetContext) => _DayPickerSheet(
+        programmeId: programme.id,
+        weekIndex: weekIndex,
+      ),
+    );
+    if (!context.mounted || day == null) return;
+    _openSlotSheet(context, programmeId: programme.id, weekIndex: weekIndex, weekday: day);
   }
 
   Widget _dayBlock(
@@ -427,30 +520,8 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(children: [
-          Text(t.weekday(weekday).toUpperCase(),
-              style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),
-          const SizedBox(width: 8),
-          if (slots.isEmpty)
-            Expanded(
-              child: Text(t.restDayShort,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-            )
-          else
-            const Spacer(),
-          RoundAction(
-            key: ValueKey('editor-add-slot-$weekIndex-$weekday'),
-            label: t.programmeAddSlot,
-            size: 40,
-            onTap: () => _openSlotSheet(
-              context,
-              programmeId: programme.id,
-              weekIndex: weekIndex,
-              weekday: weekday,
-            ),
-            child: Icon(PhosphorIconsRegular.plus, size: 15, color: gc.textSecondary),
-          ),
-        ]),
+        Text(t.weekday(weekday).toUpperCase(),
+            style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),
         for (var i = 0; i < slots.length; i++) ...[
           const SizedBox(height: 5),
           _slotRow(context, gc, programme, weekIndex, weekday, i, slots[i]),
@@ -547,6 +618,63 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
       );
 }
 
+class _DayPickerSheet extends StatelessWidget {
+  const _DayPickerSheet({required this.programmeId, required this.weekIndex});
+
+  final String programmeId;
+  final int weekIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final programme = fit.programmeById(programmeId);
+    final week = programme == null || weekIndex < 0 || weekIndex >= programme.weeks.length
+        ? null
+        : programme.weeks[weekIndex];
+    return Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+      padding: sheetPad(context),
+      decoration: sheetDecoration(gc),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 14),
+            Text(t.programmeSelectDay, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 12),
+            for (var day = 1; day <= 7; day++) ...[
+              Pressable(
+                key: ValueKey('editor-add-day-$day'),
+                onTap: () => Navigator.of(context).pop(day),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                  child: Row(children: [
+                    Expanded(
+                      child: Text(t.weekday(day),
+                          style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+                    ),
+                    if (week != null && week.slotsOn(day).isNotEmpty)
+                      Text(t.programmeSessionsCount(week.slotsOn(day).length),
+                          style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                    const SizedBox(width: 8),
+                    Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+                  ]),
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SlotSheet extends StatefulWidget {
   const _SlotSheet({
     required this.programmeId,
@@ -566,6 +694,7 @@ class _SlotSheet extends StatefulWidget {
 
 class _SlotSheetState extends State<_SlotSheet> {
   late final TextEditingController _label;
+  bool _pickingSession = false;
 
   @override
   void initState() {
@@ -653,6 +782,7 @@ class _SlotSheetState extends State<_SlotSheet> {
         for (final id in exerciseIds) {
           if (!uniqueExercises.contains(id)) uniqueExercises.add(id);
         }
+        final picking = slot != null && _pickingSession;
         return Container(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.88),
           padding: sheetPad(sheetContext),
@@ -664,10 +794,26 @@ class _SlotSheetState extends State<_SlotSheet> {
               children: [
                 const SheetHandle(),
                 const SizedBox(height: 14),
-                Text(slot == null ? t.programmeAddSlot : t.programmeSlotEdit,
-                    style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+                if (picking)
+                  Row(children: [
+                    RoundAction(
+                      key: const ValueKey('editor-session-picker-back'),
+                      label: t.back,
+                      size: 34,
+                      onTap: () => setState(() => _pickingSession = false),
+                      child: Icon(PhosphorIconsRegular.caretLeft, size: 15, color: gc.text),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(t.programmeChangeSession,
+                          style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+                    ),
+                  ])
+                else
+                  Text(slot == null ? t.programmeAddSlot : t.programmeSlotEdit,
+                      style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 12),
-                if (slot != null) ...[
+                if (slot != null && !picking) ...[
                   TextField(
                     key: const ValueKey('editor-slot-label'),
                     controller: _label,
@@ -779,57 +925,16 @@ class _SlotSheetState extends State<_SlotSheet> {
                     for (final exerciseId in uniqueExercises)
                       _targetRow(sheetContext, gc, slot, routine, exerciseId),
                   ],
+                  const SizedBox(height: 14),
+                  _optionRow(
+                    key: const ValueKey('editor-change-session'),
+                    gc: gc,
+                    icon: PhosphorIconsRegular.arrowsLeftRight,
+                    title: t.programmeChangeSession,
+                    onTap: () => setState(() => _pickingSession = true),
+                  ),
                 ],
-                const SizedBox(height: 16),
-                Text(t.programmeRunSessions.toUpperCase(),
-                    style: AppTheme.f(10.5,
-                        weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.2)),
-                const SizedBox(height: 6),
-                for (final entry in fit.intervalTemplates)
-                  _optionRow(
-                    key: ValueKey('editor-pick-run-${entry.id}'),
-                    gc: gc,
-                    icon: PhosphorIconsRegular.personSimpleRun,
-                    title: entry.name,
-                    onTap: () => _pickRun(entry.id, sheetContext),
-                  ),
-                _optionRow(
-                  key: const ValueKey('editor-open-builder'),
-                  gc: gc,
-                  icon: PhosphorIconsRegular.timer,
-                  title: t.programmeOpenIntervalBuilder,
-                  onTap: () {
-                    showIntervalBuilder(
-                      sheetContext,
-                      onSaved: (saved) {
-                        _pickRun(saved.id, sheetContext);
-                      },
-                    );
-                  },
-                ),
-                const SizedBox(height: 14),
-                Text(t.programmeRoutines.toUpperCase(),
-                    style: AppTheme.f(10.5,
-                        weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.2)),
-                const SizedBox(height: 6),
-                for (final routine in fit.activeRoutines)
-                  _optionRow(
-                    key: ValueKey('editor-pick-routine-${routine.id}'),
-                    gc: gc,
-                    icon: PhosphorIconsRegular.barbell,
-                    title: fit.routineTitle(routine),
-                    onTap: () => _pickRoutine(routine.id, sheetContext),
-                  ),
-                _optionRow(
-                  key: const ValueKey('editor-new-routine'),
-                  gc: gc,
-                  icon: PhosphorIconsRegular.plus,
-                  title: t.programmeNewRoutine,
-                  onTap: () {
-                    final routineId = fit.createRoutine();
-                    _pickRoutine(routineId, sheetContext, edit: true);
-                  },
-                ),
+                if (slot == null || picking) ..._pickerWidgets(sheetContext, gc),
                 const SizedBox(height: 8),
               ],
             ),
@@ -838,6 +943,58 @@ class _SlotSheetState extends State<_SlotSheet> {
       },
     );
   }
+
+  List<Widget> _pickerWidgets(BuildContext sheetContext, GymColors gc) => [
+        Text(t.programmeRunSessions.toUpperCase(),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.2)),
+        const SizedBox(height: 6),
+        for (final entry in fit.intervalTemplates)
+          _optionRow(
+            key: ValueKey('editor-pick-run-${entry.id}'),
+            gc: gc,
+            icon: PhosphorIconsRegular.personSimpleRun,
+            title: entry.name,
+            onTap: () => _pickRun(entry.id, sheetContext),
+          ),
+        _optionRow(
+          key: const ValueKey('editor-open-builder'),
+          gc: gc,
+          icon: PhosphorIconsRegular.timer,
+          title: t.programmeOpenIntervalBuilder,
+          onTap: () {
+            showIntervalBuilder(
+              sheetContext,
+              onSaved: (saved) {
+                _pickRun(saved.id, sheetContext);
+              },
+            );
+          },
+        ),
+        const SizedBox(height: 14),
+        Text(t.programmeRoutines.toUpperCase(),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.2)),
+        const SizedBox(height: 6),
+        for (final routine in fit.activeRoutines)
+          _optionRow(
+            key: ValueKey('editor-pick-routine-${routine.id}'),
+            gc: gc,
+            icon: PhosphorIconsRegular.barbell,
+            title: fit.routineTitle(routine),
+            onTap: () => _pickRoutine(routine.id, sheetContext),
+          ),
+        _optionRow(
+          key: const ValueKey('editor-new-routine'),
+          gc: gc,
+          icon: PhosphorIconsRegular.plus,
+          title: t.programmeNewRoutine,
+          onTap: () {
+            final routineId = fit.createRoutine();
+            _pickRoutine(routineId, sheetContext, edit: true);
+          },
+        ),
+      ];
 
   Widget _sheetAction({
     required Key key,

@@ -39,7 +39,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
   /// finished. A programme without a start date uses week 1.
   ({Programme programme, int weekIndex})? activeProgrammeForDay(DateTime day) {
     final programme = activeProgramme;
-    if (programme == null || programme.weeks.isEmpty) return null;
+    if (programme == null || programme.weeks.isEmpty || programme.completedAt != null) return null;
     final start = programme.startDate;
     if (start == null) return (programme: programme, weekIndex: 0);
     final diff = daysBetween(start, day);
@@ -122,6 +122,25 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
     final next = id != null && programmeById(id) != null ? id : '';
     if (activeProgrammeId == next) return;
     activeProgrammeId = next;
+    _persist();
+    notifyListeners();
+  }
+
+  /// True once a dated programme has run past its final week, or when it was
+  /// explicitly finished early. Repeating weekly plans never finish.
+  bool programmeIsFinished(Programme programme, {DateTime? now}) {
+    if (programme.isMyWeeklyPlan) return false;
+    if (programme.completedAt != null) return true;
+    if (programme.weeks.isEmpty) return false;
+    final start = programme.startDate;
+    if (start == null) return false;
+    return daysBetween(start, now ?? DateTime.now()) >= programme.weeks.length * 7;
+  }
+
+  void finishProgramme(String id, {DateTime? at}) {
+    final index = programmes.indexWhere((programme) => programme.id == id);
+    if (index < 0 || programmes[index].isMyWeeklyPlan) return;
+    programmes[index] = programmes[index].copyWith(completedAt: at ?? DateTime.now());
     _persist();
     notifyListeners();
   }
@@ -349,6 +368,7 @@ mixin ProgrammeState on FitCore, IntervalState, RoutinesState {
       level: programme.level,
       setup: programme.setup,
       generatedAt: programme.generatedAt,
+      completedAt: programme.completedAt,
     );
   }
 

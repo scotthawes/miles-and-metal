@@ -7635,7 +7635,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get programmeSaveActivate => '保存して有効化';
 
   @override
-  String get programmeSavedToast => 'プログラムを保存して有効化しました';
+  String get programmeSavedToast => 'プランを開始しました';
 
   @override
   String get programmeWarnings => '警告';
@@ -7793,4 +7793,154 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get programmePrefilledHint => '一部の値は履歴から入力されています。プレビュー前に編集できます。';
+
+  @override
+  String get programmeActivePlan => '進行中のプラン';
+
+  @override
+  String get programmeNoActivePlan => '進行中のプランなし';
+
+  @override
+  String get programmeStartPlan => 'プランを始める';
+
+  @override
+  String get programmeStartPlanBody => 'プランを選び、週ごとに進めて完了しましょう。';
+
+  @override
+  String get programmeChoosePlan => 'プランを選ぶ';
+
+  @override
+  String get programmeSwitchPlan => 'プランを切り替える';
+
+  @override
+  String get programmeSwitchHint => '新しいプランを始めると現在のプランは置き換わります。';
+
+  @override
+  String get programmeImportPack => 'パックをインポート';
+
+  @override
+  String get programmeFinishPlan => 'プランを終了';
+
+  @override
+  String get programmeFinishTitle => 'このプランを終了しますか？';
+
+  @override
+  String get programmeFinishBody => 'いつでも新しいプランを始められます。記録したセッションは履歴に残ります。';
+
+  @override
+  String get programmeRepeating => '繰り返しの週間プラン';
+
+  @override
+  String get programmeViewSchedule => 'スケジュールを見る';
+
+  @override
+  String get programmeEditWeeklyPlan => '週間プランを編集';
+
+  @override
+  String get programmeComplete => 'プラン完了';
+
+  @override
+  String get programmeCompleteBody => 'おつかれさまでした。準備ができたら次のプランを始めましょう。';
+
+  @override
+  String get programmeStartNext => '次のプランを始める';
+
+  @override
+  String get programmeStatWeeks => '週';
+
+  @override
+  String get programmeStatSessions => 'セッション';
+
+  @override
+  String get programmeStatDistance => '距離';
+
+  @override
+  String get programmeRecommended => 'あなたへのおすすめ';
+
+  @override
+  String programmeShowAll(int n) {
+    return '全 $n プランを表示';
+  }
+
+  @override
+  String get programmeShowFewer => '表示を減らす';
+
+  @override
+  String get programmeGoalGym => 'ジム';
+
+  @override
+  String get programmeGoalRunning => 'ランニング';
+
+  @override
+  String get programmeGoalBoth => '両方';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '週 $min–$max 日';
+  }
+
+  @override
+  String get programmeExperience => '経験';
+
+  @override
+  String get programmeDaysPerWeekLabel => '週の日数';
+
+  @override
+  String get programmeMoreOptions => 'その他のオプション';
+
+  @override
+  String get programmeMoreOptionsHint => '量、レース、曜日、器具、日付';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '全 $n 週を表示';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '追加の週を隠す';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n セッション');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ラン');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 筋トレ');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '週あたり';
+
+  @override
+  String get programmeAboutPlan => 'このプランについて';
+
+  @override
+  String get programmeScheduleTitle => 'スケジュール';
+
+  @override
+  String get programmePlanSettings => 'プラン設定';
+
+  @override
+  String get programmeNoSessionsWeek => '今週のセッションはありません。';
+
+  @override
+  String get programmeChangeSession => 'セッションを変更';
+
+  @override
+  String get programmeSessionLabel => 'セッション';
+
+  @override
+  String get programmeSelectDay => '曜日を選択';
+
+  @override
+  String get programmeTrainingSuggestion => 'トレーニング提案 — 体調に合わせて調整してください。';
 }

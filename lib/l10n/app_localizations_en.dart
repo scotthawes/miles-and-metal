@@ -7812,7 +7812,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get programmeSaveActivate => 'Save and activate';
 
   @override
-  String get programmeSavedToast => 'Programme saved and activated';
+  String get programmeSavedToast => 'Plan started';
 
   @override
   String get programmeWarnings => 'Warnings';
@@ -7977,4 +7977,155 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get programmePrefilledHint =>
       'Some values are prefilled from your history. Edit anything before previewing.';
+
+  @override
+  String get programmeActivePlan => 'Active plan';
+
+  @override
+  String get programmeNoActivePlan => 'No active plan';
+
+  @override
+  String get programmeStartPlan => 'Start a plan';
+
+  @override
+  String get programmeStartPlanBody => 'Pick a plan, follow it week by week and finish it.';
+
+  @override
+  String get programmeChoosePlan => 'Choose a plan';
+
+  @override
+  String get programmeSwitchPlan => 'Switch plan';
+
+  @override
+  String get programmeSwitchHint => 'Starting a new plan replaces your current one.';
+
+  @override
+  String get programmeImportPack => 'Import pack';
+
+  @override
+  String get programmeFinishPlan => 'Finish plan';
+
+  @override
+  String get programmeFinishTitle => 'Finish this plan?';
+
+  @override
+  String get programmeFinishBody =>
+      'You can start a new plan any time. Logged sessions stay in your history.';
+
+  @override
+  String get programmeRepeating => 'Repeating weekly plan';
+
+  @override
+  String get programmeViewSchedule => 'View schedule';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Edit weekly plan';
+
+  @override
+  String get programmeComplete => 'Plan complete';
+
+  @override
+  String get programmeCompleteBody => 'Nice work. Start another plan when you\'re ready.';
+
+  @override
+  String get programmeStartNext => 'Start next plan';
+
+  @override
+  String get programmeStatWeeks => 'Weeks';
+
+  @override
+  String get programmeStatSessions => 'Sessions';
+
+  @override
+  String get programmeStatDistance => 'Distance';
+
+  @override
+  String get programmeRecommended => 'Recommended for you';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Show all $n programmes';
+  }
+
+  @override
+  String get programmeShowFewer => 'Show fewer';
+
+  @override
+  String get programmeGoalGym => 'Gym';
+
+  @override
+  String get programmeGoalRunning => 'Running';
+
+  @override
+  String get programmeGoalBoth => 'Both';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max days/week';
+  }
+
+  @override
+  String get programmeExperience => 'Experience';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Days per week';
+
+  @override
+  String get programmeMoreOptions => 'More options';
+
+  @override
+  String get programmeMoreOptionsHint => 'volume, race, days, equipment, dates';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Show all $n weeks';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Hide extra weeks';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sessions', one: '1 session');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n runs', one: '1 run');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n lifts', one: '1 lift');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'per week';
+
+  @override
+  String get programmeAboutPlan => 'About this plan';
+
+  @override
+  String get programmeScheduleTitle => 'Schedule';
+
+  @override
+  String get programmePlanSettings => 'Plan settings';
+
+  @override
+  String get programmeNoSessionsWeek => 'No sessions this week.';
+
+  @override
+  String get programmeChangeSession => 'Change session';
+
+  @override
+  String get programmeSessionLabel => 'Session';
+
+  @override
+  String get programmeSelectDay => 'Choose a day';
+
+  @override
+  String get programmeTrainingSuggestion => 'Training suggestion — adjust to how you feel.';
 }

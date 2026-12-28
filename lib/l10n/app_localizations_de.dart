@@ -7869,7 +7869,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get programmeSaveActivate => 'Speichern und aktivieren';
 
   @override
-  String get programmeSavedToast => 'Programm gespeichert und aktiviert';
+  String get programmeSavedToast => 'Plan gestartet';
 
   @override
   String get programmeWarnings => 'Hinweise';
@@ -8035,4 +8035,160 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get programmePrefilledHint =>
       'Einige Werte sind aus deinem Verlauf vorausgefüllt. Bearbeite sie vor der Vorschau.';
+
+  @override
+  String get programmeActivePlan => 'Aktiver Plan';
+
+  @override
+  String get programmeNoActivePlan => 'Kein aktiver Plan';
+
+  @override
+  String get programmeStartPlan => 'Plan starten';
+
+  @override
+  String get programmeStartPlanBody => 'Wähle einen Plan, folge ihm Woche für Woche und schließe ihn ab.';
+
+  @override
+  String get programmeChoosePlan => 'Plan wählen';
+
+  @override
+  String get programmeSwitchPlan => 'Plan wechseln';
+
+  @override
+  String get programmeSwitchHint => 'Ein neuer Plan ersetzt deinen aktuellen.';
+
+  @override
+  String get programmeImportPack => 'Paket importieren';
+
+  @override
+  String get programmeFinishPlan => 'Plan beenden';
+
+  @override
+  String get programmeFinishTitle => 'Diesen Plan beenden?';
+
+  @override
+  String get programmeFinishBody =>
+      'Du kannst jederzeit einen neuen Plan starten. Protokollierte Einheiten bleiben in deinem Verlauf.';
+
+  @override
+  String get programmeRepeating => 'Wiederholter Wochenplan';
+
+  @override
+  String get programmeViewSchedule => 'Zeitplan ansehen';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Wochenplan bearbeiten';
+
+  @override
+  String get programmeComplete => 'Plan abgeschlossen';
+
+  @override
+  String get programmeCompleteBody => 'Gute Arbeit. Starte einen neuen Plan, wenn du bereit bist.';
+
+  @override
+  String get programmeStartNext => 'Nächsten Plan starten';
+
+  @override
+  String get programmeStatWeeks => 'Wochen';
+
+  @override
+  String get programmeStatSessions => 'Einheiten';
+
+  @override
+  String get programmeStatDistance => 'Distanz';
+
+  @override
+  String get programmeRecommended => 'Für dich empfohlen';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Alle $n Programme anzeigen';
+  }
+
+  @override
+  String get programmeShowFewer => 'Weniger anzeigen';
+
+  @override
+  String get programmeGoalGym => 'Gym';
+
+  @override
+  String get programmeGoalRunning => 'Laufen';
+
+  @override
+  String get programmeGoalBoth => 'Beides';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max Tage/Woche';
+  }
+
+  @override
+  String get programmeExperience => 'Erfahrung';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Tage pro Woche';
+
+  @override
+  String get programmeMoreOptions => 'Weitere Optionen';
+
+  @override
+  String get programmeMoreOptionsHint => 'Umfang, Rennen, Tage, Ausrüstung, Daten';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Alle $n Wochen anzeigen';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Weitere Wochen ausblenden';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n Einheiten', one: '1 Einheit');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n Läufe', one: '1 Lauf');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Krafteinheiten',
+      one: '1 Krafteinheit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'pro Woche';
+
+  @override
+  String get programmeAboutPlan => 'Über diesen Plan';
+
+  @override
+  String get programmeScheduleTitle => 'Zeitplan';
+
+  @override
+  String get programmePlanSettings => 'Planeinstellungen';
+
+  @override
+  String get programmeNoSessionsWeek => 'Keine Einheiten in dieser Woche.';
+
+  @override
+  String get programmeChangeSession => 'Einheit ändern';
+
+  @override
+  String get programmeSessionLabel => 'Einheit';
+
+  @override
+  String get programmeSelectDay => 'Tag wählen';
+
+  @override
+  String get programmeTrainingSuggestion => 'Trainingsvorschlag — passe ihn an, wie du dich fühlst.';
 }

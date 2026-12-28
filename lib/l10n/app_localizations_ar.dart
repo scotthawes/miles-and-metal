@@ -7843,7 +7843,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get programmeSaveActivate => 'حفظ وتفعيل';
 
   @override
-  String get programmeSavedToast => 'تم حفظ البرنامج وتفعيله';
+  String get programmeSavedToast => 'تم بدء الخطة';
 
   @override
   String get programmeWarnings => 'تحذيرات';
@@ -8008,4 +8008,175 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get programmePrefilledHint => 'بعض القيم معبأة مسبقًا من سجلك. عدّلها قبل المعاينة.';
+
+  @override
+  String get programmeActivePlan => 'الخطة النشطة';
+
+  @override
+  String get programmeNoActivePlan => 'لا توجد خطة نشطة';
+
+  @override
+  String get programmeStartPlan => 'ابدأ خطة';
+
+  @override
+  String get programmeStartPlanBody => 'اختر خطة، واتبعها أسبوعًا بعد أسبوع، ثم أكملها.';
+
+  @override
+  String get programmeChoosePlan => 'اختر خطة';
+
+  @override
+  String get programmeSwitchPlan => 'تبديل الخطة';
+
+  @override
+  String get programmeSwitchHint => 'بدء خطة جديدة يستبدل خطتك الحالية.';
+
+  @override
+  String get programmeImportPack => 'استيراد حزمة';
+
+  @override
+  String get programmeFinishPlan => 'إنهاء الخطة';
+
+  @override
+  String get programmeFinishTitle => 'هل تريد إنهاء هذه الخطة؟';
+
+  @override
+  String get programmeFinishBody => 'يمكنك بدء خطة جديدة في أي وقت. تبقى الجلسات المسجلة في سجلك.';
+
+  @override
+  String get programmeRepeating => 'خطة أسبوعية متكررة';
+
+  @override
+  String get programmeViewSchedule => 'عرض الجدول';
+
+  @override
+  String get programmeEditWeeklyPlan => 'تعديل الخطة الأسبوعية';
+
+  @override
+  String get programmeComplete => 'اكتملت الخطة';
+
+  @override
+  String get programmeCompleteBody => 'عمل رائع. ابدأ خطة أخرى عندما تكون جاهزًا.';
+
+  @override
+  String get programmeStartNext => 'ابدأ الخطة التالية';
+
+  @override
+  String get programmeStatWeeks => 'الأسابيع';
+
+  @override
+  String get programmeStatSessions => 'الجلسات';
+
+  @override
+  String get programmeStatDistance => 'المسافة';
+
+  @override
+  String get programmeRecommended => 'موصى به لك';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'عرض كل البرامج ($n)';
+  }
+
+  @override
+  String get programmeShowFewer => 'عرض أقل';
+
+  @override
+  String get programmeGoalGym => 'الجيم';
+
+  @override
+  String get programmeGoalRunning => 'الجري';
+
+  @override
+  String get programmeGoalBoth => 'كلاهما';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max أيام/أسبوع';
+  }
+
+  @override
+  String get programmeExperience => 'الخبرة';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'الأيام في الأسبوع';
+
+  @override
+  String get programmeMoreOptions => 'خيارات أكثر';
+
+  @override
+  String get programmeMoreOptionsHint => 'الحجم، السباق، الأيام، المعدات، التواريخ';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'عرض كل الأسابيع ($n)';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'إخفاء الأسابيع الإضافية';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n جلسة',
+      few: '$n جلسات',
+      two: 'جلستان',
+      one: 'جلسة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n جري',
+      few: '$n جريات',
+      two: 'جريان',
+      one: 'جري واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n جلسة قوة',
+      few: '$n جلسات قوة',
+      two: 'جلستان قوة',
+      one: 'جلسة قوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'أسبوعيًا';
+
+  @override
+  String get programmeAboutPlan => 'حول هذه الخطة';
+
+  @override
+  String get programmeScheduleTitle => 'الجدول';
+
+  @override
+  String get programmePlanSettings => 'إعدادات الخطة';
+
+  @override
+  String get programmeNoSessionsWeek => 'لا توجد جلسات هذا الأسبوع.';
+
+  @override
+  String get programmeChangeSession => 'تغيير الجلسة';
+
+  @override
+  String get programmeSessionLabel => 'الجلسة';
+
+  @override
+  String get programmeSelectDay => 'اختر يومًا';
+
+  @override
+  String get programmeTrainingSuggestion => 'اقتراح تدريبي — عدّله حسب شعورك.';
 }

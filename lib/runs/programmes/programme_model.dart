@@ -21,6 +21,7 @@ class Programme {
     this.level = '',
     this.setup = const {},
     this.generatedAt,
+    this.completedAt,
   });
 
   final String id;
@@ -38,6 +39,10 @@ class Programme {
   final String level;
   final Map<String, dynamic> setup;
   final DateTime? generatedAt;
+
+  /// Set when the user finishes a plan early. A dated plan is also treated as
+  /// finished once its last week has elapsed.
+  final DateTime? completedAt;
 
   String get startDay => startDate == null ? '' : programmeDayString(startDate!);
 
@@ -59,6 +64,8 @@ class Programme {
     Map<String, dynamic>? setup,
     DateTime? generatedAt,
     bool clearGeneratedAt = false,
+    DateTime? completedAt,
+    bool clearCompletedAt = false,
   }) =>
       Programme(
         id: id,
@@ -73,6 +80,7 @@ class Programme {
         level: level ?? this.level,
         setup: setup ?? this.setup,
         generatedAt: clearGeneratedAt ? null : (generatedAt ?? this.generatedAt),
+        completedAt: clearCompletedAt ? null : (completedAt ?? this.completedAt),
       );
 
   Map<String, dynamic> toJson() => {
@@ -89,6 +97,7 @@ class Programme {
         if (level.trim().isNotEmpty) 'level': level.trim(),
         if (setup.isNotEmpty) 'setup': setup,
         if (generatedAt != null) 'generatedAt': generatedAt!.toIso8601String(),
+        if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
       };
 
   factory Programme.fromJson(Map<String, dynamic> json) => Programme(
@@ -107,6 +116,7 @@ class Programme {
         level: json['level'] as String? ?? '',
         setup: ((json['setup'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v)),
         generatedAt: DateTime.tryParse(json['generatedAt'] as String? ?? ''),
+        completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
       );
 }
 

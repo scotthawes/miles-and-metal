@@ -91,11 +91,14 @@ class ProgrammeFamily {
     required this.name,
     required this.shortName,
     required this.kind,
+    required this.summary,
     required this.description,
     required this.sourceNote,
     required this.defaultWeeks,
     required this.minWeeks,
     required this.maxWeeks,
+    this.minDaysPerWeek = 3,
+    this.maxDaysPerWeek = 5,
     this.template,
   });
 
@@ -103,11 +106,16 @@ class ProgrammeFamily {
   final String name;
   final String shortName;
   final ProgrammeFamilyKind kind;
+
+  /// One-line card summary; [description] keeps the longer explanation.
+  final String summary;
   final String description;
   final String sourceNote;
   final int defaultWeeks;
   final int minWeeks;
   final int maxWeeks;
+  final int minDaysPerWeek;
+  final int maxDaysPerWeek;
   final ProgramTemplate? template;
 
   bool get isGym => kind == ProgrammeFamilyKind.gym;
@@ -124,6 +132,23 @@ class ProgrammeFamily {
 class ProgrammeCatalogue {
   ProgrammeCatalogue._();
 
+  static const Map<String, String> _gymSummaries = {
+    'fullbody': 'Three balanced full-body sessions.',
+    'ppl': 'Push, pull and legs across the week.',
+    'arnold': 'Chest/back, shoulders/arms and legs.',
+    'upperlower': 'Alternating upper- and lower-body days.',
+    'abcd': 'Four focused lifting days.',
+    'abcde': 'One body-part focus per session.',
+    'stronglifts': 'Squat, bench, deadlift and press.',
+    'startingstrength': 'Linear progression on the main lifts.',
+    'rr': 'Balanced calisthenics and strength work.',
+    'home': 'Bodyweight sessions with no equipment.',
+    'gzclp': 'Tiered progression for the main lifts.',
+    'phul': 'Power and hypertrophy across four days.',
+    'reddit_ppl': 'High-volume push, pull and legs.',
+    'ivysaur': 'Beginner progression on the big lifts.',
+  };
+
   static final List<ProgrammeFamily> gymFamilies = [
     for (final template in kProgramTemplates)
       ProgrammeFamily(
@@ -131,6 +156,7 @@ class ProgrammeCatalogue {
         name: template.name,
         shortName: template.name,
         kind: ProgrammeFamilyKind.gym,
+        summary: _gymSummaries[template.id] ?? 'A balanced gym template.',
         template: template,
         description:
             '${template.days.length} sessions per week based on the existing ${template.name} gym template, wrapped in accumulation, intensification and deload phases.',
@@ -139,6 +165,8 @@ class ProgrammeCatalogue {
         defaultWeeks: 8,
         minWeeks: 4,
         maxWeeks: 16,
+        minDaysPerWeek: template.days.length,
+        maxDaysPerWeek: template.days.length,
       ),
   ];
 
@@ -148,6 +176,9 @@ class ProgrammeCatalogue {
       name: '3 Quality Runs + 2 Lifts',
       shortName: '3+2',
       kind: ProgrammeFamilyKind.hybrid,
+      summary: 'Three key runs plus two strength days.',
+      minDaysPerWeek: 5,
+      maxDaysPerWeek: 5,
       description:
           'Three key runs (intervals, tempo, long run) plus two strength days per week. Best for time-crunched hybrid athletes.',
       sourceNote:
@@ -161,6 +192,9 @@ class ProgrammeCatalogue {
       name: '80/20 Distance + Maintenance Lifts',
       shortName: '80/20',
       kind: ProgrammeFamilyKind.running,
+      summary: 'Mostly easy running with two quality runs and maintenance lifts.',
+      minDaysPerWeek: 3,
+      maxDaysPerWeek: 6,
       description:
           'Mostly easy aerobic running with up to two quality sessions and up to two maintenance strength days (lifts are scheduled for hybrid goals).',
       sourceNote:
@@ -174,6 +208,9 @@ class ProgrammeCatalogue {
       name: '2Q-Style Performance',
       shortName: '2Q',
       kind: ProgrammeFamilyKind.running,
+      summary: 'Two quality sessions with easy volume and optional lifts.',
+      minDaysPerWeek: 3,
+      maxDaysPerWeek: 6,
       description:
           'Two quality sessions per week plus easy volume and a long run, with maintenance lifts for hybrid goals.',
       sourceNote:

@@ -13789,7 +13789,7 @@ abstract class AppLocalizations {
   /// No description provided for @programmeSavedToast.
   ///
   /// In en, this message translates to:
-  /// **'Programme saved and activated'**
+  /// **'Plan started'**
   String get programmeSavedToast;
 
   /// No description provided for @programmeWarnings.
@@ -14079,6 +14079,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some values are prefilled from your history. Edit anything before previewing.'**
   String get programmePrefilledHint;
+
+  /// No description provided for @programmeActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Active plan'**
+  String get programmeActivePlan;
+
+  /// No description provided for @programmeNoActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No active plan'**
+  String get programmeNoActivePlan;
+
+  /// No description provided for @programmeStartPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a plan'**
+  String get programmeStartPlan;
+
+  /// No description provided for @programmeStartPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plan, follow it week by week and finish it.'**
+  String get programmeStartPlanBody;
+
+  /// No description provided for @programmeChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan'**
+  String get programmeChoosePlan;
+
+  /// No description provided for @programmeSwitchPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch plan'**
+  String get programmeSwitchPlan;
+
+  /// No description provided for @programmeSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a new plan replaces your current one.'**
+  String get programmeSwitchHint;
+
+  /// No description provided for @programmeImportPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pack'**
+  String get programmeImportPack;
+
+  /// No description provided for @programmeFinishPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish plan'**
+  String get programmeFinishPlan;
+
+  /// No description provided for @programmeFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this plan?'**
+  String get programmeFinishTitle;
+
+  /// No description provided for @programmeFinishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start a new plan any time. Logged sessions stay in your history.'**
+  String get programmeFinishBody;
+
+  /// No description provided for @programmeRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating weekly plan'**
+  String get programmeRepeating;
+
+  /// No description provided for @programmeViewSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get programmeViewSchedule;
+
+  /// No description provided for @programmeEditWeeklyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit weekly plan'**
+  String get programmeEditWeeklyPlan;
+
+  /// No description provided for @programmeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan complete'**
+  String get programmeComplete;
+
+  /// No description provided for @programmeCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work. Start another plan when you\'re ready.'**
+  String get programmeCompleteBody;
+
+  /// No description provided for @programmeStartNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Start next plan'**
+  String get programmeStartNext;
+
+  /// No description provided for @programmeStatWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get programmeStatWeeks;
+
+  /// No description provided for @programmeStatSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get programmeStatSessions;
+
+  /// No description provided for @programmeStatDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get programmeStatDistance;
+
+  /// No description provided for @programmeRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for you'**
+  String get programmeRecommended;
+
+  /// No description provided for @programmeShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n} programmes'**
+  String programmeShowAll(int n);
+
+  /// No description provided for @programmeShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get programmeShowFewer;
+
+  /// No description provided for @programmeGoalGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get programmeGoalGym;
+
+  /// No description provided for @programmeGoalRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get programmeGoalRunning;
+
+  /// No description provided for @programmeGoalBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get programmeGoalBoth;
+
+  /// No description provided for @programmeDaysPerWeekRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} days/week'**
+  String programmeDaysPerWeekRange(int min, int max);
+
+  /// No description provided for @programmeExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get programmeExperience;
+
+  /// No description provided for @programmeDaysPerWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days per week'**
+  String get programmeDaysPerWeekLabel;
+
+  /// No description provided for @programmeMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get programmeMoreOptions;
+
+  /// No description provided for @programmeMoreOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'volume, race, days, equipment, dates'**
+  String get programmeMoreOptionsHint;
+
+  /// No description provided for @programmeShowAllWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n} weeks'**
+  String programmeShowAllWeeks(int n);
+
+  /// No description provided for @programmeHideExtraWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide extra weeks'**
+  String get programmeHideExtraWeeks;
+
+  /// No description provided for @programmeSessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 session} other{{n} sessions}}'**
+  String programmeSessionsCount(int n);
+
+  /// No description provided for @programmeRunsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 run} other{{n} runs}}'**
+  String programmeRunsCount(int n);
+
+  /// No description provided for @programmeLiftsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 lift} other{{n} lifts}}'**
+  String programmeLiftsCount(int n);
+
+  /// No description provided for @programmePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'per week'**
+  String get programmePerWeek;
+
+  /// No description provided for @programmeAboutPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'About this plan'**
+  String get programmeAboutPlan;
+
+  /// No description provided for @programmeScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get programmeScheduleTitle;
+
+  /// No description provided for @programmePlanSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan settings'**
+  String get programmePlanSettings;
+
+  /// No description provided for @programmeNoSessionsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions this week.'**
+  String get programmeNoSessionsWeek;
+
+  /// No description provided for @programmeChangeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Change session'**
+  String get programmeChangeSession;
+
+  /// No description provided for @programmeSessionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get programmeSessionLabel;
+
+  /// No description provided for @programmeSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day'**
+  String get programmeSelectDay;
+
+  /// No description provided for @programmeTrainingSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Training suggestion — adjust to how you feel.'**
+  String get programmeTrainingSuggestion;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
