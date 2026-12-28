@@ -169,18 +169,23 @@ mixin ProgressionState
       final actual = _runKmBetween(from, from.add(const Duration(days: 7)));
       final met = actual + 0.05 >= effective;
       final overridePhase = _isVolumeOverridePhase(week.phase);
+      var adjusted = false;
       if (!overridePhase) {
+        final before = scale;
         if (met) {
           scale = (scale * 1.05).clamp(0.5, 1.0).toDouble();
         } else {
           scale = (scale * 0.9).clamp(0.5, 1.0).toDouble();
         }
+        adjusted = (scale - before).abs() > 0.0005;
       }
       history['$weekIndex'] = {
         'phase': week.phase,
         'target': effective,
         'actual': (actual * 10).round() / 10,
         'met': met,
+        'adjusted': adjusted,
+        'scale': ((scale * 1000).round() / 1000),
       };
       evaluatedThrough = weekIndex;
       changed = true;
@@ -192,6 +197,42 @@ mixin ProgressionState
     programmeAdaptive[programme.id] = state;
     _persist();
     notifyListeners();
+  }
+
+  /// Latest run week whose completed/missed result actually changed the
+  /// programme's adaptive scale. Returns a 1-based week number.
+  ({int week, bool met})? latestProgrammeRunAdaptation(String programmeId) {
+    final state = programmeAdaptive[programmeId];
+    if (state == null) return null;
+    final history = state['history'];
+    if (history is! Map) return null;
+    ({int week, bool met})? latest;
+    for (final entry in history.entries) {
+      if (entry.value is! Map) continue;
+      final weekIndex = int.tryParse(entry.key.toString());
+      if (weekIndex == null) continue;
+      final map = entry.value as Map;
+      final phase = map['phase']?.toString() ?? '';
+      final storedAdjusted = map['adjusted'];
+      final adjusted = storedAdjusted is bool
+          ? storedAdjusted
+          : _isVolumeOverridePhase(phase)
+              ? false
+              : map['met'] == false;
+      if (!adjusted) continue;
+      final candidate = (week: weekIndex + 1, met: map['met'] == true);
+      if (latest == null || candidate.week >= latest.week) latest = candidate;
+    }
+    return latest;
+  }
+
+  /// 1-based week of the last lift target propagation inside a programme.
+  int? latestProgrammeLiftAdaptationWeek(String programmeId) {
+    final raw = programmeAdaptive[programmeId]?['liftAdjusted'];
+    if (raw is! Map) return null;
+    final week = (raw['week'] as num?)?.toInt();
+    if (week == null || week <= 0) return null;
+    return week;
   }
 
   /// Updates future non-manual strength slot targets in a programme after the
@@ -260,6 +301,14 @@ mixin ProgressionState
     final index = programmes.indexWhere((item) => item.id == programme.id);
     if (index < 0) return;
     programmes[index] = programme.copyWith(weeks: weeks);
+    final priorState = programmeAdaptive[programme.id] ?? const <String, dynamic>{};
+    final nextState = Map<String, dynamic>.from(priorState);
+    nextState['liftAdjusted'] = {
+      'week': ref.weekIndex + 1,
+      'exercises': updated.length,
+      'at': DateTime.now().toIso8601String(),
+    };
+    programmeAdaptive[programme.id] = nextState;
     _persist();
     notifyListeners();
   }

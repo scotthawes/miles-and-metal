@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "تغییر جلسه",
   "programmeSessionLabel": "جلسه",
   "programmeSelectDay": "یک روز انتخاب کنید",
-  "programmeTrainingSuggestion": "پیشنهاد تمرینی — آن را بر اساس حال خود تنظیم کنید."
+  "programmeTrainingSuggestion": "پیشنهاد تمرینی — آن را بر اساس حال خود تنظیم کنید.",
+  "programmeAdaptedRunMet": "حجم دویدن پس از هفته {week} تنظیم شد.",
+  "programmeAdaptedRunBack": "حجم دویدن پس از هفته {week} کاهش یافت. جلسات ازدست‌رفته در روز برنامه‌ریزی‌شده می‌مانند.",
+  "programmeAdaptedLift": "اهداف قدرتی پس از هفته {week} به‌روزرسانی شد.",
+  "programmeEventOn": "رویداد در {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{همین هفته} one{۱ هفته مانده} other{{weeks} هفته مانده}}",
+  "programmeEventPassed": "تاریخ رویداد گذشته است"
 }

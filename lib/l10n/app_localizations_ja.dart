@@ -7943,4 +7943,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'トレーニング提案 — 体調に合わせて調整してください。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '週 $week の後にランニング量を調整しました。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '週 $week の後にランニング量を減らしました。未実施のセッションは予定の曜日に残ります。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '週 $week の後に筋トレ目標を更新しました。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'イベント: $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: 'あと $weeks 週間', zero: '今週');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'イベント日を過ぎました';
 }

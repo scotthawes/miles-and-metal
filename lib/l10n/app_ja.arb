@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "セッションを変更",
   "programmeSessionLabel": "セッション",
   "programmeSelectDay": "曜日を選択",
-  "programmeTrainingSuggestion": "トレーニング提案 — 体調に合わせて調整してください。"
+  "programmeTrainingSuggestion": "トレーニング提案 — 体調に合わせて調整してください。",
+  "programmeAdaptedRunMet": "週 {week} の後にランニング量を調整しました。",
+  "programmeAdaptedRunBack": "週 {week} の後にランニング量を減らしました。未実施のセッションは予定の曜日に残ります。",
+  "programmeAdaptedLift": "週 {week} の後に筋トレ目標を更新しました。",
+  "programmeEventOn": "イベント: {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{今週} other{あと {weeks} 週間}}",
+  "programmeEventPassed": "イベント日を過ぎました"
 }

@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Antrenmanı değiştir",
   "programmeSessionLabel": "Antrenman",
   "programmeSelectDay": "Gün seç",
-  "programmeTrainingSuggestion": "Antrenman önerisi — kendini nasıl hissediyorsan ona göre ayarla."
+  "programmeTrainingSuggestion": "Antrenman önerisi — kendini nasıl hissediyorsan ona göre ayarla.",
+  "programmeAdaptedRunMet": "Koşu hacmi {week}. haftadan sonra ayarlandı.",
+  "programmeAdaptedRunBack": "Koşu hacmi {week}. haftadan sonra azaltıldı. Kaçırılan antrenmanlar planlanan günlerinde kalır.",
+  "programmeAdaptedLift": "Kuvvet hedefleri {week}. haftadan sonra güncellendi.",
+  "programmeEventOn": "Etkinlik: {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Bu hafta} one{1 hafta kaldı} other{{weeks} hafta kaldı}}",
+  "programmeEventPassed": "Etkinlik tarihi geçti"
 }

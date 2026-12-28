@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "세션 변경",
   "programmeSessionLabel": "세션",
   "programmeSelectDay": "요일 선택",
-  "programmeTrainingSuggestion": "훈련 제안 — 몸 상태에 맞게 조정하세요."
+  "programmeTrainingSuggestion": "훈련 제안 — 몸 상태에 맞게 조정하세요.",
+  "programmeAdaptedRunMet": "{week}주 후 러닝 볼륨을 조정했습니다.",
+  "programmeAdaptedRunBack": "{week}주 후 러닝 볼륨을 줄였습니다. 건너뛴 세션은 예정된 요일에 그대로 남습니다.",
+  "programmeAdaptedLift": "{week}주 후 근력 목표를 업데이트했습니다.",
+  "programmeEventOn": "이벤트: {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{이번 주} other{{weeks}주 남음}}",
+  "programmeEventPassed": "이벤트 날짜가 지났습니다"
 }

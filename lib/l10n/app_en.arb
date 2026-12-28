@@ -2812,5 +2812,16 @@
   "programmeChangeSession": "Change session",
   "programmeSessionLabel": "Session",
   "programmeSelectDay": "Choose a day",
-  "programmeTrainingSuggestion": "Training suggestion — adjust to how you feel."
+  "programmeTrainingSuggestion": "Training suggestion — adjust to how you feel.",
+  "programmeAdaptedRunMet": "Run volume adjusted after week {week}.",
+  "@programmeAdaptedRunMet": {"placeholders": {"week": {"type": "int"}}},
+  "programmeAdaptedRunBack": "Run volume scaled back after week {week}. Missed sessions stay on their planned day.",
+  "@programmeAdaptedRunBack": {"placeholders": {"week": {"type": "int"}}},
+  "programmeAdaptedLift": "Lift targets updated after week {week}.",
+  "@programmeAdaptedLift": {"placeholders": {"week": {"type": "int"}}},
+  "programmeEventOn": "Event on {date}",
+  "@programmeEventOn": {"placeholders": {"date": {"type": "String"}}},
+  "programmeEventCountdown": "{weeks, plural, =0{This week} one{1 week to go} other{{weeks} weeks to go}}",
+  "@programmeEventCountdown": {"placeholders": {"weeks": {"type": "int"}}},
+  "programmeEventPassed": "Event date passed"
 }

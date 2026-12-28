@@ -32,6 +32,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
   _BrowseMode _browseMode = _BrowseMode.start;
   bool _showAllFamilies = false;
   late ProgrammeGoalType _goalFilter;
+  RunDistanceGoal _runGoalFilter = RunDistanceGoal.generalBase;
 
   @override
   void initState() {
@@ -109,6 +110,9 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       ],
     ];
     final weekTarget = programme.weeks.isEmpty ? null : fit.programmeWeekTargetKm(programme, currentWeek);
+    final eventDate = programme.eventDate;
+    final runAdaptation = fit.latestProgrammeRunAdaptation(programme.id);
+    final liftAdaptationWeek = fit.latestProgrammeLiftAdaptationWeek(programme.id);
     final day = fit.activeProgrammeForDay(now);
     final todaySlots = day == null || day.programme.id != programme.id || day.weekIndex >= programme.weeks.length
         ? const <ProgrammeSlot>[]
@@ -150,6 +154,10 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
               Text(metaParts.join(' · '),
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
             ],
+            if (eventDate != null) ...[
+              const SizedBox(height: 10),
+              _eventNote(gc, now, eventDate),
+            ],
             if (weekTarget != null) ...[
               const SizedBox(height: 14),
               Container(
@@ -185,6 +193,10 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 ),
               ),
             ],
+            if (runAdaptation != null || liftAdaptationWeek != null) ...[
+              const SizedBox(height: 10),
+              _adaptationNote(gc, runAdaptation, liftAdaptationWeek),
+            ],
             const SizedBox(height: 14),
             _todayRow(gc, now, startsLater: startsLater, slots: todaySlots, startDate: programme.startDate),
             const SizedBox(height: 12),
@@ -211,6 +223,73 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         ),
       ),
     ];
+  }
+
+  Widget _eventNote(GymColors gc, DateTime now, DateTime eventDate) {
+    final today = DateTime(now.year, now.month, now.day);
+    final days = eventDate.difference(today).inDays;
+    final String countdown;
+    if (days < 0) {
+      countdown = t.programmeEventPassed;
+    } else {
+      final weeks = (days / 7).ceil();
+      countdown = t.programmeEventCountdown(weeks < 0 ? 0 : weeks);
+    }
+    return Container(
+      key: const ValueKey('programme-event-note'),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      child: Row(children: [
+        Icon(PhosphorIconsRegular.calendarBlank, size: 14, color: gc.accent),
+        const SizedBox(width: 7),
+        Expanded(
+          child: Text(
+            '${t.programmeEventOn(t.longDate(eventDate))} · $countdown',
+            style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget _adaptationNote(
+    GymColors gc,
+    ({int week, bool met})? runAdaptation,
+    int? liftAdaptationWeek,
+  ) {
+    final lines = <String>[
+      if (runAdaptation != null)
+        runAdaptation.met
+            ? t.programmeAdaptedRunMet(runAdaptation.week)
+            : t.programmeAdaptedRunBack(runAdaptation.week),
+      if (liftAdaptationWeek != null) t.programmeAdaptedLift(liftAdaptationWeek),
+    ];
+    return Container(
+      key: const ValueKey('programme-adaptation-note'),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+      decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < lines.length; i++) ...[
+            if (i > 0) const SizedBox(height: 4),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 1),
+                child: Icon(PhosphorIconsRegular.info, size: 13, color: gc.accent),
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  lines[i],
+                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35),
+                ),
+              ),
+            ]),
+          ],
+        ],
+      ),
+    );
   }
 
   Widget _todayRow(
@@ -418,7 +497,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     final inactive = _inactivePlans(excludeId: active?.id);
     final families = ProgrammeCatalogue.rankedFamilies(
       goalType: _goalFilter,
-      runGoal: RunDistanceGoal.generalBase,
+      runGoal: _runGoalFilter,
       preferredDays: 3,
       disciplines: fit.disciplines,
       aim: fit.aim,
@@ -442,6 +521,10 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         const SizedBox(height: 8),
       ],
       _goalSelector(gc),
+      if (_goalFilter != ProgrammeGoalType.strength) ...[
+        const SizedBox(height: 10),
+        _distanceSelector(gc),
+      ],
       const SizedBox(height: 20),
       _sectionTitle(gc, t.programmeRecommended),
       const SizedBox(height: 10),
@@ -464,6 +547,39 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       ],
     ];
   }
+
+  String _distanceLabel(RunDistanceGoal goal) => switch (goal) {
+        RunDistanceGoal.generalBase => t.runTypeBase,
+        RunDistanceGoal.fiveK => t.programmeDistance5k,
+        RunDistanceGoal.tenK => t.programmeDistance10k,
+        RunDistanceGoal.halfMarathon => t.programmeDistanceHalf,
+        RunDistanceGoal.marathon => t.programmeDistanceMarathon,
+      };
+
+  Widget _distanceSelector(GymColors gc) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t.healthDistance.toUpperCase(),
+              style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),
+          const SizedBox(height: 6),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final goal in RunDistanceGoal.values)
+              Pill(
+                key: ValueKey('programme-distance-${goal.name}'),
+                label: _distanceLabel(goal),
+                bg: _runGoalFilter == goal ? gc.ember : gc.bgRaised,
+                fg: _runGoalFilter == goal ? gc.onEmber : gc.textSecondary,
+                fontSize: 11.5,
+                hPad: 11,
+                vPad: 6,
+                onTap: () => setState(() {
+                  _runGoalFilter = goal;
+                  _showAllFamilies = false;
+                }),
+              ),
+          ]),
+        ],
+      );
 
   Widget _goalSelector(GymColors gc) {
     Widget option(ProgrammeGoalType value, String label) {
@@ -662,7 +778,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       context,
       family: family,
       goalType: _goalFilter,
-      runGoal: RunDistanceGoal.generalBase,
+      runGoal: _runGoalFilter,
     );
     if (!mounted || result == null) return;
     setState(() {

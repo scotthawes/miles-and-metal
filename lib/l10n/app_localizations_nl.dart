@@ -8176,4 +8176,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'Trainingssuggestie — pas aan hoe je je voelt.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Hardloopvolume aangepast na week $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Hardloopvolume verlaagd na week $week. Gemiste sessies blijven op hun geplande dag.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Krachtdoelen bijgewerkt na week $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Evenement op $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Nog $weeks weken',
+      one: 'Nog 1 week',
+      zero: 'Deze week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'De evenementdatum is verstreken';
 }

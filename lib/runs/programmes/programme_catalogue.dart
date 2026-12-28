@@ -176,7 +176,7 @@ class ProgrammeCatalogue {
       name: '3 Quality Runs + 2 Lifts',
       shortName: '3+2',
       kind: ProgrammeFamilyKind.hybrid,
-      summary: 'Three key runs plus two strength days.',
+      summary: 'Best for busy weeks: three key runs plus two lifts.',
       minDaysPerWeek: 5,
       maxDaysPerWeek: 5,
       description:
@@ -192,7 +192,7 @@ class ProgrammeCatalogue {
       name: '80/20 Distance + Maintenance Lifts',
       shortName: '80/20',
       kind: ProgrammeFamilyKind.running,
-      summary: 'Mostly easy running with two quality runs and maintenance lifts.',
+      summary: 'Best for building aerobic volume with mostly easy miles.',
       minDaysPerWeek: 3,
       maxDaysPerWeek: 6,
       description:
@@ -208,7 +208,7 @@ class ProgrammeCatalogue {
       name: '2Q-Style Performance',
       shortName: '2Q',
       kind: ProgrammeFamilyKind.running,
-      summary: 'Two quality sessions with easy volume and optional lifts.',
+      summary: 'Best for 5K–10K speed with two focused quality sessions.',
       minDaysPerWeek: 3,
       maxDaysPerWeek: 6,
       description:

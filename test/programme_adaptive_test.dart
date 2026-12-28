@@ -128,6 +128,7 @@ void main() {
     expect(slotTargets('p-lift-adapt', 1, 3, 0).first.reps, 8,
         reason: 'manual future target is not overwritten');
     expect(fit.programmeById('p-lift-adapt')!.weeks[1].slotsOn(3).single.manualTargets, {bench});
+    expect(fit.latestProgrammeLiftAdaptationWeek('p-lift-adapt'), 1);
 
     fit.persistNow();
     fit.loadFromStore();
@@ -200,6 +201,7 @@ void main() {
     expect(fit.programmeWeekTargetKm(programme, 2), closeTo(13.5, 0.01));
     expect(fit.programmeAdaptive['p-run-adapt']!['history']['0']['met'], isFalse);
     expect(fit.programmeAdaptive['p-run-adapt']!['scale'], closeTo(0.9, 0.001));
+    expect(fit.latestProgrammeRunAdaptation('p-run-adapt'), (week: 1, met: false));
 
     // Week 1 met: 20 km vs 19.8 -> scale recovers to 0.945.
     useRuns([
@@ -210,6 +212,7 @@ void main() {
     programme = fit.programmeById('p-run-adapt')!;
     expect(fit.programmeAdaptive['p-run-adapt']!['history']['1']['met'], isTrue);
     expect(fit.programmeAdaptive['p-run-adapt']!['scale'], closeTo(0.945, 0.001));
+    expect(fit.latestProgrammeRunAdaptation('p-run-adapt'), (week: 2, met: true));
     expect(fit.programmeWeekTargetKm(programme, 2), closeTo(14.2, 0.01));
     expect(fit.programmeWeekTargetKm(programme, 3), closeTo(22.7, 0.01));
 

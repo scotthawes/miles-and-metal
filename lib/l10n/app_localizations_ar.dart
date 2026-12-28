@@ -8179,4 +8179,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'اقتراح تدريبي — عدّله حسب شعورك.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'تم تعديل حجم الجري بعد الأسبوع $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'تم تقليل حجم الجري بعد الأسبوع $week. تبقى الجلسات الفائتة في يومها المخطط.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'تم تحديث أهداف القوة بعد الأسبوع $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'الحدث في $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'بقي $weeks أسبوعًا',
+      few: 'بقيت $weeks أسابيع',
+      two: 'بقي أسبوعان',
+      one: 'بقي أسبوع واحد',
+      zero: 'هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'لقد مضى تاريخ الحدث';
 }

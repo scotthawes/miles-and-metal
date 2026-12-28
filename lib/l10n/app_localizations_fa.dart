@@ -8093,4 +8093,39 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'پیشنهاد تمرینی — آن را بر اساس حال خود تنظیم کنید.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'حجم دویدن پس از هفته $week تنظیم شد.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'حجم دویدن پس از هفته $week کاهش یافت. جلسات ازدست‌رفته در روز برنامه‌ریزی‌شده می‌مانند.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'اهداف قدرتی پس از هفته $week به‌روزرسانی شد.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'رویداد در $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks هفته مانده',
+      one: '۱ هفته مانده',
+      zero: 'همین هفته',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'تاریخ رویداد گذشته است';
 }

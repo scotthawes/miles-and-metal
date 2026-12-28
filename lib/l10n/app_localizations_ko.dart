@@ -7954,4 +7954,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => '훈련 제안 — 몸 상태에 맞게 조정하세요.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '$week주 후 러닝 볼륨을 조정했습니다.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '$week주 후 러닝 볼륨을 줄였습니다. 건너뛴 세션은 예정된 요일에 그대로 남습니다.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '$week주 후 근력 목표를 업데이트했습니다.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return '이벤트: $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '$weeks주 남음', zero: '이번 주');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => '이벤트 날짜가 지났습니다';
 }

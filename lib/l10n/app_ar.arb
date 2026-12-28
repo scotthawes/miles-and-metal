@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "تغيير الجلسة",
   "programmeSessionLabel": "الجلسة",
   "programmeSelectDay": "اختر يومًا",
-  "programmeTrainingSuggestion": "اقتراح تدريبي — عدّله حسب شعورك."
+  "programmeTrainingSuggestion": "اقتراح تدريبي — عدّله حسب شعورك.",
+  "programmeAdaptedRunMet": "تم تعديل حجم الجري بعد الأسبوع {week}.",
+  "programmeAdaptedRunBack": "تم تقليل حجم الجري بعد الأسبوع {week}. تبقى الجلسات الفائتة في يومها المخطط.",
+  "programmeAdaptedLift": "تم تحديث أهداف القوة بعد الأسبوع {week}.",
+  "programmeEventOn": "الحدث في {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{هذا الأسبوع} one{بقي أسبوع واحد} two{بقي أسبوعان} few{بقيت {weeks} أسابيع} other{بقي {weeks} أسبوعًا}}",
+  "programmeEventPassed": "لقد مضى تاريخ الحدث"
 }

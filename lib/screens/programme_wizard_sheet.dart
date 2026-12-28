@@ -734,6 +734,14 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               Text(meta,
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
             ],
+            if (_eventDate != null) ...[
+              const SizedBox(height: 5),
+              Text(
+                t.programmeEventOn(t.longDate(_eventDate!)),
+                key: const ValueKey('wizard-event-summary'),
+                style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.accent),
+              ),
+            ],
             if (phases.isNotEmpty) ...[
               const SizedBox(height: 14),
               Container(

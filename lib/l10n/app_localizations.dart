@@ -14349,6 +14349,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Training suggestion — adjust to how you feel.'**
   String get programmeTrainingSuggestion;
+
+  /// No description provided for @programmeAdaptedRunMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Run volume adjusted after week {week}.'**
+  String programmeAdaptedRunMet(int week);
+
+  /// No description provided for @programmeAdaptedRunBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Run volume scaled back after week {week}. Missed sessions stay on their planned day.'**
+  String programmeAdaptedRunBack(int week);
+
+  /// No description provided for @programmeAdaptedLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift targets updated after week {week}.'**
+  String programmeAdaptedLift(int week);
+
+  /// No description provided for @programmeEventOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Event on {date}'**
+  String programmeEventOn(String date);
+
+  /// No description provided for @programmeEventCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =0{This week} one{1 week to go} other{{weeks} weeks to go}}'**
+  String programmeEventCountdown(int weeks);
+
+  /// No description provided for @programmeEventPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date passed'**
+  String get programmeEventPassed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

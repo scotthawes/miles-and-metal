@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Змінити тренування",
   "programmeSessionLabel": "Тренування",
   "programmeSelectDay": "Виберіть день",
-  "programmeTrainingSuggestion": "Порада щодо тренувань — підлаштовуйте під самопочуття."
+  "programmeTrainingSuggestion": "Порада щодо тренувань — підлаштовуйте під самопочуття.",
+  "programmeAdaptedRunMet": "Обсяг бігу скориговано після тижня {week}.",
+  "programmeAdaptedRunBack": "Обсяг бігу зменшено після тижня {week}. Пропущені тренування залишаються у заплановані дні.",
+  "programmeAdaptedLift": "Силові цілі оновлено після тижня {week}.",
+  "programmeEventOn": "Подія {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Цього тижня} one{Залишився 1 тиждень} few{Залишилося {weeks} тижні} many{Залишилося {weeks} тижнів} other{Залишилося {weeks} тижнів}}",
+  "programmeEventPassed": "Дата події минула"
 }

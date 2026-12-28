@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Zmień sesję",
   "programmeSessionLabel": "Sesja",
   "programmeSelectDay": "Wybierz dzień",
-  "programmeTrainingSuggestion": "Sugestia treningowa — dostosuj do samopoczucia."
+  "programmeTrainingSuggestion": "Sugestia treningowa — dostosuj do samopoczucia.",
+  "programmeAdaptedRunMet": "Objętość biegania dostosowana po tygodniu {week}.",
+  "programmeAdaptedRunBack": "Objętość biegania zmniejszona po tygodniu {week}. Pominięte sesje zostają w zaplanowanym dniu.",
+  "programmeAdaptedLift": "Cele siłowe zaktualizowane po tygodniu {week}.",
+  "programmeEventOn": "Wydarzenie {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Ten tydzień} one{Został 1 tydzień} few{Zostały {weeks} tygodnie} many{Zostało {weeks} tygodni} other{Zostało {weeks} tygodni}}",
+  "programmeEventPassed": "Data wydarzenia minęła"
 }

@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Einheit ändern",
   "programmeSessionLabel": "Einheit",
   "programmeSelectDay": "Tag wählen",
-  "programmeTrainingSuggestion": "Trainingsvorschlag — passe ihn an, wie du dich fühlst."
+  "programmeTrainingSuggestion": "Trainingsvorschlag — passe ihn an, wie du dich fühlst.",
+  "programmeAdaptedRunMet": "Laufumfang nach Woche {week} angepasst.",
+  "programmeAdaptedRunBack": "Laufumfang nach Woche {week} reduziert. Verpasste Einheiten bleiben an ihrem geplanten Tag.",
+  "programmeAdaptedLift": "Kraftziele nach Woche {week} aktualisiert.",
+  "programmeEventOn": "Event am {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Diese Woche} one{Noch 1 Woche} other{Noch {weeks} Wochen}}",
+  "programmeEventPassed": "Eventdatum liegt in der Vergangenheit"
 }

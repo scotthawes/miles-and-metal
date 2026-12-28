@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "更换课次",
   "programmeSessionLabel": "课次",
   "programmeSelectDay": "选择星期",
-  "programmeTrainingSuggestion": "训练建议——请根据身体感受调整。"
+  "programmeTrainingSuggestion": "训练建议——请根据身体感受调整。",
+  "programmeAdaptedRunMet": "第 {week} 周后已调整跑步量。",
+  "programmeAdaptedRunBack": "第 {week} 周后已下调跑步量。错过的课次仍留在原定日期。",
+  "programmeAdaptedLift": "第 {week} 周后已更新力量目标。",
+  "programmeEventOn": "赛事：{date}",
+  "programmeEventCountdown": "{weeks, plural, =0{本周} other{还剩 {weeks} 周}}",
+  "programmeEventPassed": "赛事日期已过"
 }

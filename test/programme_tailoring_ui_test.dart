@@ -81,6 +81,7 @@ void main() {
     expect(find.byKey(const ValueKey('programme-goal-strength')), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-goal-running')), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-goal-hybrid')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-distance-generalBase')), findsNothing);
     expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsOneWidget);
     expect(familyCardCount(tester), 3);
     expect(find.byKey(const ValueKey('programme-show-all')), findsOneWidget);
@@ -94,8 +95,9 @@ void main() {
     expect(find.byKey(const ValueKey('programme-family-research-2q')), findsOneWidget);
     expect(familyCardCount(tester), 3);
     expect(find.byKey(const ValueKey('programme-show-all')), findsNothing);
-    expect(find.text('Mostly easy running with two quality runs and maintenance lifts.'), findsOneWidget);
+    expect(find.text('Best for building aerobic volume with mostly easy miles.'), findsOneWidget);
     expect(find.text(t.programmeDaysPerWeekRange(3, 6)), findsWidgets);
+    expect(find.byKey(const ValueKey('programme-distance-fiveK')), findsOneWidget);
     // Long descriptions and source notes stay out of the browse cards.
     expect(find.textContaining('80/20 Endurance'), findsNothing);
 
@@ -104,6 +106,15 @@ void main() {
     expect(find.byKey(const ValueKey('programme-family-research-2q')), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-family-research-3q2l')), findsNothing);
     expect(familyCardCount(tester), 2);
+    expect(find.byKey(const ValueKey('programme-distance-fiveK')), findsOneWidget);
+    // Base ranks 80/20 first; 5K ranks 2Q first.
+    final base8020 = tester.getTopLeft(find.byKey(const ValueKey('programme-family-research-80-20'))).dy;
+    final base2q = tester.getTopLeft(find.byKey(const ValueKey('programme-family-research-2q'))).dy;
+    expect(base8020, lessThan(base2q));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-distance-fiveK')));
+    final fiveK2q = tester.getTopLeft(find.byKey(const ValueKey('programme-family-research-2q'))).dy;
+    final fiveK8020 = tester.getTopLeft(find.byKey(const ValueKey('programme-family-research-80-20'))).dy;
+    expect(fiveK2q, lessThan(fiveK8020));
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
@@ -145,6 +156,8 @@ void main() {
     expect(find.textContaining('0.0 / 20.0 ${t.runKm}'), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-today-row')), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-view-schedule')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-event-note')), findsNothing);
+    expect(find.byKey(const ValueKey('programme-adaptation-note')), findsNothing);
     expect(familyCardCount(tester), 0);
 
     await tapVisible(tester, find.byKey(const ValueKey('programme-overflow')));
@@ -285,6 +298,41 @@ void main() {
     expect(loaded.toJson()['completedAt'], now.toIso8601String());
   });
 
+  testWidgets('active plan surfaces adaptive adjustments and event context when present', (tester) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final event = today.add(const Duration(days: 28));
+    fit.setAdaptive(true);
+    fit.saveProgramme(Programme(
+      id: 'p-context',
+      name: 'Context plan',
+      startDate: today,
+      setup: {'eventDate': programmeDayString(event)},
+      weeks: const [
+        ProgrammeWeek(phase: 'Base', targetKm: 20),
+        ProgrammeWeek(phase: 'Build', targetKm: 22),
+      ],
+    ));
+    fit.setActiveProgramme('p-context');
+    fit.setProgrammeAdaptiveState('p-context', {
+      'scale': 0.9,
+      'evaluatedThrough': 0,
+      'history': {
+        '0': {'phase': 'Base', 'target': 20, 'actual': 10, 'met': false, 'adjusted': true, 'scale': 0.9},
+      },
+      'liftAdjusted': {'week': 1, 'exercises': 1},
+    });
+
+    await pumpProgrammes(tester);
+    expect(find.byKey(const ValueKey('programme-event-note')), findsOneWidget);
+    expect(find.textContaining(t.programmeEventOn(t.longDate(event))), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-adaptation-note')), findsOneWidget);
+    expect(find.text(t.programmeAdaptedRunBack(1)), findsOneWidget);
+    expect(find.text(t.programmeAdaptedLift(1)), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
   testWidgets('wizard shows core choices up front, hides more options, previews compactly and starts the plan', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
@@ -377,10 +425,17 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('wizard-max-60')));
     await tapVisible(tester, find.byKey(const ValueKey('wizard-equipment-home')));
     await tapVisible(tester, find.byKey(const ValueKey('wizard-long-7')));
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-event-date')));
+    await settle(tester, 6);
+    expect(find.byType(DatePickerDialog), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await settle(tester, 10);
+    expect(find.byKey(const ValueKey('wizard-event-clear')), findsOneWidget);
     await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
 
     expect(find.text(t.programmePreviewAction), findsOneWidget);
     expect(find.byKey(const ValueKey('wizard-preview-summary')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-event-summary')), findsOneWidget);
     expect(find.byKey(const ValueKey('wizard-phase-overview')), findsOneWidget);
     expect(find.text(t.programmeTrainingSuggestion), findsOneWidget);
     expect(find.textContaining('Base'), findsWidgets);
@@ -431,7 +486,9 @@ void main() {
     expect(saved.setup['maxSessionMinutes'], 60);
     expect(saved.setup['currentWeeklyRunKm'], 25.0);
     expect(saved.weeks, hasLength(8));
+    expect(saved.eventDate, isNotNull);
     expect(find.byKey(const ValueKey('programme-active-card')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-event-note')), findsOneWidget);
     expect(find.textContaining('80/20'), findsWidgets);
     expect(find.text(t.programmeSavedToast), findsOneWidget);
     await tester.pumpWidget(const SizedBox());

@@ -2226,5 +2226,11 @@
   "programmeChangeSession": "Сменить тренировку",
   "programmeSessionLabel": "Тренировка",
   "programmeSelectDay": "Выберите день",
-  "programmeTrainingSuggestion": "Рекомендация по тренировкам — подстраивайте под самочувствие."
+  "programmeTrainingSuggestion": "Рекомендация по тренировкам — подстраивайте под самочувствие.",
+  "programmeAdaptedRunMet": "Объём бега скорректирован после недели {week}.",
+  "programmeAdaptedRunBack": "Объём бега уменьшен после недели {week}. Пропущенные тренировки остаются в запланированные дни.",
+  "programmeAdaptedLift": "Силовые цели обновлены после недели {week}.",
+  "programmeEventOn": "Событие {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{На этой неделе} one{Осталась 1 неделя} few{Осталось {weeks} недели} many{Осталось {weeks} недель} other{Осталось {weeks} недель}}",
+  "programmeEventPassed": "Дата события прошла"
 }

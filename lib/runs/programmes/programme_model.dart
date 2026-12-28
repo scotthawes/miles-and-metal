@@ -50,6 +50,9 @@ class Programme {
 
   bool get repeatsWeekly => startDate == null && weeks.length == 1;
 
+  /// Optional event date captured in the generator setup snapshot.
+  DateTime? get eventDate => programmeParseDay(setup['eventDate']);
+
   Programme copyWith({
     String? name,
     String? notes,

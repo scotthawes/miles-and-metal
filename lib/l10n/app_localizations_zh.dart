@@ -7881,6 +7881,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => '训练建议——请根据身体感受调整。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '第 $week 周后已调整跑步量。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '第 $week 周后已下调跑步量。错过的课次仍留在原定日期。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '第 $week 周后已更新力量目标。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return '赛事：$date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '还剩 $weeks 周', zero: '本周');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => '赛事日期已过';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14790,4 +14819,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get programmeTrainingSuggestion => '訓練建議——請依身體感受調整。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '第 $week 週後已調整跑步量。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '第 $week 週後已下調跑步量。錯過的課次仍留在原定日期。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '第 $week 週後已更新力量目標。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return '賽事：$date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '還剩 $weeks 週', zero: '本週');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => '賽事日期已過';
 }

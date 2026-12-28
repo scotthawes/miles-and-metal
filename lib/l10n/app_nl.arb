@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Sessie wijzigen",
   "programmeSessionLabel": "Sessie",
   "programmeSelectDay": "Kies een dag",
-  "programmeTrainingSuggestion": "Trainingssuggestie — pas aan hoe je je voelt."
+  "programmeTrainingSuggestion": "Trainingssuggestie — pas aan hoe je je voelt.",
+  "programmeAdaptedRunMet": "Hardloopvolume aangepast na week {week}.",
+  "programmeAdaptedRunBack": "Hardloopvolume verlaagd na week {week}. Gemiste sessies blijven op hun geplande dag.",
+  "programmeAdaptedLift": "Krachtdoelen bijgewerkt na week {week}.",
+  "programmeEventOn": "Evenement op {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Deze week} one{Nog 1 week} other{Nog {weeks} weken}}",
+  "programmeEventPassed": "De evenementdatum is verstreken"
 }

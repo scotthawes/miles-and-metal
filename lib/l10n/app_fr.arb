@@ -2116,5 +2116,11 @@
   "programmeChangeSession": "Changer de séance",
   "programmeSessionLabel": "Séance",
   "programmeSelectDay": "Choisir un jour",
-  "programmeTrainingSuggestion": "Suggestion d’entraînement — adapte selon ta forme."
+  "programmeTrainingSuggestion": "Suggestion d’entraînement — adapte selon ta forme.",
+  "programmeAdaptedRunMet": "Volume de course ajusté après la semaine {week}.",
+  "programmeAdaptedRunBack": "Volume de course réduit après la semaine {week}. Les séances manquées restent à leur jour prévu.",
+  "programmeAdaptedLift": "Objectifs de force mis à jour après la semaine {week}.",
+  "programmeEventOn": "Événement le {date}",
+  "programmeEventCountdown": "{weeks, plural, =0{Cette semaine} one{Encore 1 semaine} other{Encore {weeks} semaines}}",
+  "programmeEventPassed": "La date de l’événement est passée"
 }

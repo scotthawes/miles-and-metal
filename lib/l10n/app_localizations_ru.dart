@@ -8424,4 +8424,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'Рекомендация по тренировкам — подстраивайте под самочувствие.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Объём бега скорректирован после недели $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Объём бега уменьшен после недели $week. Пропущенные тренировки остаются в запланированные дни.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Силовые цели обновлены после недели $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Событие $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Осталось $weeks недель',
+      many: 'Осталось $weeks недель',
+      few: 'Осталось $weeks недели',
+      one: 'Осталась 1 неделя',
+      zero: 'На этой неделе',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'Дата события прошла';
 }

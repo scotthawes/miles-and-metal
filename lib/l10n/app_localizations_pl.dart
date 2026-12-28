@@ -8287,4 +8287,41 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get programmeTrainingSuggestion => 'Sugestia treningowa — dostosuj do samopoczucia.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Objętość biegania dostosowana po tygodniu $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Objętość biegania zmniejszona po tygodniu $week. Pominięte sesje zostają w zaplanowanym dniu.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Cele siłowe zaktualizowane po tygodniu $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Wydarzenie $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Zostało $weeks tygodni',
+      many: 'Zostało $weeks tygodni',
+      few: 'Zostały $weeks tygodnie',
+      one: 'Został 1 tydzień',
+      zero: 'Ten tydzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'Data wydarzenia minęła';
 }
