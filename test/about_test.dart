@@ -26,7 +26,8 @@ void main() {
     expect(find.text(t.forkNotice), findsOneWidget);
     expect(find.byKey(const ValueKey('about-license-link')), findsOneWidget);
     expect(find.text(t.licenceTerms), findsOneWidget);
-    expect(find.text('InlitX/GymMane'), findsOneWidget);
+    expect(find.text('scotthawes/miles-and-metal'), findsOneWidget);
+    expect(find.text('Miles & Metal'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });

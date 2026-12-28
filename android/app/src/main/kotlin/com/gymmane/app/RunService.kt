@@ -72,7 +72,7 @@ class RunService : Service() {
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
             ensureChannel(ctx, nm)
 
-            val title = a["title"] as? String ?: "GymMane"
+            val title = a["title"] as? String ?: "Miles & Metal"
             val detail = a["detail"] as? String ?: ""
             val paused = a["paused"] as? Boolean ?: false
             val actionLabel = (if (paused) a["resume"] else a["pause"]) as? String ?: ""
@@ -229,7 +229,7 @@ class RunService : Service() {
         }
         return builder
             .setSmallIcon(R.drawable.ic_stat_gymmane)
-            .setContentTitle(last["title"] as? String ?: "GymMane")
+            .setContentTitle(last["title"] as? String ?: "Miles & Metal")
             .setContentText(last["detail"] as? String ?: "")
             .setOngoing(true)
             .build()

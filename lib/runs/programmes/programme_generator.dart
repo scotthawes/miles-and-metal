@@ -473,7 +473,7 @@ class ProgrammeGenerator {
       name: programmeName,
       notes: 'Training suggestion — adjust to how you feel. ${family.description}',
       source: family.sourceNote,
-      licence: 'Original GymMane-generated structure',
+      licence: 'Original Miles & Metal-generated structure',
       familyId: family.id,
       goal: '${setup.goalType.name}:${setup.runGoal.name}',
       level: setup.level.name,
@@ -1119,7 +1119,7 @@ class ProgrammeGenerator {
       purpose: purpose,
       notes: notes,
       source: '$programmeName · ${phase.isEmpty ? 'Plan' : phase}',
-      licence: 'Original GymMane-generated structure',
+      licence: 'Original Miles & Metal-generated structure',
       blocks: blocks,
     );
   }

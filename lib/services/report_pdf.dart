@@ -20,18 +20,18 @@ Future<void> shareReport(RangeReport r, {required bool pdf, required bool csv}) 
     final stamp = '${_isoDay(r.from)}_${_isoDay(r.to)}';
     final files = <XFile>[];
     if (pdf) {
-      final file = File('${dir.path}/gymmane-report-$stamp.pdf');
+      final file = File('${dir.path}/miles-metal-report-$stamp.pdf');
       await file.writeAsBytes(await buildReportPdf(r));
       files.add(XFile(file.path, mimeType: 'application/pdf'));
     }
     if (csv) {
       if (r.hasStrength) {
-        final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
+        final file = File('${dir.path}/miles-metal-workouts-$stamp.csv');
         await file.writeAsString(fit.reportWorkoutsCsv(r));
         files.add(XFile(file.path, mimeType: 'text/csv'));
       }
       if (r.food != null) {
-        final file = File('${dir.path}/gymmane-nutrition-$stamp.csv');
+        final file = File('${dir.path}/miles-metal-nutrition-$stamp.csv');
         await file.writeAsString(fit.reportNutritionCsv(r));
         files.add(XFile(file.path, mimeType: 'text/csv'));
       }
@@ -50,7 +50,7 @@ class _ReportDoc extends _PlanDoc {
     _newPage();
     final logo = Rect.fromLTWH(_x(_margin, 26), _y, 26, 26);
     _add((c) => _logo(c, logo));
-    _text('GymMane', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
+    _text('Miles & Metal', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
     final who = [if (fit.profile.name.trim().isNotEmpty) fit.profile.name.trim(), t.shortDateYear(now)].join(' · ');
     _text(who, _st(9, color: _faint), _pageW - _margin - 220, _y + 8, 220, align: TextAlign.end);
     _y += 50;

@@ -9,7 +9,7 @@ building. Decisions live in `docs/adr/` and vocabulary in `GLOSSARY.md`.
 
 ### Issue tracker
 
-GitHub issues in `scotthawes/GymMane`. See `docs/agents/issue-tracker.md`.
+GitHub issues in `scotthawes/miles-and-metal`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

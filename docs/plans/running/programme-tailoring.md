@@ -244,26 +244,26 @@ value. Empty history simply leaves fields blank with sensible defaults.
 
 ## Implementation slices
 
-Tracked in GitHub under parent issue [#26](https://github.com/scotthawes/GymMane/issues/26):
+Tracked in GitHub under parent issue [#26](https://github.com/scotthawes/miles-and-metal/issues/26):
 
-1. [#27](https://github.com/scotthawes/GymMane/issues/27) — **Unified schedule
+1. [#27](https://github.com/scotthawes/miles-and-metal/issues/27) — **Unified schedule
    and programme model extensions** — migration of `weeklyPlan` to undated
    `My weekly plan`, one-active model, routine weekday toggle mapping,
    schema/backup/export compatibility, slot target/metadata fields and editor
    state APIs.
-2. [#28](https://github.com/scotthawes/GymMane/issues/28) — **Catalogue and
+2. [#28](https://github.com/scotthawes/miles-and-metal/issues/28) — **Catalogue and
    generator engine** — family definitions/provenance, phase patterns,
    level/safety/equipment/spacing rules, history-derived suggestions,
    generation of grouped routines/run sessions and programme weeks; pure logic
    and tests.
-3. [#29](https://github.com/scotthawes/GymMane/issues/29) — **Catalogue,
+3. [#29](https://github.com/scotthawes/miles-and-metal/issues/29) — **Catalogue,
    wizard and preview UI** — Routines/Today entry points, family
    browse/filter/rank, full setup wizard with prefilled history, preview,
    regenerate/save/activate.
-4. [#30](https://github.com/scotthawes/GymMane/issues/30) — **Full manual
+4. [#30](https://github.com/scotthawes/miles-and-metal/issues/30) — **Full manual
    programme editor** — blank/generated editing UI, week/phase/day/slot
    operations, reuse routine/interval builders, export/share.
-5. [#31](https://github.com/scotthawes/GymMane/issues/31) — **Adaptive
+5. [#31](https://github.com/scotthawes/miles-and-metal/issues/31) — **Adaptive
    progression integration** — lift target propagation and manual override
    protection, phase-aware running volume with hold/scale/deload/taper,
    Running block suppression for programme users.

@@ -78,7 +78,7 @@ class HeatmapWidgetView extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text('GymMane',
+                  child: Text('Miles & Metal',
                       maxLines: 1,
                       overflow: TextOverflow.clip,
                       softWrap: false,

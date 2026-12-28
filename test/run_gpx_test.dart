@@ -44,7 +44,8 @@ void main() {
   });
 
   test('an unnamed run still has a track name', () {
-    expect(runGpx(run(name: '')), contains('<name>GymMane</name>'));
+    expect(runGpx(run(name: '')), contains('<name>Miles &amp; Metal</name>'));
+    expect(runGpx(run(name: '')), contains('creator="Miles &amp; Metal"'));
   });
 
   test('a tiny coordinate is written as a decimal, not an exponent', () {
@@ -67,7 +68,7 @@ void main() {
 
   test('the shared file name has no path separator and stays short', () {
     expect(gpxFileName(run(name: '5k / 10k')), isNot(contains('/')));
-    expect(gpxFileName(run(name: '')), 'gymmane-run-1.gpx');
+    expect(gpxFileName(run(name: '')), 'miles-metal-run-1.gpx');
     expect(gpxFileName(run(name: 'x' * 80)).length, lessThanOrEqualTo(60));
   });
 

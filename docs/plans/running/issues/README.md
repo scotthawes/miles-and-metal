@@ -1,7 +1,7 @@
 # Running tickets — archived
 
 These files are the original tickets, kept for their design detail and build
-notes. The live queue is GitHub: [Running in GymMane #1](https://github.com/scotthawes/GymMane/issues/1),
+notes. The live queue is GitHub: [Running in GymMane #1](https://github.com/scotthawes/miles-and-metal/issues/1),
 and tickets 01–11 are its sub-issues.
 
 New work belongs in the tracker (see `docs/agents/issue-tracker.md`), not here.

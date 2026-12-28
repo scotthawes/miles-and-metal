@@ -1,4 +1,4 @@
-# Running in GymMane — plan index
+# Running in Miles & Metal — plan index
 
 Fork of `InlitX/GymMane` at `7579501`, branch `feat/running`.
 Spec: [`spec.md`](spec.md) · Research: [`training-research.md`](training-research.md)
@@ -8,7 +8,7 @@ programme implications) · Programme specs: [`programmes.md`](programmes.md),
 [`programme-ui-polish.md`](programme-ui-polish.md) and the simplification /
 start-finish pass [`programme-ui-simplify.md`](programme-ui-simplify.md).
 
-Tickets: the live queue is GitHub — [Running in GymMane #1](https://github.com/scotthawes/GymMane/issues/1);
+Tickets: the live queue is GitHub — [Running in Miles & Metal #1](https://github.com/scotthawes/miles-and-metal/issues/1);
 `issues/` keeps an archived copy of the original files.
 
 ## Ticket graph

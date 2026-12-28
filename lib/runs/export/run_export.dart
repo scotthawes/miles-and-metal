@@ -12,7 +12,7 @@ String gpxFileName(RunSession run) {
   final raw = run.name.trim().isEmpty ? run.id : run.name.trim();
   final safe = raw.replaceAll(RegExp(r'[^\p{L}\p{N} ._-]', unicode: true), '').trim();
   final base = safe.isEmpty ? 'run' : (safe.length > 40 ? safe.substring(0, 40) : safe);
-  return 'gymmane-$base.gpx';
+  return 'miles-metal-$base.gpx';
 }
 
 Future<void> shareRunGpx(RunSession run) async {
@@ -22,7 +22,7 @@ Future<void> shareRunGpx(RunSession run) async {
   await SharePlus.instance.share(
     ShareParams(
       files: [XFile(file.path, mimeType: 'application/gpx+xml')],
-      subject: 'GymMane',
+      subject: 'Miles & Metal',
     ),
   );
 }
@@ -32,9 +32,9 @@ Future<void> shareRunFit(RunSession run) async {
   final raw = run.name.trim().isEmpty ? run.id : run.name.trim();
   final safe = raw.replaceAll(RegExp(r'[^\p{L}\p{N} ._-]', unicode: true), '').trim();
   final base = safe.isEmpty ? 'run' : (safe.length > 40 ? safe.substring(0, 40) : safe);
-  final file = File('${dir.path}/gymmane-$base.fit');
+  final file = File('${dir.path}/miles-metal-$base.fit');
   await file.writeAsBytes(runFit(run), flush: true);
   await SharePlus.instance.share(
-    ShareParams(files: [XFile(file.path, mimeType: 'application/octet-stream')], subject: 'GymMane'),
+    ShareParams(files: [XFile(file.path, mimeType: 'application/octet-stream')], subject: 'Miles & Metal'),
   );
 }

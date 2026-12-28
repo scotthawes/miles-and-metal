@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Repo: `scotthawes/GymMane`
+Repo: `scotthawes/miles-and-metal`
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 

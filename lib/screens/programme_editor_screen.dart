@@ -24,7 +24,7 @@ Future<void> shareProgrammePack(Programme programme) async {
         .toLowerCase()
         .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
         .replaceAll(RegExp(r'^-+|-+$'), '');
-    final file = File('${dir.path}/gymmane-programme-${slug.isEmpty ? 'plan' : slug}.json');
+    final file = File('${dir.path}/miles-metal-programme-${slug.isEmpty ? 'plan' : slug}.json');
     await file.writeAsString(fit.exportSingleProgrammeJson(programme));
     await SharePlus.instance.share(ShareParams(
       files: [XFile(file.path, mimeType: 'application/json')],

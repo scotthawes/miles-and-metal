@@ -164,19 +164,19 @@ without imported copyrighted schedules.
 
 ## Implementation slices
 
-1. **[#22](https://github.com/scotthawes/GymMane/issues/22) — Session library and run targets**
+1. **[#22](https://github.com/scotthawes/miles-and-metal/issues/22) — Session library and run targets**
    — extend run templates with purpose, notes, source and step intensity
    targets (pace/race-pace/effort alongside HR zone); support strength session
    references; seed from the existing runner-sessions pack and surface
    purpose/target at run start.
-2. **[#23](https://github.com/scotthawes/GymMane/issues/23) — Programme model and persistence**
+2. **[#23](https://github.com/scotthawes/miles-and-metal/issues/23) — Programme model and persistence**
    — add Programme/phase/week/day-slot state, active programme, completion
    state and undo, serialization, backup/reset integration.
-3. **[#24](https://github.com/scotthawes/GymMane/issues/24) — Programme import/export and starter fixture**
+3. **[#24](https://github.com/scotthawes/miles-and-metal/issues/24) — Programme import/export and starter fixture**
    — extend the existing pack parser/preview/apply with `programmes` and
    extended run-session fields; add an original licence-clean starter
    programme fixture + tests.
-4. **[#25](https://github.com/scotthawes/GymMane/issues/25) — Programme schedule and Today integration**
+4. **[#25](https://github.com/scotthawes/miles-and-metal/issues/25) — Programme schedule and Today integration**
    — programme screen/active week view, Today scheduled sessions (run +
    strength), start planned run/routine prefilled, completion link and undo.
 

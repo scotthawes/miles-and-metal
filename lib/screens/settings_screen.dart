@@ -55,7 +55,7 @@ import 'profile_screen.dart';
 import 'strava_sheet.dart';
 import 'training_profile_sheet.dart';
 
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
+const _kRepoUrl = 'https://github.com/scotthawes/miles-and-metal';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
 const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
@@ -1169,18 +1169,18 @@ class SettingsScreen extends StatelessWidget {
     final stamp = DateTime.now().toIso8601String().split('T').first;
     final files = <XFile>[];
     if (fit.hasStrengthSessions) {
-      final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
+      final file = File('${dir.path}/miles-metal-workouts-$stamp.csv');
       await file.writeAsString(fit.exportCsv());
       files.add(XFile(file.path));
     }
     if (TrainingLog.instance.runs.isNotEmpty) {
-      final file = File('${dir.path}/gymmane-runs-$stamp.csv');
+      final file = File('${dir.path}/miles-metal-runs-$stamp.csv');
       await file.writeAsString(fit.exportRunsCsv());
       files.add(XFile(file.path));
     }
     if (files.isEmpty || !context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: files, subject: 'GymMane export'),
+      ShareParams(files: files, subject: 'Miles & Metal export'),
     );
   }
 
@@ -1215,11 +1215,11 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _exportBackup(BuildContext context) async {
     final dir = await getTemporaryDirectory();
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    final file = File('${dir.path}/gymmane-backup-$stamp.zip');
+    final file = File('${dir.path}/miles-metal-backup-$stamp.zip');
     await file.writeAsBytes(await buildBackupZip(), flush: true);
     if (!context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'GymMane backup'),
+      ShareParams(files: [XFile(file.path)], subject: 'Miles & Metal backup'),
     );
   }
 
