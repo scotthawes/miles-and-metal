@@ -7460,7 +7460,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get programmeActivate => '启用';
 
   @override
-  String get programmeEmpty => '还没有计划。导入一个包来添加。';
+  String get programmeEmpty => '还没有计划。从目录创建或导入一个包。';
 
   @override
   String get programmeMissing => '未找到训练';
@@ -7570,9 +7570,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get programmeEditSetup => '编辑设置';
 
   @override
-  String get programmeRegenerate => '重新生成';
-
-  @override
   String get programmeSaveActivate => '保存并启用';
 
   @override
@@ -7674,6 +7671,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => '我的计划';
+
+  @override
+  String get programmeTabBrowse => '浏览';
+
+  @override
+  String get programmePhases => '阶段';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '第 $from–$to 周';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 周 / 共 $total 周';
+  }
+
+  @override
+  String get programmeMoveUp => '上移';
+
+  @override
+  String get programmeMoveDown => '下移';
+
+  @override
+  String get programmeRemoveSlot => '移除课次';
+
+  @override
+  String get programmeWorkingSets => '工作组';
+
+  @override
+  String get programmeWarmupsKept => '热身组保持不变；此设置适用于所有工作组。';
+
+  @override
+  String get programmeWorkingVaried => '今天的工作组各不相同。保存后将统一为相同设置。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 个热身组');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => '无';
+
+  @override
+  String get programmeRacePair => '请同时填写比赛时间和距离，或两项都留空。';
+
+  @override
+  String get programmeRacePositive => '比赛时间和距离必须大于零。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return '配速：$pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '部分数值已根据历史记录预填。预览前可随意修改。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14162,7 +14219,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get programmeActivate => '啟用';
 
   @override
-  String get programmeEmpty => '還沒有計畫。匯入一個包來新增。';
+  String get programmeEmpty => '還沒有計畫。從目錄建立或匯入一個包。';
 
   @override
   String get programmeMissing => '找不到訓練';
@@ -14272,9 +14329,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get programmeEditSetup => '編輯設定';
 
   @override
-  String get programmeRegenerate => '重新產生';
-
-  @override
   String get programmeSaveActivate => '儲存並啟用';
 
   @override
@@ -14376,4 +14430,64 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => '我的計畫';
+
+  @override
+  String get programmeTabBrowse => '瀏覽';
+
+  @override
+  String get programmePhases => '階段';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '第 $from–$to 週';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 週／共 $total 週';
+  }
+
+  @override
+  String get programmeMoveUp => '上移';
+
+  @override
+  String get programmeMoveDown => '下移';
+
+  @override
+  String get programmeRemoveSlot => '移除課次';
+
+  @override
+  String get programmeWorkingSets => '工作組';
+
+  @override
+  String get programmeWarmupsKept => '熱身組維持不變；此設定適用於所有工作組。';
+
+  @override
+  String get programmeWorkingVaried => '今天的工作組各不相同。儲存後會統一成相同設定。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 個熱身組');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => '無';
+
+  @override
+  String get programmeRacePair => '請同時填寫比賽時間與距離，或兩項都留空。';
+
+  @override
+  String get programmeRacePositive => '比賽時間與距離必須大於零。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return '配速：$pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '部分數值已依歷史紀錄預填。預覽前可自由修改。';
 }

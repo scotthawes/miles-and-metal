@@ -13567,7 +13567,7 @@ abstract class AppLocalizations {
   /// No description provided for @programmeEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No programmes yet. Import a pack to add one.'**
+  /// **'No programmes yet. Set one up from the catalogue or import a pack.'**
   String get programmeEmpty;
 
   /// No description provided for @programmeMissing.
@@ -13780,12 +13780,6 @@ abstract class AppLocalizations {
   /// **'Edit setup'**
   String get programmeEditSetup;
 
-  /// No description provided for @programmeRegenerate.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate'**
-  String get programmeRegenerate;
-
   /// No description provided for @programmeSaveActivate.
   ///
   /// In en, this message translates to:
@@ -13983,6 +13977,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seconds'**
   String get programmeSeconds;
+
+  /// No description provided for @programmeTabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get programmeTabPlan;
+
+  /// No description provided for @programmeTabBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get programmeTabBrowse;
+
+  /// No description provided for @programmePhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Phases'**
+  String get programmePhases;
+
+  /// No description provided for @programmeWeeksRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks {from}–{to}'**
+  String programmeWeeksRange(int from, int to);
+
+  /// No description provided for @programmeWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of {total}'**
+  String programmeWeekOf(int n, int total);
+
+  /// No description provided for @programmeMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get programmeMoveUp;
+
+  /// No description provided for @programmeMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get programmeMoveDown;
+
+  /// No description provided for @programmeRemoveSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove session'**
+  String get programmeRemoveSlot;
+
+  /// No description provided for @programmeWorkingSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Working sets'**
+  String get programmeWorkingSets;
+
+  /// No description provided for @programmeWarmupsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up sets stay as they are; this applies to all working sets.'**
+  String get programmeWarmupsKept;
+
+  /// No description provided for @programmeWorkingVaried.
+  ///
+  /// In en, this message translates to:
+  /// **'Your working sets vary today. Saving will make them the same.'**
+  String get programmeWorkingVaried;
+
+  /// No description provided for @programmeWarmupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 warm-up} other{{count} warm-ups}}'**
+  String programmeWarmupCount(int count);
+
+  /// No description provided for @programmeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get programmeNone;
+
+  /// No description provided for @programmeRacePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both race time and distance, or leave both empty.'**
+  String get programmeRacePair;
+
+  /// No description provided for @programmeRacePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Race time and distance must be greater than zero.'**
+  String get programmeRacePositive;
+
+  /// No description provided for @programmeRacePace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace: {pace} /km'**
+  String programmeRacePace(String pace);
+
+  /// No description provided for @programmePrefilledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some values are prefilled from your history. Edit anything before previewing.'**
+  String get programmePrefilledHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

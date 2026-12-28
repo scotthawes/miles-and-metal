@@ -7830,7 +7830,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get programmeActivate => 'Активувати';
 
   @override
-  String get programmeEmpty => 'Програм ще немає. Імпортуйте пакет, щоб додати.';
+  String get programmeEmpty => 'Програм ще немає. Створіть з каталогу або імпортуйте пакет.';
 
   @override
   String get programmeMissing => 'Тренування не знайдено';
@@ -7940,9 +7940,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get programmeEditSetup => 'Змінити налаштування';
 
   @override
-  String get programmeRegenerate => 'Згенерувати знову';
-
-  @override
   String get programmeSaveActivate => 'Зберегти й активувати';
 
   @override
@@ -8045,4 +8042,73 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Секунди';
+
+  @override
+  String get programmeTabPlan => 'Мій план';
+
+  @override
+  String get programmeTabBrowse => 'Огляд';
+
+  @override
+  String get programmePhases => 'Фази';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Тижні $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Тиждень $n з $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Вище';
+
+  @override
+  String get programmeMoveDown => 'Нижче';
+
+  @override
+  String get programmeRemoveSlot => 'Видалити сесію';
+
+  @override
+  String get programmeWorkingSets => 'Робочі підходи';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Розминальні підходи лишаються як є; це стосується всіх робочих підходів.';
+
+  @override
+  String get programmeWorkingVaried =>
+      'Сьогодні робочі підходи різняться. Після збереження вони стануть однаковими.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count розминальних',
+      many: '$count розминальних',
+      few: '$count розминальних',
+      one: '1 розминальний',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Немає';
+
+  @override
+  String get programmeRacePair => 'Вкажіть час і дистанцію забігу або залиште обидва поля порожніми.';
+
+  @override
+  String get programmeRacePositive => 'Час і дистанція забігу мають бути більшими за нуль.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Темп: $pace /км';
+  }
+
+  @override
+  String get programmePrefilledHint => 'Деякі значення заповнені з історії. Змініть їх перед переглядом.';
 }

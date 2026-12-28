@@ -7522,7 +7522,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get programmeActivate => '有効にする';
 
   @override
-  String get programmeEmpty => 'プログラムはまだありません。パックをインポートして追加してください。';
+  String get programmeEmpty => 'プログラムはまだありません。カタログから作成するか、パックをインポートしてください。';
 
   @override
   String get programmeMissing => 'セッションが見つかりません';
@@ -7632,9 +7632,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get programmeEditSetup => '設定を編集';
 
   @override
-  String get programmeRegenerate => '再生成';
-
-  @override
   String get programmeSaveActivate => '保存して有効化';
 
   @override
@@ -7736,4 +7733,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => 'マイプラン';
+
+  @override
+  String get programmeTabBrowse => '探す';
+
+  @override
+  String get programmePhases => 'フェーズ';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '$from–$to週';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '$total週中 $n週目';
+  }
+
+  @override
+  String get programmeMoveUp => '上へ移動';
+
+  @override
+  String get programmeMoveDown => '下へ移動';
+
+  @override
+  String get programmeRemoveSlot => 'セッションを削除';
+
+  @override
+  String get programmeWorkingSets => 'ワークセット';
+
+  @override
+  String get programmeWarmupsKept => 'ウォームアップセットはそのままです。この設定はすべてのワークセットに適用されます。';
+
+  @override
+  String get programmeWorkingVaried => '今日のワークセットはばらばらです。保存すると同じ内容にそろいます。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ウォームアップ');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'なし';
+
+  @override
+  String get programmeRacePair => 'レースのタイムと距離を両方入力するか、両方空欄にしてください。';
+
+  @override
+  String get programmeRacePositive => 'レースのタイムと距離は 0 より大きくしてください。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'ペース: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '一部の値は履歴から入力されています。プレビュー前に編集できます。';
 }

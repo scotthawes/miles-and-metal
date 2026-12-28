@@ -7663,7 +7663,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get programmeActivate => 'فعال‌سازی';
 
   @override
-  String get programmeEmpty => 'هنوز برنامه‌ای نیست. برای افزودن یکی یک بسته وارد کنید.';
+  String get programmeEmpty => 'هنوز برنامه‌ای نیست. از کاتالوگ یکی بسازید یا یک بسته وارد کنید.';
 
   @override
   String get programmeMissing => 'جلسه پیدا نشد';
@@ -7774,9 +7774,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get programmeEditSetup => 'ویرایش تنظیمات';
 
   @override
-  String get programmeRegenerate => 'تولید مجدد';
-
-  @override
   String get programmeSaveActivate => 'ذخیره و فعال‌سازی';
 
   @override
@@ -7879,4 +7876,70 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'ثانیه';
+
+  @override
+  String get programmeTabPlan => 'برنامه من';
+
+  @override
+  String get programmeTabBrowse => 'مرور';
+
+  @override
+  String get programmePhases => 'مراحل';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'هفته‌های $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'هفته $n از $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'انتقال به بالا';
+
+  @override
+  String get programmeMoveDown => 'انتقال به پایین';
+
+  @override
+  String get programmeRemoveSlot => 'حذف جلسه';
+
+  @override
+  String get programmeWorkingSets => 'ست‌های کاری';
+
+  @override
+  String get programmeWarmupsKept =>
+      'ست‌های گرم‌کردن همان‌طور می‌مانند؛ این برای همه ست‌های کاری اعمال می‌شود.';
+
+  @override
+  String get programmeWorkingVaried => 'ست‌های کاری امروز متفاوت‌اند. ذخیره آن‌ها را یکسان می‌کند.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گرم‌کردن',
+      one: '۱ گرم‌کردن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'هیچ';
+
+  @override
+  String get programmeRacePair => 'زمان و مسافت مسابقه را با هم وارد کنید یا هر دو را خالی بگذارید.';
+
+  @override
+  String get programmeRacePositive => 'زمان و مسافت مسابقه باید بیشتر از صفر باشد.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'آهنگ: $pace /کیلومتر';
+  }
+
+  @override
+  String get programmePrefilledHint => 'برخی مقادیر از سابقه شما پر شده‌اند. پیش از پیش‌نمایش ویرایش کنید.';
 }

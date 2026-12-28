@@ -7733,7 +7733,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get programmeActivate => 'Etkinleştir';
 
   @override
-  String get programmeEmpty => 'Henüz program yok. Eklemek için bir paket içe aktar.';
+  String get programmeEmpty => 'Henüz program yok. Katalogdan bir tane oluştur ya da bir paket içe aktar.';
 
   @override
   String get programmeMissing => 'Oturum bulunamadı';
@@ -7844,9 +7844,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get programmeEditSetup => 'Ayarları düzenle';
 
   @override
-  String get programmeRegenerate => 'Yeniden üret';
-
-  @override
   String get programmeSaveActivate => 'Kaydet ve etkinleştir';
 
   @override
@@ -7948,4 +7945,66 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Saniye';
+
+  @override
+  String get programmeTabPlan => 'Planım';
+
+  @override
+  String get programmeTabBrowse => 'Gözat';
+
+  @override
+  String get programmePhases => 'Aşamalar';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Haftalar $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Hafta $n / $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Yukarı taşı';
+
+  @override
+  String get programmeMoveDown => 'Aşağı taşı';
+
+  @override
+  String get programmeRemoveSlot => 'Oturumu kaldır';
+
+  @override
+  String get programmeWorkingSets => 'Çalışma setleri';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Isınma setleri olduğu gibi kalır; bu tüm çalışma setleri için geçerlidir.';
+
+  @override
+  String get programmeWorkingVaried => 'Bugün çalışma setlerin farklı. Kaydetmek hepsini aynı yapar.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ısınma', one: '1 ısınma');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Yok';
+
+  @override
+  String get programmeRacePair => 'Yarış süresi ve mesafesini birlikte gir ya da ikisini de boş bırak.';
+
+  @override
+  String get programmeRacePositive => 'Yarış süresi ve mesafesi sıfırdan büyük olmalı.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Tempo: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Bazı değerler geçmişinden dolduruldu. Önizlemeden önce düzenleyebilirsin.';
 }

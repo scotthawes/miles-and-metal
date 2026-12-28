@@ -14,6 +14,8 @@ import '../widgets/ui_kit.dart';
 import 'plan_import_sheet.dart';
 import 'programme_wizard_sheet.dart';
 
+enum _ProgrammeTab { plan, browse }
+
 class ProgrammeScreen extends StatefulWidget {
   const ProgrammeScreen({super.key});
 
@@ -24,12 +26,14 @@ class ProgrammeScreen extends StatefulWidget {
 class _ProgrammeScreenState extends State<ProgrammeScreen> {
   String? _selectedId;
   int? _weekOverride;
+  late _ProgrammeTab _tab;
   late ProgrammeGoalType _goalFilter;
   RunDistanceGoal _runGoalFilter = RunDistanceGoal.generalBase;
 
   @override
   void initState() {
     super.initState();
+    _tab = fit.programmes.isEmpty ? _ProgrammeTab.browse : _ProgrammeTab.plan;
     _goalFilter = ProgrammeCatalogue.suggestGoalForProfile(
       disciplines: fit.disciplines,
       aim: fit.aim,
@@ -84,47 +88,13 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
-                  Row(children: [
-                    Expanded(child: _sectionTitle(gc, t.programmeSaved)),
-                    Pill(
-                      key: const ValueKey('programme-new-blank'),
-                      label: t.programmeNewBlank,
-                      bg: gc.bgRaised,
-                      fg: gc.accent,
-                      fontSize: 11.5,
-                      hPad: 11,
-                      vPad: 6,
-                      onTap: () {
-                        final programme = fit.createBlankProgramme();
-                        fit.openProgrammeEditor(programme.id);
-                      },
-                    ),
-                  ]),
-                  const SizedBox(height: 10),
-                  if (fit.programmes.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: Text(
-                        t.programmeEmpty,
-                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
-                      ),
-                    )
-                  else ...[
-                    _picker(gc, selected),
-                    const SizedBox(height: 16),
-                    if (selected != null) _detail(context, gc, selected),
-                    const SizedBox(height: 28),
-                  ],
-                  _sectionTitle(gc, t.programmeBrowseFamilies),
-                  const SizedBox(height: 10),
-                  _goalFilters(gc),
-                  if (_goalFilter != ProgrammeGoalType.strength) ...[
-                    const SizedBox(height: 8),
-                    _distanceFilters(gc),
-                  ],
-                  const SizedBox(height: 12),
-                  _familyList(context, gc),
+                  const SizedBox(height: 16),
+                  _tabSwitcher(gc),
+                  const SizedBox(height: 18),
+                  if (_tab == _ProgrammeTab.plan)
+                    ..._planTab(context, gc, selected)
+                  else
+                    ..._browseTab(context, gc),
                 ]),
               ),
             );
@@ -138,6 +108,86 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         text.toUpperCase(),
         style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
       );
+  Widget _tabSwitcher(GymColors gc) {
+    Widget tab(_ProgrammeTab value, String label, Key key) {
+      final selected = _tab == value;
+      return Expanded(
+        child: Pressable(
+          key: key,
+          onTap: () => setState(() => _tab = value),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+            decoration: BoxDecoration(
+              color: selected ? gc.ember : Colors.transparent,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Text(
+              label,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: selected ? gc.onEmber : gc.textSecondary),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+      child: Row(children: [
+        tab(_ProgrammeTab.plan, t.programmeTabPlan, const ValueKey('programme-tab-plan')),
+        tab(_ProgrammeTab.browse, t.programmeTabBrowse, const ValueKey('programme-tab-browse')),
+      ]),
+    );
+  }
+
+  List<Widget> _planTab(BuildContext context, GymColors gc, Programme? selected) => [
+        Row(children: [
+          Expanded(child: _sectionTitle(gc, t.programmeSaved)),
+          Pill(
+            key: const ValueKey('programme-new-blank'),
+            label: t.programmeNewBlank,
+            bg: gc.bgRaised,
+            fg: gc.accent,
+            fontSize: 11.5,
+            hPad: 11,
+            vPad: 6,
+            onTap: () {
+              setState(() => _tab = _ProgrammeTab.plan);
+              final programme = fit.createBlankProgramme();
+              fit.openProgrammeEditor(programme.id);
+            },
+          ),
+        ]),
+        const SizedBox(height: 10),
+        if (fit.programmes.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Text(
+              t.programmeEmpty,
+              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
+            ),
+          )
+        else ...[
+          _picker(gc, selected),
+          const SizedBox(height: 16),
+          if (selected != null) _detail(context, gc, selected),
+          const SizedBox(height: 16),
+        ],
+      ];
+
+  List<Widget> _browseTab(BuildContext context, GymColors gc) => [
+        _sectionTitle(gc, t.programmeBrowseFamilies),
+        const SizedBox(height: 10),
+        _goalFilters(gc),
+        if (_goalFilter != ProgrammeGoalType.strength) ...[
+          const SizedBox(height: 8),
+          _distanceFilters(gc),
+        ],
+        const SizedBox(height: 12),
+        _familyList(context, gc),
+      ];
 
   String _goalLabel(ProgrammeGoalType goal) => switch (goal) {
         ProgrammeGoalType.strength => t.kindStrength,
@@ -289,6 +339,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     );
     if (!mounted || result == null) return;
     setState(() {
+      _tab = _ProgrammeTab.plan;
       _selectedId = result.programme.id;
       _weekOverride = null;
     });

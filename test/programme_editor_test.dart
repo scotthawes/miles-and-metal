@@ -138,6 +138,7 @@ void main() {
       home: const Scaffold(body: ProgrammeScreen()),
     ));
     await settle(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-plan')));
     await tapVisible(tester, find.byKey(const ValueKey('programme-new-blank')));
     expect(fit.route, 'programme-edit');
     expect(fit.editingProgrammeId, isNotNull);
@@ -160,19 +161,35 @@ void main() {
     await settle(tester, 3);
     expect(fit.programmeById(id)!.weeks.first.phase, 'Accumulation');
 
+    // One selected week at a time: adding a week selects it and hides week 0.
     await tapVisible(tester, find.byKey(const ValueKey('editor-week-add')));
     expect(fit.programmeById(id)!.weeks, hasLength(2));
+    expect(find.byKey(const ValueKey('editor-week-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-week-0')), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('editor-phase-1')), 'Intensification');
     await settle(tester, 3);
     expect(fit.programmeById(id)!.weeks[1].phase, 'Intensification');
 
+    // Prev/next navigation renders only the selected week.
+    await tapVisible(tester, find.byKey(const ValueKey('editor-week-prev')));
+    expect(find.byKey(const ValueKey('editor-week-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-week-1')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-week-next')));
+    expect(find.byKey(const ValueKey('editor-week-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('editor-week-0')), findsNothing);
+
+    // Duplicate selects the copy; deleting it clamps selection back to week 1.
     await tapVisible(tester, find.byKey(const ValueKey('editor-week-duplicate-1')));
     expect(fit.programmeById(id)!.weeks, hasLength(3));
-    expect(fit.programmeById(id)!.weeks[2].phase, 'Intensification');
-    await tapVisible(tester, find.byKey(const ValueKey('editor-week-delete-1')));
+    final copiedPhase = tester.widget<TextField>(find.byKey(const ValueKey('editor-phase-2')));
+    expect(copiedPhase.controller!.text, 'Intensification');
+    expect(find.byKey(const ValueKey('editor-week-2')), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-week-delete-2')));
     expect(fit.programmeById(id)!.weeks, hasLength(2));
     expect(fit.programmeById(id)!.weeks[1].phase, 'Intensification');
+    expect(find.byKey(const ValueKey('editor-week-1')), findsOneWidget);
 
+    await tapVisible(tester, find.byKey(const ValueKey('editor-week-prev')));
     // Add a routine slot and a run slot to Monday.
     await tapVisible(tester, find.byKey(const ValueKey('editor-add-slot-0-1')));
     await tapVisible(tester, find.byKey(ValueKey('editor-pick-routine-$routineId')));
@@ -181,15 +198,22 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('editor-pick-run-plan-run')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1), hasLength(2));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1).last.isRun, isTrue);
+    // Slot rows are tap-to-edit with no inline edit/delete buttons.
+    expect(find.byKey(const ValueKey('editor-slot-edit-0-1-0')), findsNothing);
+    expect(find.byKey(const ValueKey('editor-slot-remove-0-1-0')), findsNothing);
+    expect(tester.getSize(find.byKey(const ValueKey('editor-slot-0-1-0'))).height, greaterThanOrEqualTo(44));
+    expect(tester.getSize(find.byKey(const ValueKey('editor-add-slot-0-1'))).width, greaterThanOrEqualTo(40));
 
-    // Reorder: move run above routine then back.
+    // Reorder via the slot sheet: move run above routine then back.
+    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-1')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-slot-up-0-1-1')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1).first.isRun, isTrue);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-0')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-slot-down-0-1-0')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1).first.isStrength, isTrue);
 
-    // Edit the slot label.
-    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-edit-0-1-0')));
+    // Tap the slot row to edit its label.
+    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-0')));
     await tester.enterText(find.byKey(const ValueKey('editor-slot-label')), 'AM');
     await settle(tester, 3);
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1).first.label, 'AM');
@@ -217,9 +241,10 @@ void main() {
     expect(resetSlot.manualTargets, isEmpty);
     expect(resetSlot.plannedOverrides, isEmpty);
 
-    // Close the slot sheet and remove the run slot.
+    // Close the slot sheet and remove the run slot via its sheet.
     await tester.tapAt(const Offset(10, 10));
     await settle(tester, 6);
+    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-1')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-slot-remove-0-1-1')));
     expect(fit.programmeById(id)!.weeks[0].slotsOn(1), hasLength(1));
 
@@ -243,6 +268,60 @@ void main() {
     expect(loaded.weeks[0].slotsOn(1).single.label, 'AM');
     expect(loaded.weeks[0].slotsOn(1).single.routineId, routineId);
 
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('target editor preserves warm-ups, labels working sets and warns on varied sets', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    final routineId = addRoutine('Warmup Lift', ['Bench Press']);
+    final bench = fit.matchExerciseByName('Bench Press')!.id;
+    fit.setPlannedSets(routineId, bench, const [
+      PlannedSet(reps: 10, weightKg: 40, kind: SetKind.warmup),
+      PlannedSet(reps: 8, weightKg: 60),
+      PlannedSet(reps: 6, weightKg: 65),
+    ]);
+    final programme = fit.createBlankProgramme(name: 'Warmup plan');
+    fit.addProgrammeSlot(programme.id, 0, 1, ProgrammeSlot.routine(routineId));
+    fit.openProgrammeEditor(programme.id);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: ProgrammeEditorScreen()),
+    ));
+    await settle(tester);
+
+    await tapVisible(tester, find.byKey(const ValueKey('editor-slot-0-1-0')));
+    await tapVisible(tester, find.byKey(ValueKey('editor-target-$bench')));
+    expect(find.byKey(const ValueKey('target-warmup-count')), findsOneWidget);
+    expect(find.text(t.programmeWarmupCount(1)), findsOneWidget);
+    expect(find.text(t.programmeWarmupsKept), findsOneWidget);
+    expect(find.text(t.programmeWorkingVaried), findsOneWidget);
+    final setsField = tester.widget<TextField>(find.byKey(const ValueKey('target-sets')));
+    expect(setsField.controller!.text, '2');
+    expect(find.text(t.programmeWorkingSets), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('target-sets')), '3');
+    await tester.enterText(find.byKey(const ValueKey('target-reps')), '5');
+    await tester.enterText(find.byKey(const ValueKey('target-weight')), '70');
+    await tapVisible(tester, find.byKey(const ValueKey('target-save')));
+    await settle(tester, 4);
+    final slot = fit.programmeById(programme.id)!.weeks[0].slotsOn(1).single;
+    final planned = slot.plannedOverrides[bench]!;
+    expect(slot.manualTargets, contains(bench));
+    expect(planned, hasLength(4));
+    expect(planned.first.kind, SetKind.warmup);
+    expect(planned.first.reps, 10);
+    expect(planned.first.weightKg, 40);
+    expect(planned.skip(1).every((set) => set.reps == 5 && set.weightKg == 70), isTrue);
+
+    // After saving uniform working sets, reopening no longer warns about variation.
+    await tapVisible(tester, find.byKey(ValueKey('editor-target-$bench')));
+    expect(find.byKey(const ValueKey('target-warmup-count')), findsOneWidget);
+    expect(find.text(t.programmeWorkingVaried), findsNothing);
+    final reopenedSets = tester.widget<TextField>(find.byKey(const ValueKey('target-sets')));
+    expect(reopenedSets.controller!.text, '3');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });
@@ -338,7 +417,7 @@ void main() {
       }
     }
     expect(day, isNotNull);
-    await tapVisible(tester, find.byKey(ValueKey('editor-slot-edit-0-$day-0')));
+    await tapVisible(tester, find.byKey(ValueKey('editor-slot-0-$day-0')));
     await tapVisible(tester, find.byKey(const ValueKey('editor-pick-run-b-run')));
     expect(fit.programmeById(id)!.weeks.first.slotsOn(day!).first.runSessionId, 'b-run');
     await tester.pumpWidget(const SizedBox());

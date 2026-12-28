@@ -7754,7 +7754,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get programmeActivate => 'Aktivieren';
 
   @override
-  String get programmeEmpty => 'Noch keine Programme. Importiere ein Paket, um eines hinzuzufügen.';
+  String get programmeEmpty =>
+      'Noch keine Programme. Erstelle eines aus dem Katalog oder importiere ein Paket.';
 
   @override
   String get programmeMissing => 'Einheit nicht gefunden';
@@ -7865,9 +7866,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get programmeEditSetup => 'Einstellungen bearbeiten';
 
   @override
-  String get programmeRegenerate => 'Neu generieren';
-
-  @override
   String get programmeSaveActivate => 'Speichern und aktivieren';
 
   @override
@@ -7970,4 +7968,71 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Sekunden';
+
+  @override
+  String get programmeTabPlan => 'Mein Plan';
+
+  @override
+  String get programmeTabBrowse => 'Durchsuchen';
+
+  @override
+  String get programmePhases => 'Phasen';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Wochen $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Woche $n von $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Nach oben';
+
+  @override
+  String get programmeMoveDown => 'Nach unten';
+
+  @override
+  String get programmeRemoveSlot => 'Einheit entfernen';
+
+  @override
+  String get programmeWorkingSets => 'Arbeitssätze';
+
+  @override
+  String get programmeWarmupsKept => 'Aufwärmsätze bleiben unverändert; dies gilt für alle Arbeitssätze.';
+
+  @override
+  String get programmeWorkingVaried =>
+      'Deine Arbeitssätze sind heute unterschiedlich. Beim Speichern werden sie angeglichen.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufwärmsätze',
+      one: '1 Aufwärmsatz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Keine';
+
+  @override
+  String get programmeRacePair => 'Gib Renndauer und Distanz zusammen ein oder lass beide leer.';
+
+  @override
+  String get programmeRacePositive => 'Renndauer und Distanz müssen größer als null sein.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Pace: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Einige Werte sind aus deinem Verlauf vorausgefüllt. Bearbeite sie vor der Vorschau.';
 }

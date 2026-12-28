@@ -7730,7 +7730,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get programmeActivate => 'تفعيل';
 
   @override
-  String get programmeEmpty => 'لا توجد برامج بعد. استورد حزمة لإضافة واحد.';
+  String get programmeEmpty => 'لا توجد برامج بعد. أنشئ واحدًا من الكتالوج أو استورد حزمة.';
 
   @override
   String get programmeMissing => 'الجلسة غير موجودة';
@@ -7840,9 +7840,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get programmeEditSetup => 'تعديل الإعدادات';
 
   @override
-  String get programmeRegenerate => 'إعادة التوليد';
-
-  @override
   String get programmeSaveActivate => 'حفظ وتفعيل';
 
   @override
@@ -7944,4 +7941,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'ثوانٍ';
+
+  @override
+  String get programmeTabPlan => 'خطتي';
+
+  @override
+  String get programmeTabBrowse => 'تصفح';
+
+  @override
+  String get programmePhases => 'المراحل';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'الأسابيع $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'الأسبوع $n من $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'نقل لأعلى';
+
+  @override
+  String get programmeMoveDown => 'نقل لأسفل';
+
+  @override
+  String get programmeRemoveSlot => 'إزالة الجلسة';
+
+  @override
+  String get programmeWorkingSets => 'مجموعات العمل';
+
+  @override
+  String get programmeWarmupsKept => 'تبقى مجموعات الإحماء كما هي؛ ينطبق هذا على جميع مجموعات العمل.';
+
+  @override
+  String get programmeWorkingVaried => 'مجموعات عملك مختلفة اليوم. سيؤدي الحفظ إلى توحيدها.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إحماء',
+      few: '$count إحماءات',
+      two: 'إحماءان',
+      one: 'إحماء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'لا شيء';
+
+  @override
+  String get programmeRacePair => 'أدخل زمن السباق ومسافته معًا، أو اترك كليهما فارغين.';
+
+  @override
+  String get programmeRacePositive => 'يجب أن يكون زمن السباق ومسافته أكبر من صفر.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'الوتيرة: $pace /كم';
+  }
+
+  @override
+  String get programmePrefilledHint => 'بعض القيم معبأة مسبقًا من سجلك. عدّلها قبل المعاينة.';
 }

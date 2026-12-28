@@ -46,6 +46,7 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
   final TextEditingController _notes = TextEditingController();
   final Map<int, TextEditingController> _phaseControllers = {};
   String? _loadedId;
+  int _selectedWeek = 0;
 
   @override
   void dispose() {
@@ -62,6 +63,7 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     _loadedId = programme.id;
     _name.text = programme.name;
     _notes.text = programme.notes;
+    _selectedWeek = 0;
     _resetPhaseControllers();
   }
 
@@ -100,9 +102,12 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     fit.closeProgrammeEditor();
   }
 
-  void _structuralChange(bool changed) {
+  void _structuralChange(bool changed, {int? selectWeek}) {
     if (!changed) return;
-    setState(_resetPhaseControllers);
+    setState(() {
+      _resetPhaseControllers();
+      if (selectWeek != null) _selectedWeek = selectWeek;
+    });
   }
 
   @override
@@ -137,6 +142,9 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
             }
             _syncControllers(programme);
             final active = fit.activeProgrammeId == programme.id;
+            final weekCount = programme.weeks.length;
+            final selectedWeek = weekCount == 0 ? 0 : _selectedWeek.clamp(0, weekCount - 1);
+            _selectedWeek = selectedWeek;
             return SingleChildScrollView(
               key: const PageStorageKey('programme-edit'),
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
@@ -161,9 +169,11 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
                   ),
                   const SizedBox(height: 18),
                   _settingsCard(context, gc, programme, active),
-                  const SizedBox(height: 18),
-                  for (var i = 0; i < programme.weeks.length; i++) ...[
-                    _weekCard(context, gc, programme, i),
+                  const SizedBox(height: 16),
+                  if (weekCount > 0) ...[
+                    _weekNavigator(gc, weekCount, selectedWeek),
+                    const SizedBox(height: 10),
+                    _weekCard(context, gc, programme, selectedWeek),
                     const SizedBox(height: 12),
                   ],
                   if (!programme.isMyWeeklyPlan) ...[
@@ -173,8 +183,12 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
                       label: t.programmeAddWeek,
                       icon: PhosphorIconsRegular.plus,
                       onTap: () {
+                        final before = programme.weeks.length;
                         final phase = programme.weeks.isEmpty ? 'Base' : programme.weeks.last.phase;
-                        _structuralChange(fit.addProgrammeWeek(programme.id, phase: phase));
+                        _structuralChange(
+                          fit.addProgrammeWeek(programme.id, phase: phase),
+                          selectWeek: before,
+                        );
                       },
                     ),
                   ],
@@ -294,6 +308,52 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
       );
 
+  Widget _weekNavigator(GymColors gc, int weekCount, int weekIndex) {
+    final canPrev = weekIndex > 0;
+    final canNext = weekIndex < weekCount - 1;
+    return Container(
+      key: const ValueKey('editor-week-nav'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      child: Row(children: [
+        Opacity(
+          opacity: canPrev ? 1 : 0.3,
+          child: IgnorePointer(
+            ignoring: !canPrev,
+            child: RoundAction(
+              key: const ValueKey('editor-week-prev'),
+              label: t.programmePrevWeek,
+              size: 40,
+              onTap: () => setState(() => _selectedWeek = weekIndex - 1),
+              child: Icon(PhosphorIconsRegular.caretLeft, size: 16, color: gc.text),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: Text(
+              t.programmeWeekOf(weekIndex + 1, weekCount),
+              style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text),
+            ),
+          ),
+        ),
+        Opacity(
+          opacity: canNext ? 1 : 0.3,
+          child: IgnorePointer(
+            ignoring: !canNext,
+            child: RoundAction(
+              key: const ValueKey('editor-week-next'),
+              label: t.programmeNextWeek,
+              size: 40,
+              onTap: () => setState(() => _selectedWeek = weekIndex + 1),
+              child: Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.text),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+
   Widget _weekCard(BuildContext context, GymColors gc, Programme programme, int weekIndex) {
     final week = programme.weeks[weekIndex];
     final canDeleteWeek = !programme.isMyWeeklyPlan && programme.weeks.length > 1;
@@ -305,9 +365,6 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
-            Text(t.programmeWeek(weekIndex + 1),
-                style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-            const SizedBox(width: 10),
             Expanded(
               child: TextField(
                 key: ValueKey('editor-phase-$weekIndex'),
@@ -318,26 +375,33 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
               ),
             ),
             if (!programme.isMyWeeklyPlan) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
               RoundAction(
                 key: ValueKey('editor-week-duplicate-$weekIndex'),
                 label: t.programmeDuplicateWeek,
-                size: 32,
+                size: 40,
                 onTap: () {
-                  _structuralChange(fit.duplicateProgrammeWeek(programme.id, weekIndex));
+                  _structuralChange(
+                    fit.duplicateProgrammeWeek(programme.id, weekIndex),
+                    selectWeek: weekIndex + 1,
+                  );
                 },
-                child: Icon(PhosphorIconsRegular.copySimple, size: 14, color: gc.textSecondary),
+                child: Icon(PhosphorIconsRegular.copySimple, size: 15, color: gc.textSecondary),
               ),
               if (canDeleteWeek) ...[
                 const SizedBox(width: 6),
                 RoundAction(
                   key: ValueKey('editor-week-delete-$weekIndex'),
                   label: t.programmeDeleteWeek,
-                  size: 32,
+                  size: 40,
                   onTap: () {
-                    _structuralChange(fit.deleteProgrammeWeek(programme.id, weekIndex));
+                    final before = programme.weeks.length;
+                    _structuralChange(
+                      fit.deleteProgrammeWeek(programme.id, weekIndex),
+                      selectWeek: weekIndex.clamp(0, before - 2),
+                    );
                   },
-                  child: Icon(PhosphorIconsRegular.trash, size: 14, color: gc.danger),
+                  child: Icon(PhosphorIconsRegular.trash, size: 15, color: gc.danger),
                 ),
               ],
             ],
@@ -377,19 +441,19 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
           RoundAction(
             key: ValueKey('editor-add-slot-$weekIndex-$weekday'),
             label: t.programmeAddSlot,
-            size: 28,
+            size: 40,
             onTap: () => _openSlotSheet(
               context,
               programmeId: programme.id,
               weekIndex: weekIndex,
               weekday: weekday,
             ),
-            child: Icon(PhosphorIconsRegular.plus, size: 13, color: gc.textSecondary),
+            child: Icon(PhosphorIconsRegular.plus, size: 15, color: gc.textSecondary),
           ),
         ]),
         for (var i = 0; i < slots.length; i++) ...[
           const SizedBox(height: 5),
-          _slotRow(context, gc, programme, weekIndex, weekday, i, slots[i], slots.length),
+          _slotRow(context, gc, programme, weekIndex, weekday, i, slots[i]),
         ],
       ],
     );
@@ -403,7 +467,6 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
     int weekday,
     int slotIndex,
     ProgrammeSlot slot,
-    int count,
   ) {
     final template = slot.isRun ? fit.intervalTemplateById(slot.runSessionId!) : null;
     final routine = slot.isStrength ? fit.routineById(slot.routineId!) : null;
@@ -418,75 +481,49 @@ class _ProgrammeEditorScreenState extends State<ProgrammeEditorScreen> {
       if (!missing && slot.label.trim().isNotEmpty) slot.label.trim(),
       if (slot.manualTargets.isNotEmpty) '${t.programmeManualTarget} · ${slot.manualTargets.length}',
     ];
-    return Container(
+    return Pressable(
       key: ValueKey('editor-slot-$weekIndex-$weekday-$slotIndex'),
-      padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
-      decoration: BoxDecoration(
-        color: missing ? gc.warn.withValues(alpha: 0.10) : gc.bgRaised2,
-        borderRadius: BorderRadius.circular(12),
+      onTap: () => _openSlotSheet(
+        context,
+        programmeId: programme.id,
+        weekIndex: weekIndex,
+        weekday: weekday,
+        slotIndex: slotIndex,
       ),
-      child: Row(children: [
-        Icon(
-          slot.isRun ? PhosphorIconsRegular.personSimpleRun : PhosphorIconsRegular.barbell,
-          size: 15,
-          color: missing ? gc.warn : (slot.isRun ? gc.accent : gc.info),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+        decoration: BoxDecoration(
+          color: missing ? gc.warn.withValues(alpha: 0.10) : gc.bgRaised2,
+          borderRadius: BorderRadius.circular(12),
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
-              if (details.isNotEmpty)
-                Text(details.join(' · '),
-                    maxLines: 2,
+        child: Row(children: [
+          Icon(
+            slot.isRun ? PhosphorIconsRegular.personSimpleRun : PhosphorIconsRegular.barbell,
+            size: 15,
+            color: missing ? gc.warn : (slot.isRun ? gc.accent : gc.info),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(10.5, weight: FontWeight.w500, color: missing ? gc.warn : gc.textTertiary)),
-            ],
+                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
+                if (details.isNotEmpty)
+                  Text(details.join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(10.5, weight: FontWeight.w500, color: missing ? gc.warn : gc.textTertiary)),
+              ],
+            ),
           ),
-        ),
-        if (slotIndex > 0)
-          RoundAction(
-            key: ValueKey('editor-slot-up-$weekIndex-$weekday-$slotIndex'),
-            label: t.back,
-            size: 28,
-            onTap: () => fit.moveProgrammeSlot(
-                programme.id, weekIndex, weekday, slotIndex, slotIndex - 1),
-            child: Icon(PhosphorIconsRegular.caretUp, size: 13, color: gc.textSecondary),
-          ),
-        if (slotIndex < count - 1)
-          RoundAction(
-            key: ValueKey('editor-slot-down-$weekIndex-$weekday-$slotIndex'),
-            label: t.next,
-            size: 28,
-            onTap: () => fit.moveProgrammeSlot(
-                programme.id, weekIndex, weekday, slotIndex, slotIndex + 1),
-            child: Icon(PhosphorIconsRegular.caretDown, size: 13, color: gc.textSecondary),
-          ),
-        RoundAction(
-          key: ValueKey('editor-slot-edit-$weekIndex-$weekday-$slotIndex'),
-          label: t.programmeSlotEdit,
-          size: 28,
-          onTap: () => _openSlotSheet(
-            context,
-            programmeId: programme.id,
-            weekIndex: weekIndex,
-            weekday: weekday,
-            slotIndex: slotIndex,
-          ),
-          child: Icon(PhosphorIconsRegular.pencilSimple, size: 13, color: gc.textSecondary),
-        ),
-        RoundAction(
-          key: ValueKey('editor-slot-remove-$weekIndex-$weekday-$slotIndex'),
-          label: t.delete,
-          size: 28,
-          onTap: () => fit.removeProgrammeSlot(programme.id, weekIndex, weekday, slotIndex),
-          child: Icon(PhosphorIconsRegular.trash, size: 13, color: gc.danger),
-        ),
-      ]),
+          const SizedBox(width: 8),
+          Icon(PhosphorIconsRegular.pencilSimple, size: 15, color: gc.textTertiary),
+        ]),
+      ),
     );
   }
 
@@ -602,6 +639,12 @@ class _SlotSheetState extends State<_SlotSheet> {
         final routine = slot?.isStrength == true ? fit.routineById(slot!.routineId!) : null;
         final template = slot?.isRun == true ? fit.intervalTemplateById(slot!.runSessionId!) : null;
         final missing = slot != null && fit.isProgrammeSlotMissing(slot);
+        final programme = fit.programmeById(widget.programmeId);
+        final slotCount = programme != null &&
+                widget.weekIndex >= 0 &&
+                widget.weekIndex < programme.weeks.length
+            ? programme.weeks[widget.weekIndex].slotsOn(widget.weekday).length
+            : 0;
         final exerciseIds = <String>[
           ...?routine?.exerciseIds,
           ...?slot?.plannedOverrides.keys,
@@ -664,6 +707,50 @@ class _SlotSheetState extends State<_SlotSheet> {
                     const SizedBox(height: 8),
                     Text('${t.programmeRunSessions}: ${template.name}',
                         style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                  ],
+                  if (widget.slotIndex != null) ...[
+                    const SizedBox(height: 10),
+                    Wrap(spacing: 8, runSpacing: 8, children: [
+                      if (widget.slotIndex! > 0)
+                        _sheetAction(
+                          key: ValueKey(
+                              'editor-slot-up-${widget.weekIndex}-${widget.weekday}-${widget.slotIndex}'),
+                          gc: gc,
+                          icon: PhosphorIconsRegular.caretUp,
+                          label: t.programmeMoveUp,
+                          onTap: () {
+                            fit.moveProgrammeSlot(widget.programmeId, widget.weekIndex, widget.weekday,
+                                widget.slotIndex!, widget.slotIndex! - 1);
+                            Navigator.of(sheetContext).pop();
+                          },
+                        ),
+                      if (widget.slotIndex! < slotCount - 1)
+                        _sheetAction(
+                          key: ValueKey(
+                              'editor-slot-down-${widget.weekIndex}-${widget.weekday}-${widget.slotIndex}'),
+                          gc: gc,
+                          icon: PhosphorIconsRegular.caretDown,
+                          label: t.programmeMoveDown,
+                          onTap: () {
+                            fit.moveProgrammeSlot(widget.programmeId, widget.weekIndex, widget.weekday,
+                                widget.slotIndex!, widget.slotIndex! + 1);
+                            Navigator.of(sheetContext).pop();
+                          },
+                        ),
+                      _sheetAction(
+                        key: ValueKey(
+                            'editor-slot-remove-${widget.weekIndex}-${widget.weekday}-${widget.slotIndex}'),
+                        gc: gc,
+                        icon: PhosphorIconsRegular.trash,
+                        label: t.programmeRemoveSlot,
+                        danger: true,
+                        onTap: () {
+                          fit.removeProgrammeSlot(
+                              widget.programmeId, widget.weekIndex, widget.weekday, widget.slotIndex!);
+                          Navigator.of(sheetContext).pop();
+                        },
+                      ),
+                    ]),
                   ],
                   if (routine != null) ...[
                     const SizedBox(height: 8),
@@ -752,6 +839,33 @@ class _SlotSheetState extends State<_SlotSheet> {
     );
   }
 
+  Widget _sheetAction({
+    required Key key,
+    required GymColors gc,
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool danger = false,
+  }) =>
+      Pressable(
+        key: key,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: danger ? gc.danger.withValues(alpha: 0.12) : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(100),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 14, color: danger ? gc.danger : gc.textSecondary),
+            const SizedBox(width: 6),
+            Text(label,
+                style: AppTheme.f(12.5, weight: FontWeight.w700, color: danger ? gc.danger : gc.text)),
+          ]),
+        ),
+      );
+
   Widget _targetRow(
     BuildContext sheetContext,
     GymColors gc,
@@ -813,13 +927,16 @@ class _SlotSheetState extends State<_SlotSheet> {
   String _plannedSummary(List<PlannedSet> plan, bool timed) {
     if (plan.isEmpty) return '';
     final working = plan.where((p) => p.kind != SetKind.warmup).toList();
+    final warmups = plan.length - working.length;
     final first = working.isNotEmpty ? working.first : plan.first;
-    if (timed) return '${plan.length} × ${first.sec ?? 0} s';
-    final weight = first.weightKg;
-    return [
-      '${plan.length} × ${first.reps ?? 0}',
-      if (weight != null) '${fmt(weight)} ${fit.units}',
-    ].join(' ');
+    final count = working.isEmpty ? plan.length : working.length;
+    final summary = timed
+        ? '$count × ${first.sec ?? 0} s'
+        : [
+            '$count × ${first.reps ?? 0}',
+            if (first.weightKg != null) '${fmt(first.weightKg!)} ${fit.units}',
+          ].join(' ');
+    return warmups > 0 ? '$summary · ${t.programmeWarmupCount(warmups)}' : summary;
   }
 
   Widget _optionRow({
@@ -834,6 +951,7 @@ class _SlotSheetState extends State<_SlotSheet> {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
@@ -877,6 +995,8 @@ class _TargetSheetState extends State<_TargetSheet> {
   final TextEditingController _weight = TextEditingController();
   final TextEditingController _seconds = TextEditingController();
   bool _timed = false;
+  List<PlannedSet> _warmups = const [];
+  bool _variedWorking = false;
 
   @override
   void initState() {
@@ -892,12 +1012,27 @@ class _TargetSheetState extends State<_TargetSheet> {
     final replacement = slot?.plannedOverrides[widget.exerciseId];
     final base = replacement ?? routine?.plan[widget.exerciseId] ?? const <PlannedSet>[];
     _timed = fit.isTimed(widget.exerciseId);
-    final working = base.where((p) => p.kind != SetKind.warmup).toList();
-    final first = working.isNotEmpty ? working.first : (base.isNotEmpty ? base.first : null);
-    final setCount = base.isNotEmpty
-        ? base.length
-        : (routine != null ? fit.routineSets(routine, widget.exerciseId) : 3);
-    _sets.text = '$setCount';
+    _warmups = [
+      for (final set in base)
+        if (set.kind == SetKind.warmup) set,
+    ];
+    final working = [
+      for (final set in base)
+        if (set.kind != SetKind.warmup) set,
+    ];
+    final firstWorking = working.isNotEmpty ? working.first : null;
+    _variedWorking = working.any((set) =>
+            set.reps != firstWorking?.reps ||
+            set.weightKg != firstWorking?.weightKg ||
+            set.sec != firstWorking?.sec ||
+            set.kind != SetKind.normal) &&
+        (working.length > 1 || working.any((set) => set.kind != SetKind.normal));
+    final first = firstWorking ?? (base.isNotEmpty ? base.first : null);
+    final routineSets = routine != null ? fit.routineSets(routine, widget.exerciseId) : 3;
+    final workingCount = working.isNotEmpty
+        ? working.length
+        : (base.isNotEmpty ? 1 : routineSets);
+    _sets.text = '${workingCount.clamp(1, 12)}';
     _reps.text = '${first?.reps ?? 8}';
     _seconds.text = '${first?.sec ?? 40}';
     if (first?.weightKg != null) _weight.text = _numText(first!.weightKg!);
@@ -923,6 +1058,7 @@ class _TargetSheetState extends State<_TargetSheet> {
     final seconds = (int.tryParse(_seconds.text.trim()) ?? 40).clamp(1, 3600);
     final weight = double.tryParse(_weight.text.trim().replaceAll(',', '.'));
     final planned = [
+      ..._warmups,
       for (var i = 0; i < sets; i++)
         _timed
             ? PlannedSet(sec: seconds)
@@ -972,13 +1108,35 @@ class _TargetSheetState extends State<_TargetSheet> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 8),
+            if (_warmups.isNotEmpty) ...[
+              Text(
+                t.programmeWarmupCount(_warmups.length),
+                key: const ValueKey('target-warmup-count'),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary),
+              ),
+              const SizedBox(height: 4),
+            ],
+            Text(
+              t.programmeWarmupsKept,
+              key: const ValueKey('target-working-note'),
+              style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
+            ),
+            if (_variedWorking) ...[
+              const SizedBox(height: 6),
+              Text(
+                t.programmeWorkingVaried,
+                key: const ValueKey('target-varied-note'),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.warn, height: 1.35),
+              ),
+            ],
             const SizedBox(height: 14),
             TextField(
               key: const ValueKey('target-sets'),
               controller: _sets,
               keyboardType: TextInputType.number,
               style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
-              decoration: _decoration(gc, t.progSets),
+              decoration: _decoration(gc, t.programmeWorkingSets),
             ),
             const SizedBox(height: 8),
             if (_timed)

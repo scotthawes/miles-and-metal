@@ -7740,7 +7740,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get programmeActivate => 'Activeren';
 
   @override
-  String get programmeEmpty => 'Nog geen programma\'s. Importeer een pakket om er een toe te voegen.';
+  String get programmeEmpty =>
+      'Nog geen programma\'s. Stel er een samen uit de catalogus of importeer een pakket.';
 
   @override
   String get programmeMissing => 'Sessie niet gevonden';
@@ -7851,9 +7852,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get programmeEditSetup => 'Instellingen bewerken';
 
   @override
-  String get programmeRegenerate => 'Opnieuw genereren';
-
-  @override
   String get programmeSaveActivate => 'Opslaan en activeren';
 
   @override
@@ -7956,4 +7954,70 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Seconden';
+
+  @override
+  String get programmeTabPlan => 'Mijn plan';
+
+  @override
+  String get programmeTabBrowse => 'Bladeren';
+
+  @override
+  String get programmePhases => 'Fases';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Weken $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Week $n van $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Omhoog';
+
+  @override
+  String get programmeMoveDown => 'Omlaag';
+
+  @override
+  String get programmeRemoveSlot => 'Sessie verwijderen';
+
+  @override
+  String get programmeWorkingSets => 'Werksets';
+
+  @override
+  String get programmeWarmupsKept => 'Opwarmsets blijven zoals ze zijn; dit geldt voor alle werksets.';
+
+  @override
+  String get programmeWorkingVaried => 'Je werksets verschillen vandaag. Bij opslaan worden ze gelijk.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opwarmsets',
+      one: '1 opwarmset',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Geen';
+
+  @override
+  String get programmeRacePair => 'Vul zowel racetijd als afstand in, of laat beide leeg.';
+
+  @override
+  String get programmeRacePositive => 'Racetijd en afstand moeten groter zijn dan nul.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Tempo: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Sommige waarden zijn vooraf ingevuld uit je geschiedenis. Pas ze aan vóór de voorbeeldweergave.';
 }

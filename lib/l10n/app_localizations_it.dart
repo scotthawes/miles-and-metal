@@ -7749,7 +7749,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get programmeActivate => 'Attiva';
 
   @override
-  String get programmeEmpty => 'Nessun programma. Importa un pacchetto per aggiungerne uno.';
+  String get programmeEmpty => 'Nessun programma. Creane uno dal catalogo o importa un pacchetto.';
 
   @override
   String get programmeMissing => 'Sessione non trovata';
@@ -7860,9 +7860,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get programmeEditSetup => 'Modifica impostazioni';
 
   @override
-  String get programmeRegenerate => 'Rigenera';
-
-  @override
   String get programmeSaveActivate => 'Salva e attiva';
 
   @override
@@ -7965,4 +7962,72 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Secondi';
+
+  @override
+  String get programmeTabPlan => 'Il mio piano';
+
+  @override
+  String get programmeTabBrowse => 'Esplora';
+
+  @override
+  String get programmePhases => 'Fasi';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Settimane $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Settimana $n di $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Sposta su';
+
+  @override
+  String get programmeMoveDown => 'Sposta giù';
+
+  @override
+  String get programmeRemoveSlot => 'Rimuovi sessione';
+
+  @override
+  String get programmeWorkingSets => 'Serie di lavoro';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Le serie di riscaldamento restano invariate; questo vale per tutte le serie di lavoro.';
+
+  @override
+  String get programmeWorkingVaried =>
+      'Oggi le tue serie di lavoro sono diverse. Salvando diventeranno uguali.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count riscaldamenti',
+      one: '1 riscaldamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Nessuna';
+
+  @override
+  String get programmeRacePair => 'Inserisci tempo e distanza gara, oppure lascia entrambi vuoti.';
+
+  @override
+  String get programmeRacePositive => 'Tempo e distanza gara devono essere maggiori di zero.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Ritmo: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Alcuni valori sono precompilati dallo storico. Modificali prima dell’anteprima.';
 }

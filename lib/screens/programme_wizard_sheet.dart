@@ -5,6 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../runs/programmes/programme_catalogue.dart';
 import '../runs/programmes/programme_generator.dart';
+import '../runs/ui/run_screen.dart' show paceText;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -62,6 +63,8 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   final TextEditingController _liftDays = TextEditingController();
   String? _error;
   ProgrammeGenerationResult? _preview;
+  bool _historyPrefilled = false;
+  final Set<int> _expandedWeeks = {0};
 
   @override
   void initState() {
@@ -88,6 +91,10 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
     if (suggestion.recentRaceDistanceKm != null) {
       _raceDistance.text = _numText(suggestion.recentRaceDistanceKm!);
     }
+    _historyPrefilled = suggestion.currentWeeklyRunKm > 0 ||
+        suggestion.currentRunDaysPerWeek > 0 ||
+        suggestion.currentLiftDaysPerWeek > 0 ||
+        suggestion.recentRaceTimeSec != null;
     final now = DateTime.now();
     _startDate = DateTime(now.year, now.month, now.day);
   }
@@ -173,6 +180,22 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         return false;
       }
     }
+    final raceMinutesText = _raceMinutes.text.trim();
+    final raceDistanceText = _raceDistance.text.trim();
+    final hasRaceMinutes = raceMinutesText.isNotEmpty;
+    final hasRaceDistance = raceDistanceText.isNotEmpty;
+    if (hasRaceMinutes != hasRaceDistance) {
+      setState(() => _error = t.programmeRacePair);
+      return false;
+    }
+    if (hasRaceMinutes && hasRaceDistance) {
+      final minutes = _parseDouble(raceMinutesText)!;
+      final distance = _parseDouble(raceDistanceText)!;
+      if (minutes <= 0 || distance <= 0) {
+        setState(() => _error = t.programmeRacePositive);
+        return false;
+      }
+    }
     if (_availableDays.isEmpty) {
       setState(() => _error = t.programmeNeedDay);
       return false;
@@ -224,13 +247,20 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
     if (!_validate()) return;
     final setup = _buildSetup();
     final result = fit.generateProgramme(setup, now: DateTime.now());
-    setState(() => _preview = result);
+    setState(() {
+      _preview = result;
+      _expandedWeeks
+        ..clear()
+        ..add(0);
+    });
   }
 
-  void _regenerate() {
-    final setup = _buildSetup();
-    final result = fit.generateProgramme(setup, now: DateTime.now());
-    setState(() => _preview = result);
+  String? get _derivedRacePace {
+    final minutes = _parseDouble(_raceMinutes.text);
+    final distance = _parseDouble(_raceDistance.text);
+    if (minutes == null || distance == null || minutes <= 0 || distance <= 0) return null;
+    final pace = paceText(minutes * 60 / distance);
+    return pace == '—' ? null : pace;
   }
 
   void _save() {
@@ -248,38 +278,73 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.94),
       padding: sheetPad(context).add(EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom)),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
-        key: const ValueKey('programme-wizard-scroll'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SheetHandle(),
-            const SizedBox(height: 14),
-            Row(children: [
-              if (preview != null)
-                RoundAction(
-                  key: const ValueKey('wizard-back-edit'),
-                  label: t.back,
-                  onTap: () => setState(() => _preview = null),
-                  child: Icon(PhosphorIconsRegular.caretLeft, size: 15, color: gc.text),
-                ),
-              if (preview != null) const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  preview == null ? t.programmeWizardTitle : t.programmePreviewAction,
-                  style: AppTheme.f(20, weight: FontWeight.w800, color: gc.text),
-                ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SheetHandle(),
+          const SizedBox(height: 14),
+          Row(children: [
+            if (preview != null)
+              RoundAction(
+                key: const ValueKey('wizard-back-edit'),
+                label: t.back,
+                onTap: () => setState(() => _preview = null),
+                child: Icon(PhosphorIconsRegular.caretLeft, size: 15, color: gc.text),
               ),
-            ]),
-            const SizedBox(height: 12),
-            _familyCard(gc),
-            const SizedBox(height: 16),
-            if (preview == null) ..._setupForm(gc) else ..._previewBody(gc, preview),
-          ],
-        ),
+            if (preview != null) const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                preview == null ? t.programmeWizardTitle : t.programmePreviewAction,
+                style: AppTheme.f(20, weight: FontWeight.w800, color: gc.text),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          Flexible(
+            child: SingleChildScrollView(
+              key: const ValueKey('programme-wizard-scroll'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _familyCard(gc),
+                  const SizedBox(height: 16),
+                  if (preview == null) ..._setupForm(gc) else ..._previewBody(gc, preview),
+                ],
+              ),
+            ),
+          ),
+          if (preview != null) _previewFooter(gc),
+        ],
       ),
     );
   }
+
+  Widget _previewFooter(GymColors gc) => Container(
+        key: const ValueKey('wizard-footer'),
+        padding: const EdgeInsets.only(top: 10),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: gc.border.withValues(alpha: 0.6))),
+        ),
+        child: Row(children: [
+          Expanded(
+            child: _quietButton(
+              key: const ValueKey('wizard-edit'),
+              gc: gc,
+              label: t.programmeEditSetup,
+              onTap: () => setState(() => _preview = null),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: PrimaryButton(
+              key: const ValueKey('wizard-save'),
+              label: t.programmeSaveActivate,
+              onTap: _save,
+            ),
+          ),
+        ]),
+      );
 
   Widget _familyCard(GymColors gc) {
     final family = widget.family;
@@ -326,6 +391,24 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   }
 
   List<Widget> _setupForm(GymColors gc) => [
+        if (_historyPrefilled) ...[
+          Container(
+            key: const ValueKey('wizard-history-hint'),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(PhosphorIconsRegular.info, size: 14, color: gc.accent),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  t.programmePrefilledHint,
+                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
+                ),
+              ),
+            ]),
+          ),
+          const SizedBox(height: 16),
+        ],
         _sectionLabel(gc, t.goal),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -357,7 +440,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               ),
           ]),
         ],
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.programmeWeeklyVolume),
         const SizedBox(height: 8),
         _field(
@@ -386,7 +469,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
             ),
           ),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.programmeRecentRace),
         const SizedBox(height: 8),
         Row(children: [
@@ -408,7 +491,15 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
             ),
           ),
         ]),
-        const SizedBox(height: 18),
+        if (_derivedRacePace != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            t.programmeRacePace(_derivedRacePace!),
+            key: const ValueKey('wizard-race-pace'),
+            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.accent),
+          ),
+        ],
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.levelFilter),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -424,7 +515,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               }),
             ),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.programmeAvailableDays),
         const SizedBox(height: 8),
         _days(gc, prefix: 'available', selected: _availableDays, onTap: (day) {
@@ -434,7 +525,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           });
         }),
         if (_showsRunOptions) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _sectionLabel(gc, t.programmeLongDay),
           const SizedBox(height: 8),
           _days(
@@ -449,7 +540,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           ),
         ],
         if (_showsStrengthPrefs) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _sectionLabel(gc, t.programmeStrengthDays),
           const SizedBox(height: 8),
           _days(gc, prefix: 'strength', selected: _strengthDays, onTap: (day) {
@@ -459,7 +550,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
             });
           }),
         ],
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.programmeMaxSessionMinutes),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -475,7 +566,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               }),
             ),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.equipmentLabel),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -491,7 +582,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               }),
             ),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _sectionLabel(gc, t.programmeStartDateTitle),
         const SizedBox(height: 8),
         _dateRow(
@@ -522,7 +613,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         _dateRow(
           key: const ValueKey('wizard-event-date'),
           gc: gc,
-          value: _eventDate == null ? t.autoValue : t.longDate(_eventDate!),
+          value: _eventDate == null ? t.programmeNone : t.longDate(_eventDate!),
           onTap: () => _pickDate(start: false),
         ),
         if (_error != null) ...[
@@ -540,6 +631,16 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
 
   List<Widget> _previewBody(GymColors gc, ProgrammeGenerationResult result) {
     final programme = result.programme;
+    final phases = <({String phase, int from, int to})>[];
+    for (final week in result.weeks) {
+      final phase = week.phase.trim().isEmpty ? '—' : week.phase.trim();
+      if (phases.isNotEmpty && phases.last.phase == phase) {
+        final last = phases.removeLast();
+        phases.add((phase: phase, from: last.from, to: week.weekIndex + 1));
+      } else {
+        phases.add((phase: phase, from: week.weekIndex + 1, to: week.weekIndex + 1));
+      }
+    }
     return [
       Text(
         programme.name,
@@ -556,6 +657,38 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         ].join(' · '),
         style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
       ),
+      if (phases.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Container(
+          key: const ValueKey('wizard-phase-overview'),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(t.programmePhases.toUpperCase(),
+                  style: AppTheme.f(10.5, weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.1)),
+              const SizedBox(height: 6),
+              for (final phase in phases)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Row(children: [
+                    Expanded(
+                      child: Text(phase.phase,
+                          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
+                    ),
+                    Text(
+                      phase.from == phase.to
+                          ? t.programmeWeek(phase.from)
+                          : t.programmeWeeksRange(phase.from, phase.to),
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                    ),
+                  ]),
+                ),
+            ],
+          ),
+        ),
+      ],
       if (result.warnings.isNotEmpty) ...[
         const SizedBox(height: 12),
         Container(
@@ -581,110 +714,121 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           ),
         ),
       ],
-      const SizedBox(height: 14),
-      for (final week in result.weeks) ...[
+      if (result.sourceNotes.isNotEmpty) ...[
+        const SizedBox(height: 12),
         Container(
-          margin: const EdgeInsets.only(bottom: 10),
+          key: const ValueKey('wizard-source-notes'),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
+              Text(t.programmeSource.toUpperCase(),
+                  style: AppTheme.f(10.5, weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.1)),
+              const SizedBox(height: 5),
+              for (final note in result.sourceNotes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(note,
+                      style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                ),
+            ],
+          ),
+        ),
+      ],
+      const SizedBox(height: 14),
+      for (final week in result.weeks) _previewWeekCard(gc, week),
+      const SizedBox(height: 4),
+    ];
+  }
+
+  Widget _previewWeekCard(GymColors gc, GeneratedWeekPreview week) {
+    final expanded = _expandedWeeks.contains(week.weekIndex);
+    final meta = [
+      if (week.targetRunKm != null) '${week.targetRunKm!.toStringAsFixed(1)} ${t.runKm}',
+      t.programmeMinutes(week.estimatedMinutes),
+    ].join(' · ');
+    return Container(
+      key: ValueKey('wizard-week-${week.weekIndex}'),
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GestureDetector(
+            key: ValueKey('wizard-week-toggle-${week.weekIndex}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() {
+              if (expanded) {
+                _expandedWeeks.remove(week.weekIndex);
+              } else {
+                _expandedWeeks.add(week.weekIndex);
+              }
+            }),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(children: [
                 Expanded(
                   child: Text(
                     '${t.programmeWeek(week.weekIndex + 1)} · ${week.phase}',
                     style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text),
                   ),
                 ),
-                Text(
-                  [
-                    if (week.targetRunKm != null) '${week.targetRunKm!.toStringAsFixed(1)} ${t.runKm}',
-                    t.programmeMinutes(week.estimatedMinutes),
-                  ].join(' · '),
-                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+                const SizedBox(width: 6),
+                Text(meta, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                const SizedBox(width: 6),
+                Icon(
+                  expanded ? PhosphorIconsRegular.caretDown : PhosphorIconsRegular.caretRight,
+                  size: 14,
+                  color: gc.textTertiary,
                 ),
               ]),
-              const SizedBox(height: 6),
-              for (final session in week.sessions)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Row(children: [
-                    SizedBox(
-                      width: 34,
-                      child: Text(t.weekdayInitial(session.weekday),
-                          style: AppTheme.f(11, weight: FontWeight.w800, color: gc.accent)),
-                    ),
-                    Icon(
-                      session.kind == 'run'
-                          ? PhosphorIconsRegular.personSimpleRun
-                          : PhosphorIconsRegular.barbell,
-                      size: 14,
-                      color: session.kind == 'run' ? gc.accent : gc.info,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(session.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(t.programmeMinutes(session.estimatedMinutes),
-                        style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
-                  ]),
-                ),
-            ],
+            ),
           ),
-        ),
-      ],
-      const SizedBox(height: 4),
-      Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(t.programmeSource.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.1)),
-            const SizedBox(height: 5),
-            for (final note in result.sourceNotes)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(note,
-                    style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+          if (expanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < week.sessions.length; i++)
+                    Padding(
+                      key: ValueKey('wizard-week-session-${week.weekIndex}-$i'),
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Builder(builder: (context) {
+                        final session = week.sessions[i];
+                        return Row(children: [
+                        SizedBox(
+                          width: 34,
+                          child: Text(t.weekdayInitial(session.weekday),
+                              style: AppTheme.f(11, weight: FontWeight.w800, color: gc.accent)),
+                        ),
+                        Icon(
+                          session.kind == 'run'
+                              ? PhosphorIconsRegular.personSimpleRun
+                              : PhosphorIconsRegular.barbell,
+                          size: 14,
+                          color: session.kind == 'run' ? gc.accent : gc.info,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(session.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(t.programmeMinutes(session.estimatedMinutes),
+                            style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+                        ]);
+                      }),
+                    ),
+                ],
               ),
-          ],
-        ),
+            ),
+        ],
       ),
-      const SizedBox(height: 16),
-      PrimaryButton(
-        key: const ValueKey('wizard-save'),
-        label: t.programmeSaveActivate,
-        onTap: _save,
-      ),
-      const SizedBox(height: 10),
-      Row(children: [
-        Expanded(
-          child: _quietButton(
-            key: const ValueKey('wizard-edit'),
-            gc: gc,
-            label: t.programmeEditSetup,
-            onTap: () => setState(() => _preview = null),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _quietButton(
-            key: const ValueKey('wizard-regenerate'),
-            gc: gc,
-            label: t.programmeRegenerate,
-            onTap: _regenerate,
-          ),
-        ),
-      ]),
-      const SizedBox(height: 8),
-    ];
+    );
   }
 
   Widget _sectionLabel(GymColors gc, String text) => Text(
@@ -800,7 +944,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         key: key,
         onTap: onTap,
         child: Container(
-          height: 44,
+          height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
           padding: const EdgeInsets.symmetric(horizontal: 12),

@@ -7969,7 +7969,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get programmeActivate => 'Активировать';
 
   @override
-  String get programmeEmpty => 'Программ пока нет. Импортируйте пакет, чтобы добавить.';
+  String get programmeEmpty => 'Программ пока нет. Создайте из каталога или импортируйте пакет.';
 
   @override
   String get programmeMissing => 'Тренировка не найдена';
@@ -8080,9 +8080,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get programmeEditSetup => 'Изменить настройки';
 
   @override
-  String get programmeRegenerate => 'Сгенерировать заново';
-
-  @override
   String get programmeSaveActivate => 'Сохранить и активировать';
 
   @override
@@ -8185,4 +8182,74 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get programmeSeconds => 'Секунды';
+
+  @override
+  String get programmeTabPlan => 'Мой план';
+
+  @override
+  String get programmeTabBrowse => 'Обзор';
+
+  @override
+  String get programmePhases => 'Фазы';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Недели $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Неделя $n из $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Выше';
+
+  @override
+  String get programmeMoveDown => 'Ниже';
+
+  @override
+  String get programmeRemoveSlot => 'Удалить сессию';
+
+  @override
+  String get programmeWorkingSets => 'Рабочие подходы';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Разминочные подходы остаются как есть; это применяется ко всем рабочим подходам.';
+
+  @override
+  String get programmeWorkingVaried =>
+      'Сегодня рабочие подходы различаются. После сохранения они станут одинаковыми.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count разминочных',
+      many: '$count разминочных',
+      few: '$count разминочных',
+      one: '1 разминочный',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Нет';
+
+  @override
+  String get programmeRacePair => 'Укажите время и дистанцию забега или оставьте оба поля пустыми.';
+
+  @override
+  String get programmeRacePositive => 'Время и дистанция забега должны быть больше нуля.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Темп: $pace /км';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Некоторые значения заполнены из истории. Измените их перед предпросмотром.';
 }

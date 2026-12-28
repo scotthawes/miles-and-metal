@@ -7533,7 +7533,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get programmeActivate => '활성화';
 
   @override
-  String get programmeEmpty => '아직 프로그램이 없습니다. 패키지를 가져와 추가하세요.';
+  String get programmeEmpty => '아직 프로그램이 없습니다. 카탈로그에서 만들거나 패키지를 가져오세요.';
 
   @override
   String get programmeMissing => '세션을 찾을 수 없습니다';
@@ -7643,9 +7643,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get programmeEditSetup => '설정 편집';
 
   @override
-  String get programmeRegenerate => '다시 생성';
-
-  @override
   String get programmeSaveActivate => '저장 및 활성화';
 
   @override
@@ -7747,4 +7744,64 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get programmeSeconds => '초';
+
+  @override
+  String get programmeTabPlan => '내 플랜';
+
+  @override
+  String get programmeTabBrowse => '둘러보기';
+
+  @override
+  String get programmePhases => '단계';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '$from–$to주';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '$total주 중 $n주';
+  }
+
+  @override
+  String get programmeMoveUp => '위로 이동';
+
+  @override
+  String get programmeMoveDown => '아래로 이동';
+
+  @override
+  String get programmeRemoveSlot => '세션 삭제';
+
+  @override
+  String get programmeWorkingSets => '작업 세트';
+
+  @override
+  String get programmeWarmupsKept => '워밍업 세트는 그대로 유지됩니다. 이 설정은 모든 작업 세트에 적용됩니다.';
+
+  @override
+  String get programmeWorkingVaried => '오늘 작업 세트가 서로 다릅니다. 저장하면 같은 내용으로 통일됩니다.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 워밍업');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => '없음';
+
+  @override
+  String get programmeRacePair => '레이스 기록과 거리를 함께 입력하거나 둘 다 비워 두세요.';
+
+  @override
+  String get programmeRacePositive => '레이스 기록과 거리는 0보다 커야 합니다.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return '페이스: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '일부 값이 기록에서 미리 채워졌습니다. 미리 보기 전에 수정할 수 있습니다.';
 }

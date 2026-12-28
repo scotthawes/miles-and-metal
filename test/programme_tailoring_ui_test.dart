@@ -58,9 +58,16 @@ void main() {
     await settle(tester);
 
     expect(find.text(t.programmeBrowseFamilies.toUpperCase()), findsOneWidget);
-    expect(find.text(t.programmeEmpty), findsOneWidget);
+    expect(find.text(t.programmeEmpty), findsNothing);
     expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsOneWidget);
     expect(find.byKey(const ValueKey('programme-family-research-80-20')), findsNothing);
+
+    // No saved programmes yet: Browse is the default. My plan shows the empty copy.
+    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-plan')));
+    expect(find.text(t.programmeEmpty), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-browse')));
+    expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const ValueKey('programme-goal-running')));
     expect(find.byKey(const ValueKey('programme-distance-marathon')), findsOneWidget);
@@ -77,7 +84,41 @@ void main() {
     expect(first2q, lessThan(first8020));
   });
 
-  testWidgets('wizard prefills history, edits setup, previews, regenerates and saves/activates', (tester) async {
+  testWidgets('programmes screen defaults to My plan when a programme exists and switches tabs', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    fit.saveProgramme(const Programme(
+      id: 'p-tabs',
+      name: 'Saved plan',
+      weeks: [
+        ProgrammeWeek(days: {
+          1: [ProgrammeSlot.run('run-x')],
+        }),
+      ],
+    ));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: ProgrammeScreen()),
+    ));
+    await settle(tester);
+
+    expect(find.textContaining('Saved plan'), findsWidgets);
+    expect(find.byKey(const ValueKey('programme-edit')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsNothing);
+
+    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-browse')));
+    expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-edit')), findsNothing);
+
+    await tapVisible(tester, find.byKey(const ValueKey('programme-tab-plan')));
+    expect(find.byKey(const ValueKey('programme-edit')), findsOneWidget);
+    expect(find.byKey(const ValueKey('programme-family-gym-fullbody')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('wizard prefills history, previews collapsible weeks with sticky footer and saves', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
@@ -130,6 +171,8 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('programme-family-research-80-20')));
 
     expect(find.text(t.programmeWizardTitle), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-history-hint')), findsOneWidget);
+    expect(find.text(t.programmePrefilledHint), findsOneWidget);
     expect(find.textContaining('Extra'), findsNothing);
     final weeklyField = tester.widget<TextField>(find.byKey(const ValueKey('wizard-weekly-km')));
     expect(weeklyField.controller!.text, isNotEmpty);
@@ -137,8 +180,18 @@ void main() {
     final raceDistField = tester.widget<TextField>(find.byKey(const ValueKey('wizard-race-distance')));
     expect(raceMinField.controller!.text, '40');
     expect(raceDistField.controller!.text, '8');
+    // Event date empty label is None.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('wizard-event-date')),
+        matching: find.text(t.programmeNone),
+      ),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey('wizard-start-date')), findsOneWidget);
     expect(find.byKey(const ValueKey('wizard-event-date')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-race-pace')), findsOneWidget);
+    expect(find.text(t.programmeRacePace('5:00')), findsOneWidget);
 
     // Edit setup values.
     await tester.enterText(find.byKey(const ValueKey('wizard-weekly-km')), '25');
@@ -152,14 +205,29 @@ void main() {
     expect(find.text(t.programmePreviewAction), findsOneWidget);
     expect(find.text(t.programmeSaveActivate), findsOneWidget);
     expect(find.textContaining('Advanced'), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-phase-overview')), findsOneWidget);
+    expect(find.text(t.programmePhases.toUpperCase()), findsOneWidget);
     expect(find.textContaining('Base'), findsWidgets);
     expect(find.textContaining('Substituted'), findsWidgets);
+    // Deterministic Regenerate is gone.
+    expect(find.byKey(const ValueKey('wizard-regenerate')), findsNothing);
     final weeksBefore = fit.programmes.length;
     expect(weeksBefore, 0, reason: 'preview does not save yet');
 
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-regenerate')));
-    expect(find.text(t.programmePreviewAction), findsOneWidget);
-    expect(fit.programmes, isEmpty);
+    // Weeks are collapsed except the first; tapping a header expands it.
+    expect(find.byKey(const ValueKey('wizard-week-session-0-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-week-toggle-1')));
+    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-week-toggle-1')));
+    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsNothing);
+
+    // Footer stays fixed while the plan scrolls.
+    final footerTop = tester.getTopLeft(find.byKey(const ValueKey('wizard-footer'))).dy;
+    await tester.drag(find.byKey(const ValueKey('programme-wizard-scroll')), const Offset(0, -600));
+    await settle(tester, 4);
+    expect(tester.getTopLeft(find.byKey(const ValueKey('wizard-footer'))).dy, footerTop);
+    expect(find.byKey(const ValueKey('wizard-save')).hitTestable(), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const ValueKey('wizard-edit')));
     expect(find.text(t.programmeWizardTitle), findsOneWidget);
@@ -218,6 +286,39 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
     expect(find.text(t.programmeNeedDay), findsOneWidget);
     expect(fit.programmes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('wizard race fields validate as a pair and show derived pace', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: ProgrammeScreen()),
+    ));
+    await settle(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('programme-goal-running')));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-family-research-80-20')));
+    expect(find.byKey(const ValueKey('wizard-history-hint')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-race-pace')), findsNothing);
+
+    await tester.enterText(find.byKey(const ValueKey('wizard-race-minutes')), '40');
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
+    expect(find.text(t.programmeRacePair), findsOneWidget);
+    expect(find.text(t.programmeWizardTitle), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('wizard-race-distance')), '8');
+    await settle(tester, 2);
+    expect(find.byKey(const ValueKey('wizard-race-pace')), findsOneWidget);
+    expect(find.text(t.programmeRacePace('5:00')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('wizard-race-minutes')), '0');
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
+    expect(find.text(t.programmeRacePositive), findsOneWidget);
+    expect(fit.programmes, isEmpty);
+
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });
