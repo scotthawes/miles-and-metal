@@ -37,6 +37,8 @@ const state = {
   screen: 'plan',
   goalFilter: 'both',
   showAllFamilies: false,
+  browseMode: 'start',
+  browseFrom: 'plan',
 
   setupFamilyId: 'research-80-20',
   setupFamilyName: '80/20 Distance + Lifts',
@@ -227,25 +229,71 @@ function renderPlan() {
           </div>
           <span class="chev">›</span>
         </div>
-        <div class="hero-actions">
-          <button class="btn quiet sm" data-action="open-editor">Edit plan</button>
-          <button class="btn ink sm" data-action="open-browse">Change plan</button>
-        </div>
+        <button class="schedule-link" data-action="open-editor">
+          <span>View 8-week schedule</span>
+          <span class="chev">›</span>
+        </button>
       </div>
     </div>
     ${state.moreMenu ? moreMenuOverlay() : ''}
     ${toastHtml()}`;
 }
 
+function renderStart() {
+  return `
+    <div class="header">
+      <button class="round" data-action="toast" data-msg="Back">‹</button>
+      <div class="title">Programmes</div>
+      <button class="round" data-action="more" aria-label="More options">···</button>
+    </div>
+    <div class="scroll flush">
+      <div class="card">
+        <div class="eyebrow">No active plan</div>
+        <div class="hero-title">Start a plan</div>
+        <div class="meta">Pick a plan, follow it week by week and finish it.</div>
+        <button class="btn primary" style="margin-top:18px;width:100%" data-action="start-browse">Choose a plan</button>
+      </div>
+    </div>
+    ${state.moreMenu ? moreMenuOverlay() : ''}
+    ${toastHtml()}`;
+}
+
+function renderComplete() {
+  return `
+    <div class="header">
+      <button class="round" data-action="toast" data-msg="Back">‹</button>
+      <div class="title">Programmes</div>
+    </div>
+    <div class="scroll flush">
+      <div class="card">
+        <div class="eyebrow">Plan complete</div>
+        <div class="hero-title">10K + Strength</div>
+        <div class="meta">8 weeks finished · 4 runs + 2 lifts per week</div>
+        <div class="complete-stats">
+          <div class="mini-stat"><div class="k">Weeks</div><div class="v">8</div></div>
+          <div class="mini-stat"><div class="k">Sessions</div><div class="v">42</div></div>
+          <div class="mini-stat"><div class="k">Distance</div><div class="v">186 km</div></div>
+        </div>
+        <div class="small" style="margin-top:14px">Nice work. Start another plan when you're ready.</div>
+      </div>
+      <button class="btn primary" style="width:100%;margin-top:14px" data-action="next-plan">Start next plan</button>
+      <div class="center-btn"><button class="textbtn" data-action="finish-done">Done</button></div>
+    </div>
+    ${toastHtml()}`;
+}
+
 function moreMenuOverlay() {
+  const active = state.screen === 'plan';
   return `
     <div class="overlay">
       <div class="scrim" data-action="close-overlays"></div>
       <div class="sheet compact small">
         <div class="handle"></div>
         <div class="sheet-scroll" style="padding-top:12px">
+          ${active ? '<button class="menu-row" data-action="switch-plan"><span>⇄</span><span>Switch plan</span></button>' : ''}
           <button class="menu-row" data-action="menu-new"><span>＋</span><span>New blank programme</span></button>
           <button class="menu-row" data-action="menu-import"><span>⇣</span><span>Import pack</span></button>
+          ${active ? '<button class="menu-row" data-action="finish-plan"><span>✓</span><span>Finish plan</span></button>' : ''}
         </div>
       </div>
     </div>`;
@@ -269,10 +317,11 @@ function renderBrowse() {
   const shown = state.showAllFamilies ? list : list.slice(0, 3);
   return `
     <div class="header">
-      <button class="round" data-action="back-plan">‹</button>
-      <div class="title">Change plan</div>
+      <button class="round" data-action="browse-back">‹</button>
+      <div class="title">${state.browseMode === 'switch' ? 'Switch plan' : 'Choose a plan'}</div>
     </div>
     <div class="scroll flush">
+      ${state.browseMode === 'switch' ? '<div class="small muted" style="margin:2px 2px 12px">Starting a plan replaces your current one.</div>' : ''}
       <div class="seg">
         ${[['gym', 'Gym'], ['running', 'Running'], ['both', 'Both']]
           .map(([k, l]) => `<button class="${state.goalFilter === k ? 'on' : ''}" data-action="goal-filter" data-goal="${k}">${l}</button>`)
@@ -485,7 +534,7 @@ function renderEditor() {
   return `
     <div class="header">
       <button class="round" data-action="back-plan">‹</button>
-      <div class="title">Edit plan</div>
+      <div class="title">Schedule</div>
     </div>
     <div class="scroll flush">
       <button class="settings-collapse" data-action="toggle-plan-settings">
@@ -650,6 +699,8 @@ function renderAddSheet() {
 }
 
 function renderApp() {
+  if (state.screen === 'start') return renderStart();
+  if (state.screen === 'complete') return renderComplete();
   if (state.screen === 'browse') return renderBrowse();
   if (state.screen === 'setup') return renderSetup();
   if (state.screen === 'preview') return renderPreview();
@@ -659,11 +710,13 @@ function renderApp() {
 
 function renderJump() {
   const items = [
+    ['start', 'No plan'],
     ['plan', 'My plan'],
-    ['browse', 'Change plan'],
+    ['complete', 'Complete'],
+    ['browse', 'Choose plan'],
     ['setup', 'Setup'],
     ['preview', 'Preview'],
-    ['editor', 'Editor'],
+    ['editor', 'Schedule'],
     ['slot', 'Session sheet'],
   ];
   const active = state.slotOpen ? 'slot' : state.screen;
@@ -680,6 +733,10 @@ function render() {
 function jumpTo(key) {
   closeOverlays();
   state.toast = null;
+  if (key === 'browse' || key === 'start' || key === 'complete') {
+    state.browseMode = 'start';
+    state.browseFrom = key === 'complete' ? 'complete' : 'start';
+  }
   if (key === 'slot') {
     state.screen = 'editor';
     state.planSettings = false;
@@ -711,7 +768,7 @@ function jumpTo(key) {
       state.planSettings = false;
       state.slotOpen = false;
     }
-    if (key === 'plan') {
+    if (key === 'plan' || key === 'start' || key === 'complete') {
       state.moreMenu = false;
     }
   }
@@ -737,13 +794,43 @@ function handleAction(action, el) {
       state.screen = 'plan';
       render();
       break;
+    case 'browse-back':
+      state.screen = state.browseFrom || 'plan';
+      render();
+      break;
     case 'back-browse':
       state.screen = 'browse';
       render();
       break;
-    case 'open-browse':
+    case 'start-browse':
+      state.browseMode = 'start';
+      state.browseFrom = 'start';
       state.screen = 'browse';
       state.showAllFamilies = false;
+      render();
+      break;
+    case 'switch-plan':
+      closeOverlays();
+      state.browseMode = 'switch';
+      state.browseFrom = 'plan';
+      state.screen = 'browse';
+      state.showAllFamilies = false;
+      render();
+      break;
+    case 'finish-plan':
+      closeOverlays();
+      state.screen = 'complete';
+      render();
+      break;
+    case 'next-plan':
+      state.browseMode = 'start';
+      state.browseFrom = 'complete';
+      state.screen = 'browse';
+      state.showAllFamilies = false;
+      render();
+      break;
+    case 'finish-done':
+      state.screen = 'start';
       render();
       break;
     case 'open-editor':

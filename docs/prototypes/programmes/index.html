@@ -147,6 +147,16 @@
   .today-row .ss { font-size: 11px; color: var(--secondary); font-weight: 600; margin-top: 2px; }
   .hero-actions { display: flex; gap: 10px; margin-top: 14px; }
   .helper-line { font-size: 11px; color: var(--tertiary); font-weight: 500; margin: 12px 4px 0; }
+  .schedule-link {
+    width: 100%; border: 0; border-top: 1px solid var(--border);
+    background: none; color: var(--text); display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; padding: 12px 0 0; margin-top: 12px;
+    font: 700 12.5px Nunito, sans-serif; cursor: pointer; text-align: left;
+  }
+  .complete-stats { display: flex; gap: 10px; margin-top: 16px; }
+  .mini-stat { flex: 1; background: var(--raised2); border-radius: 14px; padding: 10px 11px; min-width: 0; }
+  .mini-stat .k { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: var(--tertiary); text-transform: uppercase; }
+  .mini-stat .v { font-size: 18px; font-weight: 800; margin-top: 3px; white-space: nowrap; }
 
   /* ---- goal filter & family list ---- */
   .seg { display: flex; gap: 4px; background: var(--raised2); border-radius: 100px; padding: 4px; }
@@ -344,7 +354,7 @@
     <div class="top">
       <div>
         <h1>Programmes — simplified prototype</h1>
-        <p>Click through the real flow: My plan → Change plan → Setup → Preview → Start plan, or Edit plan → session. Use the jump buttons to inspect any screen.</p>
+        <p>Click through the lifecycle: No plan → Choose a plan → Setup → Preview → Start plan → My plan → Complete. Or My plan → Schedule → session. Use the jump buttons to inspect any screen.</p>
       </div>
       <div class="jump" id="jump"></div>
     </div>
