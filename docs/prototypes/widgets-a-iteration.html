@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymMane widgets — A direction, per-widget designs</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root,[data-theme="dark"]{
+  --ui-bg:#0d0c0b; --ui-panel:#171514; --ui-line:#2c2825;
+  --bg:#141210; --card:#1d1b19; --card2:#272320; --border:#39332e;
+  --text:#f7f1ea; --muted:#b2a89e; --faint:#7d736a; --track:#2f2a26;
+  --accent:#e0a082; --accent-deep:#9e4e27; --accent-soft:rgba(224,160,130,.16);
+  --sage:#98ae7d; --sage-soft:rgba(152,174,125,.2);
+  --water:#7cb8dd; --water-soft:rgba(124,184,221,.2);
+  --protein:#a5c28a; --carbs:#d7b56e; --fat:#cf9283;
+  --heat-0:#2b2724; --heat-1:#4b342b; --heat-2:#7b4b35; --heat-3:#b56d49; --heat-4:#e5a17f;
+  --body-base:#2c2825; --body-neck:#38322e;
+  --wall1:rgba(67,42,33,.78); --wall2:#15110f;
+  --shadow:0 16px 36px rgba(0,0,0,.38), 0 2px 4px rgba(0,0,0,.22);
+}
+[data-theme="light"]{
+  --ui-bg:#ded8cf; --ui-panel:#fffdf9; --ui-line:#d7d0c7;
+  --bg:#fffefd; --card:#fffefd; --card2:#f3eee7; --border:#e0dbd5;
+  --text:#1a1713; --muted:#5f574f; --faint:#938a81; --track:#e8e3dc;
+  --accent:#9e4e27; --accent-deep:#7c3a1a; --accent-soft:rgba(158,78,39,.12);
+  --sage:#3d7a52; --sage-soft:rgba(61,122,82,.16);
+  --water:#2f7da8; --water-soft:rgba(47,125,168,.16);
+  --protein:#3d7a52; --carbs:#9b6a12; --fat:#b35c4b;
+  --heat-0:#e7e2dc; --heat-1:#ecd1be; --heat-2:#dba37f; --heat-3:#bd744b; --heat-4:#92441f;
+  --body-base:#e4ded7; --body-neck:#d8d1c9;
+  --wall1:rgba(224,207,186,.9); --wall2:#d6cec3;
+  --shadow:0 16px 36px rgba(80,60,40,.16), 0 2px 4px rgba(80,60,40,.1);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1100px 500px at 50% -10%,color-mix(in srgb,var(--ui-panel) 88%,var(--accent) 12%),var(--ui-bg) 62%);
+  color:var(--text); min-height:100vh; padding-bottom:108px; -webkit-font-smoothing:antialiased}
+.proto-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px 6px;max-width:1500px;margin:0 auto}
+.proto-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text)}
+.proto-title .tag{font-size:10px;letter-spacing:.12em;padding:4px 8px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:900}
+.proto-title small{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted)}
+.proto-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:999px;padding:3px;gap:2px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]:hover{color:var(--bg)}
+.proto-note{max-width:1500px;margin:4px auto 0;padding:0 22px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.proto-note code{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:5px;padding:1px 5px;font-size:11px}
+.pages{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px;padding:20px 18px 26px;max-width:1520px;margin:0 auto}
+.phone-wrap{flex:0 0 380px;width:380px}
+.phone-caption{display:flex;justify-content:space-between;align-items:baseline;padding:0 12px 8px;color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.phone-caption span:last-child{color:var(--faint);font-weight:700;letter-spacing:.02em;text-transform:none}
+.phone{width:380px;height:780px;border-radius:44px;padding:10px;background:#080707;box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,255,255,.06)}
+[data-theme="light"] .phone{background:#211f1c}
+.phone-screen{width:360px;height:760px;border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:radial-gradient(520px 290px at 25% 2%,var(--wall1),transparent 58%),radial-gradient(420px 320px at 95% 26%,color-mix(in srgb,var(--wall1) 55%,transparent),transparent 62%),linear-gradient(165deg,var(--wall2),color-mix(in srgb,var(--wall2) 70%,#000));}
+[data-theme="light"] .phone-screen{background:radial-gradient(520px 290px at 25% 2%,var(--wall1),transparent 62%),linear-gradient(165deg,#e2dad0,var(--wall2));}
+.statusbar{height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0;font-size:10.5px;font-weight:700;color:var(--text);opacity:.88}
+.statusbar .sys{display:flex;gap:5px;align-items:center;font-size:9px;letter-spacing:.04em}
+.home-grid{width:334px;height:588px;margin:10px 13px 0;display:grid;grid-template-columns:repeat(4,82px);grid-template-rows:repeat(5,116px);gap:2px}
+.pager{height:20px;flex:0 0 20px;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px}
+.pager i{width:5px;height:5px;border-radius:50%;background:var(--text);opacity:.32;display:block}
+.pager i.on{opacity:.95;width:13px;border-radius:99px}
+.dock{height:60px;flex:0 0 60px;margin:0 10px 10px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center}
+.dock .app{width:44px;text-align:center;color:var(--text);font-size:8.5px;font-weight:600;opacity:.86}
+.dock .app .ic{width:40px;height:40px;border-radius:14px;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;font-size:17px;background:color-mix(in srgb,var(--card) 76%,transparent);border:1px solid color-mix(in srgb,var(--border) 74%,transparent);backdrop-filter:blur(10px)}
+
+/*** shared widget box ***/
+.widget{position:relative;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;color:var(--text);isolation:isolate}
+.widget *{min-width:0}
+.kicker{font-size:9px;line-height:1.1;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+.hr{height:1px;background:var(--border);flex:0 0 1px}
+
+/*** SVG body ***/
+.body-svg{width:100%;height:100%;display:block;overflow:visible}
+.body-svg .base{fill:var(--body-base)}
+.body-svg .neck{fill:var(--body-neck)}
+.body-svg .muscle{stroke:color-mix(in srgb,var(--card) 72%,transparent);stroke-width:.7;stroke-linejoin:round}
+.h0{fill:var(--heat-0);background:var(--heat-0)} .h1{fill:var(--heat-1);background:var(--heat-1)}
+.h2{fill:var(--heat-2);background:var(--heat-2)} .h3{fill:var(--heat-3);background:var(--heat-3)} .h4{fill:var(--heat-4);background:var(--heat-4)}
+
+/*** heat grid dots/cells ***/
+.heat-cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:3px;flex:1;min-height:0}
+.heat-cells i{display:block;border-radius:3px}
+.heat-dots{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:4px;flex:1;min-height:0;align-items:center;justify-items:center}
+.heat-dots i{display:block;width:100%;max-width:11px;aspect-ratio:1;border-radius:50%}
+.heat-legend{display:flex;align-items:center;gap:3px;font-size:8.5px;color:var(--faint);font-weight:700}
+.heat-legend i{width:8px;height:8px;border-radius:2px;display:block}
+
+/*** pill buttons ***/
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;font-size:10.5px;font-weight:800;padding:7px 12px;white-space:nowrap;line-height:1}
+.pill-accent{background:var(--accent);color:var(--bg)}
+.pill-soft{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+.pill-line{border:1px solid var(--border);color:var(--text);background:transparent}
+.pill-sage{background:var(--sage-soft);color:var(--sage);border:1px solid color-mix(in srgb,var(--sage) 34%,transparent)}
+
+/*** progress bars ***/
+.bar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;flex:0 0 6px}
+.bar > i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.bar.thin{height:4px;flex-basis:4px}
+
+/*** ============ VARIANT A — QUIET CARDS ============ ***/
+.v-A .widget{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:13px 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.v-A .widget::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text) 12%,transparent),transparent);pointer-events:none}
+.v-A .topline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 auto}
+.v-A .head{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.v-A .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 6px}
+.v-A .dot.sage{background:var(--sage)} .v-A .dot.water{background:var(--water)} .v-A .dot.protein{background:var(--protein)}
+.v-A .streak-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:850;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;line-height:1}
+.v-A .streak-pill.empty{color:var(--faint);background:var(--track)}
+
+/* Today A */
+.a-today{align-items:center;justify-content:space-between;text-align:center;padding:10px 6px 9px}
+.a-today .ring{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin-top:2px}
+.a-today.done .ring{background:var(--accent);color:var(--bg)}
+.a-today.planned .ring{background:var(--accent-soft);color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.a-today.rest .ring{background:var(--sage-soft);color:var(--sage)}
+.a-today .word{font-size:9px;font-weight:850;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.a-today .sub{font-size:10px;font-weight:800;color:var(--accent);min-height:12px}
+.a-today.rest .sub{color:var(--sage)} .a-today.no-sub .sub{color:var(--faint);font-weight:700}
+
+/* Week A */
+.a-week .summary{display:flex;align-items:flex-end;gap:7px;margin-top:5px}
+.a-week .big{font-size:31px;line-height:.9;font-weight:850}
+.a-week .goal{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.a-week .week-progress{width:76px;margin-left:auto;margin-bottom:4px}
+.a-week .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:1;margin-top:9px;min-height:0}
+.a-week .day{background:var(--card2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 5px;border:1px solid transparent}
+.a-week .day .lbl{font-size:8.5px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+.a-week .day .mark{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;background:var(--track);color:var(--faint);border:1.5px solid transparent}
+.a-week .day.done{background:var(--accent-soft)}
+.a-week .day.done .mark{background:var(--accent);color:var(--bg)}
+.a-week .day.today{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent-soft) 65%,var(--card2))}
+.a-week .day.today:not(.done) .mark{border-color:var(--accent);color:var(--accent);background:var(--card)}
+
+/* Heatmap A */
+.a-heat .heat-cells{margin-top:7px}
+.a-heat .footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;flex:0 0 auto;font-size:8.5px;color:var(--muted);font-weight:700}
+.a-heat .footer b{color:var(--text);font-weight:850}
+
+/* Stats A */
+.a-stats .hero{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.a-stats .big{font-size:38px;line-height:.9;font-weight:850}
+.a-stats .unit{font-size:10px;color:var(--muted);font-weight:700}
+.a-stats .ledger{margin-top:5px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.a-stats .row{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-top:1px solid var(--border);font-size:9px}
+.a-stats .row .k{color:var(--muted);font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:8px}
+.a-stats .row .v{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+
+/* Body A */
+.a-body .meta{font-size:9.5px;color:var(--muted);font-weight:750}
+.a-body .map{flex:1;min-height:0;margin:4px 0 3px;display:flex;align-items:center;justify-content:center}
+.a-body .map svg{height:100%;max-width:100%}
+.a-body .foot{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:0 0 auto;min-height:19px}
+.a-body .chips{display:flex;gap:4px;overflow:hidden}
+.a-body .chip{font-size:8.5px;font-weight:800;padding:3px 6px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.a-body .empty-msg{font-size:9px;color:var(--faint);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-body .legend{display:flex;align-items:center;gap:2px}
+
+/* Kcal A */
+.a-kcal{display:grid !important;grid-template-columns:92px 1fr;column-gap:13px;align-items:stretch}
+.a-kcal .ring-col{display:flex;align-items:center;justify-content:center;min-height:0}
+.a-kcal .kcal-ring{--pct:0%;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--accent) var(--pct),var(--track) 0);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 88px}
+.a-kcal .kcal-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.a-kcal .ring-in{position:relative;z-index:1;text-align:center;line-height:1}
+.a-kcal .ring-in b{display:block;font-size:24px;font-weight:850;letter-spacing:-.03em}
+.a-kcal .ring-in span{display:block;font-size:7.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.a-kcal .kcal-ring.over{background:conic-gradient(var(--fat) var(--pct),var(--track) 0)}
+.a-kcal .side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:2px 0}
+.a-kcal .energy{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.a-kcal .energy b{font-size:19px;font-weight:850}
+.a-kcal .energy span{font-size:10px;color:var(--muted);font-weight:700}
+.a-kcal .macros{display:flex;flex-direction:column;gap:8px}
+.a-kcal .macro .mrow{display:flex;align-items:baseline;justify-content:space-between;font-size:9px;margin-bottom:3px}
+.a-kcal .macro .mlabel{font-weight:800;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;font-size:8px}
+.a-kcal .macro .mval{font-weight:800;font-size:10px}
+.a-kcal .macro .mval small{color:var(--faint);font-weight:650}
+.a-kcal .macro.p .bar>i{background:var(--protein)} .a-kcal .macro.c .bar>i{background:var(--carbs)} .a-kcal .macro.f .bar>i{background:var(--fat)}
+
+/* Water A */
+.a-water .visual{display:flex;align-items:center;gap:12px;flex:1;min-height:0;margin:2px 0}
+.a-water .glass{width:44px;height:76px;border-radius:9px 9px 14px 14px;border:1.5px solid color-mix(in srgb,var(--water) 55%,var(--border));position:relative;overflow:hidden;background:color-mix(in srgb,var(--water-soft) 36%,transparent);flex:0 0 44px}
+.a-water .liquid{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 72%,#fff 8%),var(--water));opacity:.92}
+.a-water .liquid::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--water) 55%,#fff)}
+.a-water .vals{min-width:0}
+.a-water .val{font-size:30px;font-weight:850;line-height:.9}
+.a-water .goal{font-size:11px;font-weight:750;color:var(--muted);margin-top:4px}
+.a-water .pct{font-size:8.5px;font-weight:800;color:var(--water);letter-spacing:.06em;margin-top:5px;text-transform:uppercase}
+.a-water .bar{margin-top:2px} .a-water .bar>i{background:var(--water)}
+.a-water .pillrow{margin-top:6px;flex:0 0 auto;display:flex}
+.a-water .pillrow .pill{flex:1}
+
+/* Protein A */
+.a-protein .hero{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.a-protein .big{font-size:34px;line-height:.9;font-weight:850}
+.a-protein .big small{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:0}
+.a-protein .sub{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.a-protein .bar{margin-top:9px} .a-protein .bar>i{background:var(--protein)}
+.a-protein .spacer{flex:1;min-height:6px}
+.a-protein .pillrow{display:flex;flex:0 0 auto}
+.a-protein .pillrow .pill{flex:1}
+
+/*** ============ VARIANT B — SPLIT PANELS / INSTRUMENT ============ ***/
+.v-B .widget{background:linear-gradient(155deg,var(--card2),var(--card) 62%);border:1px solid var(--border);border-radius:17px;padding:11px 12px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 7%,transparent)}
+.v-B .kline{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:0 0 auto}
+.v-B .kicker{font-size:8.5px;letter-spacing:.13em}
+.v-B .slash{font-size:9px;color:var(--faint);font-weight:750}
+
+/* Today B */
+.b-today{justify-content:space-between;padding:0 !important;background:var(--card) !important}
+.b-today .fill{position:absolute;inset:0;background:linear-gradient(160deg,var(--accent),var(--accent-deep));opacity:0}
+.b-today.done .fill{opacity:1}
+.b-today.planned .fill{opacity:.14;background:var(--accent)}
+.b-today.rest .fill{opacity:.16;background:var(--sage)}
+.b-today .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 6px 8px;text-align:center}
+.b-today.done .in{color:var(--bg)}
+.b-today .glyph{font-size:25px;line-height:1;font-weight:900;margin-top:3px}
+.b-today.rest .glyph{color:var(--sage)} .b-today.planned .glyph{color:var(--accent)}
+.b-today .word{font-size:8.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.b-today .bottom{width:100%;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:5px;font-size:9px;font-weight:800}
+
+/* Week B */
+.b-week .top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.b-week .big{font-size:29px;font-weight:850;line-height:.9}
+.b-week .big span{font-size:12px;color:var(--muted);font-weight:750}
+.b-week .sub{font-size:8.5px;color:var(--muted);font-weight:750;text-align:right;line-height:1.35}
+.b-week .sub b{color:var(--accent);font-size:11px;display:block}
+.b-week .rail{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;flex:1;min-height:0;margin-top:10px}
+.b-week .col{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0}
+.b-week .track{flex:1;width:16px;border-radius:99px;background:var(--track);position:relative;overflow:hidden}
+.b-week .track i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:99px;background:var(--accent)}
+.b-week .col.done .track i{height:100%}
+.b-week .col.today .track{box-shadow:0 0 0 1.5px var(--accent)}
+.b-week .col span{font-size:8.5px;font-weight:850;color:var(--faint)}
+.b-week .col.done span,.b-week .col.today span{color:var(--text)}
+
+/* Heatmap B */
+.b-heat{display:grid !important;grid-template-columns:86px 1fr;column-gap:12px;align-items:stretch}
+.b-heat .left{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.b-heat .big{font-size:36px;font-weight:850;line-height:.88}
+.b-heat .big small{font-size:10px;color:var(--muted);font-weight:750;display:block;letter-spacing:.02em;margin-top:4px}
+.b-heat .side-meta{font-size:9px;font-weight:750;color:var(--muted);line-height:1.5}
+.b-heat .side-meta b{display:block;color:var(--accent);font-size:13px;font-weight:850}
+.b-heat .right{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:0}
+.b-heat .right .heat-cells{gap:3px}
+.b-heat .right .foot{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;color:var(--muted);font-weight:700}
+
+/* Stats B */
+.b-stats .hero{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:1px}
+.b-stats .hero .big{font-size:36px;line-height:.9;font-weight:850}
+.b-stats .hero .lbl{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.4}
+.b-stats .hero .lbl b{display:block;color:var(--accent);font-size:12px;letter-spacing:0;text-transform:none}
+.b-stats .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;flex:1;min-height:0}
+.b-stats .tile{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--border);border-radius:11px;padding:7px 8px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.b-stats .tile .tv{font-size:15px;font-weight:850;line-height:1}
+.b-stats .tile .tl{font-size:7px;font-weight:800;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:3px}
+.b-stats .vol{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:9px}
+.b-stats .vol span{color:var(--muted);font-weight:750;letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
+.b-stats .vol b{font-size:12px;font-weight:850}
+
+/* Body B */
+.b-body{flex-direction:row !important;gap:8px;align-items:stretch}
+.b-body .map{flex:0 0 55%;min-height:0;display:flex;align-items:center;justify-content:center}
+.b-body .map svg{height:100%;width:100%}
+.b-body .side{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.b-body .count{font-size:34px;font-weight:850;line-height:.86}
+.b-body .count small{font-size:11px;color:var(--muted);font-weight:750}
+.b-body .count-l{font-size:8px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.b-body .break{flex:1;min-height:4px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.b-body .mrow{display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:800}
+.b-body .mrow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.b-body .mrow .mb{flex:0 0 46px;height:4px;border-radius:99px;background:var(--track);overflow:hidden}
+.b-body .mrow .mb i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.b-body .empty-msg{font-size:9.5px;line-height:1.4;color:var(--muted);font-weight:650}
+.b-body .footline{display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:750;color:var(--faint)}
+
+/* Kcal B */
+.b-kcal .energy{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex:0 0 auto}
+.b-kcal .energy .big{font-size:26px;font-weight:850;line-height:.9}
+.b-kcal .energy .big span{font-size:10px;color:var(--muted);font-weight:750}
+.b-kcal .energy .left{font-size:9px;font-weight:750;color:var(--muted);text-align:right;line-height:1.35}
+.b-kcal .energy .left b{display:block;color:var(--accent);font-size:13px;font-weight:850}
+.b-kcal .kcal-bar{margin-top:6px;height:7px;flex-basis:7px}
+.b-kcal .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;min-height:0;margin-top:9px}
+.b-kcal .mcol{background:color-mix(in srgb,var(--card) 68%,transparent);border:1px solid var(--border);border-radius:11px;padding:6px 7px;display:flex;flex-direction:column;min-height:0}
+.b-kcal .mcol .ml{font-size:7.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.b-kcal .mcol .mv{font-size:13px;font-weight:850;margin-top:2px;line-height:1}
+.b-kcal .mcol .mv small{font-size:8px;color:var(--faint);font-weight:700}
+.b-kcal .mcol .bar{margin-top:auto} .b-kcal .mcol.p .bar>i{background:var(--protein)} .b-kcal .mcol.c .bar>i{background:var(--carbs)} .b-kcal .mcol.f .bar>i{background:var(--fat)}
+
+/* Water B: full-bleed liquid card */
+.b-water{padding:0 !important;background:var(--card) !important}
+.b-water .liquid-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 64%,transparent),color-mix(in srgb,var(--water) 38%,var(--card)));opacity:.9;border-top:1.5px solid color-mix(in srgb,var(--water) 75%,#fff);pointer-events:none}
+.b-water .liquid-fill::before{content:"";position:absolute;left:-8%;right:-8%;top:-6px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--water) 72%,#fff);opacity:.75}
+.b-water .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:11px 12px}
+.b-water .in .kline{color:var(--text)}
+.b-water .val{font-size:33px;font-weight:850;line-height:.88;margin-top:8px}
+.b-water .goal{font-size:10.5px;color:var(--muted);font-weight:750;margin-top:4px}
+.b-water .bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.b-water .pct{font-size:9px;font-weight:850;letter-spacing:.06em}
+.b-water .pill{background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 15%,transparent);backdrop-filter:blur(8px)}
+
+/* Protein B: ring gauge */
+.b-protein{align-items:center;text-align:center}
+.b-protein .kline{width:100%}
+.b-protein .gauge{--pct:0%;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--protein) var(--pct),var(--track) 0);display:flex;align-items:center;justify-content:center;margin:3px 0 2px;position:relative;flex:0 0 96px}
+.b-protein .gauge::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.b-protein .gauge .gin{position:relative;z-index:1;line-height:1}
+.b-protein .gauge b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em}
+.b-protein .gauge span{display:block;font-size:8px;color:var(--muted);font-weight:750;margin-top:2px}
+.b-protein .sub{font-size:8.5px;color:var(--muted);font-weight:700;min-height:11px}
+.b-protein .pillrow{margin-top:auto;width:100%;display:flex}
+.b-protein .pillrow .pill{flex:1}
+
+/*** ============ VARIANT C — LEDGER / EDITORIAL ============ ***/
+.v-C .widget{background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--border);border-radius:13px;padding:11px 12px;box-shadow:none}
+.v-C .widget::after{content:"";position:absolute;inset:6px 6px auto 6px;height:1px;background:color-mix(in srgb,var(--text) 9%,transparent);pointer-events:none}
+.v-C .ledger-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex:0 0 auto;margin-top:2px}
+.v-C .ledger-head .t{font-size:8.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.v-C .ledger-head .r{font-size:9px;font-weight:800;color:var(--accent);white-space:nowrap}
+.v-C .ledger-head .r.quiet{color:var(--faint)}
+
+/* Today C */
+.c-today{padding:0 !important;align-items:stretch;justify-content:space-between}
+.c-today .rule{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.c-today.planned .rule{background:var(--brass,var(--accent));opacity:.55}
+.c-today.rest .rule{background:var(--sage);opacity:.75}
+.c-today .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 5px 8px 7px;text-align:center}
+.c-today .t{font-size:7.5px;font-weight:900;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.c-today .g{font-size:28px;font-weight:800;line-height:1}
+.c-today.done .g{color:var(--accent)} .c-today.rest .g{color:var(--sage)} .c-today.planned .g{color:var(--accent)}
+.c-today .s{font-size:8.5px;font-weight:800;border-top:1px solid var(--border);padding-top:4px;width:78%;color:var(--muted)}
+.c-today.done .s{color:var(--accent)}
+
+/* Week C */
+.c-week .headline{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.c-week .headline .big{font-size:26px;font-weight:850;line-height:.9}
+.c-week .headline .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-week .headline .goal{font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-align:right;line-height:1.45}
+.c-week .headline .goal b{display:block;color:var(--text);font-size:11px;letter-spacing:0;text-transform:none}
+.c-week .ledger-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1;min-height:0;margin-top:8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px 0 5px}
+.c-week .ld{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;border-right:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.c-week .ld:last-child{border-right:0}
+.c-week .ld .dt{font-size:7.5px;font-weight:900;color:var(--faint)}
+.c-week .ld .track{flex:1;width:8px;border-radius:3px;background:var(--track);display:flex;align-items:flex-end;overflow:hidden}
+.c-week .ld .track i{width:100%;height:0;display:block;background:var(--accent)}
+.c-week .ld.done .track i{height:100%}
+.c-week .ld.today .dt{color:var(--accent)}
+.c-week .ld.today .track{outline:1px solid var(--accent)}
+.c-week .ld.today:not(.done) .track i{height:36%;background:var(--accent-soft);border-top:2px solid var(--accent)}
+.c-week .foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:8px;color:var(--muted);font-weight:750}
+.c-week .foot b{color:var(--text);font-weight:850}
+
+/* Heatmap C */
+.c-heat .chips{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:3px}
+.c-heat .big{font-size:25px;font-weight:850;line-height:.9}
+.c-heat .big span{font-size:9px;color:var(--muted);font-weight:800;margin-left:3px}
+.c-heat .fire{font-size:9.5px;font-weight:850;color:var(--accent)}
+.c-heat .heat-dots{margin-top:8px}
+.c-heat .heat-dots i{border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 4%,transparent)}
+.c-heat .foot{display:flex;align-items:center;justify-content:space-between;margin-top:5px;font-size:8px;color:var(--muted);font-weight:700}
+.c-heat .months{display:flex;justify-content:space-between;padding:0 1px;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+
+/* Stats C */
+.c-stats .big-row{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:4px}
+.c-stats .big{font-size:43px;line-height:.82;font-weight:850}
+.c-stats .big-l{font-size:8px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.5;padding-bottom:2px}
+.c-stats .big-l b{display:block;color:var(--accent);font-size:12px;letter-spacing:.02em;text-transform:none}
+.c-stats .rules{margin-top:6px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.c-stats .lrow{display:flex;align-items:baseline;justify-content:space-between;gap:5px;border-top:1px solid var(--border);padding:7px 0 2px;font-size:9px}
+.c-stats .lrow span{font-size:7.5px;font-weight:850;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+.c-stats .lrow b{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+.c-stats .lrow b small{font-size:8px;color:var(--muted);font-weight:700}
+
+/* Body C */
+.c-body{padding:0 !important;overflow:hidden}
+.c-body .art-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:32px;padding-bottom:38px;opacity:.96}
+.c-body .art-wrap svg{height:100%;width:100%;max-height:262px}
+.c-body .overlay{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px}
+.c-body .ov-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.c-body .ov-top .t{font-size:8px;font-weight:900;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.c-body .ov-top .n{font-size:26px;font-weight:850;line-height:.84;text-align:right}
+.c-body .ov-top .n small{display:block;font-size:8px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.c-body .ov-bottom{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(9px);border:1px solid var(--border);border-radius:10px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.c-body .ov-bottom .chips{display:flex;gap:4px;overflow:hidden}
+.c-body .ov-bottom .chip{font-size:8px;font-weight:800;color:var(--muted);white-space:nowrap}
+.c-body .ov-bottom .empty-msg{font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-body .ov-bottom .legend{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+
+/* Kcal C */
+.c-kcal .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px}
+.c-kcal .top .big{font-size:32px;font-weight:850;line-height:.86}
+.c-kcal .top .big small{font-size:10px;color:var(--muted);font-weight:750}
+.c-kcal .top .rem{font-size:8.5px;font-weight:800;color:var(--muted);text-align:right;line-height:1.4}
+.c-kcal .top .rem b{display:block;color:var(--accent);font-size:13px}
+.c-kcal .kcal-line{height:1px;background:linear-gradient(90deg,var(--accent) 69%,var(--border) 69%);margin-top:8px;position:relative}
+.c-kcal .kcal-line::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--border)}
+.c-kcal .ledger-macros{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:4px}
+.c-kcal .lm{display:flex;align-items:baseline;gap:5px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:9px}
+.c-kcal .lm:last-child{border-bottom:0}
+.c-kcal .lm .nm{font-size:8px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c-kcal .lm .leader{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--border) 75%,transparent);transform:translateY(-2px)}
+.c-kcal .lm .val{font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
+.c-kcal .lm .val small{font-size:8.5px;color:var(--faint);font-weight:700}
+
+/* Water C */
+.c-water .big{font-size:30px;font-weight:850;line-height:.88;margin-top:5px}
+.c-water .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-water .gauge-row{flex:1;display:flex;gap:10px;align-items:stretch;min-height:0;margin-top:7px}
+.c-water .ticks{width:28px;flex:0 0 28px;display:flex;flex-direction:column-reverse;justify-content:space-between;border-left:1px solid var(--border);padding:2px 0 2px 6px;font-size:7px;color:var(--faint);font-weight:750;position:relative}
+.c-water .ticks i{display:block;height:1px;width:5px;background:var(--faint);position:absolute;left:0}
+.c-water .ticks span{line-height:1}
+.c-water .tank{flex:1;position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--water-soft) 26%,transparent);min-height:0}
+.c-water .tank .fill{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--water) 68%,transparent) 0 6px,color-mix(in srgb,var(--water) 46%,transparent) 6px 8px);border-top:1.5px solid var(--water)}
+.c-water .tank .pct{position:absolute;right:5px;top:4px;font-size:8px;font-weight:850;color:var(--water)}
+.c-water .action{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);padding-top:6px;flex:0 0 auto}
+.c-water .action .add{font-size:10px;font-weight:850;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* Protein C */
+.c-protein .big{font-size:32px;font-weight:850;line-height:.88;margin-top:4px}
+.c-protein .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-protein .segments{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px;flex:0 0 auto}
+.c-protein .segments i{height:13px;border-radius:2px;background:var(--track);display:block}
+.c-protein .segments i.on{background:var(--protein)}
+.c-protein .segments i.part{background:linear-gradient(90deg,var(--protein) 55%,var(--track) 55%)}
+.c-protein .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:8.5px;color:var(--muted);font-weight:700}
+.c-protein .info b{color:var(--text);font-weight:850}
+.c-protein .spacer{flex:1;min-height:4px}
+.c-protein .action{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;gap:5px;flex:0 0 auto}
+.c-protein .action span{font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.c-protein .action b{font-size:10px;color:var(--accent);font-weight:850}
+
+/*** floating switcher ***/
+.switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:12px}
+.switcher button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.switcher button:hover{background:rgba(255,255,255,.12)}
+.switcher .label{padding:0 9px;font-weight:800;white-space:nowrap;letter-spacing:.01em}
+.switcher .label small{font-weight:600;color:rgba(255,255,255,.6);margin-left:4px}
+@media (max-width:840px){.pages{gap:22px}.phone-wrap{flex-basis:380px}.proto-banner{padding:14px 14px 4px}.proto-note{padding:0 14px}}
+
+/* ===== A-direction per-widget iteration ===== */
+body{padding-bottom:54px}
+.gallery{max-width:1120px;margin:0 auto;padding:12px 20px 54px;display:flex;flex-direction:column;gap:30px}
+.pick-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:16px;padding:10px 14px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.pick-strip b{color:var(--text)}
+.pick-strip code{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:2px 6px;font-size:10.5px;color:var(--text)}
+.widget-section{display:flex;flex-direction:column;gap:12px}
+.ws-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 2px}
+.ws-title{display:flex;align-items:center;gap:9px}
+.ws-num{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 7px;line-height:1}
+.ws-title h2{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:850}
+.size-chip{font-size:9.5px;font-weight:800;color:var(--muted);border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 8px;line-height:1}
+.ws-head p{margin:0;font-size:11.5px;color:var(--muted);max-width:560px;line-height:1.45}
+.ws-options{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.option{position:relative;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:20px;padding:12px 14px 13px;cursor:pointer;transition:border-color .15s, box-shadow .15s, transform .15s;max-width:100%}
+.option:hover{border-color:color-mix(in srgb,var(--accent) 52%,var(--ui-line))}
+.option.picked{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.opt-top{display:flex;align-items:center;gap:7px;margin-bottom:8px;min-height:20px;flex-wrap:wrap}
+.opt-key{font-size:10px;font-weight:900;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:999px;padding:3px 7px;line-height:1}
+.opt-name{font-size:12px;font-weight:800;color:var(--text)}
+.rec{font-size:8.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--bg);background:var(--sage);border-radius:999px;padding:3px 7px;line-height:1;margin-left:auto}
+.picked-dot{margin-left:auto;font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:none}
+.option.picked .picked-dot{display:inline}
+.option.picked .rec{display:none}
+.opt-stage{display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:15px;background:radial-gradient(circle at 25% 0%,var(--wall1),transparent 70%),var(--bg);border:1px solid var(--ui-line)}
+.opt-stage > .widget{width:100%;height:100%;flex:0 0 auto}
+.sz-1x1{width:98px;height:132px;padding:10px 8px !important}
+.sz-1x1 > .widget{width:82px;height:116px}
+.sz-2x2{width:182px;height:250px;padding:10px 8px !important}
+.sz-2x2 > .widget{width:166px;height:234px}
+.sz-4x2{width:350px;height:250px;padding:10px 8px !important}
+.sz-4x2 > .widget{width:334px;height:234px}
+.sz-4x3{width:350px;height:368px;padding:10px 8px !important}
+.sz-4x3 > .widget{width:334px;height:352px}
+.opt-note{margin:9px 2px 0;font-size:10.5px;line-height:1.42;color:var(--muted);max-width:334px}
+.opt-note b{color:var(--text);font-weight:750}
+
+/* Today A1/A2 */
+.v-A .a-today .ring{width:42px;height:42px;font-size:21px}
+.v-A .a-today .sub{font-size:9.5px}
+.v-A .a2-today{padding:8px 5px !important;align-items:stretch;text-align:center;justify-content:space-between}
+.v-A .a2-today .a2t-top{font-size:7.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:center}
+.v-A .a2-today .a2t-glyph{font-size:28px;font-weight:850;line-height:1;text-align:center;margin:2px 0}
+.v-A .a2-today .a2t-bottom{font-size:8.5px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted)}
+.v-A .a2-today .a2t-bottom i{width:5px;height:5px;border-radius:50%;display:block;background:currentColor}
+.v-A .a2-today.done{background:linear-gradient(160deg,var(--accent-soft),var(--card) 78%);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.v-A .a2-today.done .a2t-glyph{color:var(--accent)} .v-A .a2-today.done .a2t-bottom{color:var(--accent)}
+.v-A .a2-today.planned .a2t-glyph{color:var(--accent)} .v-A .a2-today.planned .a2t-bottom{color:var(--accent)}
+.v-A .a2-today.rest{background:linear-gradient(160deg,var(--sage-soft),var(--card) 82%);border-color:color-mix(in srgb,var(--sage) 38%,var(--border))}
+.v-A .a2-today.rest .a2t-glyph,.v-A .a2-today.rest .a2t-bottom{color:var(--sage)}
+
+/* Week A2 */
+.v-A .a2-week .a2w-sum{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+.v-A .a2-week .big{font-size:29px;font-weight:850;line-height:.9}
+.v-A .a2-week .goal{font-size:12px;font-weight:800;color:var(--muted)}
+.v-A .a2-week .a2w-note{margin-left:auto;font-size:8.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.v-A .a2-week .a2w-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;flex:1;min-height:0;margin-top:9px}
+.v-A .a2-week .a2w-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.v-A .a2-week .a2w-lbl{font-size:8px;font-weight:850;color:var(--faint)}
+.v-A .a2-week .a2w-track{flex:1;width:14px;border-radius:999px;background:var(--track);display:flex;align-items:flex-end;overflow:hidden}
+.v-A .a2-week .a2w-track i{display:block;width:100%;height:0;background:var(--accent);border-radius:999px}
+.v-A .a2-week .a2w-col.done .a2w-track i{height:100%}
+.v-A .a2-week .a2w-col.today .a2w-lbl{color:var(--accent)}
+.v-A .a2-week .a2w-col.today .a2w-track{box-shadow:0 0 0 1.5px var(--accent)}
+.v-A .a2-week .a2w-col.today:not(.done) .a2w-track i{height:32%;background:var(--accent-soft);border-top:2px solid var(--accent)}
+
+/* Heatmap A2 */
+.v-A .a2-heat .a2h-mid{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.v-A .a2-heat .a2h-mid .big{font-size:24px;font-weight:850;line-height:.9}
+.v-A .a2-heat .a2h-mid .unit{font-size:9px;font-weight:750;color:var(--muted)}
+.v-A .a2-heat .heat-cells{grid-template-rows:repeat(7,11px);grid-auto-columns:1fr;gap:2px;flex:0 0 auto;margin-top:8px}
+.v-A .a2-heat .spacer{flex:1;min-height:4px}
+.v-A .a2-heat .footer{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8.5px;color:var(--muted);font-weight:700}
+.v-A .a2-heat .footer b{color:var(--text);font-weight:850}
+
+/* Stats A2 scorecard */
+.v-A .a2-stats{padding:8px !important}
+.v-A .a2s-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;flex:1;min-height:0}
+.v-A .a2s-cell{background:var(--card2);border-radius:13px;padding:8px 8px 7px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.v-A .a2s-cell .k{font-size:7.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.v-A .a2s-cell .v{font-size:23px;font-weight:850;line-height:1;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-A .a2s-cell .v small{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:0}
+.v-A .a2s-cell .u{font-size:8px;font-weight:750;color:var(--faint);margin-top:2px;white-space:nowrap}
+
+/* Body A2 split */
+.v-A .a2-body{flex-direction:row !important;gap:10px;padding:12px 12px 10px !important}
+.v-A .a2-body .map{flex:0 0 56%;min-height:0;display:flex;align-items:center;justify-content:center}
+.v-A .a2-body .map svg{width:100%;height:100%}
+.v-A .a2-body .side{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.v-A .a2-body .s-top{display:flex;align-items:flex-start;justify-content:space-between;gap:5px}
+.v-A .a2-body .s-title{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.v-A .a2-body .s-days{font-size:9px;color:var(--faint);font-weight:750}
+.v-A .a2-body .s-count{font-size:34px;font-weight:850;line-height:.86;letter-spacing:-.03em}
+.v-A .a2-body .s-count small{font-size:11px;color:var(--muted);font-weight:750}
+.v-A .a2-body .s-cap{font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.v-A .a2-body .s-rows{display:flex;flex-direction:column;gap:6px}
+.v-A .a2-body .s-row .sr-line{display:flex;justify-content:space-between;align-items:baseline;font-size:8.5px;font-weight:800;color:var(--text);margin-bottom:3px;gap:4px}
+.v-A .a2-body .s-row .sr-line span:last-child{color:var(--faint);font-size:8px}
+.v-A .a2-body .s-empty{font-size:9px;line-height:1.4;color:var(--muted);font-weight:650}
+.v-A .a2-body .s-legend{display:flex;align-items:center;justify-content:space-between;font-size:8px;color:var(--faint);font-weight:750}
+
+/* Kcal A2 energy bar + columns */
+.v-A .a2-kcal .a2k-energy{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+.v-A .a2-kcal .a2k-energy .big{font-size:30px;font-weight:850;line-height:.9}
+.v-A .a2-kcal .a2k-energy .goal{font-size:10.5px;font-weight:750;color:var(--muted)}
+.v-A .a2-kcal .a2k-energy .rem{margin-left:auto;font-size:9px;font-weight:850;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.v-A .a2-kcal > .bar{margin-top:7px;height:7px;flex-basis:7px}
+.v-A .a2-kcal .a2k-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;min-height:0;margin-top:9px}
+.v-A .a2-kcal .a2k-col{background:var(--card2);border-radius:11px;padding:7px 8px 7px;display:flex;flex-direction:column;min-height:0}
+.v-A .a2-kcal .a2k-col .lbl{font-size:7.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.v-A .a2-kcal .a2k-col .val{font-size:14px;font-weight:850;margin-top:3px;line-height:1;font-variant-numeric:tabular-nums}
+.v-A .a2-kcal .a2k-col .val small{font-size:8px;color:var(--faint);font-weight:700}
+.v-A .a2-kcal .a2k-col .bar{margin-top:auto}
+.v-A .a2-kcal .a2k-col.p .bar>i{background:var(--protein)} .v-A .a2-kcal .a2k-col.c .bar>i{background:var(--carbs)} .v-A .a2-kcal .a2k-col.f .bar>i{background:var(--fat)}
+
+/* Water A2 glass counter */
+.v-A .a2-water .a2w-val{display:flex;align-items:baseline;gap:5px;margin-top:4px}
+.v-A .a2-water .a2w-val .big{font-size:29px;font-weight:850;line-height:.9}
+.v-A .a2-water .a2w-val .goal{font-size:10.5px;color:var(--muted);font-weight:750}
+.v-A .a2-water .a2w-glasses{display:flex;align-items:flex-end;gap:3px;flex:1;min-height:30px;margin:8px 0 4px}
+.v-A .a2-water .a2w-glass{flex:1;max-width:13px;height:100%;max-height:52px;border-radius:4px 4px 7px 7px;border:1.2px solid color-mix(in srgb,var(--water) 45%,var(--border));position:relative;overflow:hidden;background:color-mix(in srgb,var(--water-soft) 30%,transparent)}
+.v-A .a2-water .a2w-glass::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 78%,#fff 8%),var(--water))}
+.v-A .a2-water .a2w-glass.on::after{height:100%}
+.v-A .a2-water .a2w-glass.part::after{height:55%}
+.v-A .a2-water .a2w-note{font-size:8.5px;font-weight:750;color:var(--muted);margin-bottom:5px}
+.v-A .a2-water .pillrow{display:flex;flex:0 0 auto}
+.v-A .a2-water .pillrow .pill{flex:1}
+
+/* Protein A1/A2 refinements */
+.v-A .a1-protein{display:flex;flex-direction:column}
+.v-A .a1-protein .a1p-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:0;padding:2px 0}
+.v-A .a1-protein .pillrow{margin-top:2px;display:flex;flex:0 0 auto}
+.v-A .a1-protein .pillrow .pill{flex:1}
+.v-A .a2-protein{align-items:stretch}
+.v-A .a2-protein .a2p-gauge-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:2px 0}
+.v-A .a2-protein .a2p-gauge{--pct:0%;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--protein) var(--pct),var(--track) 0);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 88px}
+.v-A .a2-protein .a2p-gauge::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.v-A .a2-protein .a2p-gin{position:relative;z-index:1;text-align:center;line-height:1}
+.v-A .a2-protein .a2p-gin b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em}
+.v-A .a2-protein .a2p-gin span{display:block;font-size:8px;font-weight:750;color:var(--muted);margin-top:2px}
+.v-A .a2-protein .a2p-sub{font-size:8.5px;font-weight:750;color:var(--muted);text-align:center;margin-bottom:6px}
+.v-A .a2-protein .pillrow{display:flex;flex:0 0 auto}
+.v-A .a2-protein .pillrow .pill{flex:1}
+@media (max-width:820px){.gallery{padding:10px 12px 44px}.option{padding:10px}.sz-4x2,.sz-4x3{max-width:100%}}
+
+.v-A .a2-heat .a2h-axis{display:flex;justify-content:space-between;font-size:7.5px;color:var(--faint);font-weight:700;margin-top:5px}
+.v-A .a2-heat .footer{margin-top:auto}
+</style>
+</head>
+<body>
+<header class="proto-banner">
+  <div class="proto-title"><span class="tag">Prototype</span> GymMane widgets · A direction <small>throwaway · per-widget iteration</small></div>
+  <div class="proto-controls">
+    <div class="seg" id="dataSeg" aria-label="Data sample">
+      <button data-data="active">Active sample</button>
+      <button data-data="live">Live (empty)</button>
+      <button data-data="empty">Empty</button>
+    </div>
+    <div class="seg" id="themeSeg" aria-label="Theme">
+      <button data-theme="dark">Dark</button>
+      <button data-theme="light">Light</button>
+    </div>
+  </div>
+</header>
+<p class="proto-note">Iterating from <b>A — Quiet cards</b>. Each widget has two A-lineage designs at real One UI size: pick one per widget (click a card), or reply with a mix like “Today A1, Week A2…”. Both options use the same warm card language; differences are structure and data emphasis. No dead spacers, and the Body map / Heatmap grid are always drawn.</p>
+<div style="max-width:1120px;margin:0 auto;padding:8px 20px 0"><div class="pick-strip" id="pickStrip"></div></div>
+<main id="gallery" class="gallery v-A" aria-live="polite"></main>
+<script>
+(() => {
+  const VARIANTS = { A: 'Quiet cards', B: 'Split panels', C: 'Ledger' };
+  const K_MUSCLES = 14;
+
+  function makeHeat(days, count) {
+    const out = Array(days).fill(0);
+    for (let n = 0; n < count; n++) {
+      const idx = Math.min(days - 1, Math.floor((n + 0.5) * days / count));
+      out[idx] = 1 + ((n * 7 + 2) % 4);
+    }
+    return out;
+  }
+
+  const DATASETS = {
+    active: {
+      today: { done: true, planned: true, rest: false, streak: 12 },
+      week: { done: [true, true, false, true, true, false, false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: makeHeat(182, 132), streak: 12 },
+      stats: { streak: 12, sessions: 4, goalPct: 100, volume: '18.6 t' },
+      body: {
+        intensity: { chest: .95, shoulders: .7, triceps: .8, biceps: .55, back: .68, trapezius: .35, abdomen: .35, obliques: .2, quads: .45, hamstrings: .5, glutes: .3, calves: .15, lowerback: .25, forearm: .4 },
+        days: 7, top: ['Chest', 'Back', 'Triceps'], empty: false
+      },
+      kcal: { eaten: 1840, goal: 2649, remaining: 809, over: false, unit: 'kcal', p: 112, c: 210, f: 48, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 2250, goal: 2750, value: '2.25', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 112, goal: 135, pill: '+ 30 g', empty: false }
+    },
+    live: {
+      today: { done: false, planned: false, rest: true, streak: 0 },
+      week: { done: [false,false,false,false,false,false,false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: makeHeat(182, 11), streak: 0 },
+      stats: { streak: 0, sessions: 0, goalPct: 0, volume: '0.0 t' },
+      body: { intensity: {}, days: 7, top: [], empty: true },
+      kcal: { eaten: 0, goal: 2649, remaining: 2649, over: false, unit: 'kcal', p: 0, c: 0, f: 0, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 250, goal: 2750, value: '0.25', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 0, goal: 135, pill: 'Pick your shake', empty: true }
+    },
+    empty: {
+      today: { done: false, planned: false, rest: true, streak: 0 },
+      week: { done: [false,false,false,false,false,false,false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: Array(182).fill(0), streak: 0 },
+      stats: { streak: 0, sessions: 0, goalPct: 0, volume: '0.0 t' },
+      body: { intensity: {}, days: 7, top: [], empty: true },
+      kcal: { eaten: 0, goal: 2649, remaining: 2649, over: false, unit: 'kcal', p: 0, c: 0, f: 0, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 0, goal: 2750, value: '0', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 0, goal: 135, pill: 'Pick your shake', empty: true }
+    }
+  };
+
+  const heatLevel = v => v <= .05 ? 0 : v <= .25 ? 1 : v <= .5 ? 2 : v <= .75 ? 3 : 4;
+  const pct = (a, b) => b <= 0 ? 0 : Math.max(0, Math.min(100, Math.round(a / b * 100)));
+  const hm = arr => {
+    const out = [];
+    for (let i = 0; i < arr.length; i++) out.push(`<i class="h${arr[i] < 0 ? 0 : arr[i]}"></i>`);
+    return out.join('');
+  };
+  const legend = () => `<span class="heat-legend">${[0,1,2,3,4].map(i => `<i class="h${i}"></i>`).join('')}</span>`;
+
+  function bodySVG(intensity) {
+    const m = id => `muscle h${heatLevel(intensity[id] || 0)}`;
+    const base = `
+      <circle class="base" cx="44" cy="12" r="8"/>
+      <rect class="neck" x="39" y="19" width="10" height="9" rx="3"/>
+      <path class="base" d="M30 27 Q44 21 58 27 L60 63 Q44 69 28 63 Z"/>
+      <path class="base" d="M29 63 Q44 68 59 63 L57 80 Q44 85 31 80 Z"/>
+      <rect class="base" x="20" y="29" width="9" height="27" rx="4.5"/>
+      <rect class="base" x="59" y="29" width="9" height="27" rx="4.5"/>
+      <rect class="base" x="18" y="54" width="7" height="26" rx="3.5"/>
+      <rect class="base" x="63" y="54" width="7" height="26" rx="3.5"/>
+      <rect class="base" x="31" y="80" width="12" height="27" rx="5"/>
+      <rect class="base" x="45" y="80" width="12" height="27" rx="5"/>
+      <rect class="base" x="32" y="105" width="10" height="26" rx="4.5"/>
+      <rect class="base" x="46" y="105" width="10" height="26" rx="4.5"/>`;
+    const front = `
+      <rect class="${m('shoulders')}" x="27" y="28" width="13" height="8" rx="3"/>
+      <rect class="${m('shoulders')}" x="48" y="28" width="13" height="8" rx="3"/>
+      <rect class="${m('chest')}" x="31" y="37" width="12" height="12" rx="3.5"/>
+      <rect class="${m('chest')}" x="45" y="37" width="12" height="12" rx="3.5"/>
+      <rect class="${m('biceps')}" x="21" y="37" width="8" height="14" rx="3"/>
+      <rect class="${m('biceps')}" x="59" y="37" width="8" height="14" rx="3"/>
+      <rect class="${m('forearm')}" x="19" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('forearm')}" x="63" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('abdomen')}" x="39" y="51" width="10" height="14" rx="2"/>
+      <rect class="${m('obliques')}" x="33" y="53" width="5" height="12" rx="2"/>
+      <rect class="${m('obliques')}" x="50" y="53" width="5" height="12" rx="2"/>
+      <rect class="${m('quads')}" x="32" y="80" width="10" height="21" rx="4"/>
+      <rect class="${m('quads')}" x="46" y="80" width="10" height="21" rx="4"/>
+      <rect class="${m('calves')}" x="33" y="106" width="8" height="16" rx="3.5"/>
+      <rect class="${m('calves')}" x="47" y="106" width="8" height="16" rx="3.5"/>`;
+    const back = `
+      <rect class="${m('trapezius')}" x="34" y="27" width="20" height="9" rx="3"/>
+      <rect class="${m('back')}" x="30" y="36" width="13" height="16" rx="4"/>
+      <rect class="${m('back')}" x="45" y="36" width="13" height="16" rx="4"/>
+      <rect class="${m('lowerback')}" x="37" y="53" width="14" height="11" rx="3"/>
+      <rect class="${m('triceps')}" x="21" y="36" width="8" height="16" rx="3"/>
+      <rect class="${m('triceps')}" x="59" y="36" width="8" height="16" rx="3"/>
+      <rect class="${m('forearm')}" x="19" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('forearm')}" x="63" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('glutes')}" x="32" y="77" width="11" height="12" rx="5"/>
+      <rect class="${m('glutes')}" x="45" y="77" width="11" height="12" rx="5"/>
+      <rect class="${m('hamstrings')}" x="32" y="89" width="10" height="20" rx="4"/>
+      <rect class="${m('hamstrings')}" x="46" y="89" width="10" height="20" rx="4"/>
+      <rect class="${m('calves')}" x="33" y="109" width="8" height="15" rx="3.5"/>
+      <rect class="${m('calves')}" x="47" y="109" width="8" height="15" rx="3.5"/>`;
+    return `<svg class="body-svg" viewBox="0 0 160 136" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g>${base}${front}</g><g transform="translate(72 0)">${base}${back}</g></svg>`;
+  }
+
+  const doneCount = w => w.done.filter(Boolean).length;
+  const statusOf = t => t.done ? 'done' : t.rest ? 'rest' : 'planned';
+  const glyphOf = t => t.done ? '✓' : t.rest ? '☕' : '→';
+  const trained = b => Object.values(b.intensity).filter(v => v > .05).length;
+  const macroPct = (v, g) => pct(v, g);
+  const last13 = heat => heat.days.slice(-91);
+  const activeIn = arr => arr.filter(v => v > 0).length;
+  const remainingProtein = p => Math.max(0, p.goal - p.value);
+
+  
+  /* ================= REFINED A — PER-WIDGET OPTIONS ================= */
+  function todayA1(d) {
+    const t = d.today, st = statusOf(t);
+    const sub = t.done ? (t.streak > 0 ? `${t.streak}d streak` : 'Done') : t.planned ? 'Planned' : 'Rest day';
+    return `<div class="widget a-today ${st}">
+      <div class="ring">${glyphOf(t)}</div>
+      <div class="word">Today</div>
+      <div class="sub">${sub}</div>
+    </div>`;
+  }
+  function todayA2(d) {
+    const t = d.today, st = statusOf(t);
+    const sub = t.done ? (t.streak > 0 ? `${t.streak}d streak` : 'Done') : t.planned ? 'Planned' : 'Rest day';
+    return `<div class="widget a2-today ${st}">
+      <div class="a2t-top">Today</div>
+      <div class="a2t-glyph">${glyphOf(t)}</div>
+      <div class="a2t-bottom"><i></i>${sub}</div>
+    </div>`;
+  }
+
+  function weekA1(d) {
+    const w = d.week, c = doneCount(w), p = pct(c, w.goal);
+    const cells = w.labels.map((l, i) => {
+      const cls = [w.done[i] ? 'done' : '', i === w.today ? 'today' : ''].join(' ');
+      const mark = w.done[i] ? '✓' : (i === w.today ? '·' : '');
+      return `<div class="day ${cls}"><span class="lbl">${l}</span><span class="mark">${mark}</span></div>`;
+    }).join('');
+    return `<div class="widget a-week">
+      <div class="topline"><div class="head"><span class="dot"></span>This week</div><div class="kicker">${p}%</div></div>
+      <div class="summary"><span class="big num">${c}</span><span class="goal">/ ${w.goal}</span>
+        <div class="week-progress"><div class="bar"><i style="width:${p}%"></i></div></div></div>
+      <div class="days">${cells}</div>
+    </div>`;
+  }
+  function weekA2(d) {
+    const w = d.week, c = doneCount(w), p = pct(c, w.goal);
+    const cols = w.labels.map((l, i) => `<div class="a2w-col ${w.done[i] ? 'done' : ''} ${i === w.today ? 'today' : ''}"><span class="a2w-lbl">${l}</span><div class="a2w-track"><i></i></div></div>`).join('');
+    return `<div class="widget a2-week">
+      <div class="topline"><div class="head"><span class="dot"></span>This week</div><div class="kicker">${p}%</div></div>
+      <div class="a2w-sum"><span class="big num">${c}</span><span class="goal">/ ${w.goal}</span><span class="a2w-note">${w.goal - c <= 0 ? 'Goal met' : (w.goal - c) + ' to go'}</span></div>
+      <div class="a2w-bars">${cols}</div>
+    </div>`;
+  }
+
+  function heatA1(d) {
+    const h = d.heat, shown = last13(h), active = activeIn(shown);
+    return `<div class="widget a-heat">
+      <div class="topline"><div class="head"><span class="dot"></span>Activity</div>
+        <div class="streak-pill ${h.streak ? '' : 'empty'}">${h.streak ? '🔥 ' + h.streak + 'd' : '0d'}</div></div>
+      <div class="heat-cells">${hm(shown)}</div>
+      <div class="footer"><span><b>${active}</b> active · last 13w</span>${legend()}</div>
+    </div>`;
+  }
+  function heatA2(d) {
+    const h = d.heat, active = activeIn(h.days);
+    return `<div class="widget a2-heat">
+      <div class="topline"><div class="head"><span class="dot"></span>Activity</div>
+        <div class="streak-pill ${h.streak ? '' : 'empty'}">${h.streak ? '🔥 ' + h.streak + 'd' : '0d'}</div></div>
+      <div class="a2h-mid"><span class="big num">${active}</span><span class="unit">active days · 26 weeks</span></div>
+      <div class="heat-cells">${hm(h.days)}</div>
+      <div class="a2h-axis"><span>26w ago</span><span>today</span></div>
+      <div class="spacer"></div>
+      <div class="footer"><span><b>${active}</b> / ${h.days.length} days</span>${legend()}</div>
+    </div>`;
+  }
+
+  function statsA1(d) {
+    const s = d.stats;
+    return `<div class="widget a-stats">
+      <div class="topline"><div class="head"><span class="dot"></span>Streak</div><div class="kicker">This week</div></div>
+      <div class="hero"><span class="big num">${s.streak}</span><span class="unit">${s.streak === 1 ? 'day' : 'days'}</span></div>
+      <div class="ledger">
+        <div class="row"><span class="k">Volume</span><span class="v">${s.volume}</span></div>
+        <div class="row"><span class="k">Sessions</span><span class="v">${s.sessions}</span></div>
+        <div class="row"><span class="k">Goal</span><span class="v">${s.goalPct}%</span></div>
+      </div>
+    </div>`;
+  }
+  function statsA2(d) {
+    const s = d.stats;
+    const vol = s.volume.split(' ');
+    return `<div class="widget a2-stats"><div class="a2s-grid">
+      <div class="a2s-cell"><span class="k">Streak</span><span class="v num">${s.streak}<small>d</small></span><span class="u">days</span></div>
+      <div class="a2s-cell"><span class="k">Sessions</span><span class="v num">${s.sessions}</span><span class="u">this week</span></div>
+      <div class="a2s-cell"><span class="k">Goal</span><span class="v num">${s.goalPct}%</span><span class="u">weekly</span></div>
+      <div class="a2s-cell"><span class="k">Volume</span><span class="v num">${vol[0]}<small> ${vol[1] || ''}</small></span><span class="u">lifted this week</span></div>
+    </div></div>`;
+  }
+
+  function bodyA1(d) {
+    const b = d.body, n = trained(b);
+    const foot = b.empty ? `<span class="empty-msg">Log a session and your muscles light up</span>` : `<div class="chips">${b.top.map(x => `<span class="chip">${x}</span>`).join('')}</div>`;
+    return `<div class="widget a-body">
+      <div class="topline"><div class="head"><span class="dot"></span>Muscle map</div><div class="meta">${n}/${K_MUSCLES} · ${b.days}d</div></div>
+      <div class="map">${bodySVG(b.intensity)}</div>
+      <div class="foot">${foot}${legend()}</div>
+    </div>`;
+  }
+  function bodyA2(d) {
+    const b = d.body, n = trained(b);
+    const rows = b.top.map(name => {
+      const k = name.toLowerCase();
+      const v = b.intensity[k] ?? .5;
+      return `<div class="s-row"><div class="sr-line"><span>${name}</span><span>${Math.round(v * 100)}%</span></div><div class="bar thin"><i style="width:${Math.round(v * 100)}%"></i></div></div>`;
+    }).join('');
+    return `<div class="widget a2-body">
+      <div class="map">${bodySVG(b.intensity)}</div>
+      <div class="side">
+        <div class="s-top"><span class="s-title">Muscle map</span><span class="s-days">${b.days}d</span></div>
+        <div><div class="s-count num">${n}<small>/${K_MUSCLES}</small></div><div class="s-cap">muscles trained</div></div>
+        ${b.empty ? `<div class="s-empty">Log a session and your muscles light up here.</div>` : `<div class="s-rows">${rows}</div>`}
+        <div class="s-legend"><span>7-day heat</span>${legend()}</div>
+      </div>
+    </div>`;
+  }
+
+  function kcalA1(d) {
+    const k = d.kcal, p = pct(k.eaten, k.goal), rem = k.over ? Math.max(0, k.eaten - k.goal) : Math.max(0, k.goal - k.eaten);
+    const macro = (cls, label, val, goal) => `<div class="macro ${cls}">
+      <div class="mrow"><span class="mlabel">${label}</span><span class="mval">${val} <small>/ ${goal} g</small></span></div>
+      <div class="bar thin"><i style="width:${macroPct(val, goal)}%"></i></div></div>`;
+    return `<div class="widget a-kcal">
+      <div class="ring-col"><div class="kcal-ring ${k.over ? 'over' : ''}" style="--pct:${p}%"><div class="ring-in"><b class="num">${rem}</b><span>${k.over ? 'Over' : 'Remaining'}</span></div></div></div>
+      <div class="side">
+        <div class="energy"><b class="num">${k.eaten}</b><span>/ ${k.goal} ${k.unit}</span></div>
+        <div class="macros">${macro('p', 'Protein', k.p, k.pg)}${macro('c', 'Carbs', k.c, k.cg)}${macro('f', 'Fat', k.f, k.fg)}</div>
+      </div>
+    </div>`;
+  }
+  function kcalA2(d) {
+    const k = d.kcal, p = pct(k.eaten, k.goal), rem = k.over ? Math.max(0, k.eaten - k.goal) : Math.max(0, k.goal - k.eaten);
+    const col = (cls, label, val, goal) => `<div class="a2k-col ${cls}"><span class="lbl">${label}</span><span class="val">${val}<small> / ${goal} g</small></span><div class="bar thin"><i style="width:${pct(val, goal)}%"></i></div></div>`;
+    return `<div class="widget a2-kcal">
+      <div class="topline"><div class="head"><span class="dot"></span>Calories</div><div class="kicker">${p}%</div></div>
+      <div class="a2k-energy"><span class="big num">${k.eaten}</span><span class="goal">/ ${k.goal} ${k.unit}</span><span class="rem">${rem} ${k.over ? 'over' : 'left'}</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <div class="a2k-cols">${col('p', 'Protein', k.p, k.pg)}${col('c', 'Carbs', k.c, k.cg)}${col('f', 'Fat', k.f, k.fg)}</div>
+    </div>`;
+  }
+
+  function waterA1(d) {
+    const w = d.water, p = pct(w.ml, w.goal);
+    return `<div class="widget a-water">
+      <div class="topline"><div class="head"><span class="dot water"></span>Water</div><div class="kicker">${p}%</div></div>
+      <div class="visual">
+        <div class="glass"><div class="liquid" style="height:${Math.max(p, 4)}%"></div></div>
+        <div class="vals"><div class="val num">${w.value} <small style="font-size:12px;font-weight:750;color:var(--muted)">L</small></div><div class="goal">${w.goalText}</div><div class="pct">${p}% of daily goal</div></div>
+      </div>
+      <div class="bar thin"><i style="background:var(--water);width:${p}%"></i></div>
+      <div class="pillrow"><span class="pill pill-soft">${w.pill}</span></div>
+    </div>`;
+  }
+  function waterA2(d) {
+    const w = d.water, p = pct(w.ml, w.goal);
+    const goalGlasses = Math.max(1, Math.round(w.goal / 250));
+    const filled = Math.min(goalGlasses, Math.round(w.ml / 250));
+    let glasses = '';
+    for (let i = 0; i < goalGlasses; i++) glasses += `<span class="a2w-glass ${i < filled ? 'on' : ''}"></span>`;
+    return `<div class="widget a2-water">
+      <div class="topline"><div class="head"><span class="dot water"></span>Water</div><div class="kicker">${p}%</div></div>
+      <div class="a2w-val"><span class="big num">${w.value}</span><span class="goal">${w.goalText}</span></div>
+      <div class="a2w-glasses">${glasses}</div>
+      <div class="a2w-note">${filled} of ${goalGlasses} glasses · 250 ml each</div>
+      <div class="pillrow"><span class="pill pill-soft">${w.pill}</span></div>
+    </div>`;
+  }
+
+  function proteinA1(d) {
+    const p = d.protein, pc = pct(p.value, p.goal);
+    return `<div class="widget a-protein a1-protein">
+      <div class="topline"><div class="head"><span class="dot protein"></span>Protein</div><div class="kicker">${pc}%</div></div>
+      <div class="a1p-main">
+        <div class="hero"><span class="big num">${p.value}<small> / ${p.goal} g</small></span></div>
+        <div class="sub">${remainingProtein(p)} g left today</div>
+        <div class="bar"><i style="width:${pc}%"></i></div>
+      </div>
+      <div class="pillrow"><span class="pill ${p.empty ? 'pill-sage' : 'pill-soft'}">${p.pill}</span></div>
+    </div>`;
+  }
+  function proteinA2(d) {
+    const p = d.protein, pc = pct(p.value, p.goal);
+    return `<div class="widget a-protein a2-protein">
+      <div class="topline"><div class="head"><span class="dot protein"></span>Protein</div><div class="kicker">${pc}%</div></div>
+      <div class="a2p-gauge-wrap"><div class="a2p-gauge" style="--pct:${pc}%"><div class="a2p-gin"><b class="num">${p.value}</b><span>/ ${p.goal} g</span></div></div></div>
+      <div class="a2p-sub">${p.empty ? 'No shake picked yet' : remainingProtein(p) + ' g left today'}</div>
+      <div class="pillrow"><span class="pill ${p.empty ? 'pill-sage' : 'pill-soft'}">${p.pill}</span></div>
+    </div>`;
+  }
+
+  const SECTIONS = [
+    { id:'today', num:'01', name:'Today', size:'1 × 1', desc:'The tiny 1×1 status tile. Must read at a glance and never leave an empty streak line.', options:[
+      { key:'A1', name:'Ring + state', rec:true, render:todayA1, note:'Status ring, <b>TODAY</b>, then streak when done or Rest/Planned when not.' },
+      { key:'A2', name:'Tinted status tile', render:todayA2, note:'No ring: tinted card, big glyph, and state caption. Done/rest colours carry the state.' }
+    ]},
+    { id:'week', num:'02', name:'Week', size:'4 × 2', desc:'Seven-day plan/progress strip. The old version left a big gap between summary and day initials.', options:[
+      { key:'A1', name:'Day cells', rec:true, render:weekA1, note:'7 rounded day tiles with checks; today outlined; count + goal + slim progress on top.' },
+      { key:'A2', name:'Vertical fill bars', render:weekA2, note:'Day columns fill from the bottom; stronger at-a-glance completion rhythm.' }
+    ]},
+    { id:'heatmap', num:'03', name:'Heatmap', size:'4 × 2', desc:'Activity history. Must show the actual grid — the current native widget only has a count and bar.', options:[
+      { key:'A1', name:'13-week grid', rec:true, render:heatA1, note:'Larger readable cells for the last quarter with active-day count and legend.' },
+      { key:'A2', name:'26-week micro grid', render:heatA2, note:'Half-year overview in tiny squares; big active-day number up top, axis labels below.' }
+    ]},
+    { id:'stats', num:'04', name:'Stats', size:'2 × 2', desc:'Streak + weekly progress. Add volume back so the widget matches its “streak, volume, sessions” promise.', options:[
+      { key:'A1', name:'Streak hero + ledger rows', rec:true, render:statsA1, note:'Big streak hero; three ruled rows: Volume, Sessions, Goal.' },
+      { key:'A2', name:'Four-metric scorecard', render:statsA2, note:'2×2 mini tiles for Streak, Sessions, Goal and Volume — maximum information density.' }
+    ]},
+    { id:'body', num:'05', name:'Body', size:'4 × 3', desc:'The muscle map was blank because it only showed a count and text. The map must be the hero, with a real empty state.', options:[
+      { key:'A1', name:'Centered map + chips', rec:true, render:bodyA1, note:'Front/back figures fill the card; count + days top; top muscles or empty message + legend bottom.' },
+      { key:'A2', name:'Map + muscle list', render:bodyA2, note:'Map on the left; trained count, top-three muscle bars and legend on the right.' }
+    ]},
+    { id:'calories', num:'06', name:'Calories', size:'4 × 2', desc:'Energy + macros. Keep remaining/over visible, not just raw intake.', options:[
+      { key:'A1', name:'Remaining ring + macro rows', rec:true, render:kcalA1, note:'Ring shows remaining/over; right side has eaten/goal and three macro bars.' },
+      { key:'A2', name:'Energy bar + macro columns', render:kcalA2, note:'Top energy line and bar; three equal macro columns below with values + bars.' }
+    ]},
+    { id:'water', num:'07', name:'Water', size:'2 × 2', desc:'Quick-log water. The current spacer leaves a big hole in the middle of the card.', options:[
+      { key:'A1', name:'Glass + value + add', rec:true, render:waterA1, note:'Glass fill visual, value + goal, slim progress and full-width +250 ml action.' },
+      { key:'A2', name:'Glass counter', render:waterA2, note:'One mini glass per 250 ml step (11 for 2.75 L), filling left to right; value above, add below.' }
+    ]},
+    { id:'protein', num:'08', name:'Protein', size:'2 × 2', desc:'Protein progress + quick-add shake. Current card has a dead vertical gap before the pill.', options:[
+      { key:'A1', name:'Value + bar + pill', rec:true, render:proteinA1, note:'Centred value block with bar, then quick-add anchored at the bottom.' },
+      { key:'A2', name:'Ring gauge', render:proteinA2, note:'Conic ring around the value; remaining grams below; quick-add at the bottom.' }
+    ]}
+  ];
+
+  const state = { theme: 'dark', data: 'active', picks: {} };
+  const params = new URLSearchParams(location.search);
+  if (['dark','light'].includes(params.get('theme'))) state.theme = params.get('theme');
+  if (['active','live','empty'].includes(params.get('data'))) state.data = params.get('data');
+  SECTIONS.forEach(s => { state.picks[s.id] = s.options.find(o => o.rec)?.key || s.options[0].key; });
+
+  const gallery = document.getElementById('gallery');
+  const pickStrip = document.getElementById('pickStrip');
+  const themeButtons = [...document.querySelectorAll('#themeSeg button')];
+  const dataButtons = [...document.querySelectorAll('#dataSeg button')];
+
+  function syncURL() {
+    const p = new URLSearchParams();
+    if (state.theme !== 'dark') p.set('theme', state.theme);
+    if (state.data !== 'active') p.set('data', state.data);
+    try { history.replaceState(null, '', `${location.pathname}${p.toString() ? '?' + p.toString() : ''}`); } catch (_) {}
+  }
+
+  function renderPicks() {
+    const picks = SECTIONS.map(s => `<code>${s.name} ${state.picks[s.id]}</code>`).join(' ');
+    pickStrip.innerHTML = `<div><b>Your picks:</b> ${picks}</div><div>Click any option card below to change a pick · <b>${SECTIONS.filter(s => state.picks[s.id] === (s.options.find(o => o.rec)?.key || s.options[0].key)).length}/8</b> recommended</div>`;
+    document.querySelectorAll('.option').forEach(el => {
+      el.classList.toggle('picked', state.picks[el.dataset.widget] === el.dataset.opt);
+    });
+  }
+
+  function renderGallery() {
+    document.documentElement.dataset.theme = state.theme;
+    const d = DATASETS[state.data];
+    gallery.innerHTML = SECTIONS.map(s => {
+      const options = s.options.map(o => `
+        <article class="option" data-widget="${s.id}" data-opt="${o.key}" tabindex="0" role="button" aria-pressed="false">
+          <div class="opt-top"><span class="opt-key">${o.key}</span><span class="opt-name">${o.name}</span>${o.rec ? '<span class="rec">Recommended</span>' : ''}<span class="picked-dot">✓ picked</span></div>
+          <div class="opt-stage sz-${s.size.replace(/\s|×/g, '')}">${o.render(d)}</div>
+          <p class="opt-note">${o.note}</p>
+        </article>`).join('');
+      return `<section class="widget-section" id="w-${s.id}">
+        <div class="ws-head">
+          <div class="ws-title"><span class="ws-num">${s.num}</span><h2>${s.name}</h2><span class="size-chip">${s.size}</span></div>
+          <p>${s.desc}</p>
+        </div>
+        <div class="ws-options">${options}</div>
+      </section>`;
+    }).join('');
+    themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
+    dataButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.data === state.data)));
+    renderPicks();
+    syncURL();
+  }
+
+  gallery.addEventListener('click', e => {
+    const el = e.target.closest('.option');
+    if (!el) return;
+    state.picks[el.dataset.widget] = el.dataset.opt;
+    renderPicks();
+  });
+  gallery.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest('.option');
+    if (!el) return;
+    e.preventDefault();
+    state.picks[el.dataset.widget] = el.dataset.opt;
+    renderPicks();
+  });
+  themeButtons.forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.theme; renderGallery(); }));
+  dataButtons.forEach(b => b.addEventListener('click', () => { state.data = b.dataset.data; renderGallery(); }));
+
+  renderGallery();
+})();
+</script>
+</body>
+</html>

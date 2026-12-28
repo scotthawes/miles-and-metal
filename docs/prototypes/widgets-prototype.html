@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymMane widgets — HTML prototype</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root,[data-theme="dark"]{
+  --ui-bg:#0d0c0b; --ui-panel:#171514; --ui-line:#2c2825;
+  --bg:#141210; --card:#1d1b19; --card2:#272320; --border:#39332e;
+  --text:#f7f1ea; --muted:#b2a89e; --faint:#7d736a; --track:#2f2a26;
+  --accent:#e0a082; --accent-deep:#9e4e27; --accent-soft:rgba(224,160,130,.16);
+  --sage:#98ae7d; --sage-soft:rgba(152,174,125,.2);
+  --water:#7cb8dd; --water-soft:rgba(124,184,221,.2);
+  --protein:#a5c28a; --carbs:#d7b56e; --fat:#cf9283;
+  --heat-0:#2b2724; --heat-1:#4b342b; --heat-2:#7b4b35; --heat-3:#b56d49; --heat-4:#e5a17f;
+  --body-base:#2c2825; --body-neck:#38322e;
+  --wall1:rgba(67,42,33,.78); --wall2:#15110f;
+  --shadow:0 16px 36px rgba(0,0,0,.38), 0 2px 4px rgba(0,0,0,.22);
+}
+[data-theme="light"]{
+  --ui-bg:#ded8cf; --ui-panel:#fffdf9; --ui-line:#d7d0c7;
+  --bg:#fffefd; --card:#fffefd; --card2:#f3eee7; --border:#e0dbd5;
+  --text:#1a1713; --muted:#5f574f; --faint:#938a81; --track:#e8e3dc;
+  --accent:#9e4e27; --accent-deep:#7c3a1a; --accent-soft:rgba(158,78,39,.12);
+  --sage:#3d7a52; --sage-soft:rgba(61,122,82,.16);
+  --water:#2f7da8; --water-soft:rgba(47,125,168,.16);
+  --protein:#3d7a52; --carbs:#9b6a12; --fat:#b35c4b;
+  --heat-0:#e7e2dc; --heat-1:#ecd1be; --heat-2:#dba37f; --heat-3:#bd744b; --heat-4:#92441f;
+  --body-base:#e4ded7; --body-neck:#d8d1c9;
+  --wall1:rgba(224,207,186,.9); --wall2:#d6cec3;
+  --shadow:0 16px 36px rgba(80,60,40,.16), 0 2px 4px rgba(80,60,40,.1);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1100px 500px at 50% -10%,color-mix(in srgb,var(--ui-panel) 88%,var(--accent) 12%),var(--ui-bg) 62%);
+  color:var(--text); min-height:100vh; padding-bottom:108px; -webkit-font-smoothing:antialiased}
+.proto-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px 6px;max-width:1500px;margin:0 auto}
+.proto-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text)}
+.proto-title .tag{font-size:10px;letter-spacing:.12em;padding:4px 8px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:900}
+.proto-title small{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted)}
+.proto-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:999px;padding:3px;gap:2px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]:hover{color:var(--bg)}
+.proto-note{max-width:1500px;margin:4px auto 0;padding:0 22px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.proto-note code{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:5px;padding:1px 5px;font-size:11px}
+.pages{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px;padding:20px 18px 26px;max-width:1520px;margin:0 auto}
+.phone-wrap{flex:0 0 380px;width:380px}
+.phone-caption{display:flex;justify-content:space-between;align-items:baseline;padding:0 12px 8px;color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.phone-caption span:last-child{color:var(--faint);font-weight:700;letter-spacing:.02em;text-transform:none}
+.phone{width:380px;height:780px;border-radius:44px;padding:10px;background:#080707;box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,255,255,.06)}
+[data-theme="light"] .phone{background:#211f1c}
+.phone-screen{width:360px;height:760px;border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:radial-gradient(520px 290px at 25% 2%,var(--wall1),transparent 58%),radial-gradient(420px 320px at 95% 26%,color-mix(in srgb,var(--wall1) 55%,transparent),transparent 62%),linear-gradient(165deg,var(--wall2),color-mix(in srgb,var(--wall2) 70%,#000));}
+[data-theme="light"] .phone-screen{background:radial-gradient(520px 290px at 25% 2%,var(--wall1),transparent 62%),linear-gradient(165deg,#e2dad0,var(--wall2));}
+.statusbar{height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0;font-size:10.5px;font-weight:700;color:var(--text);opacity:.88}
+.statusbar .sys{display:flex;gap:5px;align-items:center;font-size:9px;letter-spacing:.04em}
+.home-grid{width:334px;height:588px;margin:10px 13px 0;display:grid;grid-template-columns:repeat(4,82px);grid-template-rows:repeat(5,116px);gap:2px}
+.pager{height:20px;flex:0 0 20px;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px}
+.pager i{width:5px;height:5px;border-radius:50%;background:var(--text);opacity:.32;display:block}
+.pager i.on{opacity:.95;width:13px;border-radius:99px}
+.dock{height:60px;flex:0 0 60px;margin:0 10px 10px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center}
+.dock .app{width:44px;text-align:center;color:var(--text);font-size:8.5px;font-weight:600;opacity:.86}
+.dock .app .ic{width:40px;height:40px;border-radius:14px;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;font-size:17px;background:color-mix(in srgb,var(--card) 76%,transparent);border:1px solid color-mix(in srgb,var(--border) 74%,transparent);backdrop-filter:blur(10px)}
+
+/*** shared widget box ***/
+.widget{position:relative;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;color:var(--text);isolation:isolate}
+.widget *{min-width:0}
+.kicker{font-size:9px;line-height:1.1;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+.hr{height:1px;background:var(--border);flex:0 0 1px}
+
+/*** SVG body ***/
+.body-svg{width:100%;height:100%;display:block;overflow:visible}
+.body-svg .base{fill:var(--body-base)}
+.body-svg .neck{fill:var(--body-neck)}
+.body-svg .muscle{stroke:color-mix(in srgb,var(--card) 72%,transparent);stroke-width:.7;stroke-linejoin:round}
+.h0{fill:var(--heat-0);background:var(--heat-0)} .h1{fill:var(--heat-1);background:var(--heat-1)}
+.h2{fill:var(--heat-2);background:var(--heat-2)} .h3{fill:var(--heat-3);background:var(--heat-3)} .h4{fill:var(--heat-4);background:var(--heat-4)}
+
+/*** heat grid dots/cells ***/
+.heat-cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:3px;flex:1;min-height:0}
+.heat-cells i{display:block;border-radius:3px}
+.heat-dots{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:4px;flex:1;min-height:0;align-items:center;justify-items:center}
+.heat-dots i{display:block;width:100%;max-width:11px;aspect-ratio:1;border-radius:50%}
+.heat-legend{display:flex;align-items:center;gap:3px;font-size:8.5px;color:var(--faint);font-weight:700}
+.heat-legend i{width:8px;height:8px;border-radius:2px;display:block}
+
+/*** pill buttons ***/
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;font-size:10.5px;font-weight:800;padding:7px 12px;white-space:nowrap;line-height:1}
+.pill-accent{background:var(--accent);color:var(--bg)}
+.pill-soft{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+.pill-line{border:1px solid var(--border);color:var(--text);background:transparent}
+.pill-sage{background:var(--sage-soft);color:var(--sage);border:1px solid color-mix(in srgb,var(--sage) 34%,transparent)}
+
+/*** progress bars ***/
+.bar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;flex:0 0 6px}
+.bar > i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.bar.thin{height:4px;flex-basis:4px}
+
+/*** ============ VARIANT A — QUIET CARDS ============ ***/
+.v-A .widget{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:13px 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.v-A .widget::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text) 12%,transparent),transparent);pointer-events:none}
+.v-A .topline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 auto}
+.v-A .head{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.v-A .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 6px}
+.v-A .dot.sage{background:var(--sage)} .v-A .dot.water{background:var(--water)} .v-A .dot.protein{background:var(--protein)}
+.v-A .streak-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:850;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;line-height:1}
+.v-A .streak-pill.empty{color:var(--faint);background:var(--track)}
+
+/* Today A */
+.a-today{align-items:center;justify-content:space-between;text-align:center;padding:10px 6px 9px}
+.a-today .ring{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin-top:2px}
+.a-today.done .ring{background:var(--accent);color:var(--bg)}
+.a-today.planned .ring{background:var(--accent-soft);color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.a-today.rest .ring{background:var(--sage-soft);color:var(--sage)}
+.a-today .word{font-size:9px;font-weight:850;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.a-today .sub{font-size:10px;font-weight:800;color:var(--accent);min-height:12px}
+.a-today.rest .sub{color:var(--sage)} .a-today.no-sub .sub{color:var(--faint);font-weight:700}
+
+/* Week A */
+.a-week .summary{display:flex;align-items:flex-end;gap:7px;margin-top:5px}
+.a-week .big{font-size:31px;line-height:.9;font-weight:850}
+.a-week .goal{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.a-week .week-progress{width:76px;margin-left:auto;margin-bottom:4px}
+.a-week .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:1;margin-top:9px;min-height:0}
+.a-week .day{background:var(--card2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 5px;border:1px solid transparent}
+.a-week .day .lbl{font-size:8.5px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+.a-week .day .mark{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;background:var(--track);color:var(--faint);border:1.5px solid transparent}
+.a-week .day.done{background:var(--accent-soft)}
+.a-week .day.done .mark{background:var(--accent);color:var(--bg)}
+.a-week .day.today{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent-soft) 65%,var(--card2))}
+.a-week .day.today:not(.done) .mark{border-color:var(--accent);color:var(--accent);background:var(--card)}
+
+/* Heatmap A */
+.a-heat .heat-cells{margin-top:7px}
+.a-heat .footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;flex:0 0 auto;font-size:8.5px;color:var(--muted);font-weight:700}
+.a-heat .footer b{color:var(--text);font-weight:850}
+
+/* Stats A */
+.a-stats .hero{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.a-stats .big{font-size:38px;line-height:.9;font-weight:850}
+.a-stats .unit{font-size:10px;color:var(--muted);font-weight:700}
+.a-stats .ledger{margin-top:5px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.a-stats .row{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-top:1px solid var(--border);font-size:9px}
+.a-stats .row .k{color:var(--muted);font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:8px}
+.a-stats .row .v{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+
+/* Body A */
+.a-body .meta{font-size:9.5px;color:var(--muted);font-weight:750}
+.a-body .map{flex:1;min-height:0;margin:4px 0 3px;display:flex;align-items:center;justify-content:center}
+.a-body .map svg{height:100%;max-width:100%}
+.a-body .foot{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:0 0 auto;min-height:19px}
+.a-body .chips{display:flex;gap:4px;overflow:hidden}
+.a-body .chip{font-size:8.5px;font-weight:800;padding:3px 6px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.a-body .empty-msg{font-size:9px;color:var(--faint);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-body .legend{display:flex;align-items:center;gap:2px}
+
+/* Kcal A */
+.a-kcal{display:grid !important;grid-template-columns:92px 1fr;column-gap:13px;align-items:stretch}
+.a-kcal .ring-col{display:flex;align-items:center;justify-content:center;min-height:0}
+.a-kcal .kcal-ring{--pct:0%;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--accent) var(--pct),var(--track) 0);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 88px}
+.a-kcal .kcal-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.a-kcal .ring-in{position:relative;z-index:1;text-align:center;line-height:1}
+.a-kcal .ring-in b{display:block;font-size:24px;font-weight:850;letter-spacing:-.03em}
+.a-kcal .ring-in span{display:block;font-size:7.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.a-kcal .kcal-ring.over{background:conic-gradient(var(--fat) var(--pct),var(--track) 0)}
+.a-kcal .side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:2px 0}
+.a-kcal .energy{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.a-kcal .energy b{font-size:19px;font-weight:850}
+.a-kcal .energy span{font-size:10px;color:var(--muted);font-weight:700}
+.a-kcal .macros{display:flex;flex-direction:column;gap:8px}
+.a-kcal .macro .mrow{display:flex;align-items:baseline;justify-content:space-between;font-size:9px;margin-bottom:3px}
+.a-kcal .macro .mlabel{font-weight:800;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;font-size:8px}
+.a-kcal .macro .mval{font-weight:800;font-size:10px}
+.a-kcal .macro .mval small{color:var(--faint);font-weight:650}
+.a-kcal .macro.p .bar>i{background:var(--protein)} .a-kcal .macro.c .bar>i{background:var(--carbs)} .a-kcal .macro.f .bar>i{background:var(--fat)}
+
+/* Water A */
+.a-water .visual{display:flex;align-items:center;gap:12px;flex:1;min-height:0;margin:2px 0}
+.a-water .glass{width:44px;height:76px;border-radius:9px 9px 14px 14px;border:1.5px solid color-mix(in srgb,var(--water) 55%,var(--border));position:relative;overflow:hidden;background:color-mix(in srgb,var(--water-soft) 36%,transparent);flex:0 0 44px}
+.a-water .liquid{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 72%,#fff 8%),var(--water));opacity:.92}
+.a-water .liquid::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--water) 55%,#fff)}
+.a-water .vals{min-width:0}
+.a-water .val{font-size:30px;font-weight:850;line-height:.9}
+.a-water .goal{font-size:11px;font-weight:750;color:var(--muted);margin-top:4px}
+.a-water .pct{font-size:8.5px;font-weight:800;color:var(--water);letter-spacing:.06em;margin-top:5px;text-transform:uppercase}
+.a-water .bar{margin-top:2px} .a-water .bar>i{background:var(--water)}
+.a-water .pillrow{margin-top:6px;flex:0 0 auto;display:flex}
+.a-water .pillrow .pill{flex:1}
+
+/* Protein A */
+.a-protein .hero{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.a-protein .big{font-size:34px;line-height:.9;font-weight:850}
+.a-protein .big small{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:0}
+.a-protein .sub{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.a-protein .bar{margin-top:9px} .a-protein .bar>i{background:var(--protein)}
+.a-protein .spacer{flex:1;min-height:6px}
+.a-protein .pillrow{display:flex;flex:0 0 auto}
+.a-protein .pillrow .pill{flex:1}
+
+/*** ============ VARIANT B — SPLIT PANELS / INSTRUMENT ============ ***/
+.v-B .widget{background:linear-gradient(155deg,var(--card2),var(--card) 62%);border:1px solid var(--border);border-radius:17px;padding:11px 12px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 7%,transparent)}
+.v-B .kline{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:0 0 auto}
+.v-B .kicker{font-size:8.5px;letter-spacing:.13em}
+.v-B .slash{font-size:9px;color:var(--faint);font-weight:750}
+
+/* Today B */
+.b-today{justify-content:space-between;padding:0 !important;background:var(--card) !important}
+.b-today .fill{position:absolute;inset:0;background:linear-gradient(160deg,var(--accent),var(--accent-deep));opacity:0}
+.b-today.done .fill{opacity:1}
+.b-today.planned .fill{opacity:.14;background:var(--accent)}
+.b-today.rest .fill{opacity:.16;background:var(--sage)}
+.b-today .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 6px 8px;text-align:center}
+.b-today.done .in{color:var(--bg)}
+.b-today .glyph{font-size:25px;line-height:1;font-weight:900;margin-top:3px}
+.b-today.rest .glyph{color:var(--sage)} .b-today.planned .glyph{color:var(--accent)}
+.b-today .word{font-size:8.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.b-today .bottom{width:100%;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:5px;font-size:9px;font-weight:800}
+
+/* Week B */
+.b-week .top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.b-week .big{font-size:29px;font-weight:850;line-height:.9}
+.b-week .big span{font-size:12px;color:var(--muted);font-weight:750}
+.b-week .sub{font-size:8.5px;color:var(--muted);font-weight:750;text-align:right;line-height:1.35}
+.b-week .sub b{color:var(--accent);font-size:11px;display:block}
+.b-week .rail{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;flex:1;min-height:0;margin-top:10px}
+.b-week .col{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0}
+.b-week .track{flex:1;width:16px;border-radius:99px;background:var(--track);position:relative;overflow:hidden}
+.b-week .track i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:99px;background:var(--accent)}
+.b-week .col.done .track i{height:100%}
+.b-week .col.today .track{box-shadow:0 0 0 1.5px var(--accent)}
+.b-week .col span{font-size:8.5px;font-weight:850;color:var(--faint)}
+.b-week .col.done span,.b-week .col.today span{color:var(--text)}
+
+/* Heatmap B */
+.b-heat{display:grid !important;grid-template-columns:86px 1fr;column-gap:12px;align-items:stretch}
+.b-heat .left{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.b-heat .big{font-size:36px;font-weight:850;line-height:.88}
+.b-heat .big small{font-size:10px;color:var(--muted);font-weight:750;display:block;letter-spacing:.02em;margin-top:4px}
+.b-heat .side-meta{font-size:9px;font-weight:750;color:var(--muted);line-height:1.5}
+.b-heat .side-meta b{display:block;color:var(--accent);font-size:13px;font-weight:850}
+.b-heat .right{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:0}
+.b-heat .right .heat-cells{gap:3px}
+.b-heat .right .foot{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;color:var(--muted);font-weight:700}
+
+/* Stats B */
+.b-stats .hero{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:1px}
+.b-stats .hero .big{font-size:36px;line-height:.9;font-weight:850}
+.b-stats .hero .lbl{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.4}
+.b-stats .hero .lbl b{display:block;color:var(--accent);font-size:12px;letter-spacing:0;text-transform:none}
+.b-stats .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;flex:1;min-height:0}
+.b-stats .tile{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--border);border-radius:11px;padding:7px 8px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.b-stats .tile .tv{font-size:15px;font-weight:850;line-height:1}
+.b-stats .tile .tl{font-size:7px;font-weight:800;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:3px}
+.b-stats .vol{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:9px}
+.b-stats .vol span{color:var(--muted);font-weight:750;letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
+.b-stats .vol b{font-size:12px;font-weight:850}
+
+/* Body B */
+.b-body{flex-direction:row !important;gap:8px;align-items:stretch}
+.b-body .map{flex:0 0 55%;min-height:0;display:flex;align-items:center;justify-content:center}
+.b-body .map svg{height:100%;width:100%}
+.b-body .side{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.b-body .count{font-size:34px;font-weight:850;line-height:.86}
+.b-body .count small{font-size:11px;color:var(--muted);font-weight:750}
+.b-body .count-l{font-size:8px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.b-body .break{flex:1;min-height:4px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.b-body .mrow{display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:800}
+.b-body .mrow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.b-body .mrow .mb{flex:0 0 46px;height:4px;border-radius:99px;background:var(--track);overflow:hidden}
+.b-body .mrow .mb i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.b-body .empty-msg{font-size:9.5px;line-height:1.4;color:var(--muted);font-weight:650}
+.b-body .footline{display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:750;color:var(--faint)}
+
+/* Kcal B */
+.b-kcal .energy{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex:0 0 auto}
+.b-kcal .energy .big{font-size:26px;font-weight:850;line-height:.9}
+.b-kcal .energy .big span{font-size:10px;color:var(--muted);font-weight:750}
+.b-kcal .energy .left{font-size:9px;font-weight:750;color:var(--muted);text-align:right;line-height:1.35}
+.b-kcal .energy .left b{display:block;color:var(--accent);font-size:13px;font-weight:850}
+.b-kcal .kcal-bar{margin-top:6px;height:7px;flex-basis:7px}
+.b-kcal .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;min-height:0;margin-top:9px}
+.b-kcal .mcol{background:color-mix(in srgb,var(--card) 68%,transparent);border:1px solid var(--border);border-radius:11px;padding:6px 7px;display:flex;flex-direction:column;min-height:0}
+.b-kcal .mcol .ml{font-size:7.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.b-kcal .mcol .mv{font-size:13px;font-weight:850;margin-top:2px;line-height:1}
+.b-kcal .mcol .mv small{font-size:8px;color:var(--faint);font-weight:700}
+.b-kcal .mcol .bar{margin-top:auto} .b-kcal .mcol.p .bar>i{background:var(--protein)} .b-kcal .mcol.c .bar>i{background:var(--carbs)} .b-kcal .mcol.f .bar>i{background:var(--fat)}
+
+/* Water B: full-bleed liquid card */
+.b-water{padding:0 !important;background:var(--card) !important}
+.b-water .liquid-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 64%,transparent),color-mix(in srgb,var(--water) 38%,var(--card)));opacity:.9;border-top:1.5px solid color-mix(in srgb,var(--water) 75%,#fff);pointer-events:none}
+.b-water .liquid-fill::before{content:"";position:absolute;left:-8%;right:-8%;top:-6px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--water) 72%,#fff);opacity:.75}
+.b-water .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:11px 12px}
+.b-water .in .kline{color:var(--text)}
+.b-water .val{font-size:33px;font-weight:850;line-height:.88;margin-top:8px}
+.b-water .goal{font-size:10.5px;color:var(--muted);font-weight:750;margin-top:4px}
+.b-water .bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.b-water .pct{font-size:9px;font-weight:850;letter-spacing:.06em}
+.b-water .pill{background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 15%,transparent);backdrop-filter:blur(8px)}
+
+/* Protein B: ring gauge */
+.b-protein{align-items:center;text-align:center}
+.b-protein .kline{width:100%}
+.b-protein .gauge{--pct:0%;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--protein) var(--pct),var(--track) 0);display:flex;align-items:center;justify-content:center;margin:3px 0 2px;position:relative;flex:0 0 96px}
+.b-protein .gauge::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.b-protein .gauge .gin{position:relative;z-index:1;line-height:1}
+.b-protein .gauge b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em}
+.b-protein .gauge span{display:block;font-size:8px;color:var(--muted);font-weight:750;margin-top:2px}
+.b-protein .sub{font-size:8.5px;color:var(--muted);font-weight:700;min-height:11px}
+.b-protein .pillrow{margin-top:auto;width:100%;display:flex}
+.b-protein .pillrow .pill{flex:1}
+
+/*** ============ VARIANT C — LEDGER / EDITORIAL ============ ***/
+.v-C .widget{background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--border);border-radius:13px;padding:11px 12px;box-shadow:none}
+.v-C .widget::after{content:"";position:absolute;inset:6px 6px auto 6px;height:1px;background:color-mix(in srgb,var(--text) 9%,transparent);pointer-events:none}
+.v-C .ledger-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex:0 0 auto;margin-top:2px}
+.v-C .ledger-head .t{font-size:8.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.v-C .ledger-head .r{font-size:9px;font-weight:800;color:var(--accent);white-space:nowrap}
+.v-C .ledger-head .r.quiet{color:var(--faint)}
+
+/* Today C */
+.c-today{padding:0 !important;align-items:stretch;justify-content:space-between}
+.c-today .rule{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.c-today.planned .rule{background:var(--brass,var(--accent));opacity:.55}
+.c-today.rest .rule{background:var(--sage);opacity:.75}
+.c-today .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 5px 8px 7px;text-align:center}
+.c-today .t{font-size:7.5px;font-weight:900;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.c-today .g{font-size:28px;font-weight:800;line-height:1}
+.c-today.done .g{color:var(--accent)} .c-today.rest .g{color:var(--sage)} .c-today.planned .g{color:var(--accent)}
+.c-today .s{font-size:8.5px;font-weight:800;border-top:1px solid var(--border);padding-top:4px;width:78%;color:var(--muted)}
+.c-today.done .s{color:var(--accent)}
+
+/* Week C */
+.c-week .headline{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.c-week .headline .big{font-size:26px;font-weight:850;line-height:.9}
+.c-week .headline .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-week .headline .goal{font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-align:right;line-height:1.45}
+.c-week .headline .goal b{display:block;color:var(--text);font-size:11px;letter-spacing:0;text-transform:none}
+.c-week .ledger-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1;min-height:0;margin-top:8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px 0 5px}
+.c-week .ld{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;border-right:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.c-week .ld:last-child{border-right:0}
+.c-week .ld .dt{font-size:7.5px;font-weight:900;color:var(--faint)}
+.c-week .ld .track{flex:1;width:8px;border-radius:3px;background:var(--track);display:flex;align-items:flex-end;overflow:hidden}
+.c-week .ld .track i{width:100%;height:0;display:block;background:var(--accent)}
+.c-week .ld.done .track i{height:100%}
+.c-week .ld.today .dt{color:var(--accent)}
+.c-week .ld.today .track{outline:1px solid var(--accent)}
+.c-week .ld.today:not(.done) .track i{height:36%;background:var(--accent-soft);border-top:2px solid var(--accent)}
+.c-week .foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:8px;color:var(--muted);font-weight:750}
+.c-week .foot b{color:var(--text);font-weight:850}
+
+/* Heatmap C */
+.c-heat .chips{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:3px}
+.c-heat .big{font-size:25px;font-weight:850;line-height:.9}
+.c-heat .big span{font-size:9px;color:var(--muted);font-weight:800;margin-left:3px}
+.c-heat .fire{font-size:9.5px;font-weight:850;color:var(--accent)}
+.c-heat .heat-dots{margin-top:8px}
+.c-heat .heat-dots i{border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 4%,transparent)}
+.c-heat .foot{display:flex;align-items:center;justify-content:space-between;margin-top:5px;font-size:8px;color:var(--muted);font-weight:700}
+.c-heat .months{display:flex;justify-content:space-between;padding:0 1px;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+
+/* Stats C */
+.c-stats .big-row{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:4px}
+.c-stats .big{font-size:43px;line-height:.82;font-weight:850}
+.c-stats .big-l{font-size:8px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.5;padding-bottom:2px}
+.c-stats .big-l b{display:block;color:var(--accent);font-size:12px;letter-spacing:.02em;text-transform:none}
+.c-stats .rules{margin-top:6px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.c-stats .lrow{display:flex;align-items:baseline;justify-content:space-between;gap:5px;border-top:1px solid var(--border);padding:7px 0 2px;font-size:9px}
+.c-stats .lrow span{font-size:7.5px;font-weight:850;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+.c-stats .lrow b{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+.c-stats .lrow b small{font-size:8px;color:var(--muted);font-weight:700}
+
+/* Body C */
+.c-body{padding:0 !important;overflow:hidden}
+.c-body .art-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:32px;padding-bottom:38px;opacity:.96}
+.c-body .art-wrap svg{height:100%;width:100%;max-height:262px}
+.c-body .overlay{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px}
+.c-body .ov-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.c-body .ov-top .t{font-size:8px;font-weight:900;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.c-body .ov-top .n{font-size:26px;font-weight:850;line-height:.84;text-align:right}
+.c-body .ov-top .n small{display:block;font-size:8px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.c-body .ov-bottom{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(9px);border:1px solid var(--border);border-radius:10px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.c-body .ov-bottom .chips{display:flex;gap:4px;overflow:hidden}
+.c-body .ov-bottom .chip{font-size:8px;font-weight:800;color:var(--muted);white-space:nowrap}
+.c-body .ov-bottom .empty-msg{font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-body .ov-bottom .legend{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+
+/* Kcal C */
+.c-kcal .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px}
+.c-kcal .top .big{font-size:32px;font-weight:850;line-height:.86}
+.c-kcal .top .big small{font-size:10px;color:var(--muted);font-weight:750}
+.c-kcal .top .rem{font-size:8.5px;font-weight:800;color:var(--muted);text-align:right;line-height:1.4}
+.c-kcal .top .rem b{display:block;color:var(--accent);font-size:13px}
+.c-kcal .kcal-line{height:1px;background:linear-gradient(90deg,var(--accent) 69%,var(--border) 69%);margin-top:8px;position:relative}
+.c-kcal .kcal-line::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--border)}
+.c-kcal .ledger-macros{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:4px}
+.c-kcal .lm{display:flex;align-items:baseline;gap:5px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:9px}
+.c-kcal .lm:last-child{border-bottom:0}
+.c-kcal .lm .nm{font-size:8px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c-kcal .lm .leader{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--border) 75%,transparent);transform:translateY(-2px)}
+.c-kcal .lm .val{font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
+.c-kcal .lm .val small{font-size:8.5px;color:var(--faint);font-weight:700}
+
+/* Water C */
+.c-water .big{font-size:30px;font-weight:850;line-height:.88;margin-top:5px}
+.c-water .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-water .gauge-row{flex:1;display:flex;gap:10px;align-items:stretch;min-height:0;margin-top:7px}
+.c-water .ticks{width:28px;flex:0 0 28px;display:flex;flex-direction:column-reverse;justify-content:space-between;border-left:1px solid var(--border);padding:2px 0 2px 6px;font-size:7px;color:var(--faint);font-weight:750;position:relative}
+.c-water .ticks i{display:block;height:1px;width:5px;background:var(--faint);position:absolute;left:0}
+.c-water .ticks span{line-height:1}
+.c-water .tank{flex:1;position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--water-soft) 26%,transparent);min-height:0}
+.c-water .tank .fill{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--water) 68%,transparent) 0 6px,color-mix(in srgb,var(--water) 46%,transparent) 6px 8px);border-top:1.5px solid var(--water)}
+.c-water .tank .pct{position:absolute;right:5px;top:4px;font-size:8px;font-weight:850;color:var(--water)}
+.c-water .action{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);padding-top:6px;flex:0 0 auto}
+.c-water .action .add{font-size:10px;font-weight:850;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* Protein C */
+.c-protein .big{font-size:32px;font-weight:850;line-height:.88;margin-top:4px}
+.c-protein .big span{font-size:11px;color:var(--muted);font-weight:750}
+.c-protein .segments{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px;flex:0 0 auto}
+.c-protein .segments i{height:13px;border-radius:2px;background:var(--track);display:block}
+.c-protein .segments i.on{background:var(--protein)}
+.c-protein .segments i.part{background:linear-gradient(90deg,var(--protein) 55%,var(--track) 55%)}
+.c-protein .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:8.5px;color:var(--muted);font-weight:700}
+.c-protein .info b{color:var(--text);font-weight:850}
+.c-protein .spacer{flex:1;min-height:4px}
+.c-protein .action{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;gap:5px;flex:0 0 auto}
+.c-protein .action span{font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.c-protein .action b{font-size:10px;color:var(--accent);font-weight:850}
+
+/*** floating switcher ***/
+.switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:12px}
+.switcher button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.switcher button:hover{background:rgba(255,255,255,.12)}
+.switcher .label{padding:0 9px;font-weight:800;white-space:nowrap;letter-spacing:.01em}
+.switcher .label small{font-weight:600;color:rgba(255,255,255,.6);margin-left:4px}
+@media (max-width:840px){.pages{gap:22px}.phone-wrap{flex-basis:380px}.proto-banner{padding:14px 14px 4px}.proto-note{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="proto-banner">
+  <div class="proto-title"><span class="tag">Prototype</span> GymMane home widgets <small>throwaway · not production</small></div>
+  <div class="proto-controls">
+    <div class="seg" id="dataSeg" aria-label="Data sample">
+      <button data-data="active">Active sample</button>
+      <button data-data="live">Live (empty)</button>
+      <button data-data="empty">Empty</button>
+    </div>
+    <div class="seg" id="themeSeg" aria-label="Theme">
+      <button data-theme="dark">Dark</button>
+      <button data-theme="light">Light</button>
+    </div>
+  </div>
+</header>
+<p class="proto-note">Three widget-system directions on the same home-screen grid, at real One UI sizes (1×1, 2×2, 4×2, 4×3). Flip variants with the bottom bar or <code>←</code>/<code>→</code>; add <code>?variant=A|B|C</code> to the URL. “Live (empty)” mirrors your phone now: 0 streak, 0 sessions, 11 active days, 0.25 L water, everything else zero — the case where blank cards looked broken.</p>
+<main id="stage" class="pages" aria-live="polite"></main>
+<div class="switcher" role="navigation" aria-label="Prototype variant switcher">
+  <button id="prev" aria-label="Previous variant">←</button>
+  <span class="label" id="switcherLabel"></span>
+  <button id="next" aria-label="Next variant">→</button>
+</div>
+<script>
+(() => {
+  const VARIANTS = { A: 'Quiet cards', B: 'Split panels', C: 'Ledger' };
+  const K_MUSCLES = 14;
+
+  function makeHeat(days, count) {
+    const out = Array(days).fill(0);
+    for (let n = 0; n < count; n++) {
+      const idx = Math.min(days - 1, Math.floor((n + 0.5) * days / count));
+      out[idx] = 1 + ((n * 7 + 2) % 4);
+    }
+    return out;
+  }
+
+  const DATASETS = {
+    active: {
+      today: { done: true, planned: true, rest: false, streak: 12 },
+      week: { done: [true, true, false, true, true, false, false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: makeHeat(182, 132), streak: 12 },
+      stats: { streak: 12, sessions: 4, goalPct: 100, volume: '18.6 t' },
+      body: {
+        intensity: { chest: .95, shoulders: .7, triceps: .8, biceps: .55, back: .68, trapezius: .35, abdomen: .35, obliques: .2, quads: .45, hamstrings: .5, glutes: .3, calves: .15, lowerback: .25, forearm: .4 },
+        days: 7, top: ['Chest', 'Back', 'Triceps'], empty: false
+      },
+      kcal: { eaten: 1840, goal: 2649, remaining: 809, over: false, unit: 'kcal', p: 112, c: 210, f: 48, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 2250, goal: 2750, value: '2.25', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 112, goal: 135, pill: '+ 30 g', empty: false }
+    },
+    live: {
+      today: { done: false, planned: false, rest: true, streak: 0 },
+      week: { done: [false,false,false,false,false,false,false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: makeHeat(182, 11), streak: 0 },
+      stats: { streak: 0, sessions: 0, goalPct: 0, volume: '0.0 t' },
+      body: { intensity: {}, days: 7, top: [], empty: true },
+      kcal: { eaten: 0, goal: 2649, remaining: 2649, over: false, unit: 'kcal', p: 0, c: 0, f: 0, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 250, goal: 2750, value: '0.25', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 0, goal: 135, pill: 'Pick your shake', empty: true }
+    },
+    empty: {
+      today: { done: false, planned: false, rest: true, streak: 0 },
+      week: { done: [false,false,false,false,false,false,false], goal: 4, labels: ['M','T','W','T','F','S','S'], today: 4 },
+      heat: { days: Array(182).fill(0), streak: 0 },
+      stats: { streak: 0, sessions: 0, goalPct: 0, volume: '0.0 t' },
+      body: { intensity: {}, days: 7, top: [], empty: true },
+      kcal: { eaten: 0, goal: 2649, remaining: 2649, over: false, unit: 'kcal', p: 0, c: 0, f: 0, pg: 135, cg: 392, fg: 60 },
+      water: { ml: 0, goal: 2750, value: '0', goalText: '/ 2.75 L', pill: '+ 250 ml' },
+      protein: { value: 0, goal: 135, pill: 'Pick your shake', empty: true }
+    }
+  };
+
+  const heatLevel = v => v <= .05 ? 0 : v <= .25 ? 1 : v <= .5 ? 2 : v <= .75 ? 3 : 4;
+  const pct = (a, b) => b <= 0 ? 0 : Math.max(0, Math.min(100, Math.round(a / b * 100)));
+  const hm = arr => {
+    const out = [];
+    for (let i = 0; i < arr.length; i++) out.push(`<i class="h${arr[i] < 0 ? 0 : arr[i]}"></i>`);
+    return out.join('');
+  };
+  const legend = () => `<span class="heat-legend">${[0,1,2,3,4].map(i => `<i class="h${i}"></i>`).join('')}</span>`;
+
+  function bodySVG(intensity) {
+    const m = id => `muscle h${heatLevel(intensity[id] || 0)}`;
+    const base = `
+      <circle class="base" cx="44" cy="12" r="8"/>
+      <rect class="neck" x="39" y="19" width="10" height="9" rx="3"/>
+      <path class="base" d="M30 27 Q44 21 58 27 L60 63 Q44 69 28 63 Z"/>
+      <path class="base" d="M29 63 Q44 68 59 63 L57 80 Q44 85 31 80 Z"/>
+      <rect class="base" x="20" y="29" width="9" height="27" rx="4.5"/>
+      <rect class="base" x="59" y="29" width="9" height="27" rx="4.5"/>
+      <rect class="base" x="18" y="54" width="7" height="26" rx="3.5"/>
+      <rect class="base" x="63" y="54" width="7" height="26" rx="3.5"/>
+      <rect class="base" x="31" y="80" width="12" height="27" rx="5"/>
+      <rect class="base" x="45" y="80" width="12" height="27" rx="5"/>
+      <rect class="base" x="32" y="105" width="10" height="26" rx="4.5"/>
+      <rect class="base" x="46" y="105" width="10" height="26" rx="4.5"/>`;
+    const front = `
+      <rect class="${m('shoulders')}" x="27" y="28" width="13" height="8" rx="3"/>
+      <rect class="${m('shoulders')}" x="48" y="28" width="13" height="8" rx="3"/>
+      <rect class="${m('chest')}" x="31" y="37" width="12" height="12" rx="3.5"/>
+      <rect class="${m('chest')}" x="45" y="37" width="12" height="12" rx="3.5"/>
+      <rect class="${m('biceps')}" x="21" y="37" width="8" height="14" rx="3"/>
+      <rect class="${m('biceps')}" x="59" y="37" width="8" height="14" rx="3"/>
+      <rect class="${m('forearm')}" x="19" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('forearm')}" x="63" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('abdomen')}" x="39" y="51" width="10" height="14" rx="2"/>
+      <rect class="${m('obliques')}" x="33" y="53" width="5" height="12" rx="2"/>
+      <rect class="${m('obliques')}" x="50" y="53" width="5" height="12" rx="2"/>
+      <rect class="${m('quads')}" x="32" y="80" width="10" height="21" rx="4"/>
+      <rect class="${m('quads')}" x="46" y="80" width="10" height="21" rx="4"/>
+      <rect class="${m('calves')}" x="33" y="106" width="8" height="16" rx="3.5"/>
+      <rect class="${m('calves')}" x="47" y="106" width="8" height="16" rx="3.5"/>`;
+    const back = `
+      <rect class="${m('trapezius')}" x="34" y="27" width="20" height="9" rx="3"/>
+      <rect class="${m('back')}" x="30" y="36" width="13" height="16" rx="4"/>
+      <rect class="${m('back')}" x="45" y="36" width="13" height="16" rx="4"/>
+      <rect class="${m('lowerback')}" x="37" y="53" width="14" height="11" rx="3"/>
+      <rect class="${m('triceps')}" x="21" y="36" width="8" height="16" rx="3"/>
+      <rect class="${m('triceps')}" x="59" y="36" width="8" height="16" rx="3"/>
+      <rect class="${m('forearm')}" x="19" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('forearm')}" x="63" y="56" width="6" height="17" rx="3"/>
+      <rect class="${m('glutes')}" x="32" y="77" width="11" height="12" rx="5"/>
+      <rect class="${m('glutes')}" x="45" y="77" width="11" height="12" rx="5"/>
+      <rect class="${m('hamstrings')}" x="32" y="89" width="10" height="20" rx="4"/>
+      <rect class="${m('hamstrings')}" x="46" y="89" width="10" height="20" rx="4"/>
+      <rect class="${m('calves')}" x="33" y="109" width="8" height="15" rx="3.5"/>
+      <rect class="${m('calves')}" x="47" y="109" width="8" height="15" rx="3.5"/>`;
+    return `<svg class="body-svg" viewBox="0 0 160 136" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g>${base}${front}</g><g transform="translate(72 0)">${base}${back}</g></svg>`;
+  }
+
+  const doneCount = w => w.done.filter(Boolean).length;
+  const statusOf = t => t.done ? 'done' : t.rest ? 'rest' : 'planned';
+  const glyphOf = t => t.done ? '✓' : t.rest ? '☕' : '→';
+  const trained = b => Object.values(b.intensity).filter(v => v > .05).length;
+  const macroPct = (v, g) => pct(v, g);
+  const last13 = heat => heat.days.slice(-91);
+  const activeIn = arr => arr.filter(v => v > 0).length;
+  const remainingProtein = p => Math.max(0, p.goal - p.value);
+
+  /* ================= A — QUITE CARDS ================= */
+  const A = {
+    today(d) {
+      const t = d.today, st = statusOf(t);
+      const sub = t.done ? (t.streak > 0 ? `${t.streak}d` : 'Done') : t.planned ? 'Planned' : 'Rest day';
+      return `<div class="widget a-today ${st}">
+        <div class="ring">${glyphOf(t)}</div>
+        <div class="word">Today</div>
+        <div class="sub">${sub}</div>
+      </div>`;
+    },
+    week(d) {
+      const w = d.week, c = doneCount(w), p = pct(c, w.goal);
+      const cells = w.labels.map((l, i) => {
+        const cls = [w.done[i] ? 'done' : '', i === w.today ? 'today' : ''].join(' ');
+        return `<div class="day ${cls}"><span class="lbl">${l}</span><span class="mark">${w.done[i] ? '✓' : ''}</span></div>`;
+      }).join('');
+      return `<div class="widget a-week">
+        <div class="topline"><div class="head"><span class="dot"></span>This week</div><div class="kicker">${p}%</div></div>
+        <div class="summary"><span class="big num">${c}</span><span class="goal">/ ${w.goal}</span>
+          <div class="week-progress"><div class="bar"><i style="width:${p}%"></i></div></div></div>
+        <div class="days">${cells}</div>
+      </div>`;
+    },
+    heatmap(d) {
+      const h = d.heat, shown = last13(h), active = activeIn(shown);
+      return `<div class="widget a-heat">
+        <div class="topline"><div class="head"><span class="dot"></span>Activity</div>
+          <div class="streak-pill ${h.streak ? '' : 'empty'}">${h.streak ? '🔥 ' + h.streak + 'd' : '0d'}</div></div>
+        <div class="heat-cells">${hm(shown)}</div>
+        <div class="footer"><span><b>${active}</b> active days · last 13 weeks</span>${legend()}</div>
+      </div>`;
+    },
+    stats(d) {
+      const s = d.stats;
+      return `<div class="widget a-stats">
+        <div class="topline"><div class="head"><span class="dot"></span>Streak</div><div class="kicker">This week</div></div>
+        <div class="hero"><span class="big num">${s.streak}</span><span class="unit">${s.streak === 1 ? 'day' : 'days'}</span></div>
+        <div class="ledger">
+          <div class="row"><span class="k">Volume</span><span class="v">${s.volume}</span></div>
+          <div class="row"><span class="k">Sessions</span><span class="v">${s.sessions}</span></div>
+          <div class="row"><span class="k">Goal</span><span class="v">${s.goalPct}%</span></div>
+        </div>
+      </div>`;
+    },
+    body(d) {
+      const b = d.body, n = trained(b);
+      const foot = b.empty ? `<span class="empty-msg">Log a session and your muscles light up</span>` : `<div class="chips">${b.top.map(x => `<span class="chip">${x}</span>`).join('')}</div>`;
+      return `<div class="widget a-body">
+        <div class="topline"><div class="head"><span class="dot"></span>Muscle map</div><div class="meta">${n}/${K_MUSCLES} · ${b.days}d</div></div>
+        <div class="map">${bodySVG(b.intensity)}</div>
+        <div class="foot">${foot}${legend()}</div>
+      </div>`;
+    },
+    calories(d) {
+      const k = d.kcal, p = pct(k.eaten, k.goal), rem = k.over ? Math.max(0, k.eaten - k.goal) : Math.max(0, k.goal - k.eaten);
+      const macro = (cls, label, val, goal, color) => `<div class="macro ${cls}">
+        <div class="mrow"><span class="mlabel">${label}</span><span class="mval">${val} <small>/ ${goal} g</small></span></div>
+        <div class="bar thin"><i style="width:${macroPct(val, goal)}%"></i></div></div>`;
+      return `<div class="widget a-kcal">
+        <div class="ring-col"><div class="kcal-ring ${k.over ? 'over' : ''}" style="--pct:${p}%"><div class="ring-in"><b class="num">${rem}</b><span>${k.over ? 'Over' : 'Remaining'}</span></div></div></div>
+        <div class="side">
+          <div class="energy"><b class="num">${k.eaten}</b><span>/ ${k.goal} ${k.unit}</span></div>
+          <div class="macros">
+            ${macro('p', 'Protein', k.p, k.pg)}
+            ${macro('c', 'Carbs', k.c, k.cg)}
+            ${macro('f', 'Fat', k.f, k.fg)}
+          </div>
+        </div>
+      </div>`;
+    },
+    water(d) {
+      const w = d.water, p = pct(w.ml, w.goal);
+      return `<div class="widget a-water">
+        <div class="topline"><div class="head"><span class="dot water"></span>Water</div><div class="kicker">${p}%</div></div>
+        <div class="visual">
+          <div class="glass"><div class="liquid" style="height:${Math.max(p, 4)}%"></div></div>
+          <div class="vals"><div class="val num">${w.value} <small style="font-size:12px;font-weight:750;color:var(--muted)">L</small></div><div class="goal">${w.goalText}</div><div class="pct">${p}% of daily goal</div></div>
+        </div>
+        <div class="bar thin"><i style="background:var(--water);width:${p}%"></i></div>
+        <div class="pillrow"><span class="pill pill-soft">${w.pill}</span></div>
+      </div>`;
+    },
+    protein(d) {
+      const p = d.protein, pc = pct(p.value, p.goal);
+      return `<div class="widget a-protein">
+        <div class="topline"><div class="head"><span class="dot protein"></span>Protein</div><div class="kicker">${pc}%</div></div>
+        <div class="hero"><span class="big num">${p.value}<small> / ${p.goal} g</small></span></div>
+        <div class="sub">${remainingProtein(p)} g left today</div>
+        <div class="bar"><i style="width:${pc}%"></i></div>
+        <div class="spacer"></div>
+        <div class="pillrow"><span class="pill ${p.empty ? 'pill-sage' : 'pill-soft'}">${p.pill}</span></div>
+      </div>`;
+    }
+  };
+
+  /* ================= B — SPLIT PANELS / INSTRUMENT ================= */
+  const B = {
+    today(d) {
+      const t = d.today, st = statusOf(t);
+      const sub = t.done ? (t.streak > 0 ? `${t.streak} day streak` : 'Done') : t.planned ? 'Planned' : 'Rest day';
+      return `<div class="widget b-today ${st}">
+        <div class="fill"></div>
+        <div class="in"><div class="glyph">${glyphOf(t)}</div><div class="word">Today</div><div class="bottom">${sub}</div></div>
+      </div>`;
+    },
+    week(d) {
+      const w = d.week, c = doneCount(w), p = pct(c, w.goal);
+      const cols = w.labels.map((l, i) => `<div class="col ${w.done[i] ? 'done' : ''} ${i === w.today ? 'today' : ''}"><div class="track"><i></i></div><span>${l}</span></div>`).join('');
+      return `<div class="widget b-week">
+        <div class="top"><div><div class="kicker">This week</div><div class="big num">${c}<span> / ${w.goal}</span></div></div>
+          <div class="sub"><b>${p}%</b>of weekly goal</div></div>
+        <div class="rail">${cols}</div>
+      </div>`;
+    },
+    heatmap(d) {
+      const h = d.heat, shown = last13(h), active = activeIn(shown);
+      return `<div class="widget b-heat">
+        <div class="left"><div><div class="kicker">Activity</div><div class="big num">${active}<small>active days</small></div></div>
+          <div class="side-meta"><b>${h.streak ? h.streak + 'd' : '0d'}</b>current streak</div></div>
+        <div class="right"><div class="heat-cells">${hm(shown)}</div><div class="foot"><span>13-week window</span>${legend()}</div></div>
+      </div>`;
+    },
+    stats(d) {
+      const s = d.stats;
+      return `<div class="widget b-stats">
+        <div class="kline"><div class="kicker">Streak</div><div class="kicker">This week</div></div>
+        <div class="hero"><span class="big num">${s.streak}</span><div class="lbl">days<b>${s.goalPct}% goal</b></div></div>
+        <div class="tiles">
+          <div class="tile"><span class="tv num">${s.sessions}</span><span class="tl">Sessions</span></div>
+          <div class="tile"><span class="tv num">${s.goalPct}%</span><span class="tl">Goal</span></div>
+        </div>
+        <div class="vol"><span>Volume this week</span><b>${s.volume}</b></div>
+      </div>`;
+    },
+    body(d) {
+      const b = d.body, n = trained(b);
+      const rows = b.empty ? `<div class="empty-msg">Log a session and your muscle map starts filling in here.</div>` :
+        b.top.map(name => {
+          const key = name.toLowerCase();
+          const v = b.intensity[key] ?? b.intensity[key.replace('lower ', 'lower')] ?? .5;
+          return `<div class="mrow"><span class="nm">${name}</span><div class="mb"><i style="width:${Math.round(v * 100)}%"></i></div></div>`;
+        }).join('');
+      return `<div class="widget b-body">
+        <div class="map">${bodySVG(b.intensity)}</div>
+        <div class="side">
+          <div><div class="count num">${n}<small>/${K_MUSCLES}</small></div><div class="count-l">Muscles · ${b.days}d</div></div>
+          <div class="break">${rows}</div>
+          <div class="footline"><span>heat</span>${legend()}</div>
+        </div>
+      </div>`;
+    },
+    calories(d) {
+      const k = d.kcal, p = pct(k.eaten, k.goal), rem = k.over ? Math.max(0, k.eaten - k.goal) : Math.max(0, k.goal - k.eaten);
+      const col = (cls, label, val, goal) => `<div class="mcol ${cls}"><div class="ml">${label}</div><div class="mv num">${val}<small> / ${goal}g</small></div><div class="bar thin"><i style="width:${pct(val, goal)}%"></i></div></div>`;
+      return `<div class="widget b-kcal">
+        <div class="energy"><div class="big num">${k.eaten}<span> / ${k.goal} ${k.unit}</span></div>
+          <div class="left"><b>${rem}</b>${k.over ? 'over' : 'remaining'}</div></div>
+        <div class="bar kcal-bar"><i style="width:${p}%"></i></div>
+        <div class="cols">${col('p', 'Protein', k.p, k.pg)}${col('c', 'Carbs', k.c, k.cg)}${col('f', 'Fat', k.f, k.fg)}</div>
+      </div>`;
+    },
+    water(d) {
+      const w = d.water, p = pct(w.ml, w.goal);
+      return `<div class="widget b-water">
+        <div class="liquid-fill" style="height:${Math.max(p, 3)}%"></div>
+        <div class="in">
+          <div><div class="kline"><div class="kicker">Water</div><div class="kicker">${p}%</div></div>
+            <div class="val num">${w.value} <span style="font-size:13px;font-weight:750;color:var(--muted)">L</span></div>
+            <div class="goal">${w.goalText}</div></div>
+          <div class="bottom"><span class="pct">${p}% goal</span><span class="pill">${w.pill}</span></div>
+        </div>
+      </div>`;
+    },
+    protein(d) {
+      const p = d.protein, pc = pct(p.value, p.goal);
+      return `<div class="widget b-protein">
+        <div class="kline"><div class="kicker">Protein</div><div class="kicker">${pc}%</div></div>
+        <div class="gauge" style="--pct:${pc}%"><div class="gin"><b class="num">${p.value}</b><span>/ ${p.goal} g</span></div></div>
+        <div class="sub">${p.empty ? 'No shake picked yet' : remainingProtein(p) + ' g left today'}</div>
+        <div class="pillrow"><span class="pill ${p.empty ? 'pill-sage' : 'pill-soft'}">${p.pill}</span></div>
+      </div>`;
+    }
+  };
+
+  /* ================= C — LEDGER / EDITORIAL ================= */
+  const C = {
+    today(d) {
+      const t = d.today, st = statusOf(t);
+      const sub = t.done ? (t.streak ? t.streak + 'd' : 'Done') : t.planned ? 'Planned' : 'Rest';
+      return `<div class="widget c-today ${st}"><div class="rule"></div>
+        <div class="in"><div class="t">Today</div><div class="g">${glyphOf(t)}</div><div class="s">${sub}</div></div>
+      </div>`;
+    },
+    week(d) {
+      const w = d.week, c = doneCount(w), p = pct(c, w.goal);
+      const cols = w.labels.map((l, i) => `<div class="ld ${w.done[i] ? 'done' : ''} ${i === w.today ? 'today' : ''}"><span class="dt">${l}</span><div class="track"><i></i></div></div>`).join('');
+      return `<div class="widget c-week">
+        <div class="ledger-head"><div class="t">This week</div><div class="r quiet">${p}%</div></div>
+        <div class="headline"><div class="big num">${c}<span> / ${w.goal}</span></div><div class="goal"><b>${w.goal - c <= 0 ? 'Goal met' : (w.goal - c === 1 ? '1 session' : (w.goal - c) + ' sessions')}</b>${w.goal - c <= 0 ? '' : 'to goal'}</div></div>
+        <div class="ledger-days">${cols}</div>
+        <div class="foot"><span><b>${c}</b> done</span><span>Goal <b>${w.goal}</b></span></div>
+      </div>`;
+    },
+    heatmap(d) {
+      const h = d.heat, shown = last13(h), active = activeIn(shown);
+      return `<div class="widget c-heat">
+        <div class="ledger-head"><div class="t">Activity · 13w</div><div class="r ${h.streak ? '' : 'quiet'}">${h.streak ? '🔥 ' + h.streak + 'd' : '0d'}</div></div>
+        <div class="chips"><div class="big num">${active}<span>active days</span></div><div class="fire">${active}/91</div></div>
+        <div class="heat-dots">${hm(shown)}</div>
+        <div class="foot"><span>oldest → today</span>${legend()}</div>
+      </div>`;
+    },
+    stats(d) {
+      const s = d.stats;
+      return `<div class="widget c-stats">
+        <div class="ledger-head"><div class="t">Streak</div><div class="r quiet">${s.volume} lifted</div></div>
+        <div class="big-row"><div class="big num">${s.streak}</div><div class="big-l">day<br>streak<b>${s.goalPct}% weekly goal</b></div></div>
+        <div class="rules">
+          <div class="lrow"><span>Sessions</span><b>${s.sessions} <small>this week</small></b></div>
+          <div class="lrow"><span>Goal</span><b>${s.goalPct}%</b></div>
+          <div class="lrow"><span>Volume</span><b>${s.volume}</b></div>
+        </div>
+      </div>`;
+    },
+    body(d) {
+      const b = d.body, n = trained(b);
+      const foot = b.empty ? `<span class="empty-msg">Log a session and your muscles light up</span>` : `<div class="chips">${b.top.map(x => `<span class="chip">${x}</span>`).join('')}</div>`;
+      return `<div class="widget c-body">
+        <div class="art-wrap">${bodySVG(b.intensity)}</div>
+        <div class="overlay">
+          <div class="ov-top"><div class="t">Muscle map</div><div class="n num">${n}<small>/${K_MUSCLES} · ${b.days}d</small></div></div>
+          <div class="ov-bottom">${foot}${legend()}</div>
+        </div>
+      </div>`;
+    },
+    calories(d) {
+      const k = d.kcal, p = pct(k.eaten, k.goal), rem = k.over ? Math.max(0, k.eaten - k.goal) : Math.max(0, k.goal - k.eaten);
+      const row = (label, val, goal) => `<div class="lm"><span class="nm">${label}</span><span class="leader"></span><span class="val">${val} <small>/ ${goal} g</small></span></div>`;
+      return `<div class="widget c-kcal">
+        <div class="ledger-head"><div class="t">Calories</div><div class="r quiet">${p}%</div></div>
+        <div class="top"><div class="big num">${k.eaten}<small> / ${k.goal} ${k.unit}</small></div><div class="rem"><b>${rem}</b>${k.over ? 'over' : 'remaining'}</div></div>
+        <div class="kcal-line" style="background:linear-gradient(90deg,var(--accent) ${p}%,var(--border) ${p}%)"></div>
+        <div class="ledger-macros">${row('Protein', k.p, k.pg)}${row('Carbs', k.c, k.cg)}${row('Fat', k.f, k.fg)}</div>
+      </div>`;
+    },
+    water(d) {
+      const w = d.water, p = pct(w.ml, w.goal);
+      return `<div class="widget c-water">
+        <div class="ledger-head"><div class="t">Water</div><div class="r quiet">${p}%</div></div>
+        <div class="big num">${w.value} <span>L</span></div>
+        <div class="gauge-row">
+          <div class="ticks"><span>2.75</span><span>2</span><span>1.5</span><span>1</span><span>0.5</span><span>0</span></div>
+          <div class="tank"><div class="fill" style="height:${p}%"></div><div class="pct">${p}%</div></div>
+        </div>
+        <div class="action"><span class="muted" style="font-size:9px;font-weight:750">Goal ${w.goalText}</span><span class="add">${w.pill}</span></div>
+      </div>`;
+    },
+    protein(d) {
+      const p = d.protein, pc = pct(p.value, p.goal);
+      const full = Math.floor(pc / 10), part = pc % 10 >= 5;
+      let segs = '';
+      for (let i = 0; i < 10; i++) segs += `<i class="${i < full ? 'on' : (i === full && part ? 'part' : '')}"></i>`;
+      return `<div class="widget c-protein">
+        <div class="ledger-head"><div class="t">Protein</div><div class="r quiet">${pc}%</div></div>
+        <div class="big num">${p.value}<span> / ${p.goal} g</span></div>
+        <div class="segments">${segs}</div>
+        <div class="info"><span>${p.empty ? 'No shake yet' : remainingProtein(p) + ' g left'}</span><span><b>${p.goal} g</b> goal</span></div>
+        <div class="spacer"></div>
+        <div class="action"><span>Quick add</span><b>${p.empty ? p.pill : p.pill}</b></div>
+      </div>`;
+    }
+  };
+
+  const VARIANTS_RENDER = { A, B, C };
+  const MAP = { today: 'today', week: 'week', heatmap: 'heatmap', stats: 'stats', body: 'body', calories: 'calories', water: 'water', protein: 'protein' };
+
+  const PAGES = [
+    { name: 'Daily', sub: 'Week · Calories', cells: [
+      { id: 'week', col: '1 / span 4', row: '1 / span 2' },
+      { id: 'calories', col: '1 / span 4', row: '3 / span 2' }
+    ]},
+    { name: 'Body & fuel', sub: 'Body · Water · Protein', cells: [
+      { id: 'body', col: '1 / span 4', row: '1 / span 3' },
+      { id: 'water', col: '1 / span 2', row: '4 / span 2' },
+      { id: 'protein', col: '3 / span 2', row: '4 / span 2' }
+    ]},
+    { name: 'Trends', sub: 'Heatmap · Stats · Today', cells: [
+      { id: 'heatmap', col: '1 / span 4', row: '1 / span 2' },
+      { id: 'stats', col: '1 / span 2', row: '3 / span 2' },
+      { id: 'today', col: '3 / span 1', row: '3 / span 1' }
+    ]}
+  ];
+
+  const state = { variant: 'A', theme: 'dark', data: 'active' };
+  const params = new URLSearchParams(location.search);
+  if (VARIANTS[params.get('variant')]) state.variant = params.get('variant');
+  if (['dark','light'].includes(params.get('theme'))) state.theme = params.get('theme');
+  if (['active','live','empty'].includes(params.get('data'))) state.data = params.get('data');
+
+  const stage = document.getElementById('stage');
+  const switcherLabel = document.getElementById('switcherLabel');
+  const themeButtons = [...document.querySelectorAll('#themeSeg button')];
+  const dataButtons = [...document.querySelectorAll('#dataSeg button')];
+
+  function phone(page, d) {
+    const renderer = VARIANTS_RENDER[state.variant];
+    const cells = page.cells.map(c => `<div style="grid-column:${c.col};grid-row:${c.row}">${renderer[MAP[c.id]](d)}</div>`).join('');
+    return `<div class="phone-wrap">
+      <div class="phone-caption"><span>${page.name}</span><span>${page.sub}</span></div>
+      <div class="phone"><div class="phone-screen">
+        <div class="statusbar"><span>12:26</span><span class="sys">5G ▮▮▮ 82%</span></div>
+        <div class="home-grid">${cells}</div>
+        <div class="pager"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dock">
+          <div class="app"><div class="ic">☎</div>Phone</div>
+          <div class="app"><div class="ic">✉</div>Messages</div>
+          <div class="app"><div class="ic">◎</div>Browser</div>
+          <div class="app"><div class="ic">◉</div>Camera</div>
+        </div>
+      </div></div>
+    </div>`;
+  }
+
+  function syncURL() {
+    const p = new URLSearchParams();
+    p.set('variant', state.variant);
+    if (state.theme !== 'dark') p.set('theme', state.theme);
+    if (state.data !== 'active') p.set('data', state.data);
+    try { history.replaceState(null, '', `${location.pathname}?${p.toString()}`); } catch (_) {}
+  }
+
+  function render() {
+    document.documentElement.dataset.theme = state.theme;
+    stage.className = `pages v-${state.variant}`;
+    const d = DATASETS[state.data];
+    stage.innerHTML = PAGES.map(pg => phone(pg, d)).join('');
+    switcherLabel.innerHTML = `<b>${state.variant}</b> (${VARIANTS[state.variant]})`;
+    themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
+    dataButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.data === state.data)));
+    syncURL();
+  }
+
+  function cycle(step) {
+    const keys = Object.keys(VARIANTS);
+    const i = keys.indexOf(state.variant);
+    state.variant = keys[(i + step + keys.length) % keys.length];
+    render();
+  }
+  document.getElementById('prev').addEventListener('click', () => cycle(-1));
+  document.getElementById('next').addEventListener('click', () => cycle(1));
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); cycle(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); cycle(1); }
+  });
+  themeButtons.forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.theme; render(); }));
+  dataButtons.forEach(b => b.addEventListener('click', () => { state.data = b.dataset.data; render(); }));
+
+  render();
+})();
+</script>
+</body>
+</html>
