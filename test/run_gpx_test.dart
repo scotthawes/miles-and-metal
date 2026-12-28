@@ -4,7 +4,11 @@ import 'package:gymmane/runs/export/run_export.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 
 void main() {
-  RunSession run({String name = 'Morning loop', RunSport sport = RunSport.run}) => RunSession(
+  RunSession run({
+    String name = 'Morning loop',
+    RunSport sport = RunSport.run,
+    List<HrSample> hr = const [],
+  }) => RunSession(
     id: 'run-1',
     start: DateTime.utc(2026, 11, 8, 8),
     end: DateTime.utc(2026, 11, 8, 8, 30),
@@ -20,6 +24,7 @@ void main() {
       GeoPoint(51.501, -0.119, null, DateTime.utc(2026, 11, 8, 8, 5).millisecondsSinceEpoch),
       GeoPoint(51.502, -0.118, 12.6, DateTime.utc(2026, 11, 8, 8, 10).millisecondsSinceEpoch),
     ],
+    hr: hr,
   );
 
   test('a route becomes a gpx track with times and elevations', () {
@@ -70,6 +75,34 @@ void main() {
     expect(gpxFileName(run(name: '5k / 10k')), isNot(contains('/')));
     expect(gpxFileName(run(name: '')), 'miles-metal-run-1.gpx');
     expect(gpxFileName(run(name: 'x' * 80)).length, lessThanOrEqualTo(60));
+  });
+
+  test('heart rate rides on each point from the latest sample at or before it', () {
+    final t0 = DateTime.utc(2026, 11, 8, 8).millisecondsSinceEpoch;
+    final gpx = runGpx(run(hr: [
+      HrSample(t0 + 299000, 141),
+      HrSample(t0 - 1000, 128), // out of order: copied and sorted before use
+      HrSample(t0 + 600000, 143),
+    ]));
+
+    expect(gpx, contains('xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1"'));
+    expect(gpx, contains('<gpxtpx:hr>128</gpxtpx:hr>')); // first point carries the 08:00 sample
+    expect(gpx.split('<trkpt')[2], contains('<gpxtpx:hr>141</gpxtpx:hr>')); // 08:05 point
+    expect(gpx.split('<trkpt')[3], contains('<gpxtpx:hr>143</gpxtpx:hr>')); // 08:10 point
+  });
+
+  test('a stale sample past the carry window is not presented as current', () {
+    final t0 = DateTime.utc(2026, 11, 8, 8).millisecondsSinceEpoch;
+    final gpx = runGpx(run(hr: [HrSample(t0 - 60000, 120)]));
+
+    expect(gpx, isNot(contains('<gpxtpx:hr>')));
+    expect(gpx, contains('xmlns:gpxtpx='));
+  });
+
+  test('no heart-rate namespace or extensions without samples', () {
+    final gpx = runGpx(run());
+
+    expect(gpx, isNot(contains('gpxtpx')));
   });
 
   test('a ride is typed as cycling and the name is escaped', () {

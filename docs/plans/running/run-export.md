@@ -14,7 +14,11 @@ nothing but the route the app already stores.
 
 - **`lib/runs/export/gpx.dart`** — `runGpx(run)`: a GPX 1.1 track with one
   `trkpt` per stored point, its elevation when the point has one, and its time.
-  The track type is running or cycling; the name is XML-escaped.
+  The track type is running or cycling; the name is XML-escaped. When the run
+  has heart-rate samples, each point also carries the Garmin TrackPointExtension
+  heart rate from the latest sample at or before it, but only within 10 s —
+  the same gap the HR chart breaks its line on — so a strap dropout exports as
+  no HR rather than a stale beat. The `gpxtpx` namespace is declared only then.
 - **`lib/runs/export/run_export.dart`** — writes the file to the temporary
   directory and opens the system share sheet as `application/gpx+xml`.
 - **`lib/runs/ui/run_detail_screen.dart`** — a share action on a run with a
