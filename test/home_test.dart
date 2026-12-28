@@ -319,7 +319,9 @@ void main() {
       });
 
       test('el foco de hoy sigue siendo uno de los tres días', () {
-        final today = DateTime.now();
+        final now = DateTime.now();
+        // Log at midday so subtracting the one-hour duration never crosses midnight.
+        final today = DateTime(now.year, now.month, now.day, 12);
         for (var week = 1; week <= 3; week++) {
           fit.sessions.add(LoggedSession(today.subtract(Duration(days: 7 * week)), 3600,
               [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
