@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "Силові цілі оновлено після тижня {week}.",
   "programmeEventOn": "Подія {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Цього тижня} one{Залишився 1 тиждень} few{Залишилося {weeks} тижні} many{Залишилося {weeks} тижнів} other{Залишилося {weeks} тижнів}}",
-  "programmeEventPassed": "Дата події минула"
+  "programmeEventPassed": "Дата події минула",
+  "legal": "Правова інформація",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Цей форк додає біг, велосипед, програми та адаптивну прогресію. Ліцензія GPL-3.0 з додатковою умовою зазначення авторства.",
+  "licenceTerms": "Ліцензія та додаткові умови"
 }

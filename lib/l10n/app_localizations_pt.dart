@@ -8201,4 +8201,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'A data do evento já passou';
+
+  @override
+  String get legal => 'Informação legal';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Este fork acrescenta corrida, ciclismo, programas e progressão adaptativa. Licenciado sob GPL-3.0 com o termo adicional de atribuição.';
+
+  @override
+  String get licenceTerms => 'Licença e termos adicionais';
 }

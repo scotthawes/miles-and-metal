@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "週 {week} の後に筋トレ目標を更新しました。",
   "programmeEventOn": "イベント: {date}",
   "programmeEventCountdown": "{weeks, plural, =0{今週} other{あと {weeks} 週間}}",
-  "programmeEventPassed": "イベント日を過ぎました"
+  "programmeEventPassed": "イベント日を過ぎました",
+  "legal": "法的情報",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "このフォークはランニング、サイクリング、プログラム、適応型進行を追加します。追加の帰属条件付きで GPL-3.0 に基づきライセンスされています。",
+  "licenceTerms": "ライセンスと追加条件"
 }

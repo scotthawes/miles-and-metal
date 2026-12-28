@@ -8320,4 +8320,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'Дата події минула';
+
+  @override
+  String get legal => 'Правова інформація';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Цей форк додає біг, велосипед, програми та адаптивну прогресію. Ліцензія GPL-3.0 з додатковою умовою зазначення авторства.';
+
+  @override
+  String get licenceTerms => 'Ліцензія та додаткові умови';
 }

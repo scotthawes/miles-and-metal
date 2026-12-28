@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "Kuvvet hedefleri {week}. haftadan sonra güncellendi.",
   "programmeEventOn": "Etkinlik: {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Bu hafta} one{1 hafta kaldı} other{{weeks} hafta kaldı}}",
-  "programmeEventPassed": "Etkinlik tarihi geçti"
+  "programmeEventPassed": "Etkinlik tarihi geçti",
+  "legal": "Yasal",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Bu çatal koşu, bisiklet, programlar ve uyarlanabilir ilerleme ekler. Ek atıf şartıyla GPL-3.0 altında lisanslanmıştır.",
+  "licenceTerms": "Lisans ve ek şartlar"
 }

@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "Krachtdoelen bijgewerkt na week {week}.",
   "programmeEventOn": "Evenement op {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Deze week} one{Nog 1 week} other{Nog {weeks} weken}}",
-  "programmeEventPassed": "De evenementdatum is verstreken"
+  "programmeEventPassed": "De evenementdatum is verstreken",
+  "legal": "Juridisch",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Deze fork voegt hardlopen, fietsen, programma's en adaptieve progressie toe. Gelicentieerd onder GPL-3.0 met de extra naamsvermeldingsclausule.",
+  "licenceTerms": "Licentie en aanvullende voorwaarden"
 }

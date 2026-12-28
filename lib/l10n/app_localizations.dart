@@ -14385,6 +14385,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Event date passed'**
   String get programmeEventPassed;
+
+  /// No description provided for @legal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get legal;
+
+  /// No description provided for @basedOnGymmane.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get basedOnGymmane;
+
+  /// No description provided for @forkNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This fork adds running, riding, programmes and adaptive progression. Licensed under GPL-3.0 with the additional attribution term.'**
+  String get forkNotice;
+
+  /// No description provided for @licenceTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence and additional terms'**
+  String get licenceTerms;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

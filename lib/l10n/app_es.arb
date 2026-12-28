@@ -2466,5 +2466,9 @@
   "programmeAdaptedLift": "Objetivos de fuerza actualizados tras la semana {week}.",
   "programmeEventOn": "Evento el {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Esta semana} one{Queda 1 semana} other{Quedan {weeks} semanas}}",
-  "programmeEventPassed": "La fecha del evento ya pasó"
+  "programmeEventPassed": "La fecha del evento ya pasó",
+  "legal": "Legal",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Esta bifurcación añade carrera, ciclismo, programas y progresión adaptativa. Con licencia GPL-3.0 y el término adicional de atribución.",
+  "licenceTerms": "Licencia y términos adicionales"
 }

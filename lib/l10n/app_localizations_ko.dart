@@ -7983,4 +7983,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get programmeEventPassed => '이벤트 날짜가 지났습니다';
+
+  @override
+  String get legal => '법적 고지';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => '이 포크는 러닝, 사이클링, 프로그램 및 적응형 진행을 추가합니다. 추가 저작자 표시 조건과 함께 GPL-3.0으로 라이선스됩니다.';
+
+  @override
+  String get licenceTerms => '라이선스 및 추가 조건';
 }

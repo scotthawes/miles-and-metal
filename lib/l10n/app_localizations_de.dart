@@ -8226,4 +8226,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'Eventdatum liegt in der Vergangenheit';
+
+  @override
+  String get legal => 'Rechtliches';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Dieser Fork ergänzt Laufen, Radfahren, Programme und adaptive Progression. Lizenziert unter GPL-3.0 mit der zusätzlichen Namensnennungsklausel.';
+
+  @override
+  String get licenceTerms => 'Lizenz und zusätzliche Bedingungen';
 }

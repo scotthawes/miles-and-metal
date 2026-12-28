@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "第 {week} 週後已更新力量目標。",
   "programmeEventOn": "賽事：{date}",
   "programmeEventCountdown": "{weeks, plural, =0{本週} other{還剩 {weeks} 週}}",
-  "programmeEventPassed": "賽事日期已過"
+  "programmeEventPassed": "賽事日期已過",
+  "legal": "法律資訊",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "此分支新增跑步、騎行、計畫與自適應進度功能。依 GPL-3.0 及附加署名條款授權。",
+  "licenceTerms": "授權與附加條款"
 }

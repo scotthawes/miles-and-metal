@@ -8216,4 +8216,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'لقد مضى تاريخ الحدث';
+
+  @override
+  String get legal => 'قانوني';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'تضيف هذه النسخة المتفرعة الجري وركوب الدراجة والبرامج والتقدم التكيفي. مرخّصة بموجب GPL-3.0 مع شرط الإسناد الإضافي.';
+
+  @override
+  String get licenceTerms => 'الترخيص والشروط الإضافية';
 }

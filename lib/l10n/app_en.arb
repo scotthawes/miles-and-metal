@@ -2823,5 +2823,9 @@
   "@programmeEventOn": {"placeholders": {"date": {"type": "String"}}},
   "programmeEventCountdown": "{weeks, plural, =0{This week} one{1 week to go} other{{weeks} weeks to go}}",
   "@programmeEventCountdown": {"placeholders": {"weeks": {"type": "int"}}},
-  "programmeEventPassed": "Event date passed"
+  "programmeEventPassed": "Event date passed",
+  "legal": "Legal",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "This fork adds running, riding, programmes and adaptive progression. Licensed under GPL-3.0 with the additional attribution term.",
+  "licenceTerms": "Licence and additional terms"
 }

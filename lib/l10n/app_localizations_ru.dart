@@ -8461,4 +8461,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'Дата события прошла';
+
+  @override
+  String get legal => 'Правовая информация';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Этот форк добавляет бег, велосипед, программы и адаптивную прогрессию. Лицензия GPL-3.0 с дополнительным условием указания авторства.';
+
+  @override
+  String get licenceTerms => 'Лицензия и дополнительные условия';
 }

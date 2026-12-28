@@ -60,7 +60,11 @@ class AboutScreen extends StatelessWidget {
             Text(t.aboutBlurb,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.6)),
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
+            _sectionLabel(gc, t.legal),
+            const SizedBox(height: 8),
+            _legal(gc),
+            const SizedBox(height: 18),
             _credits(gc),
           ]),
         ),
@@ -177,6 +181,82 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget _legal(GymColors gc) {
+    return Container(
+      key: const ValueKey('about-legal'),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 15, 16, 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 1, right: 14),
+                  child: SizedBox(
+                    width: 22,
+                    child: Icon(PhosphorIconsRegular.scales, size: 19, color: gc.textSecondary),
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t.basedOnGymmane,
+                        key: const ValueKey('about-fork-attribution'),
+                        style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        t.forkNotice,
+                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: gc.border.withValues(alpha: 0.6))),
+            ),
+            child: Semantics(
+              button: true,
+              link: true,
+              child: GestureDetector(
+                key: const ValueKey('about-license-link'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _open('$_kRepoUrl/blob/main/ADDITIONAL_TERMS.md'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          t.licenceTerms,
+                          style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent),
+                        ),
+                      ),
+                      Icon(PhosphorIconsRegular.arrowUpRight, size: 15, color: gc.textTertiary),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

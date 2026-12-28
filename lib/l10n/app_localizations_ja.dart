@@ -7972,4 +7972,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'イベント日を過ぎました';
+
+  @override
+  String get legal => '法的情報';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => 'このフォークはランニング、サイクリング、プログラム、適応型進行を追加します。追加の帰属条件付きで GPL-3.0 に基づきライセンスされています。';
+
+  @override
+  String get licenceTerms => 'ライセンスと追加条件';
 }

@@ -8199,4 +8199,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'Etkinlik tarihi geçti';
+
+  @override
+  String get legal => 'Yasal';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Bu çatal koşu, bisiklet, programlar ve uyarlanabilir ilerleme ekler. Ek atıf şartıyla GPL-3.0 altında lisanslanmıştır.';
+
+  @override
+  String get licenceTerms => 'Lisans ve ek şartlar';
 }

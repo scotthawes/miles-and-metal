@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "تم تحديث أهداف القوة بعد الأسبوع {week}.",
   "programmeEventOn": "الحدث في {date}",
   "programmeEventCountdown": "{weeks, plural, =0{هذا الأسبوع} one{بقي أسبوع واحد} two{بقي أسبوعان} few{بقيت {weeks} أسابيع} other{بقي {weeks} أسبوعًا}}",
-  "programmeEventPassed": "لقد مضى تاريخ الحدث"
+  "programmeEventPassed": "لقد مضى تاريخ الحدث",
+  "legal": "قانوني",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "تضيف هذه النسخة المتفرعة الجري وركوب الدراجة والبرامج والتقدم التكيفي. مرخّصة بموجب GPL-3.0 مع شرط الإسناد الإضافي.",
+  "licenceTerms": "الترخيص والشروط الإضافية"
 }

@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "{week}주 후 근력 목표를 업데이트했습니다.",
   "programmeEventOn": "이벤트: {date}",
   "programmeEventCountdown": "{weeks, plural, =0{이번 주} other{{weeks}주 남음}}",
-  "programmeEventPassed": "이벤트 날짜가 지났습니다"
+  "programmeEventPassed": "이벤트 날짜가 지났습니다",
+  "legal": "법적 고지",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "이 포크는 러닝, 사이클링, 프로그램 및 적응형 진행을 추가합니다. 추가 저작자 표시 조건과 함께 GPL-3.0으로 라이선스됩니다.",
+  "licenceTerms": "라이선스 및 추가 조건"
 }

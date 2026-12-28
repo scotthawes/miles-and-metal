@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "Cele siłowe zaktualizowane po tygodniu {week}.",
   "programmeEventOn": "Wydarzenie {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Ten tydzień} one{Został 1 tydzień} few{Zostały {weeks} tygodnie} many{Zostało {weeks} tygodni} other{Zostało {weeks} tygodni}}",
-  "programmeEventPassed": "Data wydarzenia minęła"
+  "programmeEventPassed": "Data wydarzenia minęła",
+  "legal": "Informacje prawne",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Ten fork dodaje bieganie, jazdę na rowerze, programy i adaptacyjną progresję. Licencja GPL-3.0 z dodatkowym warunkiem uznania autorstwa.",
+  "licenceTerms": "Licencja i dodatkowe warunki"
 }

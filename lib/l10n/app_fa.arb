@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "اهداف قدرتی پس از هفته {week} به‌روزرسانی شد.",
   "programmeEventOn": "رویداد در {date}",
   "programmeEventCountdown": "{weeks, plural, =0{همین هفته} one{۱ هفته مانده} other{{weeks} هفته مانده}}",
-  "programmeEventPassed": "تاریخ رویداد گذشته است"
+  "programmeEventPassed": "تاریخ رویداد گذشته است",
+  "legal": "حقوقی",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "این انشعاب دویدن، دوچرخه‌سواری، برنامه‌ها و پیشرفت تطبیقی را اضافه می‌کند. تحت GPL-3.0 با شرط انتساب اضافی مجاز است.",
+  "licenceTerms": "مجوز و شرایط اضافی"
 }

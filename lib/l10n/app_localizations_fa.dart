@@ -8128,4 +8128,17 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get programmeEventPassed => 'تاریخ رویداد گذشته است';
+
+  @override
+  String get legal => 'حقوقی';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'این انشعاب دویدن، دوچرخه‌سواری، برنامه‌ها و پیشرفت تطبیقی را اضافه می‌کند. تحت GPL-3.0 با شرط انتساب اضافی مجاز است.';
+
+  @override
+  String get licenceTerms => 'مجوز و شرایط اضافی';
 }

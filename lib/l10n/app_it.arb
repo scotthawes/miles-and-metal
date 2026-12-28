@@ -2122,5 +2122,9 @@
   "programmeAdaptedLift": "Obiettivi di forza aggiornati dopo la settimana {week}.",
   "programmeEventOn": "Evento il {date}",
   "programmeEventCountdown": "{weeks, plural, =0{Questa settimana} one{Manca 1 settimana} other{Mancano {weeks} settimane}}",
-  "programmeEventPassed": "La data dell’evento è passata"
+  "programmeEventPassed": "La data dell’evento è passata",
+  "legal": "Note legali",
+  "basedOnGymmane": "Based on GymMane by InlitX",
+  "forkNotice": "Questo fork aggiunge corsa, ciclismo, programmi e progressione adattiva. Con licenza GPL-3.0 e il termine aggiuntivo di attribuzione.",
+  "licenceTerms": "Licenza e termini aggiuntivi"
 }

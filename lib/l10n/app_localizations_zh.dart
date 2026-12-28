@@ -7910,6 +7910,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get programmeEventPassed => '赛事日期已过';
+
+  @override
+  String get legal => '法律信息';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => '此分支新增跑步、骑行、计划与自适应进度功能。依据 GPL-3.0 及附加署名条款授权。';
+
+  @override
+  String get licenceTerms => '许可证与附加条款';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14848,4 +14860,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get programmeEventPassed => '賽事日期已過';
+
+  @override
+  String get legal => '法律資訊';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => '此分支新增跑步、騎行、計畫與自適應進度功能。依 GPL-3.0 及附加署名條款授權。';
+
+  @override
+  String get licenceTerms => '授權與附加條款';
 }
