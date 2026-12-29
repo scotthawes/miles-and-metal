@@ -125,7 +125,7 @@ class _StickerEditorState extends State<StickerEditor> {
         final dir = await getTemporaryDirectory();
         final file = File('${dir.path}/miles-metal-sticker.png');
         await file.writeAsBytes(png, flush: true);
-        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Miles & Metal'));
+        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Soleus'));
       });
 
   Future<void> _save() => _run((png) async {
@@ -430,7 +430,7 @@ class _Sticker extends StatelessWidget {
           colorBlendMode: BlendMode.srcIn,
         ),
         const SizedBox(width: 5),
-        Text('Miles & Metal', style: _s(size, FontWeight.w900, alpha: 0.9, spacing: 0.2)),
+        Text('Soleus', style: _s(size, FontWeight.w900, alpha: 0.9, spacing: 0.2)),
       ]);
 
   Widget _kicker(String text) =>

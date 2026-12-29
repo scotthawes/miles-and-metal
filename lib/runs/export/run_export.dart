@@ -22,7 +22,7 @@ Future<void> shareRunGpx(RunSession run) async {
   await SharePlus.instance.share(
     ShareParams(
       files: [XFile(file.path, mimeType: 'application/gpx+xml')],
-      subject: 'Miles & Metal',
+      subject: 'Soleus',
     ),
   );
 }
@@ -35,6 +35,6 @@ Future<void> shareRunFit(RunSession run) async {
   final file = File('${dir.path}/miles-metal-$base.fit');
   await file.writeAsBytes(runFit(run), flush: true);
   await SharePlus.instance.share(
-    ShareParams(files: [XFile(file.path, mimeType: 'application/octet-stream')], subject: 'Miles & Metal'),
+    ShareParams(files: [XFile(file.path, mimeType: 'application/octet-stream')], subject: 'Soleus'),
   );
 }

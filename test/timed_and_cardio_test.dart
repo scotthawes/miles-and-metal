@@ -250,6 +250,8 @@ void main() {
       fit.setSessionSeconds(0, 0, 1800);
       fit.toggleSet(0, 0);
       fit.finishSession();
+      expect(fit.sessions.last.durationSec, 1800,
+          reason: 'a cardio-only session logs the set time (30:00), not the gym-session clock');
       fit.saveAndExit();
       final logged = fit.lastSetsFor(run).single;
       expect(logged.km, 5.2);

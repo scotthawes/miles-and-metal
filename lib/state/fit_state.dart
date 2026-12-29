@@ -446,7 +446,11 @@ class FitState extends FitCore
       _startTicking(from: _runningSince);
     }
     if (!sessionPaused) syncRest();
-    resetRoute('session');
+    // A paused session must not trap navigation on launch: restore it
+    // parked (the parked-session bar offers the way back in) instead of
+    // forcing the session route, which left Home and the run recorder
+    // unreachable until the session was finished.
+    if (!sessionPaused) resetRoute('session');
   }
 
   void _loadMedia(Map<String, dynamic> data, {Map<String, String>? restored}) {
@@ -1223,7 +1227,7 @@ class FitState extends FitCore
     final recent = sessions.where((s) => s.date.isAfter(month)).length;
     final records = personalRecords.take(5).toList();
     final lines = <String>[
-      'Miles & Metal · ${activePlace?.name ?? t.placeAll}',
+      'Soleus · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',

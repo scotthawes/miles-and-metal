@@ -1,11 +1,11 @@
 import '../model/run_session.dart';
 
 String runGpx(RunSession run) {
-  final name = _escape(run.name.trim().isEmpty ? 'Miles & Metal' : run.name.trim());
+  final name = _escape(run.name.trim().isEmpty ? 'Soleus' : run.name.trim());
   final type = run.sport == RunSport.ride ? 'cycling' : 'running';
   final buffer = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
-    ..writeln('<gpx version="1.1" creator="${_escape('Miles & Metal')}" xmlns="http://www.topografix.com/GPX/1/1">')
+    ..writeln('<gpx version="1.1" creator="${_escape('Soleus')}" xmlns="http://www.topografix.com/GPX/1/1">')
     ..writeln('  <metadata><name>$name</name><time>${_time(run.start)}</time></metadata>')
     ..writeln('  <trk><name>$name</name><type>$type</type><trkseg>');
   for (final point in run.route) {

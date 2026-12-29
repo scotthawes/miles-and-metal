@@ -27,7 +27,7 @@ void main() {
     expect(find.byKey(const ValueKey('about-license-link')), findsOneWidget);
     expect(find.text(t.licenceTerms), findsOneWidget);
     expect(find.text('scotthawes/miles-and-metal'), findsOneWidget);
-    expect(find.text('Miles & Metal'), findsOneWidget);
+    expect(find.text('Soleus'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });

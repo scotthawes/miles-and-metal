@@ -59,7 +59,7 @@ object LiveNotifier {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         val now = System.currentTimeMillis()
 
-        val name = a["title"] as? String ?: "Miles & Metal"
+        val name = a["title"] as? String ?: "Soleus"
         val detail = a["detail"] as? String ?: ""
         val restLabel = a["restLabel"] as? String ?: ""
         val next = a["next"] as? String
