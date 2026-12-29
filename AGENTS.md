@@ -1,5 +1,7 @@
 # Agent instructions
 
+Soleus (a fork of GymMane) is a free, offline gym and running log for Android, written in Flutter/Dart. See `CONTRIBUTING.md` for build and test commands.
+
 ## Design docs
 
 Agreed plans live in `docs/plans/`; read the plan for an area before speccing or

@@ -7,14 +7,14 @@ import '../model/run_session.dart';
 const _hrCarryMs = 10000;
 
 String runGpx(RunSession run) {
-  final name = _escape(run.name.trim().isEmpty ? 'Miles & Metal' : run.name.trim());
+  final name = _escape(run.name.trim().isEmpty ? 'Soleus' : run.name.trim());
   final type = run.sport == RunSport.ride ? 'cycling' : 'running';
   final hr = [...run.hr]..sort((a, b) => a.ms.compareTo(b.ms));
   final hasHr = hr.isNotEmpty;
   final buffer = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
     ..writeln(
-      '<gpx version="1.1" creator="${_escape('Miles & Metal')}" '
+      '<gpx version="1.1" creator="${_escape('Soleus')}" '
       'xmlns="http://www.topografix.com/GPX/1/1"'
       '${hasHr ? ' xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1"' : ''}>',
     )

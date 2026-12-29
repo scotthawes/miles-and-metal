@@ -1729,7 +1729,22 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     s.summaryVolume = working.fold<double>(0, (sum, st) => sum + st.reps * st.weight).round();
     s.summarySets = working.length;
-    s.summaryDuration = s.manual ? _elapsedBefore : sessionElapsed;
+    // A cardio-only session's duration is the time recorded on its sets
+    // (e.g. a run's 1:10:00), not the gym-session clock: the clock stops
+    // at pause and understates the run, skewing pace and totals. Mirrors
+    // migrateOutdoorCardio's setSeconds-over-session rule.
+    var cardioSec = 0;
+    var allCardio = done.isNotEmpty;
+    for (final e in s.exercises) {
+      if (!e.sets.any((st) => st.done)) continue;
+      if (modeOf(e.id) != 'cardio') {
+        allCardio = false;
+        break;
+      }
+      cardioSec += e.sets.where((st) => st.done).fold<int>(0, (sum, st) => sum + (st.sec ?? 0));
+    }
+    s.summaryDuration =
+        s.manual ? _elapsedBefore : (allCardio && cardioSec > 0 ? cardioSec : sessionElapsed);
     s.complete = true;
     s.clearRest();
     sessionLocked = false;

@@ -1,8 +1,8 @@
-# Miles & Metal
+# Soleus
 
 Offline, ad-free strength, running and hybrid training for Android and iOS.
 
-Miles & Metal is a personal-use fork of [GymMane](https://github.com/InlitX/GymMane)
+Soleus is a personal-use fork of [GymMane](https://github.com/InlitX/GymMane)
 by InlitX, extended with running and riding, structured programmes, adaptive
 progression and a start-to-finish programme workflow.
 
@@ -41,7 +41,7 @@ identifier names are intentionally retained until a full app-ID migration.
 
 ## Licence and attribution
 
-Miles & Metal is licensed under the **GNU GPL v3** — see [LICENSE](LICENSE).
+Soleus is licensed under the **GNU GPL v3** — see [LICENSE](LICENSE).
 
 In accordance with GPLv3 section 7(b), works based on GymMane must retain the
 attribution:

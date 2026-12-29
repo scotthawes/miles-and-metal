@@ -75,6 +75,9 @@ void main() {
 
     expect(fit.sessionPaused, true);
     expect(fit.sessionElapsed, frozen, reason: 'en pausa el reloj no corre ni estando muerta');
+    expect(fit.route, isNot('session'),
+        reason: 'a paused session parks on relaunch instead of trapping navigation');
+    expect(fit.sessionParked, true);
   });
 
   test('a rest still running comes back with the time it really has left', () {

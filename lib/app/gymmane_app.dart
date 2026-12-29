@@ -39,7 +39,7 @@ class _GymManeAppState extends State<GymManeApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        title: 'Miles & Metal',
+        title: 'Soleus',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: _look.$3 ? AppTheme.amoled : AppTheme.dark,

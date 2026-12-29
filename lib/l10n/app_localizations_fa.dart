@@ -1409,7 +1409,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get importHint =>
-      'یک بکاپ .zip (یا .json قدیمی‌تر) خروجی‌گرفته از Gymo را انتخاب کن. این کار داده‌های فعلی‌ات را جایگزین می‌کند، با رسانه‌ها.';
+      'یک بکاپ .zip (یا .json قدیمی‌تر) خروجی‌گرفته از Soleus را انتخاب کن. این کار داده‌های فعلی‌ات را جایگزین می‌کند، با رسانه‌ها.';
 
   @override
   String get import => 'وارد کردن';
@@ -1461,7 +1461,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'درباره Gymo';
+  String get aboutGymmane => 'درباره Soleus';
 
   @override
   String get yourProfile => 'پروفایل تو';
@@ -2215,7 +2215,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Gymo هرگز با AI حرف نمی‌زند. فهرست حرکاتت را بیرون می‌بری، در هر دستیار که داری پیست می‌کنی، و جوابش را برمی‌گردانی. چیزی خودبه‌خود از گوشی خارج نمی‌شود.';
+      'Soleus هرگز با AI حرف نمی‌زند. فهرست حرکاتت را بیرون می‌بری، در هر دستیار که داری پیست می‌کنی، و جوابش را برمی‌گردانی. چیزی خودبه‌خود از گوشی خارج نمی‌شود.';
 
   @override
   String aiMissing(int n) {
@@ -2241,7 +2241,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get awardFirstStepName => 'اولین قدم';
 
   @override
-  String get awardFirstStepLine => 'به Gymo خوش آمدی. این یکی مهمان ماست.';
+  String get awardFirstStepLine => 'به Soleus خوش آمدی. این یکی مهمان ماست.';
 
   @override
   String get awardFirstWorkoutName => 'اولین تمرین';
@@ -2840,14 +2840,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name، فایل را با Gymo باز کن تا اضافه‌اش کند.';
+    return '$name، فایل را با Soleus باز کن تا اضافه‌اش کند.';
   }
 
   @override
   String get importRoutines => 'وارد کردن روتین‌ها';
 
   @override
-  String get importPasteHint => 'اینجا یک روتین پیست کن: یکی که از Gymo اشتراک شده، جواب AI، JSON یا CSV.';
+  String get importPasteHint => 'اینجا یک روتین پیست کن: یکی که از Soleus اشتراک شده، جواب AI، JSON یا CSV.';
 
   @override
   String get pasteAction => 'پیست';
@@ -2879,10 +2879,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'اینجا چیزی نیست که Gymo بتواند وارد کند';
+  String get nothingToImport => 'اینجا چیزی نیست که Soleus بتواند وارد کند';
 
   @override
-  String get aiStepCopy => 'درخواست را کپی کن. فهرست حرکاتت و فرمتی که Gymo می‌خواند را همراه دارد.';
+  String get aiStepCopy => 'درخواست را کپی کن. فهرست حرکاتت و فرمتی که Soleus می‌خواند را همراه دارد.';
 
   @override
   String get aiStepAsk => 'آن را در هر AI پیست کن و بگو چه می‌خواهی: روز در هفته، هدف، چند هفته.';
@@ -3031,7 +3031,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'برای پارتنر، دوست یا خانواده‌ات بفرست. یک فایل کوچک می‌گیرند که در Gymo باز می‌شود و با یک ضربه اضافه‌اش می‌کند، با ست‌ها و وزن‌ها.';
+      'برای پارتنر، دوست یا خانواده‌ات بفرست. یک فایل کوچک می‌گیرند که در Soleus باز می‌شود و با یک ضربه اضافه‌اش می‌کند، با ست‌ها و وزن‌ها.';
 
   @override
   String get removedFromRoutine => 'از روتین حذف شد';
@@ -3181,7 +3181,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'فقط تعداد قدم‌هایت را می‌خواند. هرگز چیز دیگری نمی‌خواند و در Health Connect نمی‌نویسد.';
 
   @override
-  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. Miles & Metal هرگز به اینترنت وصل نمی‌شود.';
+  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. Soleus هرگز به اینترنت وصل نمی‌شود.';
 
   @override
   String get stepsInfoOff => 'هر وقت خواستی از تنظیمات یا Health Connect خاموشش کن.';
@@ -4593,7 +4593,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. Miles & Metal پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
+      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. Soleus پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
 
   @override
   String get nutritionAboutScanTitle => 'بدون اسکنر، هرگز';
@@ -4607,7 +4607,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه Miles & Metal.';
+      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه Soleus.';
 
   @override
   String get nutritionAboutBetaTitle => 'هنوز آزمایشی';
@@ -4673,7 +4673,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in Miles & Metal once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5561,7 +5561,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، Miles & Metal مرحله بعد را پیشنهاد می‌دهد.';
+      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، Soleus مرحله بعد را پیشنهاد می‌دهد.';
 
   @override
   String get ladderBuiltIn =>
@@ -6525,13 +6525,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'Miles & Metal رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
+      'Soleus رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone Miles & Metal uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -7057,7 +7057,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, Miles & Metal fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';

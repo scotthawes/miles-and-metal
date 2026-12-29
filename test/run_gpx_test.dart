@@ -49,8 +49,8 @@ void main() {
   });
 
   test('an unnamed run still has a track name', () {
-    expect(runGpx(run(name: '')), contains('<name>Miles &amp; Metal</name>'));
-    expect(runGpx(run(name: '')), contains('creator="Miles &amp; Metal"'));
+    expect(runGpx(run(name: '')), contains('<name>Soleus</name>'));
+    expect(runGpx(run(name: '')), contains('creator="Soleus"'));
   });
 
   test('a tiny coordinate is written as a decimal, not an exponent', () {

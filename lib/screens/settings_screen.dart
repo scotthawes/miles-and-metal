@@ -1180,7 +1180,7 @@ class SettingsScreen extends StatelessWidget {
     }
     if (files.isEmpty || !context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: files, subject: 'Miles & Metal export'),
+      ShareParams(files: files, subject: 'Soleus export'),
     );
   }
 
@@ -1219,7 +1219,7 @@ class SettingsScreen extends StatelessWidget {
     await file.writeAsBytes(await buildBackupZip(), flush: true);
     if (!context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'Miles & Metal backup'),
+      ShareParams(files: [XFile(file.path)], subject: 'Soleus backup'),
     );
   }
 
