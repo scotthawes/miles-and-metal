@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -122,6 +123,85 @@ void main() {
 
     expect((await fresh.list()).map((r) => r.id).toSet(), {'a1', 'b2'});
     expect(File('${dir.path}/index.json').readAsStringSync(), contains('a1'));
+  });
+
+  // The index decodes as JSON but one entry inside it does not decode as a
+  // RunSummary. list() builds the summaries in one list comprehension, so a
+  // single bad entry throws the whole read and it falls back to
+  // rebuildIndex(): the index is discarded wholesale (good entries are not
+  // salvaged from it) and rebuilt by rescanning the run files.
+
+  Future<void> rewriteIndex(void Function(List<dynamic> runs) mutate) async {
+    final file = File('${dir.path}/index.json');
+    final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    mutate(decoded['runs'] as List<dynamic>);
+    file.writeAsStringSync(jsonEncode(decoded));
+  }
+
+  Future<RunStore> freshStore() async {
+    final fresh = RunStore.forTesting(dir);
+    await fresh.init();
+    return fresh;
+  }
+
+  test('an index entry with a non-string id rebuilds the whole index', () async {
+    await store.save(run('a1', name: 'Real name'));
+    await store.save(run('b2'));
+    await rewriteIndex((runs) {
+      runs[0]['id'] = 42;
+      runs[1]['name'] = 'Stale name'; // proves the rescan, not index salvage
+    });
+
+    final fresh = await freshStore();
+    final listed = await fresh.list();
+
+    expect(listed.map((r) => r.id).toSet(), {'a1', 'b2'});
+    expect(listed.singleWhere((r) => r.id == 'a1').name, 'Real name');
+    // The rewritten index is valid again and carries the file's data.
+    final rewritten = jsonDecode(File('${dir.path}/index.json').readAsStringSync()) as Map;
+    final entries = rewritten['runs'] as List;
+    expect(entries, hasLength(2));
+    expect(entries.map((e) => (e as Map)['name']), contains('Real name'));
+  });
+
+  test('an index entry with an unparseable start rebuilds the whole index', () async {
+    await store.save(run('a1'));
+    await store.save(run('b2'));
+    await rewriteIndex((runs) => runs[1]['start'] = 'not-a-date');
+
+    final fresh = await freshStore();
+
+    expect((await fresh.list()).map((r) => r.id).toSet(), {'a1', 'b2'});
+  });
+
+  test('a non-object entry inside the index rebuilds the whole index', () async {
+    await store.save(run('a1'));
+    await store.save(run('b2'));
+    await rewriteIndex((runs) => runs.add('junk'));
+
+    final fresh = await freshStore();
+
+    expect((await fresh.list()).map((r) => r.id).toSet(), {'a1', 'b2'});
+  });
+
+  test('a phantom index entry does not survive a rebuild', () async {
+    await store.save(run('a1'));
+    await rewriteIndex((runs) {
+      runs[0]['id'] = 42; // corrupt entry forces the rebuild path
+      runs.add({
+        'id': 'ghost',
+        'start': DateTime.utc(2026, 11, 6, 7).toIso8601String(),
+        'sport': 'run',
+        'type': 'base',
+        'name': 'No file behind me',
+        'distanceM': 1000,
+        'movingSec': 300,
+      });
+    });
+
+    final fresh = await freshStore();
+
+    expect((await fresh.list()).map((r) => r.id), ['a1']);
   });
 
   test('a corrupt run file is skipped and does not break the list', () async {
