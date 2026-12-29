@@ -37,7 +37,7 @@ void main() {
 
     LoggedSession done(String routineId, int ago) => LoggedSession(
           DateTime.now().subtract(Duration(days: ago)),
-          1800,
+          0,
           [LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)])],
           routineId: routineId,
         );
@@ -80,7 +80,7 @@ void main() {
       });
 
       test('las series de la tarjeta semanal son las de la semana', () {
-        fit.sessions.add(LoggedSession(DateTime.now(), 600, [
+        fit.sessions.add(LoggedSession(DateTime.now(), 0, [
           LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
         ]));
         expect(fit.weekSetCount, 2);
@@ -202,7 +202,7 @@ void main() {
     }
 
     LoggedSession logged(DateTime at, List<LoggedSet> sets, {String id = 'push', String primary = 'chest'}) =>
-        LoggedSession(at, 600, [LoggedExercise(id, id, primary, sets)]);
+        LoggedSession(at, 0, [LoggedExercise(id, id, primary, sets)]);
 
     group('#117 objetivo semanal por días', () {
       test('dos sesiones el mismo día son un día', () {
@@ -319,7 +319,9 @@ void main() {
       });
 
       test('el foco de hoy sigue siendo uno de los tres días', () {
-        final today = DateTime.now();
+        final now = DateTime.now();
+        // Log at midday so subtracting the one-hour duration never crosses midnight.
+        final today = DateTime(now.year, now.month, now.day, 12);
         for (var week = 1; week <= 3; week++) {
           fit.sessions.add(LoggedSession(today.subtract(Duration(days: 7 * week)), 3600,
               [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));

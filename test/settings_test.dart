@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/app_localizations.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/services/rest_alarm.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,6 +70,38 @@ void main() {
       fit.applyBackup({'dark': false});
       expect(fit.themePref, 'light');
       fit.setThemePref('dark');
+    });
+
+    test('widget colour scheme defaults to system and is remembered', () {
+      expect(fit.widgetScheme, 'system');
+      fit.setWidgetScheme('transparent');
+      fit.persistNow();
+      fit.widgetScheme = 'system';
+      fit.loadFromStore();
+      expect(fit.widgetScheme, 'transparent');
+      fit.setWidgetScheme('bogus');
+      expect(fit.widgetScheme, 'transparent');
+      fit.setWidgetScheme('system');
+      expect(fit.widgetScheme, 'system');
+    });
+
+    test('system brightness refreshes OS-following widgets even with a pinned app theme', () {
+      var refreshes = 0;
+      fit.onWidgetsShouldUpdate = () => refreshes++;
+      fit.setThemePref('dark');
+      fit.setWidgetScheme('light');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 0);
+      fit.setWidgetScheme('system');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 1);
+      fit.setWidgetScheme('transparent');
+      refreshes = 0;
+      fit.systemBrightnessChanged();
+      expect(refreshes, 1);
+      fit.onWidgetsShouldUpdate = null;
     });
 
     test('the rest alarm style is kept and handed to the alarm', () {
@@ -154,6 +187,73 @@ void main() {
       expect(fit.toJson()['weekStart'], DateTime.saturday);
       fit.setWeekStart(4);
       expect(fit.weekStartDay, DateTime.saturday, reason: 'solo lunes, sábado o domingo');
+    });
+  });
+
+  group('correa de pulso', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+    });
+
+    test('una correa emparejada se recuerda y se puede olvidar', () {
+      fit.setHrStrap('AA:BB:CC', 'Polar H10');
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.hrStrapId, 'AA:BB:CC');
+      expect(fit.hrStrapName, 'Polar H10');
+      expect(fit.toJson()['hrStrap'], {'id': 'AA:BB:CC', 'name': 'Polar H10'});
+
+      fit.clearHrStrap();
+      expect(fit.hrStrapId, isNull);
+      expect(fit.hrStrapName, isNull);
+    });
+  });
+
+  group('heart-rate zones', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+    });
+
+    test('max and resting heart rate are clamped and remembered', () {
+      fit.setMaxHr(190);
+      fit.setRestingHr(50);
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.maxHr, 190);
+      expect(fit.restingHr, 50);
+
+      fit.setMaxHr(999);
+      expect(fit.maxHr, 220, reason: 'un máximo imposible se recorta');
+      fit.setMaxHr(20);
+      expect(fit.maxHr, 120);
+      fit.setRestingHr(5);
+      expect(fit.restingHr, 30);
+    });
+
+    test('a band override is stored, survives a restart and can be reset', () {
+      fit.setZoneBand(RunType.base, 3);
+      fit.persistNow();
+      fit.loadFromStore();
+
+      expect(fit.zoneBand(RunType.base), 3);
+      expect(fit.toJson()['zoneBands'], {'base': 3});
+
+      fit.setZoneBand(RunType.base, 2);
+      expect(fit.zoneBand(RunType.base), 2, reason: 'volver al valor por defecto quita la excepción');
+      expect(fit.toJson()['zoneBands'], isNull);
+
+      fit.setZoneBand(RunType.threshold, 5);
+      fit.resetZoneBands();
+      expect(fit.zoneBand(RunType.threshold), 4);
+      expect(fit.toJson()['zoneBands'], isNull);
     });
   });
 

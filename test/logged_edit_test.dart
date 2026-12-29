@@ -84,7 +84,7 @@ void main() {
       final s = log();
       fit.resumeLoggedSession(s);
 
-      expect(fit.sessions, isEmpty, reason: 'sale del historial mientras se retoma');
+      expect(fit.sessions, hasLength(1), reason: 'la entrada sigue en el historial hasta volver a guardarla');
       expect(fit.isSessionActive, true);
       expect(fit.route, 'session');
       final live = fit.session!.exercises.single;
@@ -130,4 +130,31 @@ void main() {
       expect(fit.sessions.single, s);
     });
   });
+
+    test('resuming an old workout does not advance the rotation twice', () {
+      final rid = fit.createRoutine('Push');
+      fit.toggleRoutineExercise(rid, bench.id);
+      fit.rotation = true;
+      fit.rotationIds.add(rid);
+      fit.rotationNextId = rid;
+      final s = log(daysAgo: 2);
+      fit.sessions.clear();
+      final old = LoggedSession(s.date, s.durationSec, s.exercises, routineId: rid);
+      fit.sessions.add(old);
+      final before = fit.rotationNextId;
+      fit.resumeLoggedSession(old);
+      fit.finishSession();
+
+      expect(fit.rotationNextId, before);
+      expect(fit.sessions, hasLength(1));
+    });
+
+    test('resuming keeps the old session visible to targets while editing', () {
+      final s = log(daysAgo: 1, sets: [LoggedSet(8, 100)]);
+      fit.resumeLoggedSession(s);
+      expect(fit.lastSetsFor(bench.id).first.weight, 100);
+      fit.saveAndExit();
+      expect(fit.sessions, [s]);
+    });
+
 }

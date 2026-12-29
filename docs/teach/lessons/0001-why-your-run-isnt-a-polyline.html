@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0001 · Why your run isn't a polyline</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+  <div class="kicker">GPS distance · lesson 0001</div>
+  <h1>Why your run isn't a polyline</h1>
+  <p class="lede">A run tracker does not measure distance. It adds up guesses, and then tries to
+  stop the guesses from adding up wrongly. Today you learn the two ways they go wrong — and
+  find a hole in your own code.</p>
+
+  <h2>Distance is a sum, not a position</h2>
+  <p>Every fix is a latitude, a longitude and a timestamp. To get a distance, you take consecutive
+  fixes, measure the gap between them, and add the gaps up. On a sphere that gap is the
+  haversine:</p>
+
+<pre><code>d = 2R · atan2(√a, √(1−a))
+a = sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</code></pre>
+
+  <p>Nothing here is controversial. At running distances the spherical approximation is good to
+  within about 0.3%, and one ten-thousandth of a degree of latitude is roughly 11.1 m
+  <a href="https://www.movable-type.co.uk/scripts/latlong.html">[Veness]</a>. The maths is not
+  where your error comes from.</p>
+
+  <h2>The two errors pull in opposite directions</h2>
+
+  <h3>1. Noise invents distance</h3>
+  <p>A stationary phone still gets a slightly different fix every second. Each wobble becomes a
+  segment, and the segments become kilometres. With roughly 3 m of per-axis scatter, a step
+  averages about 3.8 m; at 1 Hz that is of the order of <strong>2 km of phantom distance in ten
+  minutes</strong> — on a phone sitting on a table.</p>
+
+  <h3>2. Gaps delete distance</h3>
+  <p>Under a bridge, or in a tunnel, you get no fixes at all. The obvious fix — join the last
+  fix to the next one — draws a straight line through the hill and quietly invents a shortcut.
+  Ignoring the segment instead throws away real running: sixty seconds at 3 m/s is 180 m that
+  never happened.</p>
+
+  <div class="numbers">
+    <div><b>≈ 3.8 m</b><span>average phantom step, 3 m scatter</span></div>
+    <div><b>≈ 2 km</b><span>phantom distance, ten stationary minutes</span></div>
+    <div><b>180 m</b><span>lost distance, one minute of no signal</span></div>
+  </div>
+
+  <h2>What your code does</h2>
+  <p><code>lib/runs/recorder/distance.dart</code> uses two constants: a <strong>3 m jitter
+  gate</strong> and a <strong>10 s gap rule</strong>. A step shorter than the gate is ignored and
+  the anchor moves to the new fix; a step across a gap is ignored and the anchor resets. The
+  gate kills the phantom kilometres, the gap rule refuses the invented shortcut.</p>
+
+  <div class="callout">
+    <span class="label">The hole</span>
+    <p>Ignore-and-move-the-anchor means a runner moving <em>less than 3 m per fix</em> is also
+    ignored — permanently. At 1 Hz that is anyone slower than 3 m/s, which is 5:33 min/km. A
+    9 min/km jog would record <strong>zero distance</strong>. Your tests missed it because every
+    fixture moved in 11 m steps.</p>
+  </div>
+
+  <p>That is not a bug you fix by picking a better constant. Noise steps average 3.8 m; a slow
+  runner's steps are 2.5 m. They sit on top of each other. No single threshold can separate
+  "wobble" from "jogged", because both look like a small step in one second. Separating them
+  needs <em>time</em> — plausibility of speed, or smoothing across several fixes — not a bigger
+  or smaller ruler.</p>
+
+  <p class="mono" style="font-size:0.8rem;color:#6b6259">Update after the lesson: this hole was
+  fixed — the accumulator now trusts the platform's reported speed, absorbs fixes below
+  0.5 m/s, and ignores fixes with accuracy worse than 30 m. The reasoning above is still why the
+  fix looks the way it does.</p>
+
+  <h2>Check yourself</h2>
+
+  <div class="quiz" data-correct="2"
+       data-yes="Right. Each wobble becomes a segment, and 600 of them add up to kilometres."
+       data-no="Not quite. Work it through: ~3.8 m per step, one step per second, 600 seconds.">
+    <div class="q">A phone lies on a table for ten minutes, 1 Hz, no filter. What does the distance field show?</div>
+    <button class="option">A few metres</button>
+    <button class="option">About two hundred metres</button>
+    <button class="option">A couple of kilometres</button>
+    <button class="option">Exactly six hundred metres</button>
+    <div class="feedback" hidden></div>
+  </div>
+
+  <div class="quiz" data-correct="1"
+       data-yes="Right. A gap contributes nothing; the distance you covered inside it is simply gone."
+       data-no="No. The rule is deliberately conservative: an unknown segment is not credited at all.">
+    <div class="q">You run at 3 m/s through a tunnel with no fixes for sixty seconds. How much distance does the gap add?</div>
+    <button class="option">One hundred and eighty metres</button>
+    <button class="option">Zero metres</button>
+    <button class="option">Sixty metres at average pace</button>
+    <button class="option">The straight line between the two fixes</button>
+    <div class="feedback" hidden></div>
+  </div>
+
+  <div class="quiz" data-correct="0"
+       data-yes="Right. That is the hole. 2.5 m per fix is under the gate, so every step is dropped."
+       data-no="Re-read the gate: a step under 3 m is ignored and the anchor moves. What does that do to every step?">
+    <div class="q">A runner covers 2.5 m per fix with the current 3 m gate. What distance is recorded?</div>
+    <button class="option">Zero, every step is dropped</button>
+    <button class="option">Accurate, the steps add up</button>
+    <button class="option">Doubled, the noise adds</button>
+    <button class="option">Halved, only alternate steps count</button>
+    <div class="feedback" hidden></div>
+  </div>
+
+  <h2>One thing to do before the next lesson</h2>
+  <p>Open <code>lib/runs/recorder/distance.dart</code> and read the <code>add</code> method twice.
+  Then answer, in one sentence: <em>what extra piece of information does the fix already carry
+  that could tell a wobble apart from a slow step?</em> The next lesson starts there.</p>
+
+  <div class="callout">
+    <span class="label">Primary source</span>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/32396865/">Gilgen-Ammann, Schweizer &amp; Wyss,
+    “Accuracy of Distance Recordings in Eight Positioning-Enabled Sport Watches” (JMIR mHealth
+    uHealth, 2020)</a> — what eight real watches actually achieve on real courses. Read the
+    results table; it calibrates every number in this lesson against hardware you can buy.</p>
+  </div>
+
+  <p>Cheat sheet: <a href="../reference/gps-distance.html">GPS distance reference</a>.</p>
+
+  <footer>
+    Ask your teacher anything this lesson left fuzzy — that is what I am here for.
+    Lesson 0001 · workspace: <code>docs/teach</code> · next: choosing between a gate, a speed
+    check and a filter.
+  </footer>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

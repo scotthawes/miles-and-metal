@@ -38,11 +38,20 @@ abstract class FitCore extends ChangeNotifier {
 
   void healthSave(LoggedSession s) {}
 
+  /// True when an active programme other than the built-in undated weekly
+  /// plan owns the schedule. Overridden by ProgrammeState.
+  bool get hasOtherActiveProgramme => false;
+
+  /// Hook called after legacy weekly-plan assignments change, so the built-in
+  /// My weekly plan programme can mirror them. Overridden by ProgrammeState.
+  void syncWeeklyPlanToProgramme() {}
+
   void healthForget(LoggedSession s) {}
 
   Future<void> stepsAllowed() async {}
 
   String route = 'home';
+  String? activeRunId;
   final List<String> _routeStack = [];
   final Map<String, bool> favorites = {};
 
@@ -196,6 +205,8 @@ abstract class FitCore extends ChangeNotifier {
       sessions.isEmpty ? 0 : identityHashCode(sessions.last),
       checkins.length,
       daysOff.length,
+      TrainingLog.instance.runs.length,
+      TrainingLog.instance.runs.isEmpty ? 0 : identityHashCode(TrainingLog.instance.runs),
       extra,
     );
     final hit = _memo[key];

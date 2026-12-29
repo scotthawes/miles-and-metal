@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../log/metrics.dart';
+import '../log/training_log.dart';
+import '../log/ui/activity_readings.dart';
 import '../models/exercise.dart';
 import '../models/progress_shot.dart';
 import '../services/media_store.dart';
@@ -44,8 +47,13 @@ class ShareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('GymMane', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
-              const Spacer(),
+              Expanded(
+                child: Text('Soleus',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+              ),
+              const SizedBox(width: 8),
               Text(t.shortDateYear(DateTime.now()),
                   style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
             ],
@@ -122,6 +130,13 @@ class ShareCard extends StatelessWidget {
       );
 
   Widget _streak() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final metrics = TrainingLog.instance.metricsInRange(
+      today.subtract(const Duration(days: 29)),
+      today.add(const Duration(days: 1)),
+    );
+    final volume = metrics[ActivityMetric.volume];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -157,7 +172,11 @@ class ShareCard extends StatelessWidget {
         _stats([
           (t.shareSessionsLabel, '${fit.totalSessions}', null),
           (t.statTrained, fit.trainedSpan.$1, fit.trainedSpan.$2),
-          (t.shareVolumeLabel, fit.volumeValue(fit.volume30dKg), fit.volumeUnit),
+          (
+            t.shareVolumeLabel,
+            volume == null ? absentValue : fit.volumeValue(volume.toDouble()),
+            volume == null ? null : fit.volumeUnit,
+          ),
         ]),
         const SizedBox(height: 20),
       ],
@@ -166,6 +185,9 @@ class ShareCard extends StatelessWidget {
 
   Widget _bodyMap() {
     final heat = fit.muscleHeatOver(7);
+    final start = fit.weekStartDate;
+    final week = TrainingLog.instance.metricsInRange(start, start.add(const Duration(days: 7)));
+    final sets = week[ActivityMetric.sets];
     final top = (heat.entries.where((e) => e.value > 0).toList()..sort((a, b) => b.value.compareTo(a.value)))
         .take(3)
         .map((e) => muscleLabel(e.key))
@@ -193,7 +215,7 @@ class ShareCard extends StatelessWidget {
         ),
         _stats([
           (t.shareSessionsLabel, '${fit.sessionsThisWeek}', null),
-          (t.allTimeSets, '${fit.weekSetCount}', null),
+          (t.allTimeSets, sets == null ? absentValue : '${sets.toInt()}', null),
           (t.shareStreakLabel, '${fit.currentStreak}', null),
         ]),
         const SizedBox(height: 20),

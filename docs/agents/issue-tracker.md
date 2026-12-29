@@ -1,10 +1,10 @@
 # Issue tracker: GitHub
 
-Repo: `scotthawes/GymMane`
+Repo: `scotthawes/miles-and-metal`
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 
-This clone has two remotes: `origin` is your fork `scotthawes/GymMane` (write access), and `upstream` is `InlitX/GymMane` (read-only). `gh` defaults to the upstream parent, so the default is pinned to the fork with `gh repo set-default scotthawes/GymMane`. Never file issues into `InlitX/GymMane`.
+This clone has two remotes: `origin` is the fork `scotthawes/miles-and-metal` (write access), and `upstream` is `InlitX/GymMane` (read-only). `gh` can default to the upstream parent, so pass `-R scotthawes/miles-and-metal` when in doubt. Never file issues into `InlitX/GymMane`.
 
 ## Conventions
 

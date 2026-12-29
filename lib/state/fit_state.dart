@@ -24,6 +24,20 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/workout.dart';
+import '../progression/adaptive.dart';
+import '../log/activity_entry.dart';
+import '../log/metrics.dart';
+import '../runs/intervals/interval_model.dart';
+import '../log/training_log.dart';
+import '../runs/analysis/zones.dart';
+import '../runs/model/run_session.dart';
+import '../runs/programmes/programme_catalogue.dart';
+import '../runs/programmes/programme_generator.dart';
+import '../runs/programmes/programme_model.dart';
+import '../runs/recorder/hr_tracker.dart';
+import '../runs/migration/outdoor_cardio.dart';
+import '../runs/migration/timing_repair.dart';
+import '../runs/store/run_store.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
 import '../services/device_kind.dart';
@@ -47,13 +61,18 @@ part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'fit_core.dart';
 part 'gym_pass_state.dart';
+part 'interval_state.dart';
 part 'health_state.dart';
 part 'library_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
 part 'notes_state.dart';
+part 'programme_state.dart';
+part 'programme_generation_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
+part 'training_state.dart';
+part 'progression_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
 part 'settings_state.dart';
@@ -64,7 +83,17 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgrammeState, ProgressionState, ProgrammeGenerationState, WorkoutState {
+  FitState() {
+    TrainingLog.instance = TrainingLog(
+      sessions: () => sessions,
+      isCardio: isCardio,
+      store: RunStore.instance,
+      saveSession: _storeSession,
+      deleteSession: removeSessionEntry,
+    );
+  }
+
   final Map<SoundGroup, String> notifSoundNames = {};
 
   void _loadNotifSounds(Object? raw) {
@@ -123,6 +152,13 @@ class FitState extends FitCore
 
       themePref = _themeFrom(data, fallback: 'dark');
       units = data['units'] as String? ?? 'kg';
+      maxHr = (data['maxHr'] as num?)?.toInt();
+      restingHr = (data['restHr'] as num?)?.toInt();
+      _readZoneBands(data['zoneBands']);
+      _loadIntervalTemplates(data['intervalTemplates']);
+      final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
+      hrStrapId = strap?['id'] as String?;
+      hrStrapName = strap?['name'] as String?;
 
       _applyLanguage(data['language'] as String? ?? language);
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
@@ -162,6 +198,8 @@ class FitState extends FitCore
         ..addAll(((data['weeklyPlan'] as Map?) ?? {})
             .map((k, v) => MapEntry(int.parse(k as String), v as String)));
       _loadPlanExtras(data);
+      _loadProgrammes(data);
+      reconcileWeeklyPlanProgramme();
       customExercises
         ..clear()
         ..addAll(((data['custom'] as List?) ?? [])
@@ -210,10 +248,8 @@ class FitState extends FitCore
 
   void _stampMemberSince() {
     if (profile.since != null) return;
-    var first = DateTime.now();
-    for (final s in sessions) {
-      if (s.date.isBefore(first)) first = s.date;
-    }
+    final first = TrainingLog.instance.earliestActivityDay;
+    if (first == null) return;
     profile.since = DateTime(first.year, first.month, first.day);
   }
 
@@ -235,6 +271,8 @@ class FitState extends FitCore
     demoLoop = data['demoLoop'] as String? ?? 'always';
     sessionLayout = data['layout'] == 'list' ? 'list' : 'cards';
     heatmapRange = data['heatRange'] == 'year' ? 'year' : 'weeks';
+    final widgetPref = data['widgetScheme'];
+    widgetScheme = SettingsState.widgetSchemes.contains(widgetPref) ? widgetPref as String : 'system';
     alarmStyle = data['alarmStyle'] as String? ?? 'quiet';
     RestAlarm.instance.style = alarmStyle;
     Beeper.instance.loud = alarmStyle == 'loud';
@@ -296,6 +334,25 @@ class FitState extends FitCore
     toastSound = data['toastSound'] as bool? ?? true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
+    adaptiveOn = data['adaptive'] as bool? ?? false;
+    adaptiveOptOut
+      ..clear()
+      ..addAll(((data['adaptiveOptOut'] as List?) ?? const []).whereType<String>());
+    adaptivePhase
+      ..clear()
+      ..addAll(((data['adaptivePhase'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(1, 60))));
+    runBlockStartKm = (data['runStartKm'] as num?)?.toDouble();
+    runBlockWeek = (data['runWeek'] as num?)?.toInt() ?? 1;
+    runBlockWeekKey = data['runWeekKey'] as String?;
+    runGoalAsked = data['runGoalAsked'] as bool? ?? false;
+    disciplines
+      ..clear()
+      ..addAll(((data['disciplines'] as List?) ?? const ['lift']).whereType<String>().where(TrainingProfile.disciplineIds.contains));
+    if (disciplines.isEmpty) disciplines.add('lift');
+    final wanted = data['aim'] as String? ?? 'strength';
+    aim = TrainingProfile.aims.contains(wanted) ? wanted : 'strength';
+    fitAimToActivities();
     Beeper.instance.chimeOn = toastSound;
     heatmapLabels = data['heatLabels'] as bool? ?? true;
     hideShots = data['hideShots'] as bool? ?? false;
@@ -389,7 +446,11 @@ class FitState extends FitCore
       _startTicking(from: _runningSince);
     }
     if (!sessionPaused) syncRest();
-    resetRoute('session');
+    // A paused session must not trap navigation on launch: restore it
+    // parked (the parked-session bar offers the way back in) instead of
+    // forcing the session route, which left Home and the run recorder
+    // unreachable until the session was finished.
+    if (!sessionPaused) resetRoute('session');
   }
 
   void _loadMedia(Map<String, dynamic> data, {Map<String, String>? restored}) {
@@ -531,7 +592,15 @@ class FitState extends FitCore
         'profile': profile.toJson(),
         'dark': dark,
         'theme': themePref,
+        if (widgetScheme != 'system') 'widgetScheme': widgetScheme,
         'units': units,
+        if (maxHr != null) 'maxHr': maxHr,
+        if (restingHr != null) 'restHr': restingHr,
+        if (zoneBands.isNotEmpty)
+          'zoneBands': {for (final entry in zoneBands.entries) entry.key.name: entry.value},
+        if (intervalTemplates.isNotEmpty) 'intervalTemplates': intervalTemplatesJson(),
+        ...programmeJson(),
+        if (hrStrapId != null) 'hrStrap': {'id': hrStrapId, 'name': hrStrapName ?? ''},
         'language': language,
         'rest': restSeconds,
         'miniRest': miniRestSeconds,
@@ -551,6 +620,15 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
+        if (adaptiveOn) 'adaptive': true,
+        if (adaptiveOptOut.isNotEmpty) 'adaptiveOptOut': adaptiveOptOut.toList(),
+        if (adaptivePhase.isNotEmpty) 'adaptivePhase': Map.of(adaptivePhase),
+        if (runBlockStartKm != null) 'runStartKm': runBlockStartKm,
+        if (runBlockWeek != 1) 'runWeek': runBlockWeek,
+        if (runBlockWeekKey != null) 'runWeekKey': runBlockWeekKey,
+        if (runGoalAsked) 'runGoalAsked': true,
+        if (!setEquals(disciplines, const {'lift'})) 'disciplines': disciplines.toList(),
+        if (aim != 'strength') 'aim': aim,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
         'weekStart': weekStartDay,
@@ -662,9 +740,62 @@ class FitState extends FitCore
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
 
-  void clearWorkouts() {
+  void _readZoneBands(Object? raw) {
+    zoneBands.clear();
+    if (raw is! Map) return;
+    for (final entry in raw.entries) {
+      RunType? type;
+      for (final value in RunType.values) {
+        if (value.name == entry.key) type = value;
+      }
+      final zone = (entry.value as num?)?.toInt();
+      if (type != null && zone != null && zone > 0 && zone <= ZoneModel.zoneCount) {
+        zoneBands[type] = zone;
+      }
+    }
+  }
+
+  ZoneModel get zoneModel => ZoneModel(
+        maxHr: maxHr ?? defaultMaxHr(profile.age),
+        restingHr: restingHr ?? 60,
+      );
+
+  Future<int> repairRunTimingsOnce() async {
+    if (Store.instance.note('runTimingsV2') == '1') return 0;
+    var fixed = 0;
+    for (final summary in await RunStore.instance.list()) {
+      final run = await RunStore.instance.load(summary.id);
+      if (run == null) continue;
+      final repaired = repairRunTiming(run);
+      if (repaired != null && await RunStore.instance.save(repaired)) fixed++;
+    }
+    Store.instance.setNote('runTimingsV2', '1');
+    return fixed;
+  }
+
+  Future<void> migrateOutdoorCardioOnce() async {
+    if (Store.instance.note('runsMigratedV1') == '1') return;
+    final result = migrateOutdoorCardio(sessions);
+    for (final run in result.runs) {
+      await RunStore.instance.save(run);
+    }
+    if (result.runs.isNotEmpty) {
+      sessions
+        ..clear()
+        ..addAll(result.sessions);
+      _persist();
+      notifyListeners();
+    }
+    Store.instance.setNote('runsMigratedV1', '1');
+  }
+
+  Future<void> clearWorkouts() async {
+    final oldSessions = [...sessions];
+    final oldRunIds = [for (final r in TrainingLog.instance.runs) r.id];
     sessions.clear();
     _filed = null;
+    _continuedFrom = null;
+    _resumedFrom = null;
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
@@ -678,9 +809,19 @@ class FitState extends FitCore
     syncTrainReminder();
     refreshAwards(silent: true);
     notifyListeners();
+    for (final s in oldSessions) {
+      healthForget(s);
+    }
+    for (final id in oldRunIds) {
+      final run = await RunStore.instance.load(id);
+      if (run != null) await healthForgetRun(run);
+    }
+    await TrainingLog.instance.clear(checkpoint: false);
   }
 
-  void resetAllData() {
+  Future<void> resetAllData() async {
+    final oldSessions = [...sessions];
+    final oldRunIds = [for (final r in TrainingLog.instance.runs) r.id];
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
     _restTimer?.cancel();
@@ -706,6 +847,8 @@ class FitState extends FitCore
     loadSteps(null);
     loadHealth(null);
     circuits.clear();
+    intervalTemplates.clear();
+    _clearProgrammes();
     healthGranted = {};
     awards.clear();
     awardsSeen.clear();
@@ -776,6 +919,17 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     autoProgress = 'off';
+    adaptiveOn = false;
+    adaptiveOptOut.clear();
+    adaptivePhase.clear();
+    runBlockStartKm = null;
+    runBlockWeek = 1;
+    runBlockWeekKey = null;
+    runGoalAsked = false;
+    disciplines
+      ..clear()
+      ..add('lift');
+    aim = 'strength';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
     hideShots = false;
@@ -791,6 +945,11 @@ class FitState extends FitCore
     trainReminderMin = null;
     smartReminder = false;
     trainAgainMin = 0;
+    maxHr = null;
+    restingHr = null;
+    zoneBands.clear();
+    hrStrapId = null;
+    hrStrapName = null;
     TrainReminder.instance.cancel();
     onboarded = false;
     strengthExerciseId = null;
@@ -801,14 +960,28 @@ class FitState extends FitCore
     _seedCalculatorsFromProfile();
     resetRoute('home');
     trainStep = 'select';
+    Store.instance.removeNote('runsMigratedV1');
+    Store.instance.removeNote('runTimingsV1');
+    Store.instance.removeNote('runTimingsV2');
     persistNow();
+    for (final s in oldSessions) {
+      healthForget(s);
+    }
+    for (final id in oldRunIds) {
+      final run = await RunStore.instance.load(id);
+      if (run != null) await healthForgetRun(run);
+    }
+    await TrainingLog.instance.clear(checkpoint: true);
     _refreshWidgets();
     notifyListeners();
   }
 
   String exportJson() => Store.instance.exportJson(toJson());
 
-  String exportCsv() => Store.instance.exportCsv(sessions);
+  String exportCsv() => Store.instance.exportCsv(
+      TrainingLog.instance.strengthSessionsInRange(DateTime(2000), DateTime.now().add(const Duration(days: 1))));
+
+  String exportRunsCsv() => Store.instance.exportRunsCsv(TrainingLog.instance.runs);
 
   bool importJson(String raw) {
     final map = Store.instance.tryParse(raw);
@@ -853,6 +1026,9 @@ class FitState extends FitCore
     profile = Profile.fromJson((map['profile'] as Map?)?.cast<String, dynamic>() ?? {});
     themePref = _themeFrom(map, fallback: themePref);
     units = map['units'] as String? ?? units;
+    maxHr = (map['maxHr'] as num?)?.toInt();
+    restingHr = (map['restHr'] as num?)?.toInt();
+    _readZoneBands(map['zoneBands']);
     _applyLanguage(map['language'] as String? ?? language);
     restSeconds = (map['rest'] as num?)?.toInt() ?? restSeconds;
     miniRestSeconds = (map['miniRest'] as num?)?.toInt() ?? miniRestSeconds;
@@ -908,6 +1084,9 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
+    _loadIntervalTemplates(map['intervalTemplates']);
+    _loadProgrammes(map);
+    reconcileWeeklyPlanProgramme();
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();
@@ -1013,6 +1192,7 @@ class FitState extends FitCore
       made++;
     }
     if (made == 0) return 0;
+    syncWeeklyPlanToProgramme();
     persistNow();
     syncTrainReminder();
     notifyListeners();
@@ -1047,7 +1227,7 @@ class FitState extends FitCore
     final recent = sessions.where((s) => s.date.isAfter(month)).length;
     final records = personalRecords.take(5).toList();
     final lines = <String>[
-      'GymMane · ${activePlace?.name ?? t.placeAll}',
+      'Soleus · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',
@@ -1190,6 +1370,7 @@ class FitState extends FitCore
       }
     }
     if (added > 0 || schedule) {
+      syncWeeklyPlanToProgramme();
       persistNow();
       syncTrainReminder();
       notifyListeners();
@@ -1220,8 +1401,9 @@ class FitState extends FitCore
 
   static const _kindNames = ['normal', 'warmup', 'drop', 'failure', 'restpause', 'cluster'];
 
-  String exportPlanJson(List<Routine> list, {bool withSchedule = true}) {
-    return encodePlan({
+  String exportPlanJson(List<Routine> list,
+      {bool withSchedule = true, bool withProgrammes = false}) {
+    final map = <String, Object?>{
       'gymmane': 'plan',
       'v': 1,
       'unit': 'kg',
@@ -1267,7 +1449,41 @@ class FitState extends FitCore
             ],
           },
       ],
-    });
+    };
+    if (withProgrammes) {
+      map['intervalTemplates'] = intervalTemplatesJson();
+      map['programmes'] = [for (final programme in programmes) programmeExportJson(programme)];
+    }
+    return encodePlan(map);
+  }
+
+  String exportProgrammePack({bool withSchedule = true}) =>
+      exportPlanJson(routines, withSchedule: withSchedule, withProgrammes: true);
+
+  /// Exports one programme with only the routines and run sessions it uses.
+  String exportSingleProgrammeJson(Programme programme) {
+    final routineIds = <String>{};
+    final templateIds = <String>{};
+    for (final week in programme.weeks) {
+      for (final slots in week.days.values) {
+        for (final slot in slots) {
+          if (slot.isStrength) routineIds.add(slot.routineId!);
+          if (slot.isRun) templateIds.add(slot.runSessionId!);
+        }
+      }
+    }
+    final selectedRoutines = [
+      for (final routine in routines)
+        if (routineIds.contains(routine.id)) routine,
+    ];
+    final map = jsonDecode(exportPlanJson(selectedRoutines, withSchedule: false))
+        as Map<String, dynamic>;
+    map['intervalTemplates'] = [
+      for (final template in intervalTemplates)
+        if (templateIds.contains(template.id)) template.toJson(),
+    ];
+    map['programmes'] = [programmeExportJson(programme)];
+    return encodePlan(map);
   }
 
   String planSummaryText(List<Routine> list) {

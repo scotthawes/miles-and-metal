@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference · GPS distance and filtering</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Reference · keep this one</div>
+  <h1>GPS distance and filtering</h1>
+
+  <h2>Constants worth memorising</h2>
+  <table>
+    <tr><th>Quantity</th><th>Value</th><th>Use</th></tr>
+    <tr><td>0.0001° latitude</td><td>≈ 11.1 m</td><td>sanity-check a fix delta</td></tr>
+    <tr><td>0.001° latitude</td><td>≈ 111 m</td><td>sanity-check a split</td></tr>
+    <tr><td>Spherical vs ellipsoid</td><td>≤ 0.3%</td><td>haversine is fine for running</td></tr>
+    <tr><td>1 h at 1 Hz</td><td>3,600 fixes</td><td>≈ 150 KB of JSON</td></tr>
+  </table>
+
+  <h2>Haversine</h2>
+<pre><code>a = sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)
+d = 2R · atan2(√a, √(1−a))      R = 6,371,000 m</code></pre>
+  <p>Source: <a href="https://www.movable-type.co.uk/scripts/latlong.html">Chris Veness, movable-type.co.uk</a>.</p>
+
+  <h2>The two error directions</h2>
+  <table>
+    <tr><th>Error</th><th>Cause</th><th>Effect</th><th>Mitigation</th></tr>
+    <tr><td>Too much distance</td><td>position noise</td><td>phantom km while stationary</td><td>jitter gate, accuracy filter, smoothing</td></tr>
+    <tr><td>Too little distance</td><td>missing fixes</td><td>tunnel and bridge shortcuts</td><td>gap rule that adds nothing</td></tr>
+  </table>
+
+  <h2>Phantom distance, order of magnitude</h2>
+  <p>For 2D isotropic scatter with per-axis σ, the mean step is σ√(π/2) ≈ 1.253σ.</p>
+<pre><code>σ = 3 m   →  ~3.8 m per step
+1 Hz, 600 s →  ~2.3 km</code></pre>
+  <p>Treat it as an order of magnitude: real noise is correlated, so the true figure drifts.
+  The point is that it is kilometres, not metres.</p>
+
+  <h2>Your constants</h2>
+  <table>
+    <tr><th>Where</th><th>Rule</th><th>Consequence</th></tr>
+    <tr><td><code>distance.dart</code></td><td>accuracy &gt; 30 m ignored</td><td>wild fixes never move the anchor</td></tr>
+    <tr><td><code>distance.dart</code></td><td>speed &lt; 0.5 m/s absorbed</td><td>a stationary phone adds nothing</td></tr>
+    <tr><td><code>distance.dart</code></td><td>speed known: count steps &ge; 0.5 m</td><td>slow runners are not swallowed</td></tr>
+    <tr><td><code>distance.dart</code></td><td>no speed: hold anchor to 3 m</td><td>fallback that still counts slow movement</td></tr>
+    <tr><td><code>distance.dart</code></td><td>gap &gt; 10 s, segment dropped</td><td>no shortcuts, missing tunnelled distance</td></tr>
+    <tr><td><code>auto_pause.dart</code></td><td>0.5 m/s for 5 s</td><td>paused standing still</td></tr>
+  </table>
+
+  <h2>What a fix already knows</h2>
+  <ul>
+    <li><code>accuracyM</code> — the radius the platform believes. A 40 m fix is not a movement.</li>
+    <li><code>speedMps</code> — platform speed, usually smoothed and more trustworthy than differencing.</li>
+    <li><code>ms</code> — elapsed time, which turns a step into a speed, and speed is the thing that
+      separates a wobble from a slow step.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.movable-type.co.uk/scripts/latlong.html">Veness — distance, bearing and more</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/32396865/">Gilgen-Ammann et al., JMIR mHealth uHealth 2020</a></li>
+  </ul>
+</main>
+</body>
+</html>

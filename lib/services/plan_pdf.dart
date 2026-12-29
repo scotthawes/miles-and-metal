@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
+import '../log/ui/activity_readings.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
@@ -44,7 +45,7 @@ Future<void> sharePlanPdf(List<Routine> routines, {bool week = false}) async {
     final bytes = await buildPlanPdf(routines, week: week);
     final dir = await getTemporaryDirectory();
     final name = week ? 'plan' : _slug(fit.routineTitle(routines.first));
-    final file = File('${dir.path}/gymmane-${name.isEmpty ? 'plan' : name}.pdf');
+    final file = File('${dir.path}/miles-metal-${name.isEmpty ? 'plan' : name}.pdf');
     await file.writeAsBytes(bytes);
     final title = week ? sentenceCase(t.weeklyPlan) : fit.routineTitle(routines.first);
     await SharePlus.instance.share(ShareParams(
@@ -197,7 +198,7 @@ class _PlanDoc {
   void _header(List<Routine> routines, {required bool week, required DateTime now}) {
     final logo = Rect.fromLTWH(_x(_margin, 26), _y, 26, 26);
     _add((c) => _logo(c, logo));
-    _text('GymMane', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
+    _text('Soleus', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
     final who = [if (fit.profile.name.trim().isNotEmpty) fit.profile.name.trim(), t.shortDateYear(now)].join(' · ');
     _text(who, _st(9, color: _faint), _pageW - _margin - 220, _y + 8, 220, align: TextAlign.end);
     _y += 50;
@@ -590,7 +591,7 @@ class _PlanDoc {
     _logo(c, Rect.fromLTWH(_x(_margin, 12), y - 1, 12, 12));
     final brand = TextPainter(
       text: TextSpan(children: [
-        TextSpan(text: 'GymMane', style: _st(8.5, weight: FontWeight.w900)),
+        TextSpan(text: 'Soleus', style: _st(8.5, weight: FontWeight.w900)),
         TextSpan(text: '  ·  ${t.pdfFooter}', style: _st(8, color: _faint)),
       ]),
       textDirection: _dir,
@@ -615,9 +616,9 @@ class _PlanDoc {
   }
 }
 
-const _author = 'InlitX';
-const _app = 'GymMane';
-const _site = 'https://github.com/InlitX/GymMane';
+const _author = 'Soleus';
+const _app = 'Soleus';
+const _site = 'https://github.com/scotthawes/miles-and-metal';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -642,14 +643,14 @@ String _xmp(String title, String subject, String keywords, String lang, DateTime
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
 <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/">
 <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${_xml(title)}</rdf:li></rdf:Alt></dc:title>
-<dc:creator><rdf:Seq><rdf:li>$_author</rdf:li></rdf:Seq></dc:creator>
+<dc:creator><rdf:Seq><rdf:li>${_xml(_author)}</rdf:li></rdf:Seq></dc:creator>
 <dc:description><rdf:Alt><rdf:li xml:lang="x-default">${_xml(subject)}</rdf:li></rdf:Alt></dc:description>
 <dc:language><rdf:Bag><rdf:li>$lang</rdf:li></rdf:Bag></dc:language>
-<dc:source>$_site</dc:source>
-<xmp:CreatorTool>$_app</xmp:CreatorTool>
+<dc:source>${_xml(_site)}</dc:source>
+<xmp:CreatorTool>${_xml(_app)}</xmp:CreatorTool>
 <xmp:CreateDate>${_isoDate(now)}</xmp:CreateDate>
 <xmp:ModifyDate>${_isoDate(now)}</xmp:ModifyDate>
-<pdf:Producer>$_app by $_author</pdf:Producer>
+<pdf:Producer>${_xml('$_app by $_author')}</pdf:Producer>
 <pdf:Keywords>${_xml(keywords)}</pdf:Keywords>
 </rdf:Description>
 </rdf:RDF>

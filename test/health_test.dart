@@ -47,12 +47,12 @@ void main() {
       expect(days[key(0)], [125, 82]);
     });
 
-    test('el sueño de un día se suma y cuenta en el día en que acaba', () {
+    test('el sueño de un día guarda la noche más larga y cuenta en el día en que acaba', () {
       final days = HealthMetrics.byDay(HealthMetric.sleep, [
         [at(0, 7), 420],
         [at(0, 16), 30],
       ]);
-      expect(days[key(0)], [450]);
+      expect(days[key(0)], [420, at(0, 7)]);
       expect(days.containsKey(key(1)), isFalse);
     });
 

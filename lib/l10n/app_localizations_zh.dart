@@ -1086,6 +1086,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareFailed => '卡片生成失败';
 
   @override
+  String get runExportFailed => '无法导出跑步记录';
+
+  @override
   String get shareWeekOf => '近 7 天';
 
   @override
@@ -1358,7 +1361,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importBackup => '导入备份';
 
   @override
-  String get importHint => '选择从 GymMane 导出的 .json 备份文件。这将会覆盖你当前的数据。';
+  String get importHint => '选择从 Soleus 导出的 .json 备份文件。这将会覆盖你当前的数据。';
 
   @override
   String get import => '导入';
@@ -1400,7 +1403,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => '关于 GymMane';
+  String get aboutGymmane => '关于 Soleus';
 
   @override
   String get yourProfile => '个人资料';
@@ -2137,7 +2140,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiRoutine => '用 AI 生成计划';
 
   @override
-  String get aiIntro => 'GymMane 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。';
+  String get aiIntro => 'Soleus 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。';
 
   @override
   String aiMissing(int n) {
@@ -2157,7 +2160,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get awardFirstStepName => '第一步';
 
   @override
-  String get awardFirstStepLine => '欢迎来到 GymMane，这枚是送你的。';
+  String get awardFirstStepLine => '欢迎来到 Soleus，这枚是送你的。';
 
   @override
   String get awardFirstWorkoutName => '第一次训练';
@@ -2736,14 +2739,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name，用 GymMane 打开这个文件即可添加。';
+    return '$name，用 Soleus 打开这个文件即可添加。';
   }
 
   @override
   String get importRoutines => '导入训练计划';
 
   @override
-  String get importPasteHint => '在这里粘贴训练计划：GymMane 分享的内容、AI 的回答、JSON 或 CSV 都可以。';
+  String get importPasteHint => '在这里粘贴训练计划：Soleus 分享的内容、AI 的回答、JSON 或 CSV 都可以。';
 
   @override
   String get pasteAction => '粘贴';
@@ -2768,10 +2771,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => '这里没有 GymMane 能导入的内容';
+  String get nothingToImport => '这里没有 Soleus 能导入的内容';
 
   @override
-  String get aiStepCopy => '复制请求。它包含你的动作列表和 GymMane 能读取的格式。';
+  String get aiStepCopy => '复制请求。它包含你的动作列表和 Soleus 能读取的格式。';
 
   @override
   String get aiStepAsk => '把它粘贴到任意 AI 里，说出你的需求：每周几天、目标、几周。';
@@ -2918,7 +2921,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareIntroTitle => '分享这个计划';
 
   @override
-  String get shareIntroBody => '发给你的伴侣、朋友或家人。他们会收到一个小文件，用 GymMane 打开，一点就能加入，组数和重量都在。';
+  String get shareIntroBody => '发给你的伴侣、朋友或家人。他们会收到一个小文件，用 Soleus 打开，一点就能加入，组数和重量都在。';
 
   @override
   String get removedFromRoutine => '已从计划中移除';
@@ -3066,7 +3069,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stepsInfoRead => '只读取步数。不读取其他任何内容，也不会写入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步数只保存在手机上。GymMane 从不联网。';
+  String get stepsInfoLocal => '步数只保存在手机上。Soleus 从不联网。';
 
   @override
   String get stepsInfoOff => '可随时在设置或 Health Connect 中关闭。';
@@ -3570,6 +3573,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weightStepSetting => '重量步长';
+
+  @override
+  String get adaptiveSetting => '自适应渐进';
+
+  @override
+  String get adaptiveRowHint => '每个动作按你实际举起的重量推进';
+
+  @override
+  String get adaptiveOptOutTitle => '不推进';
+
+  @override
+  String get adaptiveOptOutHint => '关闭某个动作，它会保持计划中的次数和重量。';
+
+  @override
+  String get adaptiveOptOutEmpty => '先在计划中加入力量动作，才能选择。';
 
   @override
   String get weightStepHint => '− 和 + 按钮每次增减的量';
@@ -4423,7 +4441,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      '一种在训练旁边记录饮食、饮水、蛋白质和补剂的简单方式。GymMane 首先是一款健身房应用：饮食功能是为了让你把一切放在一个地方，而不是取代专门的饮食应用。';
+      '一种在训练旁边记录饮食、饮水、蛋白质和补剂的简单方式。Soleus 首先是一款健身房应用：饮食功能是为了让你把一切放在一个地方，而不是取代专门的饮食应用。';
 
   @override
   String get nutritionAboutScanTitle => '没有扫码，永远不会有';
@@ -4436,7 +4454,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutritionAboutLocalTitle => '一切都在你的手机上';
 
   @override
-  String get nutritionAboutLocal => '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 GymMane 的其他部分一样，一切都留在你的手机上。';
+  String get nutritionAboutLocal =>
+      '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 Soleus 的其他部分一样，一切都留在你的手机上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是测试版';
@@ -4502,7 +4521,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5377,7 +5396,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ladderTitle => '进阶';
 
   @override
-  String get ladderHint => '按从易到难排列步骤。连续两次训练完成 3 组 8 次（慢速动作 5 次）后，GymMane 会建议下一步。';
+  String get ladderHint => '按从易到难排列步骤。连续两次训练完成 3 组 8 次（慢速动作 5 次）后，Soleus 会建议下一步。';
 
   @override
   String get ladderBuiltIn => '基于应用自带的进阶。添加、删除或重新排序步骤后，它就属于此计划。';
@@ -6315,13 +6334,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane 永远免费，没有广告，也没有任何隐藏收费。\n\n如果它对你的训练有帮助，请我喝杯咖啡会让我开心一整天 ☕\n如果不方便也没关系：在 GitHub 上点一颗星也一样 ⭐';
+      'Soleus 永远免费，没有广告，也没有任何隐藏收费。\n\n如果它对你的训练有帮助，请我喝杯咖啡会让我开心一整天 ☕\n如果不方便也没关系：在 GitHub 上点一颗星也一样 ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -6837,7 +6856,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -6992,6 +7011,918 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => '心率带';
+
+  @override
+  String get hrStrapHint => '配对一次胸带或臂带。之后每次跑步都会显示实时心率；没有心率带时，跑步结束后仍会从 Health Connect 获取心率。';
+
+  @override
+  String get hrStrapOff => '无心率带';
+
+  @override
+  String get hrStrapSearching => '正在搜索…';
+
+  @override
+  String get hrStrapConnected => '已连接';
+
+  @override
+  String get hrStrapReconnecting => '正在重新连接…';
+
+  @override
+  String get hrStrapFailed => '未连接';
+
+  @override
+  String get hrStrapPermission => '蓝牙权限已关闭。允许权限以配对手环。';
+
+  @override
+  String get hrStrapBluetoothOff => '蓝牙已关闭。开启蓝牙以配对手环。';
+
+  @override
+  String get hrStrapScan => '搜索心率带';
+
+  @override
+  String get hrStrapStopScan => '停止搜索';
+
+  @override
+  String get hrStrapForget => '忘记此心率带';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '电量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm 次/分';
+  }
+
+  @override
+  String get hrStrapFound => '附近的心率带';
+
+  @override
+  String get hrStrapEmptyScan => '还没有发现心率带。唤醒心率带并放在身边。';
+
+  @override
+  String get runStartTitle => '开始跑步';
+
+  @override
+  String get runSportRun => '跑步';
+
+  @override
+  String get runSportRide => '骑行';
+
+  @override
+  String get runTypeTitle => '类型';
+
+  @override
+  String get runTypeBase => '基础';
+
+  @override
+  String get runTypeThreshold => '阈值';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '无氧';
+
+  @override
+  String get runTypeSprint => '冲刺';
+
+  @override
+  String get runTypeFree => '自由';
+
+  @override
+  String get runStart => '开始';
+
+  @override
+  String get runWaitingGps => '正在等待 GPS…';
+
+  @override
+  String get runLocationOff => '定位已关闭。允许定位以记录这次跑步。';
+
+  @override
+  String get runDistance => '距离';
+
+  @override
+  String get runKm => '公里';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => '间歇';
+
+  @override
+  String get intervalWork => '训练';
+
+  @override
+  String get intervalRecover => '恢复';
+
+  @override
+  String get intervalCooldown => '冷身';
+
+  @override
+  String get intervalAddStep => '添加步骤';
+
+  @override
+  String get intervalRepeat => '重复';
+
+  @override
+  String intervalStep(int n) {
+    return '步骤 $n';
+  }
+
+  @override
+  String get intervalEmpty => '还没有间歇模板';
+
+  @override
+  String get intervalAddBlock => '添加组';
+
+  @override
+  String get intervalNew => '新建';
+
+  @override
+  String get intervalPlanned => '计划';
+
+  @override
+  String get intervalActual => '实际';
+
+  @override
+  String get intervalInvalid => '添加名称和至少一个步骤';
+
+  @override
+  String get runPace => '配速';
+
+  @override
+  String runZone(int zone) {
+    return '区间 $zone';
+  }
+
+  @override
+  String get runSplits => '分段';
+
+  @override
+  String get runLap => '圈';
+
+  @override
+  String get runPause => '暂停';
+
+  @override
+  String get runResume => '继续';
+
+  @override
+  String get runStopHold => '长按结束';
+
+  @override
+  String get runHoldHint => '按住直到保存';
+
+  @override
+  String get runSaved => '跑步已保存';
+
+  @override
+  String get runSplitNow => '当前';
+
+  @override
+  String get runCueStart => '跑步开始';
+
+  @override
+  String get runCuePause => '已暂停';
+
+  @override
+  String get runCueResume => '继续';
+
+  @override
+  String get runCueStop => '跑步结束';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n 公里，$time';
+  }
+
+  @override
+  String get runCueTooFast => '高于你的区间';
+
+  @override
+  String get runCueTooSlow => '低于你的区间';
+
+  @override
+  String get runCueMute => '关闭语音';
+
+  @override
+  String get runCueUnmute => '开启语音';
+
+  @override
+  String get runResumeTitle => '有一段未完成的跑步';
+
+  @override
+  String get runResumeBody => '在保存前被中断了。';
+
+  @override
+  String get runResumeGo => '继续';
+
+  @override
+  String get runResumeDrop => '舍弃';
+
+  @override
+  String get hrTitle => '心率';
+
+  @override
+  String get hrMaxHr => '最大心率';
+
+  @override
+  String get hrRestingHr => '静息心率';
+
+  @override
+  String get hrRestingFallback => '没有 Health Connect 数据 · 使用 60';
+
+  @override
+  String get hrUseHealth => '使用 Health Connect';
+
+  @override
+  String get hrZones => '区间';
+
+  @override
+  String get hrBands => '目标区间';
+
+  @override
+  String get hrBandReset => '重置';
+
+  @override
+  String get hrBandDefault => '默认';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => '次/分';
+
+  @override
+  String get runMoving => '移动时间';
+
+  @override
+  String get runSpeed => '速度';
+
+  @override
+  String get runAvgPace => '平均';
+
+  @override
+  String get runNow => '当前';
+
+  @override
+  String get runKph => '公里/时';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '本段 $time，配速 $pace 每公里，$hr 次/分，区间 $zone';
+  }
+
+  @override
+  String get runAutoPause => '自动暂停';
+
+  @override
+  String get runAutoPauseHint => '停下时自动暂停';
+
+  @override
+  String get runTreadmill => '跑步机';
+
+  @override
+  String get runTreadmillHint => '无 GPS；跑动时自行添加距离';
+
+  @override
+  String get runsTitle => '跑步';
+
+  @override
+  String get kindAll => '全部';
+
+  @override
+  String get runDeleted => '跑步已删除';
+
+  @override
+  String get runsEmpty => '暂无跑步';
+
+  @override
+  String get runMissing => '无法读取此跑步';
+
+  @override
+  String get runEditTitle => '编辑跑步';
+
+  @override
+  String get trainProfileTitle => '训练';
+
+  @override
+  String get trainProfileHint => '你做什么、想达到什么';
+
+  @override
+  String get trainProfileAsk => '你做什么？';
+
+  @override
+  String get trainProfileAim => '你想达到什么？';
+
+  @override
+  String get trainLifting => '力量训练';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '骑行';
+
+  @override
+  String get trainAimStrength => '增强力量';
+
+  @override
+  String get trainAimDistance => '提升距离';
+
+  @override
+  String get trainAimBoth => '两者';
+
+  @override
+  String get trainAimHealth => '整体健康';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => '添加跑步小组件';
+
+  @override
+  String get addWeekRunWidget => '添加本周跑步小组件';
+
+  @override
+  String get addNextWorkoutWidget => '添加下次训练小组件';
+
+  @override
+  String get nextWorkout => '下次训练';
+
+  @override
+  String get widgetStyleSetting => '小组件主题';
+
+  @override
+  String get widgetStyleSystem => '跟随系统';
+
+  @override
+  String get widgetRunToday => '今日跑步';
+
+  @override
+  String get widgetRunRest => '休息';
+
+  @override
+  String get restIsFine => '休息也没关系。想动的时候再动。';
+
+  @override
+  String get restLightLift => '轻量训练';
+
+  @override
+  String get restEasyRun => '轻松跑';
+
+  @override
+  String get sessionTarget => '目标';
+
+  @override
+  String get runGoalTitle => '跑步目标';
+
+  @override
+  String get runGoalSet => '设置每周距离目标';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第 $n 周 / 共 4 周';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '下周 $km km';
+  }
+
+  @override
+  String get runMigratedFrom => '来自较早的有氧记录';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '稳定';
+
+  @override
+  String get runPurposeSpeed => '速度';
+
+  @override
+  String get runPurposeLong => '长距离跑';
+
+  @override
+  String get runPurposeMarathonPace => '马拉松配速';
+
+  @override
+  String get runPurposeTest => '测试';
+
+  @override
+  String get runPurposeCrossTraining => '交叉训练';
+
+  @override
+  String get runPaceEasy => '轻松';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => '间歇';
+
+  @override
+  String get runPaceStrides => '冲刺跑';
+
+  @override
+  String get runTargetPace => '配速范围';
+
+  @override
+  String get runTargetEffort => '努力程度';
+
+  @override
+  String get runTargetNone => '无目标';
+
+  @override
+  String get programmesTitle => '计划';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '周数: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n周';
+  }
+
+  @override
+  String get programmeActivate => '启用';
+
+  @override
+  String get programmeEmpty => '还没有计划。从目录创建或导入一个包。';
+
+  @override
+  String get programmeMissing => '未找到训练';
+
+  @override
+  String get programmeMarkDone => '标记为已完成';
+
+  @override
+  String get programmeStartToday => '今天开始';
+
+  @override
+  String get programmeTodayTitle => '今日计划';
+
+  @override
+  String programmeStartDate(String date) {
+    return '开始于 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '上一周';
+
+  @override
+  String get programmeNextWeek => '下一周';
+
+  @override
+  String get myWeeklyPlanName => '我的每周计划';
+
+  @override
+  String get myWeeklyPlanHint => '你当前启用的计划不同。此处更改星期会更新我的每周计划。';
+
+  @override
+  String get programmeBrowseFamilies => '可用计划';
+
+  @override
+  String get programmeSaved => '已保存计划';
+
+  @override
+  String get programmeGoalHybrid => '混合';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => '半程马拉松';
+
+  @override
+  String get programmeDistanceMarathon => '马拉松';
+
+  @override
+  String get programmeTailor => '设置';
+
+  @override
+  String get programmeWizardTitle => '调整计划';
+
+  @override
+  String get programmeEventDate => '活动日期（可选）';
+
+  @override
+  String get programmeStartDateTitle => '开始日期';
+
+  @override
+  String get programmeRecentRace => '近期比赛（可选）';
+
+  @override
+  String get programmeRaceMinutes => '比赛时间（分钟）';
+
+  @override
+  String get programmeRaceDistanceKm => '距离（公里）';
+
+  @override
+  String get programmeWeeklyVolume => '当前每周量';
+
+  @override
+  String get programmeWeeklyRunKm => '每周跑步公里';
+
+  @override
+  String get programmeRunDays => '每周跑步天数';
+
+  @override
+  String get programmeLiftDays => '每周力量天数';
+
+  @override
+  String get programmeAvailableDays => '可用星期';
+
+  @override
+  String get programmeLongDay => '长跑 / 关键日';
+
+  @override
+  String get programmeStrengthDays => '偏好的力量日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最长训练（分钟）';
+
+  @override
+  String get programmeEquipmentFull => '完整健身房';
+
+  @override
+  String get programmeEquipmentHome => '家用哑铃';
+
+  @override
+  String get programmePreviewAction => '预览计划';
+
+  @override
+  String get programmeEditSetup => '编辑设置';
+
+  @override
+  String get programmeSaveActivate => '保存并启用';
+
+  @override
+  String get programmeSavedToast => '计划已开始';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '来源';
+
+  @override
+  String get programmeInvalidNumbers => '请检查数字字段：只能输入数字。';
+
+  @override
+  String get programmeNeedDay => '至少选择一个可用星期。';
+
+  @override
+  String get programmeClear => '清除';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '每周 $n 天';
+  }
+
+  @override
+  String get programmeEditTitle => '编辑计划';
+
+  @override
+  String get programmeNewBlank => '新建空白计划';
+
+  @override
+  String get programmeNewName => '新计划';
+
+  @override
+  String get programmeAddWeek => '添加一周';
+
+  @override
+  String get programmeDuplicateWeek => '复制本周';
+
+  @override
+  String get programmeDeleteWeek => '删除本周';
+
+  @override
+  String get programmeAddSlot => '添加训练';
+
+  @override
+  String get programmeSlotEdit => '编辑训练';
+
+  @override
+  String get programmeSlotLabel => '标签';
+
+  @override
+  String get programmeSlotLabelHint => '例如 AM 或 PM';
+
+  @override
+  String get programmeRunSessions => '跑步训练';
+
+  @override
+  String get programmeRoutines => '训练动作';
+
+  @override
+  String get programmeNewRoutine => '新训练';
+
+  @override
+  String get programmeEditRoutine => '编辑训练';
+
+  @override
+  String get programmeOpenIntervalBuilder => '间歇构建器';
+
+  @override
+  String get programmeTargets => '目标';
+
+  @override
+  String get programmeEditTarget => '编辑目标';
+
+  @override
+  String get programmeManualTarget => '手动';
+
+  @override
+  String get programmeResetTarget => '使用训练目标';
+
+  @override
+  String get programmePhase => '阶段';
+
+  @override
+  String get programmeNameLabel => '名称';
+
+  @override
+  String get programmeDeleteProgrammeTitle => '删除计划？';
+
+  @override
+  String get programmeDeleteProgrammeBody => '计划和日程将被删除。训练和活动会保留。';
+
+  @override
+  String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => '我的计划';
+
+  @override
+  String get programmeTabBrowse => '浏览';
+
+  @override
+  String get programmePhases => '阶段';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '第 $from–$to 周';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 周 / 共 $total 周';
+  }
+
+  @override
+  String get programmeMoveUp => '上移';
+
+  @override
+  String get programmeMoveDown => '下移';
+
+  @override
+  String get programmeRemoveSlot => '移除课次';
+
+  @override
+  String get programmeWorkingSets => '工作组';
+
+  @override
+  String get programmeWarmupsKept => '热身组保持不变；此设置适用于所有工作组。';
+
+  @override
+  String get programmeWorkingVaried => '今天的工作组各不相同。保存后将统一为相同设置。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 个热身组');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => '无';
+
+  @override
+  String get programmeRacePair => '请同时填写比赛时间和距离，或两项都留空。';
+
+  @override
+  String get programmeRacePositive => '比赛时间和距离必须大于零。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return '配速：$pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '部分数值已根据历史记录预填。预览前可随意修改。';
+
+  @override
+  String get programmeActivePlan => '进行中的计划';
+
+  @override
+  String get programmeNoActivePlan => '没有进行中的计划';
+
+  @override
+  String get programmeStartPlan => '开始计划';
+
+  @override
+  String get programmeStartPlanBody => '选择一个计划，按周执行并完成它。';
+
+  @override
+  String get programmeChoosePlan => '选择计划';
+
+  @override
+  String get programmeSwitchPlan => '切换计划';
+
+  @override
+  String get programmeSwitchHint => '开始新计划会替换当前计划。';
+
+  @override
+  String get programmeImportPack => '导入包';
+
+  @override
+  String get programmeFinishPlan => '结束计划';
+
+  @override
+  String get programmeFinishTitle => '结束这个计划？';
+
+  @override
+  String get programmeFinishBody => '你可以随时开始新计划。已记录的课次会保留在历史中。';
+
+  @override
+  String get programmeRepeating => '每周重复计划';
+
+  @override
+  String get programmeViewSchedule => '查看日程';
+
+  @override
+  String get programmeEditWeeklyPlan => '编辑每周计划';
+
+  @override
+  String get programmeComplete => '计划已完成';
+
+  @override
+  String get programmeCompleteBody => '干得好。准备好后就开始下一个计划吧。';
+
+  @override
+  String get programmeStartNext => '开始下一个计划';
+
+  @override
+  String get programmeStatWeeks => '周数';
+
+  @override
+  String get programmeStatSessions => '课次';
+
+  @override
+  String get programmeStatDistance => '距离';
+
+  @override
+  String get programmeRecommended => '为你推荐';
+
+  @override
+  String programmeShowAll(int n) {
+    return '查看全部 $n 个计划';
+  }
+
+  @override
+  String get programmeShowFewer => '收起';
+
+  @override
+  String get programmeGoalGym => '健身房';
+
+  @override
+  String get programmeGoalRunning => '跑步';
+
+  @override
+  String get programmeGoalBoth => '两者';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '每周 $min–$max 天';
+  }
+
+  @override
+  String get programmeExperience => '经验';
+
+  @override
+  String get programmeDaysPerWeekLabel => '每周天数';
+
+  @override
+  String get programmeMoreOptions => '更多选项';
+
+  @override
+  String get programmeMoreOptionsHint => '训练量、比赛、星期、器械、日期';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '查看全部 $n 周';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '隐藏多余周';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 个课次');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次跑步');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次力量');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '每周';
+
+  @override
+  String get programmeAboutPlan => '关于此计划';
+
+  @override
+  String get programmeScheduleTitle => '日程';
+
+  @override
+  String get programmePlanSettings => '计划设置';
+
+  @override
+  String get programmeNoSessionsWeek => '本周没有课次。';
+
+  @override
+  String get programmeChangeSession => '更换课次';
+
+  @override
+  String get programmeSessionLabel => '课次';
+
+  @override
+  String get programmeSelectDay => '选择星期';
+
+  @override
+  String get programmeTrainingSuggestion => '训练建议——请根据身体感受调整。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '第 $week 周后已调整跑步量。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '第 $week 周后已下调跑步量。错过的课次仍留在原定日期。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '第 $week 周后已更新力量目标。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return '赛事：$date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '还剩 $weeks 周', zero: '本周');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => '赛事日期已过';
+
+  @override
+  String get legal => '法律信息';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => '此分支新增跑步、骑行、计划与自适应进度功能。依据 GPL-3.0 及附加署名条款授权。';
+
+  @override
+  String get licenceTerms => '许可证与附加条款';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -8064,6 +8995,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareFailed => '無法建立卡片';
 
   @override
+  String get runExportFailed => '無法匯出跑步紀錄';
+
+  @override
   String get shareWeekOf => '最近 7 天';
 
   @override
@@ -8336,7 +9270,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get importBackup => '匯入備份';
 
   @override
-  String get importHint => '選擇從 GymMane 匯出的 .zip 備份（或舊版 .json）。目前資料（包括媒體）將被取代。';
+  String get importHint => '選擇從 Soleus 匯出的 .zip 備份（或舊版 .json）。目前資料（包括媒體）將被取代。';
 
   @override
   String get import => '匯入';
@@ -8378,7 +9312,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get aboutGymmane => '關於 GymMane';
+  String get aboutGymmane => '關於 Soleus';
 
   @override
   String get yourProfile => '你的個人檔案';
@@ -8973,7 +9907,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get planNothing => '此檔案中的動作都與你的資料庫不符';
 
   @override
-  String get planFailed => '這個檔案不是 GymMane 能讀取的課表';
+  String get planFailed => '這個檔案不是 Soleus 能讀取的課表';
 
   @override
   String get routineGroup => '群組';
@@ -9118,7 +10052,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aiRoutine => 'AI 課表';
 
   @override
-  String get aiIntro => 'GymMane 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。';
+  String get aiIntro => 'Soleus 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。';
 
   @override
   String aiMissing(int n) {
@@ -9144,7 +10078,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get awardFirstStepName => '第一步';
 
   @override
-  String get awardFirstStepLine => '歡迎來到 GymMane。這個送給你。';
+  String get awardFirstStepLine => '歡迎來到 Soleus。這個送給你。';
 
   @override
   String get awardFirstWorkoutName => '第一次訓練';
@@ -9729,14 +10663,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String shareMessage(String name) {
-    return '$name，用 GymMane 開啟檔案即可加入。';
+    return '$name，用 Soleus 開啟檔案即可加入。';
   }
 
   @override
   String get importRoutines => '匯入課表';
 
   @override
-  String get importPasteHint => '在這裡貼上課表：從 GymMane 分享的、AI 的回答、JSON 或 CSV。';
+  String get importPasteHint => '在這裡貼上課表：從 Soleus 分享的、AI 的回答、JSON 或 CSV。';
 
   @override
   String get pasteAction => '貼上';
@@ -9763,10 +10697,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get nothingToImport => '這裡沒有 GymMane 能匯入的內容';
+  String get nothingToImport => '這裡沒有 Soleus 能匯入的內容';
 
   @override
-  String get aiStepCopy => '複製這段請求。裡面有你的動作清單和 GymMane 讀得懂的格式。';
+  String get aiStepCopy => '複製這段請求。裡面有你的動作清單和 Soleus 讀得懂的格式。';
 
   @override
   String get aiStepAsk => '貼到任何 AI，說出你的需求：每週幾天、目標、幾週。';
@@ -9913,7 +10847,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareIntroTitle => '分享這個課表';
 
   @override
-  String get shareIntroBody => '傳給你的伴侶、朋友或家人。他們會收到一個小檔案，用 GymMane 開啟，一點就能加入，組數和重量都在。';
+  String get shareIntroBody => '傳給你的伴侶、朋友或家人。他們會收到一個小檔案，用 Soleus 開啟，一點就能加入，組數和重量都在。';
 
   @override
   String get removedFromRoutine => '已從課表移除';
@@ -10061,7 +10995,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get stepsInfoRead => '只讀取步數。不讀取其他任何內容，也不會寫入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步數只保存在手機上。GymMane 從不連網。';
+  String get stepsInfoLocal => '步數只保存在手機上。Soleus 從不連網。';
 
   @override
   String get stepsInfoOff => '可隨時在設定或 Health Connect 中關閉。';
@@ -10565,6 +11499,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get weightStepSetting => '重量步長';
+
+  @override
+  String get adaptiveSetting => '自適應漸進';
+
+  @override
+  String get adaptiveRowHint => '每個動作按你實際舉起的重量推進';
+
+  @override
+  String get adaptiveOptOutTitle => '不推進';
+
+  @override
+  String get adaptiveOptOutHint => '關閉某個動作，它會保持計畫中的次數和重量。';
+
+  @override
+  String get adaptiveOptOutEmpty => '先在計畫中加入力量動作，才能選擇。';
 
   @override
   String get weightStepHint => '− 和 + 按鈕每次增減的量';
@@ -11325,7 +12274,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get nutritionAboutWhat =>
-      '一種在訓練旁邊記錄飲食、飲水、蛋白質和補充品的簡單方式。GymMane 首先是一款健身房 App：飲食功能是為了讓你把一切放在同一個地方，而不是取代專門的飲食 App。';
+      '一種在訓練旁邊記錄飲食、飲水、蛋白質和補充品的簡單方式。Soleus 首先是一款健身房 App：飲食功能是為了讓你把一切放在同一個地方，而不是取代專門的飲食 App。';
 
   @override
   String get nutritionAboutScanTitle => '沒有掃描，永遠不會有';
@@ -11338,7 +12287,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nutritionAboutLocalTitle => '一切都在你的手機上';
 
   @override
-  String get nutritionAboutLocal => 'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 GymMane 的其他部分一樣，一切都留在你的手機上。';
+  String get nutritionAboutLocal =>
+      'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 Soleus 的其他部分一樣，一切都留在你的手機上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是測試版';
@@ -11942,7 +12892,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ladderTitle => '進階';
 
   @override
-  String get ladderHint => '依由易到難排列步驟。連續兩次訓練完成 3 組 8 次（慢速動作 5 次）後，GymMane 會建議下一步。';
+  String get ladderHint => '依由易到難排列步驟。連續兩次訓練完成 3 組 8 次（慢速動作 5 次）後，Soleus 會建議下一步。';
 
   @override
   String get ladderBuiltIn => '以應用程式內建的進階為基礎。新增、刪除或重新排序步驟後，就屬於此課表。';
@@ -12716,7 +13666,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get supportThanksBody =>
-      'GymMane 永遠免費，沒有廣告，也沒有任何隱藏收費。\n\n如果它對你的訓練有幫助，請我喝杯咖啡會讓我開心一整天 ☕\n如果不方便也沒關係：在 GitHub 上點一顆星也一樣 ⭐';
+      'Soleus 永遠免費，沒有廣告，也沒有任何隱藏收費。\n\n如果它對你的訓練有幫助，請我喝杯咖啡會讓我開心一整天 ☕\n如果不方便也沒關係：在 GitHub 上點一顆星也一樣 ⭐';
 
   @override
   String recapPull(String month) {
@@ -13012,4 +13962,916 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recapFoodStarKicker => '本月食物';
+
+  @override
+  String get hrStrapTitle => '心率帶';
+
+  @override
+  String get hrStrapHint => '配對一次胸帶或臂帶。之後每次跑步都會顯示即時心率；沒有心率帶時，跑步結束後仍會從 Health Connect 取得心率。';
+
+  @override
+  String get hrStrapOff => '無心率帶';
+
+  @override
+  String get hrStrapSearching => '正在搜尋…';
+
+  @override
+  String get hrStrapConnected => '已連接';
+
+  @override
+  String get hrStrapReconnecting => '正在重新連接…';
+
+  @override
+  String get hrStrapFailed => '未連接';
+
+  @override
+  String get hrStrapPermission => '藍牙權限已關閉。允許權限以配對腕帶。';
+
+  @override
+  String get hrStrapBluetoothOff => '藍牙已關閉。開啟藍牙以配對腕帶。';
+
+  @override
+  String get hrStrapScan => '搜尋心率帶';
+
+  @override
+  String get hrStrapStopScan => '停止搜尋';
+
+  @override
+  String get hrStrapForget => '忘記此心率帶';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '電量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm 次/分';
+  }
+
+  @override
+  String get hrStrapFound => '附近的心率帶';
+
+  @override
+  String get hrStrapEmptyScan => '還沒有發現心率帶。喚醒心率帶並放在身邊。';
+
+  @override
+  String get runStartTitle => '開始跑步';
+
+  @override
+  String get runSportRun => '跑步';
+
+  @override
+  String get runSportRide => '騎行';
+
+  @override
+  String get runTypeTitle => '類型';
+
+  @override
+  String get runTypeBase => '基礎';
+
+  @override
+  String get runTypeThreshold => '閾值';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '無氧';
+
+  @override
+  String get runTypeSprint => '衝刺';
+
+  @override
+  String get runTypeFree => '自由';
+
+  @override
+  String get runStart => '開始';
+
+  @override
+  String get runWaitingGps => '正在等待 GPS…';
+
+  @override
+  String get runLocationOff => '定位已關閉。允許定位以記錄這次跑步。';
+
+  @override
+  String get runDistance => '距離';
+
+  @override
+  String get runKm => '公里';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => '間歇';
+
+  @override
+  String get intervalWork => '訓練';
+
+  @override
+  String get intervalRecover => '恢復';
+
+  @override
+  String get intervalCooldown => '緩和';
+
+  @override
+  String get intervalAddStep => '新增步驟';
+
+  @override
+  String get intervalRepeat => '重複';
+
+  @override
+  String intervalStep(int n) {
+    return '步驟 $n';
+  }
+
+  @override
+  String get intervalEmpty => '還沒有間歇範本';
+
+  @override
+  String get intervalAddBlock => '新增組';
+
+  @override
+  String get intervalNew => '新增';
+
+  @override
+  String get intervalPlanned => '計畫';
+
+  @override
+  String get intervalActual => '實際';
+
+  @override
+  String get intervalInvalid => '新增名稱和至少一個步驟';
+
+  @override
+  String get runPace => '配速';
+
+  @override
+  String runZone(int zone) {
+    return '區間 $zone';
+  }
+
+  @override
+  String get runSplits => '分段';
+
+  @override
+  String get runLap => '圈';
+
+  @override
+  String get runPause => '暫停';
+
+  @override
+  String get runResume => '繼續';
+
+  @override
+  String get runStopHold => '長按結束';
+
+  @override
+  String get runHoldHint => '按住直到儲存';
+
+  @override
+  String get runSaved => '跑步已儲存';
+
+  @override
+  String get runSplitNow => '目前';
+
+  @override
+  String get runCueStart => '跑步開始';
+
+  @override
+  String get runCuePause => '已暫停';
+
+  @override
+  String get runCueResume => '繼續';
+
+  @override
+  String get runCueStop => '跑步結束';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n 公里，$time';
+  }
+
+  @override
+  String get runCueTooFast => '高於你的區間';
+
+  @override
+  String get runCueTooSlow => '低於你的區間';
+
+  @override
+  String get runCueMute => '關閉語音';
+
+  @override
+  String get runCueUnmute => '開啟語音';
+
+  @override
+  String get runResumeTitle => '有一段未完成的跑步';
+
+  @override
+  String get runResumeBody => '在儲存前被中斷了。';
+
+  @override
+  String get runResumeGo => '繼續';
+
+  @override
+  String get runResumeDrop => '捨棄';
+
+  @override
+  String get hrTitle => '心率';
+
+  @override
+  String get hrMaxHr => '最大心率';
+
+  @override
+  String get hrRestingHr => '靜息心率';
+
+  @override
+  String get hrRestingFallback => '沒有 Health Connect 資料 · 使用 60';
+
+  @override
+  String get hrUseHealth => '使用 Health Connect';
+
+  @override
+  String get hrZones => '區間';
+
+  @override
+  String get hrBands => '目標區間';
+
+  @override
+  String get hrBandReset => '重設';
+
+  @override
+  String get hrBandDefault => '預設';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => '次/分';
+
+  @override
+  String get runMoving => '移動時間';
+
+  @override
+  String get runSpeed => '速度';
+
+  @override
+  String get runAvgPace => '平均';
+
+  @override
+  String get runNow => '目前';
+
+  @override
+  String get runKph => '公里/時';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '本段 $time，配速 $pace 每公里，$hr 次/分，區間 $zone';
+  }
+
+  @override
+  String get runAutoPause => '自動暫停';
+
+  @override
+  String get runAutoPauseHint => '停下時自動暫停';
+
+  @override
+  String get runTreadmill => '跑步機';
+
+  @override
+  String get runTreadmillHint => '無 GPS；跑動時自行加入距離';
+
+  @override
+  String get runsTitle => '跑步';
+
+  @override
+  String get kindAll => '全部';
+
+  @override
+  String get runDeleted => '跑步已刪除';
+
+  @override
+  String get runsEmpty => '尚無跑步';
+
+  @override
+  String get runMissing => '無法讀取此跑步';
+
+  @override
+  String get runEditTitle => '編輯跑步';
+
+  @override
+  String get trainProfileTitle => '訓練';
+
+  @override
+  String get trainProfileHint => '你做什麼、想達成什麼';
+
+  @override
+  String get trainProfileAsk => '你做什麼？';
+
+  @override
+  String get trainProfileAim => '你想達成什麼？';
+
+  @override
+  String get trainLifting => '重量訓練';
+
+  @override
+  String get trainRunning => '跑步';
+
+  @override
+  String get trainCycling => '騎行';
+
+  @override
+  String get trainAimStrength => '增強力量';
+
+  @override
+  String get trainAimDistance => '提升距離';
+
+  @override
+  String get trainAimBoth => '兩者';
+
+  @override
+  String get trainAimHealth => '整體健康';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => '新增跑步小工具';
+
+  @override
+  String get addWeekRunWidget => '新增每週跑步小工具';
+
+  @override
+  String get addNextWorkoutWidget => '新增下次訓練小工具';
+
+  @override
+  String get nextWorkout => '下次訓練';
+
+  @override
+  String get widgetStyleSetting => '小工具主題';
+
+  @override
+  String get widgetStyleSystem => '跟隨系統';
+
+  @override
+  String get widgetRunToday => '今日跑步';
+
+  @override
+  String get widgetRunRest => '休息';
+
+  @override
+  String get restIsFine => '休息也沒關係。想動的時候再動。';
+
+  @override
+  String get restLightLift => '輕量訓練';
+
+  @override
+  String get restEasyRun => '輕鬆跑';
+
+  @override
+  String get sessionTarget => '目標';
+
+  @override
+  String get runGoalTitle => '跑步目標';
+
+  @override
+  String get runGoalSet => '設定每週距離目標';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第 $n 週 / 共 4 週';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '下週 $km km';
+  }
+
+  @override
+  String get runMigratedFrom => '來自較早的有氧紀錄';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '穩定';
+
+  @override
+  String get runPurposeSpeed => '速度';
+
+  @override
+  String get runPurposeLong => '長距離跑';
+
+  @override
+  String get runPurposeMarathonPace => '馬拉松配速';
+
+  @override
+  String get runPurposeTest => '測試';
+
+  @override
+  String get runPurposeCrossTraining => '交叉訓練';
+
+  @override
+  String get runPaceEasy => '輕鬆';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => '間歇';
+
+  @override
+  String get runPaceStrides => '衝刺跑';
+
+  @override
+  String get runTargetPace => '配速範圍';
+
+  @override
+  String get runTargetEffort => '努力程度';
+
+  @override
+  String get runTargetNone => '無目標';
+
+  @override
+  String get programmesTitle => '計畫';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '週數: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n週';
+  }
+
+  @override
+  String get programmeActivate => '啟用';
+
+  @override
+  String get programmeEmpty => '還沒有計畫。從目錄建立或匯入一個包。';
+
+  @override
+  String get programmeMissing => '找不到訓練';
+
+  @override
+  String get programmeMarkDone => '標記為已完成';
+
+  @override
+  String get programmeStartToday => '今天開始';
+
+  @override
+  String get programmeTodayTitle => '今日計畫';
+
+  @override
+  String programmeStartDate(String date) {
+    return '開始於 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '上一週';
+
+  @override
+  String get programmeNextWeek => '下一週';
+
+  @override
+  String get myWeeklyPlanName => '我的每週計畫';
+
+  @override
+  String get myWeeklyPlanHint => '你目前啟用的計畫不同。此處變更星期會更新我的每週計畫。';
+
+  @override
+  String get programmeBrowseFamilies => '可用計畫';
+
+  @override
+  String get programmeSaved => '已儲存計畫';
+
+  @override
+  String get programmeGoalHybrid => '混合';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => '半程馬拉松';
+
+  @override
+  String get programmeDistanceMarathon => '馬拉松';
+
+  @override
+  String get programmeTailor => '設定';
+
+  @override
+  String get programmeWizardTitle => '調整計畫';
+
+  @override
+  String get programmeEventDate => '活動日期（選填）';
+
+  @override
+  String get programmeStartDateTitle => '開始日期';
+
+  @override
+  String get programmeRecentRace => '近期比賽（選填）';
+
+  @override
+  String get programmeRaceMinutes => '比賽時間（分鐘）';
+
+  @override
+  String get programmeRaceDistanceKm => '距離（公里）';
+
+  @override
+  String get programmeWeeklyVolume => '目前每週量';
+
+  @override
+  String get programmeWeeklyRunKm => '每週跑步公里';
+
+  @override
+  String get programmeRunDays => '每週跑步天數';
+
+  @override
+  String get programmeLiftDays => '每週力量天數';
+
+  @override
+  String get programmeAvailableDays => '可用星期';
+
+  @override
+  String get programmeLongDay => '長跑 / 關鍵日';
+
+  @override
+  String get programmeStrengthDays => '偏好的力量日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最長訓練（分鐘）';
+
+  @override
+  String get programmeEquipmentFull => '完整健身房';
+
+  @override
+  String get programmeEquipmentHome => '家用啞鈴';
+
+  @override
+  String get programmePreviewAction => '預覽計畫';
+
+  @override
+  String get programmeEditSetup => '編輯設定';
+
+  @override
+  String get programmeSaveActivate => '儲存並啟用';
+
+  @override
+  String get programmeSavedToast => '計畫已開始';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '來源';
+
+  @override
+  String get programmeInvalidNumbers => '請檢查數字欄位：只能輸入數字。';
+
+  @override
+  String get programmeNeedDay => '至少選擇一個可用星期。';
+
+  @override
+  String get programmeClear => '清除';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分鐘';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '每週 $n 天';
+  }
+
+  @override
+  String get programmeEditTitle => '編輯計畫';
+
+  @override
+  String get programmeNewBlank => '新增空白計畫';
+
+  @override
+  String get programmeNewName => '新計畫';
+
+  @override
+  String get programmeAddWeek => '新增一週';
+
+  @override
+  String get programmeDuplicateWeek => '複製本週';
+
+  @override
+  String get programmeDeleteWeek => '刪除本週';
+
+  @override
+  String get programmeAddSlot => '新增訓練';
+
+  @override
+  String get programmeSlotEdit => '編輯訓練';
+
+  @override
+  String get programmeSlotLabel => '標籤';
+
+  @override
+  String get programmeSlotLabelHint => '例如 AM 或 PM';
+
+  @override
+  String get programmeRunSessions => '跑步訓練';
+
+  @override
+  String get programmeRoutines => '訓練動作';
+
+  @override
+  String get programmeNewRoutine => '新訓練';
+
+  @override
+  String get programmeEditRoutine => '編輯訓練';
+
+  @override
+  String get programmeOpenIntervalBuilder => '間歇建構器';
+
+  @override
+  String get programmeTargets => '目標';
+
+  @override
+  String get programmeEditTarget => '編輯目標';
+
+  @override
+  String get programmeManualTarget => '手動';
+
+  @override
+  String get programmeResetTarget => '使用訓練目標';
+
+  @override
+  String get programmePhase => '階段';
+
+  @override
+  String get programmeNameLabel => '名稱';
+
+  @override
+  String get programmeDeleteProgrammeTitle => '刪除計畫？';
+
+  @override
+  String get programmeDeleteProgrammeBody => '計畫和日程將被刪除。訓練和活動會保留。';
+
+  @override
+  String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => '我的計畫';
+
+  @override
+  String get programmeTabBrowse => '瀏覽';
+
+  @override
+  String get programmePhases => '階段';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '第 $from–$to 週';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 週／共 $total 週';
+  }
+
+  @override
+  String get programmeMoveUp => '上移';
+
+  @override
+  String get programmeMoveDown => '下移';
+
+  @override
+  String get programmeRemoveSlot => '移除課次';
+
+  @override
+  String get programmeWorkingSets => '工作組';
+
+  @override
+  String get programmeWarmupsKept => '熱身組維持不變；此設定適用於所有工作組。';
+
+  @override
+  String get programmeWorkingVaried => '今天的工作組各不相同。儲存後會統一成相同設定。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 個熱身組');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => '無';
+
+  @override
+  String get programmeRacePair => '請同時填寫比賽時間與距離，或兩項都留空。';
+
+  @override
+  String get programmeRacePositive => '比賽時間與距離必須大於零。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return '配速：$pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '部分數值已依歷史紀錄預填。預覽前可自由修改。';
+
+  @override
+  String get programmeActivePlan => '進行中的計畫';
+
+  @override
+  String get programmeNoActivePlan => '沒有進行中的計畫';
+
+  @override
+  String get programmeStartPlan => '開始計畫';
+
+  @override
+  String get programmeStartPlanBody => '選擇一個計畫，按週執行並完成它。';
+
+  @override
+  String get programmeChoosePlan => '選擇計畫';
+
+  @override
+  String get programmeSwitchPlan => '切換計畫';
+
+  @override
+  String get programmeSwitchHint => '開始新計畫會取代目前的計畫。';
+
+  @override
+  String get programmeImportPack => '匯入套件';
+
+  @override
+  String get programmeFinishPlan => '結束計畫';
+
+  @override
+  String get programmeFinishTitle => '結束這個計畫？';
+
+  @override
+  String get programmeFinishBody => '你可以隨時開始新計畫。已記錄的課次會保留在歷史中。';
+
+  @override
+  String get programmeRepeating => '每週重複計畫';
+
+  @override
+  String get programmeViewSchedule => '查看行程';
+
+  @override
+  String get programmeEditWeeklyPlan => '編輯每週計畫';
+
+  @override
+  String get programmeComplete => '計畫已完成';
+
+  @override
+  String get programmeCompleteBody => '做得好。準備好後就開始下一個計畫吧。';
+
+  @override
+  String get programmeStartNext => '開始下一個計畫';
+
+  @override
+  String get programmeStatWeeks => '週數';
+
+  @override
+  String get programmeStatSessions => '課次';
+
+  @override
+  String get programmeStatDistance => '距離';
+
+  @override
+  String get programmeRecommended => '為你推薦';
+
+  @override
+  String programmeShowAll(int n) {
+    return '查看全部 $n 個計畫';
+  }
+
+  @override
+  String get programmeShowFewer => '收合';
+
+  @override
+  String get programmeGoalGym => '健身房';
+
+  @override
+  String get programmeGoalRunning => '跑步';
+
+  @override
+  String get programmeGoalBoth => '兩者';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '每週 $min–$max 天';
+  }
+
+  @override
+  String get programmeExperience => '經驗';
+
+  @override
+  String get programmeDaysPerWeekLabel => '每週天數';
+
+  @override
+  String get programmeMoreOptions => '更多選項';
+
+  @override
+  String get programmeMoreOptionsHint => '訓練量、比賽、星期、器材、日期';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '查看全部 $n 週';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '隱藏多餘週';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 個課次');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次跑步');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次力量');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '每週';
+
+  @override
+  String get programmeAboutPlan => '關於此計畫';
+
+  @override
+  String get programmeScheduleTitle => '行程';
+
+  @override
+  String get programmePlanSettings => '計畫設定';
+
+  @override
+  String get programmeNoSessionsWeek => '本週沒有課次。';
+
+  @override
+  String get programmeChangeSession => '更換課次';
+
+  @override
+  String get programmeSessionLabel => '課次';
+
+  @override
+  String get programmeSelectDay => '選擇星期';
+
+  @override
+  String get programmeTrainingSuggestion => '訓練建議——請依身體感受調整。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '第 $week 週後已調整跑步量。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '第 $week 週後已下調跑步量。錯過的課次仍留在原定日期。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '第 $week 週後已更新力量目標。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return '賽事：$date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '還剩 $weeks 週', zero: '本週');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => '賽事日期已過';
+
+  @override
+  String get legal => '法律資訊';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => '此分支新增跑步、騎行、計畫與自適應進度功能。依 GPL-3.0 及附加署名條款授權。';
+
+  @override
+  String get licenceTerms => '授權與附加條款';
 }

@@ -8,6 +8,8 @@ import 'package:share_plus/share_plus.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/fit_export.dart';
+import '../log/activity_entry.dart';
+import '../log/training_log.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -40,7 +42,10 @@ class _StravaSheetState extends State<_StravaSheet> {
   @override
   void initState() {
     super.initState();
-    final list = [...fit.sessions]..sort((a, b) => b.date.compareTo(a.date));
+    final list = [
+      for (final s in fit.sessions)
+        if (TrainingLog.instance.kindOfSession(s) == ActivityKind.strength) s,
+    ]..sort((a, b) => b.date.compareTo(a.date));
     for (final s in list) {
       (_byDay[_key(s.day)] ??= []).add(s);
     }
@@ -223,7 +228,7 @@ Future<void> shareWorkoutFit(LoggedSession s) async {
     final dir = await getTemporaryDirectory();
     final d = s.date;
     final stamp = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-    final file = File('${dir.path}/GymMane $stamp.fit');
+    final file = File('${dir.path}/Soleus $stamp.fit');
     await file.writeAsBytes(workoutFit(s, pounds: fit.isLb));
     await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: t.exportForStravaHint));
   } catch (_) {}

@@ -20,6 +20,7 @@ import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fitnotes_backup.dart';
+import '../log/training_log.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
 import '../services/rest_alarm.dart';
@@ -49,11 +50,12 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
-import '../widgets/widget_showcase.dart';
+import 'adaptive_sheet.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
+import 'training_profile_sheet.dart';
 
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
+const _kRepoUrl = 'https://github.com/scotthawes/miles-and-metal';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
 const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
@@ -67,7 +69,6 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final id = section;
-    WidgetShowcase.warm(context);
     if (id == null) return _SettingsHome(screen: this);
     return RiseScope(
       id: 'settings-$id',
@@ -291,20 +292,74 @@ class SettingsScreen extends StatelessWidget {
                     (v) => fit.setWeightStep(double.parse(v)),
                     rowHint: t.weightStepHint,
                   ),
-                  _choiceRow(
-                    context,
-                    gc,
-                    PhosphorIconsRegular.trendUp,
-                    t.autoProgressSetting,
-                    [
-                      ('off', t.autoProgressOff, PhosphorIconsRegular.prohibit),
-                      ('weight', t.autoProgressWeight, PhosphorIconsRegular.barbell),
-                      ('reps', t.autoProgressReps, PhosphorIconsRegular.repeat),
-                    ],
-                    () => fit.autoProgress,
-                    fit.setAutoProgress,
-                    hint: t.autoProgressHint,
-                    rowHint: t.autoProgressRowHint,
+                  if (!fit.adaptiveOn)
+                    _choiceRow(
+                      context,
+                      gc,
+                      PhosphorIconsRegular.trendUp,
+                      t.autoProgressSetting,
+                      [
+                        ('off', t.autoProgressOff, PhosphorIconsRegular.prohibit),
+                        ('weight', t.autoProgressWeight, PhosphorIconsRegular.barbell),
+                        ('reps', t.autoProgressReps, PhosphorIconsRegular.repeat),
+                      ],
+                      () => fit.autoProgress,
+                      fit.setAutoProgress,
+                      hint: t.autoProgressHint,
+                      rowHint: t.autoProgressRowHint,
+                    ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () async {
+                      final turningOn = !fit.adaptiveOn;
+                      fit.setAdaptive(turningOn);
+                      if (!turningOn ||
+                          !fit.trainsDistance ||
+                          fit.weeklyRunTargetKm != null ||
+                          fit.hasProgrammeRunGoal ||
+                          fit.runGoalAsked) {
+                        return;
+                      }
+                      fit.markRunGoalAsked();
+                      final text = await askText(
+                        context,
+                        title: t.runGoalSet,
+                        initial: '20',
+                      );
+                      final km = double.tryParse((text ?? '').replaceAll(',', '.'));
+                      if (km != null) fit.setWeeklyRunTarget(km);
+                    },
+                    child: _prefRow(gc, PhosphorIconsRegular.trendUp, t.adaptiveSetting,
+                        TinySwitch(on: fit.adaptiveOn), hint: t.adaptiveRowHint),
+                  ),
+                  if (fit.adaptiveOn)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => showAdaptiveSheet(context),
+                      child: _prefRow(
+                        gc,
+                        PhosphorIconsRegular.target,
+                        t.adaptiveOptOutTitle,
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(
+                            '${fit.adaptiveOptOutCount}/${fit.adaptiveCandidates.length}',
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                        ]),
+                      ),
+                    ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showTrainingProfileSheet(context),
+                    child: _prefRow(
+                      gc,
+                      PhosphorIconsRegular.target,
+                      t.trainProfileTitle,
+                      Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                      hint: '${fit.profileName} · ${fit.aimName}',
+                    ),
                   ),
                   _choiceRow(
                     context,
@@ -435,6 +490,9 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 18),
           _linkGroup(gc, [
               (PhosphorIconsRegular.mapPin, t.placesLabel, fit.goPlaces),
+              (PhosphorIconsRegular.personSimpleRun, t.runsTitle, () => fit.pushRoute('runs')),
+              (PhosphorIconsRegular.heartbeat, t.hrStrapTitle, () => fit.pushRoute('strap')),
+              (PhosphorIconsRegular.gauge, t.hrTitle, () => fit.pushRoute('hr-settings')),
           ]),
         ];
       case 'alerts':
@@ -635,15 +693,29 @@ class SettingsScreen extends StatelessWidget {
         ];
       case 'widgets':
         return [
+          _card(gc, [
+            _choiceRow(
+              context,
+              gc,
+              PhosphorIconsRegular.moon,
+              t.widgetStyleSetting,
+              [
+                ('system', t.widgetStyleSystem, PhosphorIconsRegular.circleHalf),
+                ('light', t.lightTheme, PhosphorIconsRegular.sun),
+                ('dark', t.darkTheme, PhosphorIconsRegular.moon),
+                ('transparent', t.widgetStyleTransparent, PhosphorIconsRegular.squaresFour),
+              ],
+              () => fit.widgetScheme,
+              fit.setWidgetScheme,
+            ),
+          ]),
+          const SizedBox(height: 12),
           _linkGroup(gc, [
-              (PhosphorIconsRegular.squaresFour, t.addActivityWidget, () => _addWidget(context, 'HeatmapWidgetProvider')),
-              (PhosphorIconsRegular.chartBar, t.addStatsWidget, () => _addWidget(context, 'StatsWidgetProvider')),
+              (PhosphorIconsRegular.personSimpleRun, t.addRunWidget, () => _addWidget(context, 'RunTodayWidgetProvider')),
+              (PhosphorIconsRegular.chartBar, t.addWeekRunWidget, () => _addWidget(context, 'WeekRunWidgetProvider')),
+              (PhosphorIconsRegular.calendarCheck, t.addNextWorkoutWidget, () => _addWidget(context, 'NextWorkoutWidgetProvider')),
               (PhosphorIconsRegular.person, t.addBodyWidget, () => _addWidget(context, 'BodyWidgetProvider')),
-              (PhosphorIconsRegular.checkCircle, t.addTodayWidget, () => _addWidget(context, 'TodayWidgetProvider')),
-              (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
-          ], hints: [t.widgetHintActivity, t.widgetHintStats, t.widgetHintBody, t.widgetHintToday, t.widgetHintWeek]),
-          const SizedBox(height: 22),
-          const WidgetShowcase(),
+          ]),
         ];
       case 'data':
         return [
@@ -739,7 +811,9 @@ class SettingsScreen extends StatelessWidget {
         (t.miniRest, PhosphorIconsRegular.timer),
         (t.effortSetting, PhosphorIconsRegular.gauge),
         (t.weightStepSetting, PhosphorIconsRegular.barbell),
-        (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
+        if (!fit.adaptiveOn) (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
+        (t.adaptiveSetting, PhosphorIconsRegular.trendUp),
+        if (fit.adaptiveOn) (t.adaptiveOptOutTitle, PhosphorIconsRegular.target),
         (t.deloadSetting, PhosphorIconsRegular.feather),
         (t.voiceSetting, PhosphorIconsRegular.waveform),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),
@@ -754,6 +828,8 @@ class SettingsScreen extends StatelessWidget {
         (t.demoSizeTitle, PhosphorIconsRegular.filmStrip),
         (t.demoLoopTitle, PhosphorIconsRegular.repeat),
         (t.placesLabel, PhosphorIconsRegular.mapPin),
+        (t.hrStrapTitle, PhosphorIconsRegular.heartbeat),
+        (t.hrTitle, PhosphorIconsRegular.gauge),
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         (t.trainReminder, PhosphorIconsRegular.bellSimple),
@@ -774,11 +850,11 @@ class SettingsScreen extends StatelessWidget {
       ]),
       if (Platform.isAndroid || Platform.isIOS)
         _Category('widgets', PhosphorIconsRegular.squaresFour, _sectionTitle('widgets'), [
-          (t.addActivityWidget, PhosphorIconsRegular.squaresFour),
-          (t.addStatsWidget, PhosphorIconsRegular.chartBar),
+          (t.theme, PhosphorIconsRegular.moon),
+          (t.addRunWidget, PhosphorIconsRegular.personSimpleRun),
+          (t.addWeekRunWidget, PhosphorIconsRegular.chartBar),
+          (t.addNextWorkoutWidget, PhosphorIconsRegular.calendarCheck),
           (t.addBodyWidget, PhosphorIconsRegular.person),
-          (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
-          (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
@@ -1091,27 +1167,36 @@ class SettingsScreen extends StatelessWidget {
     }
     final dir = await getTemporaryDirectory();
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    final file = File('${dir.path}/gymmane-workouts-$stamp.csv');
-    await file.writeAsString(fit.exportCsv());
-    if (!context.mounted) return;
+    final files = <XFile>[];
+    if (fit.hasStrengthSessions) {
+      final file = File('${dir.path}/miles-metal-workouts-$stamp.csv');
+      await file.writeAsString(fit.exportCsv());
+      files.add(XFile(file.path));
+    }
+    if (TrainingLog.instance.runs.isNotEmpty) {
+      final file = File('${dir.path}/miles-metal-runs-$stamp.csv');
+      await file.writeAsString(fit.exportRunsCsv());
+      files.add(XFile(file.path));
+    }
+    if (files.isEmpty || !context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'GymMane workouts'),
+      ShareParams(files: files, subject: 'Soleus export'),
     );
   }
 
   Future<void> _clearWorkouts(BuildContext context) async {
-    if (fit.sessions.isEmpty) {
+    if (fit.sessions.isEmpty && TrainingLog.instance.runs.isEmpty) {
       _snack(context, t.clearWorkoutsNone);
       return;
     }
     final ok = await askConfirm(
       context,
-      title: t.clearWorkoutsTitle(fit.sessions.length),
+      title: t.clearWorkoutsTitle(fit.totalSessions),
       body: t.clearWorkoutsBody,
       confirmLabel: t.clearWorkoutsConfirm,
     );
     if (!ok) return;
-    fit.clearWorkouts();
+    await fit.clearWorkouts();
     if (context.mounted) _snack(context, t.clearWorkoutsDone);
   }
 
@@ -1130,11 +1215,11 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _exportBackup(BuildContext context) async {
     final dir = await getTemporaryDirectory();
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    final file = File('${dir.path}/gymmane-backup-$stamp.zip');
+    final file = File('${dir.path}/miles-metal-backup-$stamp.zip');
     await file.writeAsBytes(await buildBackupZip(), flush: true);
     if (!context.mounted) return;
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'GymMane backup'),
+      ShareParams(files: [XFile(file.path)], subject: 'Soleus backup'),
     );
   }
 

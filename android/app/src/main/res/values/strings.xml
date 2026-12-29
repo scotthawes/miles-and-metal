@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today">Today</string>
+    <string name="widget_week">Week</string>
+    <string name="widget_heatmap">Heatmap</string>
+    <string name="widget_stats">Stats</string>
+    <string name="widget_body">Body</string>
+    <string name="widget_calories">Calories</string>
+    <string name="widget_water">Water</string>
+    <string name="widget_protein">Protein</string>
+    <string name="widget_run_today">Run today</string>
+    <string name="widget_week_run">This week</string>
+    <string name="widget_next_workout">Next workout</string>
+</resources>

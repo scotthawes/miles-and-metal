@@ -1,3 +1,4 @@
+import '../runs/programmes/programme_model.dart';
 import 'workout.dart';
 
 class SessionSet {
@@ -17,8 +18,8 @@ class SessionSet {
 
   LoggedSet get logged => LoggedSet(reps, weight, kind: kind, rpe: rpe, sec: sec, km: km, note: note.trim());
 
-  SessionSet copy({bool done = false}) =>
-      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km);
+  SessionSet copy({bool done = false}) => SessionSet(reps, weight, done,
+      kind: kind, rpe: rpe, sec: sec, km: km, rest: rest, note: note);
 
   Map<String, dynamic> toJson() => {
         'r': reps,
@@ -45,15 +46,18 @@ class SessionSet {
 }
 
 class SessionExercise {
-  SessionExercise(this.id, this.name, this.primary, this.sets, {this.linkedNext = false, this.swappedFrom});
+  SessionExercise(this.id, this.name, this.primary, this.sets,
+      {this.linkedNext = false, this.swappedFrom, this.targetReps, this.targetWeight});
   final String id;
   final String name;
   final String primary;
   final List<SessionSet> sets;
   bool linkedNext;
   final String? swappedFrom;
+  final int? targetReps;
+  final double? targetWeight;
 
-  bool get hasUndone => sets.any((s) => !s.done);
+  bool get hasUndone => sets.any((s) => s.counts && !s.done);
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -62,6 +66,8 @@ class SessionExercise {
         's': sets.map((s) => s.toJson()).toList(),
         if (linkedNext) 'l': true,
         if (swappedFrom != null) 'sw': swappedFrom,
+        if (targetReps != null) 'tr': targetReps,
+        if (targetWeight != null) 'tw': targetWeight,
       };
   factory SessionExercise.fromJson(Map<String, dynamic> j) => SessionExercise(
         j['id'] as String,
@@ -70,6 +76,8 @@ class SessionExercise {
         (j['s'] as List).map((e) => SessionSet.fromJson((e as Map).cast<String, dynamic>())).toList(),
         linkedNext: j['l'] as bool? ?? false,
         swappedFrom: j['sw'] as String?,
+        targetReps: (j['tr'] as num?)?.toInt(),
+        targetWeight: (j['tw'] as num?)?.toDouble(),
       );
 }
 
@@ -82,6 +90,7 @@ class WorkoutSession {
   bool manual = false;
   bool deload = false;
   String? routineId;
+  ProgrammeSlotRef? programmeSlot;
   String? name;
   DateTime? loggedAt;
   DateTime? restEndsAt;
@@ -111,6 +120,7 @@ class WorkoutSession {
         if (manual) 'm': true,
         if (deload) 'dl': true,
         if (routineId != null) 'r': routineId,
+        if (programmeSlot != null) 'ps': programmeSlot!.toJson(),
         if (name != null) 'n': name,
         'at': loggedAt?.toIso8601String(),
         if (restEndsAt != null) 're': restEndsAt!.toIso8601String(),
@@ -128,6 +138,7 @@ class WorkoutSession {
     ..manual = j['m'] as bool? ?? false
     ..deload = j['dl'] as bool? ?? false
     ..routineId = j['r'] as String?
+    ..programmeSlot = ProgrammeSlotRef.tryParse(j['ps'])
     ..name = j['n'] as String?
     ..loggedAt = DateTime.tryParse((j['at'] as String?) ?? '')
     ..restEndsAt = DateTime.tryParse((j['re'] as String?) ?? '')

@@ -4,10 +4,13 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
+import '../log/training_log.dart';
 import '../models/exercise.dart';
 import '../models/nutrition.dart';
 import '../models/note.dart';
 import '../models/progress_shot.dart';
+import '../runs/model/run_session.dart';
+import '../runs/store/run_store.dart';
 import '../state/fit_state.dart';
 import 'alarm_store.dart';
 import 'local_store.dart';
@@ -22,12 +25,14 @@ const String _momentsDir = 'moments';
 const String _foodsDir = 'foods';
 const String _passesDir = 'passes';
 const String _alarmDir = 'alarm';
+const String _runsDir = 'runs';
 
 bool looksLikeZip(Uint8List b) =>
     b.length > 4 && b[0] == 0x50 && b[1] == 0x4B && (b[2] == 0x03 || b[2] == 0x05 || b[2] == 0x07);
 
 Future<Uint8List> buildBackupZip() async {
   final data = fit.toJson();
+  data['runsIncluded'] = true;
   final archive = Archive();
   final used = <String>{};
   final paths = <String, String>{};
@@ -117,6 +122,13 @@ Future<Uint8List> buildBackupZip() async {
       final bytes = await File(alarmPath).readAsBytes();
       archive.addFile(ArchiveFile.noCompress('$_alarmDir/$alarm', bytes.length, bytes));
     } catch (_) {}
+  }
+
+  for (final summary in await RunStore.instance.list()) {
+    final run = await RunStore.instance.load(summary.id);
+    if (run == null) continue;
+    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(run.toJson())));
+    archive.addFile(ArchiveFile.noCompress('$_runsDir/${run.id}.json', bytes.length, bytes));
   }
 
   archive.addFile(
@@ -267,6 +279,23 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   } else {
     await fit.clearAlarmSound();
   }
+
+  if (data['runsIncluded'] == true) {
+    final ids = <String>{};
+    for (final file in archive.files) {
+      if (!file.isFile || !file.name.startsWith('$_runsDir/') || !file.name.endsWith('.json')) continue;
+      final bytes = file.readBytes();
+      if (bytes == null) continue;
+      try {
+        final run = RunSession.fromJson(
+            (jsonDecode(utf8.decode(bytes)) as Map).cast<String, dynamic>());
+        if (await RunStore.instance.save(run)) ids.add(run.id);
+      } catch (_) {}
+    }
+    await RunStore.instance.keepOnly(ids);
+  }
+  await RunStore.instance.rebuildIndex();
+  await TrainingLog.instance.hydrate();
   return true;
 }
 

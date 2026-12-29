@@ -3,12 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/activity_entry.dart';
+import '../log/metrics.dart';
+import '../log/training_log.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
+import '../runs/ui/run_history_card.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
 import 'progress_screen.dart';
@@ -19,8 +23,15 @@ class HistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    return AnimatedBuilder(
+      animation: Listenable.merge([fit, TrainingLog.instance]),
+      builder: (context, _) => _page(context, gc),
+    );
+  }
+
+  Widget _page(BuildContext context, GymColors gc) {
     final month = fit.historyMonth;
-    final list = fit.sessionsInMonth(month);
+    final list = TrainingLog.instance.activitiesInMonth(month);
     final records = fit.recordsBySession();
     return RiseScope(
       id: 'history',
@@ -50,7 +61,7 @@ class HistoryScreen extends StatelessWidget {
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               const SizedBox(height: 10),
               for (var i = 0; i < list.length; i++) ...[
-                Rise(index: i + 1, child: WorkoutHistoryCard(session: list[i], records: records[list[i]] ?? 0)),
+                Rise(index: i + 1, child: _entryCard(list[i], records)),
                 const SizedBox(height: 10),
               ],
             ],
@@ -59,6 +70,11 @@ class HistoryScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _entryCard(ActivityEntry entry, Map<LoggedSession, int> records) => switch (entry) {
+        StrengthEntry(:final session) => WorkoutHistoryCard(session: session, records: records[session] ?? 0),
+        CardioEntry(:final run) => RunHistoryCard(run: run),
+      };
 
   Widget _empty(GymColors gc) => Container(
         padding: const EdgeInsets.symmetric(vertical: 34, horizontal: 24),
@@ -84,11 +100,16 @@ class _MonthCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = fit.monthSummary(month);
-    final before = fit.monthSummary(DateTime(month.year, month.month - 1));
-    final trained = {for (final s in fit.sessionsInMonth(month)) s.day.day};
-    final hours = now.seconds ~/ 3600;
-    final minutes = (now.seconds % 3600) ~/ 60;
+    final now = TrainingLog.instance.metricsInMonth(month);
+    final before = TrainingLog.instance.metricsInMonth(DateTime(month.year, month.month - 1));
+    final trained = {for (final day in TrainingLog.instance.trainedDaysInMonth(month)) day.day};
+    final activities = (now[ActivityMetric.activityCount] ?? 0).toInt();
+    final previous = (before[ActivityMetric.activityCount] ?? 0).toInt();
+    final seconds = (now[ActivityMetric.duration] ?? 0).toInt();
+    final distance = now[ActivityMetric.distance];
+    final volume = now[ActivityMetric.volume];
+    final hours = seconds ~/ 3600;
+    final minutes = (seconds % 3600) ~/ 60;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
@@ -104,10 +125,10 @@ class _MonthCard extends StatelessWidget {
         ]),
         const SizedBox(height: 16),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _stat(gc, '${now.workouts}', t.statWorkouts.toUpperCase(), now.workouts - before.workouts),
+          _stat(gc, '$activities', t.statWorkouts.toUpperCase(), activities - previous),
           _stat(gc, hours > 0 ? '${hours}h ${minutes.toString().padLeft(2, '0')}' : '${minutes}m', t.timeCaps, null),
-          _stat(gc, '${now.sets}', t.setsCaps, null),
-          _stat(gc, fit.volumeLabel(now.volume), t.volume, null),
+          _stat(gc, distance == null ? '—' : fit.distanceLabel(distance.toDouble() / 1000), t.runDistance, null),
+          _stat(gc, volume == null ? '—' : fit.volumeLabel(volume.toDouble()), t.volume, null),
         ]),
         const SizedBox(height: 16),
         Container(height: 1, color: gc.border),
@@ -235,6 +256,7 @@ class WorkoutHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final s = session;
+    final isStrength = TrainingLog.instance.kindOfSession(s) == ActivityKind.strength;
     final start = TimeOfDay.fromDateTime(s.day);
     final clock = MaterialLocalizations.of(context)
         .formatTimeOfDay(start, alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context));
@@ -273,14 +295,16 @@ class WorkoutHistoryCard extends StatelessWidget {
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 6),
                 Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
-                        .join(' · '),
+                    isStrength
+                        ? [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                            .join(' · ')
+                        : [t.kindCardio, t.exerciseCount(s.exercises.length), if (s.durationSec >= 60) '${(s.durationSec / 60).round()} min'].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
               ]),
             ),
-            if (records > 0) ...[
+            if (isStrength && records > 0) ...[
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -309,6 +333,13 @@ class WorkoutHistoryCard extends StatelessWidget {
   }
 
   Widget _line(GymColors gc, LoggedExercise e) {
+    if (TrainingLog.instance.kindOfSession(session) != ActivityKind.strength) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(t.catalogName(e.id, e.name),
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+      );
+    }
     final top = fit.topSetOf(e);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),

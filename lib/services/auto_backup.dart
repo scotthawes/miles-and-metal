@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../log/training_log.dart';
 import '../state/fit_state.dart';
 import 'backup_zip.dart';
 import 'local_store.dart';
@@ -32,7 +33,7 @@ class AutoBackup extends ChangeNotifier {
   int _lastCrc = 0;
   bool failed = false;
   bool running = false;
-  int _seenSessions = -1;
+  int _seenActivities = -1;
   Timer? _afterWorkout;
 
   bool get hasFolder => folderUri.isNotEmpty;
@@ -40,8 +41,9 @@ class AutoBackup extends ChangeNotifier {
   void init() {
     _load();
     if (!supported) return;
-    _seenSessions = fit.sessions.length;
-    fit.addListener(_onFit);
+    _seenActivities = fit.sessions.length + TrainingLog.instance.runs.length;
+    fit.addListener(_onActivity);
+    TrainingLog.instance.addListener(_onActivity);
     unawaited(_checkFolder());
     Timer(const Duration(seconds: 8), onLeave);
   }
@@ -115,11 +117,21 @@ class AutoBackup extends ChangeNotifier {
     _save();
   }
 
-  void _onFit() {
-    final count = fit.sessions.length;
-    final grew = _seenSessions >= 0 && count > _seenSessions;
-    _seenSessions = count;
-    if (!grew || mode != AutoBackupMode.workout) return;
+  static bool shouldBackupAfterActivity({
+    required int before,
+    required int after,
+    required AutoBackupMode mode,
+  }) =>
+      before >= 0 && after > before && mode == AutoBackupMode.workout;
+
+  static int digestCrc(Map<String, dynamic> gym, String runDigest) => getCrc32(
+      utf8.encode('${jsonEncode(Store.finite(gym))}|$runDigest'));
+
+  void _onActivity() {
+    final count = fit.sessions.length + TrainingLog.instance.runs.length;
+    final grew = shouldBackupAfterActivity(before: _seenActivities, after: count, mode: mode);
+    _seenActivities = count;
+    if (!grew) return;
     _afterWorkout?.cancel();
     _afterWorkout = Timer(const Duration(seconds: 3), () => unawaited(run()));
   }
@@ -157,7 +169,7 @@ class AutoBackup extends ChangeNotifier {
 
   Future<bool> _write(bool force) async {
     fit.persistNow();
-    final crc = getCrc32(utf8.encode(jsonEncode(Store.finite(fit.toJson()))));
+    final crc = digestCrc(fit.toJson(), TrainingLog.instance.digest);
     if (!force && crc == _lastCrc && lastAt != null) {
       lastAt = DateTime.now();
       return true;

@@ -1139,6 +1139,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareFailed => 'Nie udało się utworzyć karty';
 
   @override
+  String get runExportFailed => 'Nie udało się wyeksportować biegu';
+
+  @override
   String get shareWeekOf => 'OSTATNIE 7 DNI';
 
   @override
@@ -1414,7 +1417,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Wybierz kopię .zip (lub starszy .json) wyeksportowaną z GymMane. Zastąpi ona bieżące dane, w tym multimedia.';
+      'Wybierz kopię .zip (lub starszy .json) wyeksportowaną z Soleus. Zastąpi ona bieżące dane, w tym multimedia.';
 
   @override
   String get import => 'Importuj';
@@ -1466,7 +1469,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'O GymMane';
+  String get aboutGymmane => 'O Soleus';
 
   @override
   String get yourProfile => 'TWÓJ PROFIL';
@@ -2070,7 +2073,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get planNothing => 'Żadne ćwiczenie z tego pliku nie pasuje do twojej biblioteki';
 
   @override
-  String get planFailed => 'Ten plik nie jest planem, który GymMane potrafi odczytać';
+  String get planFailed => 'Ten plik nie jest planem, który Soleus potrafi odczytać';
 
   @override
   String get routineGroup => 'Grupa';
@@ -2225,7 +2228,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane nigdy nie łączy się bezpośrednio z AI. Eksportujesz listę ćwiczeń, wklejasz ją do używanego asystenta, a potem importujesz jego odpowiedź. Nic samo nie opuszcza telefonu.';
+      'Soleus nigdy nie łączy się bezpośrednio z AI. Eksportujesz listę ćwiczeń, wklejasz ją do używanego asystenta, a potem importujesz jego odpowiedź. Nic samo nie opuszcza telefonu.';
 
   @override
   String aiMissing(int n) {
@@ -2251,7 +2254,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get awardFirstStepName => 'Pierwszy krok';
 
   @override
-  String get awardFirstStepLine => 'Witaj w GymMane. Ten dostajesz w prezencie.';
+  String get awardFirstStepLine => 'Witaj w Soleus. Ten dostajesz w prezencie.';
 
   @override
   String get awardFirstWorkoutName => 'Pierwszy trening';
@@ -2850,14 +2853,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: otwórz plik w GymMane, aby go dodać.';
+    return '$name: otwórz plik w Soleus, aby go dodać.';
   }
 
   @override
   String get importRoutines => 'Importuj rutyny';
 
   @override
-  String get importPasteHint => 'Wklej tu rutynę: udostępnioną z GymMane, odpowiedź AI, JSON lub CSV.';
+  String get importPasteHint => 'Wklej tu rutynę: udostępnioną z Soleus, odpowiedź AI, JSON lub CSV.';
 
   @override
   String get pasteAction => 'Wklej';
@@ -2899,7 +2902,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get nothingToImport => 'Nic tu nie da się zaimportować';
 
   @override
-  String get aiStepCopy => 'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta GymMane.';
+  String get aiStepCopy =>
+      'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta Soleus.';
 
   @override
   String get aiStepAsk =>
@@ -3049,7 +3053,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Wyślij ją partnerowi, znajomemu lub rodzinie. Dostaną mały plik, który otwiera się w GymMane i dodaje rutynę jednym dotknięciem, z seriami i ciężarami.';
+      'Wyślij ją partnerowi, znajomemu lub rodzinie. Dostaną mały plik, który otwiera się w Soleus i dodaje rutynę jednym dotknięciem, z seriami i ciężarami.';
 
   @override
   String get removedFromRoutine => 'Usunięto z rutyny';
@@ -3199,7 +3203,8 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odczytuje tylko liczbę kroków. Nie czyta nic innego i nigdy nie zapisuje w Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Twoje kroki zostają w telefonie. GymMane nigdy nie łączy się z internetem.';
+  String get stepsInfoLocal =>
+      'Twoje kroki zostają w telefonie. Soleus nigdy nie łączy się z internetem.';
 
   @override
   String get stepsInfoOff => 'Możesz to wyłączyć w każdej chwili w Ustawieniach lub w Health Connect.';
@@ -3731,6 +3736,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get weightStepSetting => 'Krok ciężaru';
+
+  @override
+  String get adaptiveSetting => 'Progresja adaptacyjna';
+
+  @override
+  String get adaptiveRowHint =>
+      'Każde ćwiczenie w planie rozwija się na podstawie tego, co naprawdę podniosłeś';
+
+  @override
+  String get adaptiveOptOutTitle => 'Bez progresji';
+
+  @override
+  String get adaptiveOptOutHint => 'Wyłącz ćwiczenie, a zachowa powtórzenia i obciążenie z planu.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Dodaj ćwiczenie siłowe do planu, aby móc wybierać.';
 
   @override
   String get weightStepHint => 'Ile dodają przyciski − i +';
@@ -4647,7 +4668,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Prosty sposób na zapisywanie posiłków, wody, białka i suplementów tuż obok treningów. GymMane to przede wszystkim aplikacja na siłownię: odżywianie jest po to, żebyś miał wszystko w jednym miejscu, a nie żeby zastąpić aplikację dietetyczną.';
+      'Prosty sposób na zapisywanie posiłków, wody, białka i suplementów tuż obok treningów. Soleus to przede wszystkim aplikacja na siłownię: odżywianie jest po to, żebyś miał wszystko w jednym miejscu, a nie żeby zastąpić aplikację dietetyczną.';
 
   @override
   String get nutritionAboutScanTitle => 'Bez skanera, nigdy';
@@ -4661,7 +4682,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Aplikacja zawiera ponad 500 produktów ze zdjęciami. Możesz dodawać własne, zmieniać ich zdjęcia i edytować wartości. Wszystko zostaje w twoim telefonie, jak cała reszta GymMane.';
+      'Aplikacja zawiera ponad 500 produktów ze zdjęciami. Możesz dodawać własne, zmieniać ich zdjęcia i edytować wartości. Wszystko zostaje w twoim telefonie, jak cała reszta Soleus.';
 
   @override
   String get nutritionAboutBetaTitle => 'Wciąż w becie';
@@ -4727,7 +4748,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5628,7 +5649,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Ułóż kroki od najłatwiejszego do najtrudniejszego. Gdy zrobisz 3 serie po 8 dwa treningi z rzędu (5 w wolnych), GymMane zaproponuje następny.';
+      'Ułóż kroki od najłatwiejszego do najtrudniejszego. Gdy zrobisz 3 serie po 8 dwa treningi z rzędu (5 w wolnych), Soleus zaproponuje następny.';
 
   @override
   String get ladderBuiltIn =>
@@ -6631,13 +6652,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane jest darmowy i zawsze będzie, bez reklam i bez haczyków.\n\nJeśli pomaga ci trenować, postawienie mi kawy poprawi mi dzień ☕\nA jeśli nie możesz, nic nie szkodzi: gwiazdka na GitHubie też ⭐';
+      'Soleus jest darmowy i zawsze będzie, bez reklam i bez haczyków.\n\nJeśli pomaga ci trenować, postawienie mi kawy poprawi mi dzień ☕\nA jeśli nie możesz, nic nie szkodzi: gwiazdka na GitHubie też ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -7210,7 +7231,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -7365,4 +7386,957 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Pasek tętna';
+
+  @override
+  String get hrStrapHint =>
+      'Powiąż raz pasek na klatkę piersiową lub ramię. Każdy bieg będzie pokazywał tętno na żywo; bez paska bieg i tak otrzyma tętno z Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Brak paska';
+
+  @override
+  String get hrStrapSearching => 'Szukam…';
+
+  @override
+  String get hrStrapConnected => 'Połączono';
+
+  @override
+  String get hrStrapReconnecting => 'Ponowne łączenie…';
+
+  @override
+  String get hrStrapFailed => 'Brak połączenia';
+
+  @override
+  String get hrStrapPermission => 'Uprawnienie Bluetooth jest wyłączone. Zezwól na nie, aby sparować opaskę.';
+
+  @override
+  String get hrStrapBluetoothOff => 'Bluetooth jest wyłączony. Włącz go, aby sparować opaskę.';
+
+  @override
+  String get hrStrapScan => 'Szukaj pasków';
+
+  @override
+  String get hrStrapStopScan => 'Zatrzymaj szukanie';
+
+  @override
+  String get hrStrapForget => 'Zapomnij ten pasek';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'Bateria $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm uderzeń/min';
+  }
+
+  @override
+  String get hrStrapFound => 'Paski w pobliżu';
+
+  @override
+  String get hrStrapEmptyScan => 'Nie znaleziono jeszcze pasków. Obudź pasek i trzymaj go blisko.';
+
+  @override
+  String get runStartTitle => 'Rozpocznij bieg';
+
+  @override
+  String get runSportRun => 'Bieg';
+
+  @override
+  String get runSportRide => 'Rower';
+
+  @override
+  String get runTypeTitle => 'TYP';
+
+  @override
+  String get runTypeBase => 'Baza';
+
+  @override
+  String get runTypeThreshold => 'Próg';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Beztlenowy';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Dowolny';
+
+  @override
+  String get runStart => 'START';
+
+  @override
+  String get runWaitingGps => 'Czekam na GPS…';
+
+  @override
+  String get runLocationOff => 'Lokalizacja jest wyłączona. Zezwól na nią, aby nagrać ten bieg.';
+
+  @override
+  String get runDistance => 'DYSTANS';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => 'Interwały';
+
+  @override
+  String get intervalWork => 'Praca';
+
+  @override
+  String get intervalRecover => 'Odpoczynek';
+
+  @override
+  String get intervalCooldown => 'Wychłodzenie';
+
+  @override
+  String get intervalAddStep => 'Dodaj krok';
+
+  @override
+  String get intervalRepeat => 'Powtórz';
+
+  @override
+  String intervalStep(int n) {
+    return 'Krok $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Brak szablonów interwałów';
+
+  @override
+  String get intervalAddBlock => 'Dodaj blok';
+
+  @override
+  String get intervalNew => 'Nowy';
+
+  @override
+  String get intervalPlanned => 'Plan';
+
+  @override
+  String get intervalActual => 'Wykonano';
+
+  @override
+  String get intervalInvalid => 'Dodaj nazwę i co najmniej jeden krok';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Strefa $zone';
+  }
+
+  @override
+  String get runSplits => 'Odcinki';
+
+  @override
+  String get runLap => 'OKRĄŻENIE';
+
+  @override
+  String get runPause => 'PAUZA';
+
+  @override
+  String get runResume => 'WZNÓW';
+
+  @override
+  String get runStopHold => 'PRZYTRZYMAJ, BY ZATRZYMAĆ';
+
+  @override
+  String get runHoldHint => 'Przytrzymaj, aż się zapisze';
+
+  @override
+  String get runSaved => 'Bieg zapisany';
+
+  @override
+  String get runSplitNow => 'TERAZ';
+
+  @override
+  String get runCueStart => 'Bieg rozpoczęty';
+
+  @override
+  String get runCuePause => 'Pauza';
+
+  @override
+  String get runCueResume => 'Wracamy';
+
+  @override
+  String get runCueStop => 'Bieg zakończony';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km w $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Jesteś powyżej strefy';
+
+  @override
+  String get runCueTooSlow => 'Jesteś poniżej strefy';
+
+  @override
+  String get runCueMute => 'Wycisz komunikaty';
+
+  @override
+  String get runCueUnmute => 'Włącz komunikaty';
+
+  @override
+  String get runResumeTitle => 'Zostawiłeś niedokończony bieg';
+
+  @override
+  String get runResumeBody => 'Przerwano go przed zapisaniem.';
+
+  @override
+  String get runResumeGo => 'WZNÓW';
+
+  @override
+  String get runResumeDrop => 'ODRZUĆ';
+
+  @override
+  String get hrTitle => 'Tętno';
+
+  @override
+  String get hrMaxHr => 'Maks. tętno';
+
+  @override
+  String get hrRestingHr => 'Tętno spoczynkowe';
+
+  @override
+  String get hrRestingFallback => 'Brak danych Health Connect · używam 60';
+
+  @override
+  String get hrUseHealth => 'UŻYJ HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Strefy';
+
+  @override
+  String get hrBands => 'Strefy docelowe';
+
+  @override
+  String get hrBandReset => 'PRZYWRÓĆ';
+
+  @override
+  String get hrBandDefault => 'Domyślna';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'uderz./min';
+
+  @override
+  String get runMoving => 'W ruchu';
+
+  @override
+  String get runSpeed => 'Prędkość';
+
+  @override
+  String get runAvgPace => 'Śred.';
+
+  @override
+  String get runNow => 'Teraz';
+
+  @override
+  String get runKph => 'km/h';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time na odcinku, $pace na kilometr, $hr uderzeń, strefa $zone';
+  }
+
+  @override
+  String get runAutoPause => 'Auto-pauza';
+
+  @override
+  String get runAutoPauseHint => 'Pauzuje, gdy stoisz';
+
+  @override
+  String get runTreadmill => 'Bieżnia';
+
+  @override
+  String get runTreadmillHint => 'Bez GPS; dodawaj dystans na bieżąco';
+
+  @override
+  String get runsTitle => 'Biegi';
+
+  @override
+  String get kindAll => 'Wszystko';
+
+  @override
+  String get runDeleted => 'Bieg usunięty';
+
+  @override
+  String get runsEmpty => 'Brak biegów';
+
+  @override
+  String get runMissing => 'Nie można odczytać tego biegu';
+
+  @override
+  String get runEditTitle => 'Edytuj bieg';
+
+  @override
+  String get trainProfileTitle => 'Trening';
+
+  @override
+  String get trainProfileHint => 'Co robisz i do czego dążysz';
+
+  @override
+  String get trainProfileAsk => 'Co robisz?';
+
+  @override
+  String get trainProfileAim => 'Do czego dążysz?';
+
+  @override
+  String get trainLifting => 'Siłownia';
+
+  @override
+  String get trainRunning => 'Bieganie';
+
+  @override
+  String get trainCycling => 'Rower';
+
+  @override
+  String get trainAimStrength => 'Siła';
+
+  @override
+  String get trainAimDistance => 'Dystans';
+
+  @override
+  String get trainAimBoth => 'Oba';
+
+  @override
+  String get trainAimHealth => 'Zdrowie';
+
+  @override
+  String get widgetStyleTransparent => 'Przezroczysty';
+
+  @override
+  String get addRunWidget => 'Dodaj widget biegania';
+
+  @override
+  String get addWeekRunWidget => 'Dodaj widget tygodniowego biegania';
+
+  @override
+  String get addNextWorkoutWidget => 'Dodaj widget następnego treningu';
+
+  @override
+  String get nextWorkout => 'Następny trening';
+
+  @override
+  String get widgetStyleSetting => 'Motyw widżetów';
+
+  @override
+  String get widgetStyleSystem => 'System';
+
+  @override
+  String get widgetRunToday => 'Dzisiejszy bieg';
+
+  @override
+  String get widgetRunRest => 'Odpoczynek';
+
+  @override
+  String get restIsFine => 'Odpoczynek jest w porządku. Ruszaj się tylko, jeśli masz ochotę.';
+
+  @override
+  String get restLightLift => 'Lekki trening';
+
+  @override
+  String get restEasyRun => 'Spokojny bieg';
+
+  @override
+  String get sessionTarget => 'Cel';
+
+  @override
+  String get runGoalTitle => 'Cel biegania';
+
+  @override
+  String get runGoalSet => 'Ustaw tygodniowy dystans';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Tydzień $n z 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Następny $km km';
+  }
+
+  @override
+  String get runMigratedFrom => 'Z wcześniejszego dziennika cardio';
+
+  @override
+  String get runPurpose => 'Cel';
+
+  @override
+  String get runPurposeSteady => 'Równe tempo';
+
+  @override
+  String get runPurposeSpeed => 'Szybkość';
+
+  @override
+  String get runPurposeLong => 'Długi bieg';
+
+  @override
+  String get runPurposeMarathonPace => 'Tempo maratonu';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Trening uzupełniający';
+
+  @override
+  String get runPaceEasy => 'Spokojny';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'Interwały';
+
+  @override
+  String get runPaceStrides => 'Przebieżki';
+
+  @override
+  String get runTargetPace => 'Zakres tempa';
+
+  @override
+  String get runTargetEffort => 'Wysiłek';
+
+  @override
+  String get runTargetNone => 'Brak celu';
+
+  @override
+  String get programmesTitle => 'Programy';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Tygodnie: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Tydzień $n';
+  }
+
+  @override
+  String get programmeActivate => 'Aktywuj';
+
+  @override
+  String get programmeEmpty => 'Brak programów. Utwórz jeden z katalogu lub zaimportuj pakiet.';
+
+  @override
+  String get programmeMissing => 'Nie znaleziono sesji';
+
+  @override
+  String get programmeMarkDone => 'Oznacz jako wykonane';
+
+  @override
+  String get programmeStartToday => 'Zacznij dziś';
+
+  @override
+  String get programmeTodayTitle => 'Dzisiejszy program';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Zaczyna się $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Poprzedni tydzień';
+
+  @override
+  String get programmeNextWeek => 'Następny tydzień';
+
+  @override
+  String get myWeeklyPlanName => 'Mój plan tygodniowy';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'Twój aktywny program jest inny. Zmiany dni tutaj aktualizują Mój plan tygodniowy.';
+
+  @override
+  String get programmeBrowseFamilies => 'Dostępne programy';
+
+  @override
+  String get programmeSaved => 'Zapisane programy';
+
+  @override
+  String get programmeGoalHybrid => 'Hybrydowy';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Półmaraton';
+
+  @override
+  String get programmeDistanceMarathon => 'Maraton';
+
+  @override
+  String get programmeTailor => 'Ustaw';
+
+  @override
+  String get programmeWizardTitle => 'Dostosuj program';
+
+  @override
+  String get programmeEventDate => 'Data wydarzenia (opcjonalnie)';
+
+  @override
+  String get programmeStartDateTitle => 'Data startu';
+
+  @override
+  String get programmeRecentRace => 'Ostatni bieg (opcjonalnie)';
+
+  @override
+  String get programmeRaceMinutes => 'Czas biegu (min)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Dystans (km)';
+
+  @override
+  String get programmeWeeklyVolume => 'Obecny wolumen tygodniowy';
+
+  @override
+  String get programmeWeeklyRunKm => 'Km biegu na tydzień';
+
+  @override
+  String get programmeRunDays => 'Dni biegania na tydzień';
+
+  @override
+  String get programmeLiftDays => 'Dni siły na tydzień';
+
+  @override
+  String get programmeAvailableDays => 'Dostępne dni';
+
+  @override
+  String get programmeLongDay => 'Długi / kluczowy dzień';
+
+  @override
+  String get programmeStrengthDays => 'Preferowane dni siły';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Maks. sesja (min)';
+
+  @override
+  String get programmeEquipmentFull => 'Pełna siłownia';
+
+  @override
+  String get programmeEquipmentHome => 'Hantle w domu';
+
+  @override
+  String get programmePreviewAction => 'Podgląd planu';
+
+  @override
+  String get programmeEditSetup => 'Edytuj ustawienia';
+
+  @override
+  String get programmeSaveActivate => 'Zapisz i aktywuj';
+
+  @override
+  String get programmeSavedToast => 'Plan rozpoczęty';
+
+  @override
+  String get programmeWarnings => 'Ostrzeżenia';
+
+  @override
+  String get programmeSource => 'Źródło';
+
+  @override
+  String get programmeInvalidNumbers => 'Sprawdź pola liczbowe: używaj tylko liczb.';
+
+  @override
+  String get programmeNeedDay => 'Wybierz co najmniej jeden dostępny dzień.';
+
+  @override
+  String get programmeClear => 'Wyczyść';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n dni/tydzień';
+  }
+
+  @override
+  String get programmeEditTitle => 'Edytuj program';
+
+  @override
+  String get programmeNewBlank => 'Nowy pusty program';
+
+  @override
+  String get programmeNewName => 'Nowy program';
+
+  @override
+  String get programmeAddWeek => 'Dodaj tydzień';
+
+  @override
+  String get programmeDuplicateWeek => 'Duplikuj tydzień';
+
+  @override
+  String get programmeDeleteWeek => 'Usuń tydzień';
+
+  @override
+  String get programmeAddSlot => 'Dodaj sesję';
+
+  @override
+  String get programmeSlotEdit => 'Edytuj sesję';
+
+  @override
+  String get programmeSlotLabel => 'Etykieta';
+
+  @override
+  String get programmeSlotLabelHint => 'np. AM lub PM';
+
+  @override
+  String get programmeRunSessions => 'Sesje biegowe';
+
+  @override
+  String get programmeRoutines => 'Rutyny';
+
+  @override
+  String get programmeNewRoutine => 'Nowa rutyna';
+
+  @override
+  String get programmeEditRoutine => 'Edytuj rutynę';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Kreator interwałów';
+
+  @override
+  String get programmeTargets => 'Cele';
+
+  @override
+  String get programmeEditTarget => 'Edytuj cel';
+
+  @override
+  String get programmeManualTarget => 'Ręczny';
+
+  @override
+  String get programmeResetTarget => 'Użyj celu rutyny';
+
+  @override
+  String get programmePhase => 'Faza';
+
+  @override
+  String get programmeNameLabel => 'Nazwa';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Usunąć program?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'Program i harmonogram zostaną usunięte. Rutyny i aktywności zostają.';
+
+  @override
+  String get programmeSeconds => 'Sekundy';
+
+  @override
+  String get programmeTabPlan => 'Mój plan';
+
+  @override
+  String get programmeTabBrowse => 'Przeglądaj';
+
+  @override
+  String get programmePhases => 'Fazy';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Tygodnie $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Tydzień $n z $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Przenieś w górę';
+
+  @override
+  String get programmeMoveDown => 'Przenieś w dół';
+
+  @override
+  String get programmeRemoveSlot => 'Usuń sesję';
+
+  @override
+  String get programmeWorkingSets => 'Serie robocze';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Serie rozgrzewkowe zostają bez zmian; dotyczy to wszystkich serii roboczych.';
+
+  @override
+  String get programmeWorkingVaried => 'Twoje serie robocze dziś się różnią. Zapis ujednolici je.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rozgrzewek',
+      one: '1 rozgrzewka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Brak';
+
+  @override
+  String get programmeRacePair => 'Podaj czas i dystans biegu albo zostaw oba puste.';
+
+  @override
+  String get programmeRacePositive => 'Czas i dystans biegu muszą być większe od zera.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Tempo: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Niektóre wartości są wstępnie wypełnione z historii. Zmień je przed podglądem.';
+
+  @override
+  String get programmeActivePlan => 'Aktywny plan';
+
+  @override
+  String get programmeNoActivePlan => 'Brak aktywnego planu';
+
+  @override
+  String get programmeStartPlan => 'Rozpocznij plan';
+
+  @override
+  String get programmeStartPlanBody => 'Wybierz plan, realizuj go tydzień po tygodniu i ukończ.';
+
+  @override
+  String get programmeChoosePlan => 'Wybierz plan';
+
+  @override
+  String get programmeSwitchPlan => 'Zmień plan';
+
+  @override
+  String get programmeSwitchHint => 'Rozpoczęcie nowego planu zastępuje obecny.';
+
+  @override
+  String get programmeImportPack => 'Importuj pakiet';
+
+  @override
+  String get programmeFinishPlan => 'Zakończ plan';
+
+  @override
+  String get programmeFinishTitle => 'Zakończyć ten plan?';
+
+  @override
+  String get programmeFinishBody =>
+      'Nowy plan możesz rozpocząć w każdej chwili. Zapisane sesje zostają w historii.';
+
+  @override
+  String get programmeRepeating => 'Powtarzany plan tygodniowy';
+
+  @override
+  String get programmeViewSchedule => 'Zobacz harmonogram';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Edytuj plan tygodniowy';
+
+  @override
+  String get programmeComplete => 'Plan ukończony';
+
+  @override
+  String get programmeCompleteBody => 'Dobra robota. Rozpocznij kolejny plan, gdy będziesz gotowy.';
+
+  @override
+  String get programmeStartNext => 'Rozpocznij następny plan';
+
+  @override
+  String get programmeStatWeeks => 'Tygodnie';
+
+  @override
+  String get programmeStatSessions => 'Sesje';
+
+  @override
+  String get programmeStatDistance => 'Dystans';
+
+  @override
+  String get programmeRecommended => 'Polecane dla Ciebie';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Pokaż wszystkie plany ($n)';
+  }
+
+  @override
+  String get programmeShowFewer => 'Pokaż mniej';
+
+  @override
+  String get programmeGoalGym => 'Siłownia';
+
+  @override
+  String get programmeGoalRunning => 'Bieganie';
+
+  @override
+  String get programmeGoalBoth => 'Oba';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max dni/tydzień';
+  }
+
+  @override
+  String get programmeExperience => 'Doświadczenie';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Dni w tygodniu';
+
+  @override
+  String get programmeMoreOptions => 'Więcej opcji';
+
+  @override
+  String get programmeMoreOptionsHint => 'objętość, bieg, dni, sprzęt, daty';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Pokaż wszystkie tygodnie ($n)';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Ukryj dodatkowe tygodnie';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sesji',
+      many: '$n sesji',
+      few: '$n sesje',
+      one: '1 sesja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n biegów',
+      many: '$n biegów',
+      few: '$n biegi',
+      one: '1 bieg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sesji siłowych',
+      many: '$n sesji siłowych',
+      few: '$n sesje siłowe',
+      one: '1 sesja siłowa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'tygodniowo';
+
+  @override
+  String get programmeAboutPlan => 'O tym planie';
+
+  @override
+  String get programmeScheduleTitle => 'Harmonogram';
+
+  @override
+  String get programmePlanSettings => 'Ustawienia planu';
+
+  @override
+  String get programmeNoSessionsWeek => 'Brak sesji w tym tygodniu.';
+
+  @override
+  String get programmeChangeSession => 'Zmień sesję';
+
+  @override
+  String get programmeSessionLabel => 'Sesja';
+
+  @override
+  String get programmeSelectDay => 'Wybierz dzień';
+
+  @override
+  String get programmeTrainingSuggestion => 'Sugestia treningowa — dostosuj do samopoczucia.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Objętość biegania dostosowana po tygodniu $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Objętość biegania zmniejszona po tygodniu $week. Pominięte sesje zostają w zaplanowanym dniu.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Cele siłowe zaktualizowane po tygodniu $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Wydarzenie $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Zostało $weeks tygodni',
+      many: 'Zostało $weeks tygodni',
+      few: 'Zostały $weeks tygodnie',
+      one: 'Został 1 tydzień',
+      zero: 'Ten tydzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'Data wydarzenia minęła';
+
+  @override
+  String get legal => 'Informacje prawne';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Ten fork dodaje bieganie, jazdę na rowerze, programy i adaptacyjną progresję. Licencja GPL-3.0 z dodatkowym warunkiem uznania autorstwa.';
+
+  @override
+  String get licenceTerms => 'Licencja i dodatkowe warunki';
 }

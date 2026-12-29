@@ -596,7 +596,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get kindLabel => 'نوع';
 
   @override
-  String get kindStrength => 'قدرتی';
+  String get kindStrength => 'قدرت';
 
   @override
   String get kindCalisthenics => 'کالیستنیکس';
@@ -1132,6 +1132,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareFailed => 'کارت ساخته نشد';
 
   @override
+  String get runExportFailed => 'اجرا صادر نشد';
+
+  @override
   String get shareWeekOf => '۷ روز اخیر';
 
   @override
@@ -1406,7 +1409,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get importHint =>
-      'یک بکاپ .zip (یا .json قدیمی‌تر) خروجی‌گرفته از Gymo را انتخاب کن. این کار داده‌های فعلی‌ات را جایگزین می‌کند، با رسانه‌ها.';
+      'یک بکاپ .zip (یا .json قدیمی‌تر) خروجی‌گرفته از Soleus را انتخاب کن. این کار داده‌های فعلی‌ات را جایگزین می‌کند، با رسانه‌ها.';
 
   @override
   String get import => 'وارد کردن';
@@ -1458,7 +1461,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'درباره Gymo';
+  String get aboutGymmane => 'درباره Soleus';
 
   @override
   String get yourProfile => 'پروفایل تو';
@@ -2212,7 +2215,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Gymo هرگز با AI حرف نمی‌زند. فهرست حرکاتت را بیرون می‌بری، در هر دستیار که داری پیست می‌کنی، و جوابش را برمی‌گردانی. چیزی خودبه‌خود از گوشی خارج نمی‌شود.';
+      'Soleus هرگز با AI حرف نمی‌زند. فهرست حرکاتت را بیرون می‌بری، در هر دستیار که داری پیست می‌کنی، و جوابش را برمی‌گردانی. چیزی خودبه‌خود از گوشی خارج نمی‌شود.';
 
   @override
   String aiMissing(int n) {
@@ -2238,7 +2241,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get awardFirstStepName => 'اولین قدم';
 
   @override
-  String get awardFirstStepLine => 'به Gymo خوش آمدی. این یکی مهمان ماست.';
+  String get awardFirstStepLine => 'به Soleus خوش آمدی. این یکی مهمان ماست.';
 
   @override
   String get awardFirstWorkoutName => 'اولین تمرین';
@@ -2837,14 +2840,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name، فایل را با Gymo باز کن تا اضافه‌اش کند.';
+    return '$name، فایل را با Soleus باز کن تا اضافه‌اش کند.';
   }
 
   @override
   String get importRoutines => 'وارد کردن روتین‌ها';
 
   @override
-  String get importPasteHint => 'اینجا یک روتین پیست کن: یکی که از Gymo اشتراک شده، جواب AI، JSON یا CSV.';
+  String get importPasteHint => 'اینجا یک روتین پیست کن: یکی که از Soleus اشتراک شده، جواب AI، JSON یا CSV.';
 
   @override
   String get pasteAction => 'پیست';
@@ -2876,10 +2879,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'اینجا چیزی نیست که Gymo بتواند وارد کند';
+  String get nothingToImport => 'اینجا چیزی نیست که Soleus بتواند وارد کند';
 
   @override
-  String get aiStepCopy => 'درخواست را کپی کن. فهرست حرکاتت و فرمتی که Gymo می‌خواند را همراه دارد.';
+  String get aiStepCopy => 'درخواست را کپی کن. فهرست حرکاتت و فرمتی که Soleus می‌خواند را همراه دارد.';
 
   @override
   String get aiStepAsk => 'آن را در هر AI پیست کن و بگو چه می‌خواهی: روز در هفته، هدف، چند هفته.';
@@ -3028,7 +3031,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'برای پارتنر، دوست یا خانواده‌ات بفرست. یک فایل کوچک می‌گیرند که در Gymo باز می‌شود و با یک ضربه اضافه‌اش می‌کند، با ست‌ها و وزن‌ها.';
+      'برای پارتنر، دوست یا خانواده‌ات بفرست. یک فایل کوچک می‌گیرند که در Soleus باز می‌شود و با یک ضربه اضافه‌اش می‌کند، با ست‌ها و وزن‌ها.';
 
   @override
   String get removedFromRoutine => 'از روتین حذف شد';
@@ -3178,7 +3181,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'فقط تعداد قدم‌هایت را می‌خواند. هرگز چیز دیگری نمی‌خواند و در Health Connect نمی‌نویسد.';
 
   @override
-  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. GymMane هرگز به اینترنت وصل نمی‌شود.';
+  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. Soleus هرگز به اینترنت وصل نمی‌شود.';
 
   @override
   String get stepsInfoOff => 'هر وقت خواستی از تنظیمات یا Health Connect خاموشش کن.';
@@ -3701,6 +3704,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get weightStepSetting => 'گام وزن';
+
+  @override
+  String get adaptiveSetting => 'پیشرفت تطبیقی';
+
+  @override
+  String get adaptiveRowHint => 'هر تمرین روتین بر اساس آنچه واقعاً بلند کردهای پیش میرود';
+
+  @override
+  String get adaptiveOptOutTitle => 'بدون پیشرفت';
+
+  @override
+  String get adaptiveOptOutHint => 'یک تمرین را خاموش کن تا تکرارها و وزن تعیینشده در روتین را حفظ کند.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'برای انتخاب، یک تمرین قدرتی به روتین اضافه کن.';
 
   @override
   String get weightStepHint => 'مقداری که دکمه‌های − و + اضافه می‌کنند';
@@ -4575,7 +4593,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. GymMane پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
+      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. Soleus پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
 
   @override
   String get nutritionAboutScanTitle => 'بدون اسکنر، هرگز';
@@ -4589,7 +4607,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه GymMane.';
+      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه Soleus.';
 
   @override
   String get nutritionAboutBetaTitle => 'هنوز آزمایشی';
@@ -4655,7 +4673,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5543,7 +5561,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، GymMane مرحله بعد را پیشنهاد می‌دهد.';
+      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، Soleus مرحله بعد را پیشنهاد می‌دهد.';
 
   @override
   String get ladderBuiltIn =>
@@ -6507,13 +6525,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
+      'Soleus رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -7039,7 +7057,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -7194,4 +7212,933 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'بند ضربان قلب';
+
+  @override
+  String get hrStrapHint =>
+      'یکبار بند سینه یا بازو را جفت کنید. هر دویدن ضربان را بهصورت زنده نشان میدهد؛ بدون بند هم دویدن ضربان را از Health Connect میگیرد.';
+
+  @override
+  String get hrStrapOff => 'بدون بند';
+
+  @override
+  String get hrStrapSearching => 'در حال جستجو…';
+
+  @override
+  String get hrStrapConnected => 'متصل';
+
+  @override
+  String get hrStrapReconnecting => 'در حال اتصال دوباره…';
+
+  @override
+  String get hrStrapFailed => 'متصل نیست';
+
+  @override
+  String get hrStrapPermission => 'دسترسی بلوتوث خاموش است. برای اتصال بند آن را مجاز کنید.';
+
+  @override
+  String get hrStrapBluetoothOff => 'بلوتوث خاموش است. برای اتصال بند آن را روشن کنید.';
+
+  @override
+  String get hrStrapScan => 'جستجوی بندها';
+
+  @override
+  String get hrStrapStopScan => 'توقف جستجو';
+
+  @override
+  String get hrStrapForget => 'فراموش کردن این بند';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'باتری $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm ضربه در دقیقه';
+  }
+
+  @override
+  String get hrStrapFound => 'بندهای نزدیک';
+
+  @override
+  String get hrStrapEmptyScan => 'هنوز بندی پیدا نشده. بند را بیدار کنید و نزدیک نگه دارید.';
+
+  @override
+  String get runStartTitle => 'شروع دویدن';
+
+  @override
+  String get runSportRun => 'دویدن';
+
+  @override
+  String get runSportRide => 'دوچرخه';
+
+  @override
+  String get runTypeTitle => 'نوع';
+
+  @override
+  String get runTypeBase => 'پایه';
+
+  @override
+  String get runTypeThreshold => 'آستانه';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'بیهوازی';
+
+  @override
+  String get runTypeSprint => 'سرعت';
+
+  @override
+  String get runTypeFree => 'آزاد';
+
+  @override
+  String get runStart => 'شروع';
+
+  @override
+  String get runWaitingGps => 'در انتظار GPS…';
+
+  @override
+  String get runLocationOff => 'موقعیت مکانی خاموش است. برای ثبت این اجرا اجازه دهید.';
+
+  @override
+  String get runDistance => 'مسافت';
+
+  @override
+  String get runKm => 'کیلومتر';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => 'اینتروال‌ها';
+
+  @override
+  String get intervalWork => 'کار';
+
+  @override
+  String get intervalRecover => 'بازیابی';
+
+  @override
+  String get intervalCooldown => 'خنک‌سازی';
+
+  @override
+  String get intervalAddStep => 'افزودن مرحله';
+
+  @override
+  String get intervalRepeat => 'تکرار';
+
+  @override
+  String intervalStep(int n) {
+    return 'مرحله $n';
+  }
+
+  @override
+  String get intervalEmpty => 'هنوز قالبی برای اینتروال نیست';
+
+  @override
+  String get intervalAddBlock => 'افزودن بلوک';
+
+  @override
+  String get intervalNew => 'جدید';
+
+  @override
+  String get intervalPlanned => 'برنامه';
+
+  @override
+  String get intervalActual => 'واقعی';
+
+  @override
+  String get intervalInvalid => 'یک نام و حداقل یک مرحله اضافه کنید';
+
+  @override
+  String get runPace => 'آهنگ';
+
+  @override
+  String runZone(int zone) {
+    return 'ناحیه $zone';
+  }
+
+  @override
+  String get runSplits => 'بخش‌ها';
+
+  @override
+  String get runLap => 'دور';
+
+  @override
+  String get runPause => 'توقف';
+
+  @override
+  String get runResume => 'ادامه';
+
+  @override
+  String get runStopHold => 'برای توقف نگه دارید';
+
+  @override
+  String get runHoldHint => 'تا ذخیره شدن نگه دارید';
+
+  @override
+  String get runSaved => 'دویدن ذخیره شد';
+
+  @override
+  String get runSplitNow => 'اکنون';
+
+  @override
+  String get runCueStart => 'دویدن شروع شد';
+
+  @override
+  String get runCuePause => 'توقف';
+
+  @override
+  String get runCueResume => 'ادامه می‌دهیم';
+
+  @override
+  String get runCueStop => 'دویدن تمام شد';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n کیلومتر در $time';
+  }
+
+  @override
+  String get runCueTooFast => 'بالاتر از ناحیه خود هستید';
+
+  @override
+  String get runCueTooSlow => 'پایین‌تر از ناحیه خود هستید';
+
+  @override
+  String get runCueMute => 'خاموش کردن اعلان‌ها';
+
+  @override
+  String get runCueUnmute => 'روشن کردن اعلان‌ها';
+
+  @override
+  String get runResumeTitle => 'یک دویدن ناتمام گذاشتید';
+
+  @override
+  String get runResumeBody => 'قبل از ذخیره قطع شد.';
+
+  @override
+  String get runResumeGo => 'ادامه';
+
+  @override
+  String get runResumeDrop => 'دور انداختن';
+
+  @override
+  String get hrTitle => 'ضربان قلب';
+
+  @override
+  String get hrMaxHr => 'حداکثر ضربان';
+
+  @override
+  String get hrRestingHr => 'ضربان استراحت';
+
+  @override
+  String get hrRestingFallback => 'داده Health Connect نیست · ۶۰ استفاده می‌شود';
+
+  @override
+  String get hrUseHealth => 'استفاده از Health Connect';
+
+  @override
+  String get hrZones => 'ناحیه‌ها';
+
+  @override
+  String get hrBands => 'نواحی هدف';
+
+  @override
+  String get hrBandReset => 'بازنشانی';
+
+  @override
+  String get hrBandDefault => 'پیش‌فرض';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'ضربه/د';
+
+  @override
+  String get runMoving => 'زمان حرکت';
+
+  @override
+  String get runSpeed => 'سرعت';
+
+  @override
+  String get runAvgPace => 'میانگین';
+
+  @override
+  String get runNow => 'اکنون';
+
+  @override
+  String get runKph => 'کیلومتر/ساعت';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time برای بخش، $pace در کیلومتر، $hr ضربه، ناحیه $zone';
+  }
+
+  @override
+  String get runAutoPause => 'توقف خودکار';
+
+  @override
+  String get runAutoPauseHint => 'وقتی می‌ایستید متوقف می‌شود';
+
+  @override
+  String get runTreadmill => 'تردمیل';
+
+  @override
+  String get runTreadmillHint => 'بدون GPS؛ مسافت را خودت اضافه کن';
+
+  @override
+  String get runsTitle => 'دویدن';
+
+  @override
+  String get kindAll => 'همه';
+
+  @override
+  String get runDeleted => 'دویدن حذف شد';
+
+  @override
+  String get runsEmpty => 'هنوز دویدنی ثبت نشده';
+
+  @override
+  String get runMissing => 'این دویدن خوانده نشد';
+
+  @override
+  String get runEditTitle => 'ویرایش دویدن';
+
+  @override
+  String get trainProfileTitle => 'تمرین';
+
+  @override
+  String get trainProfileHint => 'چه کاری میکنی و به چه چیزی میخواهی برسی';
+
+  @override
+  String get trainProfileAsk => 'چه کاری میکنی؟';
+
+  @override
+  String get trainProfileAim => 'به چه چیزی میخواهی برسی؟';
+
+  @override
+  String get trainLifting => 'وزنهبرداری';
+
+  @override
+  String get trainRunning => 'دویدن';
+
+  @override
+  String get trainCycling => 'دوچرخه';
+
+  @override
+  String get trainAimStrength => 'قوی‌تر شو';
+
+  @override
+  String get trainAimDistance => 'مسافت بیشتر';
+
+  @override
+  String get trainAimBoth => 'هر دو';
+
+  @override
+  String get trainAimHealth => 'سلامت عمومی';
+
+  @override
+  String get widgetStyleTransparent => 'شفاف';
+
+  @override
+  String get addRunWidget => 'افزودن ابزارک دویدن';
+
+  @override
+  String get addWeekRunWidget => 'افزودن ابزارک دویدن هفتگی';
+
+  @override
+  String get addNextWorkoutWidget => 'افزودن ابزارک تمرین بعدی';
+
+  @override
+  String get nextWorkout => 'تمرین بعدی';
+
+  @override
+  String get widgetStyleSetting => 'پوسته ابزارک';
+
+  @override
+  String get widgetStyleSystem => 'سیستم';
+
+  @override
+  String get widgetRunToday => 'دویدن امروز';
+
+  @override
+  String get widgetRunRest => 'استراحت';
+
+  @override
+  String get restIsFine => 'استراحت اشکالی ندارد. فقط اگر دوست داشتی حرکت کن.';
+
+  @override
+  String get restLightLift => 'تمرین سبک';
+
+  @override
+  String get restEasyRun => 'دویدن آرام';
+
+  @override
+  String get sessionTarget => 'هدف';
+
+  @override
+  String get runGoalTitle => 'هدف دویدن';
+
+  @override
+  String get runGoalSet => 'تعیین مسافت هفتگی';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'هفته $n از 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'بعدی $km کیلومتر';
+  }
+
+  @override
+  String get runMigratedFrom => 'از گزارش کاردیوی قبلی';
+
+  @override
+  String get runPurpose => 'هدف';
+
+  @override
+  String get runPurposeSteady => 'یکنواخت';
+
+  @override
+  String get runPurposeSpeed => 'سرعت';
+
+  @override
+  String get runPurposeLong => 'دوی طولانی';
+
+  @override
+  String get runPurposeMarathonPace => 'ریتم ماراتن';
+
+  @override
+  String get runPurposeTest => 'آزمون';
+
+  @override
+  String get runPurposeCrossTraining => 'تمرین ترکیبی';
+
+  @override
+  String get runPaceEasy => 'آسان';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'اینتروال‌ها';
+
+  @override
+  String get runPaceStrides => 'شتاب‌ها';
+
+  @override
+  String get runTargetPace => 'بازه ریتم';
+
+  @override
+  String get runTargetEffort => 'تلاش';
+
+  @override
+  String get runTargetNone => 'بدون هدف';
+
+  @override
+  String get programmesTitle => 'برنامه‌ها';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'هفته‌ها: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return 'هفته $n';
+  }
+
+  @override
+  String get programmeActivate => 'فعال‌سازی';
+
+  @override
+  String get programmeEmpty => 'هنوز برنامه‌ای نیست. از کاتالوگ یکی بسازید یا یک بسته وارد کنید.';
+
+  @override
+  String get programmeMissing => 'جلسه پیدا نشد';
+
+  @override
+  String get programmeMarkDone => 'علامت‌گذاری به‌عنوان انجام‌شده';
+
+  @override
+  String get programmeStartToday => 'امروز شروع کن';
+
+  @override
+  String get programmeTodayTitle => 'برنامه امروز';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'شروع از $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'هفته قبل';
+
+  @override
+  String get programmeNextWeek => 'هفته بعد';
+
+  @override
+  String get myWeeklyPlanName => 'برنامه هفتگی من';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'برنامه فعال شما متفاوت است. تغییرات روزها در اینجا برنامه هفتگی من را به‌روز می‌کند.';
+
+  @override
+  String get programmeBrowseFamilies => 'برنامه‌های موجود';
+
+  @override
+  String get programmeSaved => 'برنامه‌های ذخیره‌شده';
+
+  @override
+  String get programmeGoalHybrid => 'ترکیبی';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'نیمه‌ماراتن';
+
+  @override
+  String get programmeDistanceMarathon => 'ماراتن';
+
+  @override
+  String get programmeTailor => 'تنظیم';
+
+  @override
+  String get programmeWizardTitle => 'سفارشی‌سازی برنامه';
+
+  @override
+  String get programmeEventDate => 'تاریخ رویداد (اختیاری)';
+
+  @override
+  String get programmeStartDateTitle => 'تاریخ شروع';
+
+  @override
+  String get programmeRecentRace => 'مسابقه اخیر (اختیاری)';
+
+  @override
+  String get programmeRaceMinutes => 'زمان مسابقه (دقیقه)';
+
+  @override
+  String get programmeRaceDistanceKm => 'فاصله (کیلومتر)';
+
+  @override
+  String get programmeWeeklyVolume => 'حجم هفتگی فعلی';
+
+  @override
+  String get programmeWeeklyRunKm => 'کیلومتر دویدن در هفته';
+
+  @override
+  String get programmeRunDays => 'روزهای دویدن در هفته';
+
+  @override
+  String get programmeLiftDays => 'روزهای قدرتی در هفته';
+
+  @override
+  String get programmeAvailableDays => 'روزهای موجود';
+
+  @override
+  String get programmeLongDay => 'روز طولانی / کلیدی';
+
+  @override
+  String get programmeStrengthDays => 'روزهای قدرتی ترجیحی';
+
+  @override
+  String get programmeMaxSessionMinutes => 'حداکثر جلسه (دقیقه)';
+
+  @override
+  String get programmeEquipmentFull => 'باشگاه کامل';
+
+  @override
+  String get programmeEquipmentHome => 'وزنه در خانه';
+
+  @override
+  String get programmePreviewAction => 'پیش‌نمایش برنامه';
+
+  @override
+  String get programmeEditSetup => 'ویرایش تنظیمات';
+
+  @override
+  String get programmeSaveActivate => 'ذخیره و فعال‌سازی';
+
+  @override
+  String get programmeSavedToast => 'برنامه شروع شد';
+
+  @override
+  String get programmeWarnings => 'هشدارها';
+
+  @override
+  String get programmeSource => 'منبع';
+
+  @override
+  String get programmeInvalidNumbers => 'فیلدهای عددی را بررسی کنید: فقط عدد وارد کنید.';
+
+  @override
+  String get programmeNeedDay => 'حداقل یک روز موجود انتخاب کنید.';
+
+  @override
+  String get programmeClear => 'پاک کردن';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n دقیقه';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n روز/هفته';
+  }
+
+  @override
+  String get programmeEditTitle => 'ویرایش برنامه';
+
+  @override
+  String get programmeNewBlank => 'برنامه خالی جدید';
+
+  @override
+  String get programmeNewName => 'برنامه جدید';
+
+  @override
+  String get programmeAddWeek => 'افزودن هفته';
+
+  @override
+  String get programmeDuplicateWeek => 'تکثیر هفته';
+
+  @override
+  String get programmeDeleteWeek => 'حذف هفته';
+
+  @override
+  String get programmeAddSlot => 'افزودن جلسه';
+
+  @override
+  String get programmeSlotEdit => 'ویرایش جلسه';
+
+  @override
+  String get programmeSlotLabel => 'برچسب';
+
+  @override
+  String get programmeSlotLabelHint => 'مثلاً AM یا PM';
+
+  @override
+  String get programmeRunSessions => 'جلسات دویدن';
+
+  @override
+  String get programmeRoutines => 'روتین‌ها';
+
+  @override
+  String get programmeNewRoutine => 'روتین جدید';
+
+  @override
+  String get programmeEditRoutine => 'ویرایش روتین';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'سازنده فاصله‌ها';
+
+  @override
+  String get programmeTargets => 'هدف‌ها';
+
+  @override
+  String get programmeEditTarget => 'ویرایش هدف';
+
+  @override
+  String get programmeManualTarget => 'دستی';
+
+  @override
+  String get programmeResetTarget => 'استفاده از هدف روتین';
+
+  @override
+  String get programmePhase => 'مرحله';
+
+  @override
+  String get programmeNameLabel => 'نام';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'حذف برنامه؟';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'برنامه و زمان‌بندی آن حذف می‌شود. روتین‌ها و فعالیت‌ها باقی می‌مانند.';
+
+  @override
+  String get programmeSeconds => 'ثانیه';
+
+  @override
+  String get programmeTabPlan => 'برنامه من';
+
+  @override
+  String get programmeTabBrowse => 'مرور';
+
+  @override
+  String get programmePhases => 'مراحل';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'هفته‌های $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'هفته $n از $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'انتقال به بالا';
+
+  @override
+  String get programmeMoveDown => 'انتقال به پایین';
+
+  @override
+  String get programmeRemoveSlot => 'حذف جلسه';
+
+  @override
+  String get programmeWorkingSets => 'ست‌های کاری';
+
+  @override
+  String get programmeWarmupsKept =>
+      'ست‌های گرم‌کردن همان‌طور می‌مانند؛ این برای همه ست‌های کاری اعمال می‌شود.';
+
+  @override
+  String get programmeWorkingVaried => 'ست‌های کاری امروز متفاوت‌اند. ذخیره آن‌ها را یکسان می‌کند.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گرم‌کردن',
+      one: '۱ گرم‌کردن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'هیچ';
+
+  @override
+  String get programmeRacePair => 'زمان و مسافت مسابقه را با هم وارد کنید یا هر دو را خالی بگذارید.';
+
+  @override
+  String get programmeRacePositive => 'زمان و مسافت مسابقه باید بیشتر از صفر باشد.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'آهنگ: $pace /کیلومتر';
+  }
+
+  @override
+  String get programmePrefilledHint => 'برخی مقادیر از سابقه شما پر شده‌اند. پیش از پیش‌نمایش ویرایش کنید.';
+
+  @override
+  String get programmeActivePlan => 'برنامه فعال';
+
+  @override
+  String get programmeNoActivePlan => 'برنامه فعالی نیست';
+
+  @override
+  String get programmeStartPlan => 'شروع یک برنامه';
+
+  @override
+  String get programmeStartPlanBody => 'یک برنامه انتخاب کنید، هفته‌به‌هفته دنبالش کنید و تمامش کنید.';
+
+  @override
+  String get programmeChoosePlan => 'انتخاب برنامه';
+
+  @override
+  String get programmeSwitchPlan => 'تغییر برنامه';
+
+  @override
+  String get programmeSwitchHint => 'شروع برنامه جدید جای برنامه فعلی را می‌گیرد.';
+
+  @override
+  String get programmeImportPack => 'وارد کردن بسته';
+
+  @override
+  String get programmeFinishPlan => 'پایان برنامه';
+
+  @override
+  String get programmeFinishTitle => 'این برنامه تمام شود؟';
+
+  @override
+  String get programmeFinishBody =>
+      'هر زمان بخواهید می‌توانید برنامه جدیدی شروع کنید. جلسات ثبت‌شده در تاریخچه می‌مانند.';
+
+  @override
+  String get programmeRepeating => 'برنامه هفتگی تکرارشونده';
+
+  @override
+  String get programmeViewSchedule => 'مشاهده برنامه';
+
+  @override
+  String get programmeEditWeeklyPlan => 'ویرایش برنامه هفتگی';
+
+  @override
+  String get programmeComplete => 'برنامه کامل شد';
+
+  @override
+  String get programmeCompleteBody => 'کار خوبی بود. هر وقت آماده بودید برنامه دیگری شروع کنید.';
+
+  @override
+  String get programmeStartNext => 'شروع برنامه بعدی';
+
+  @override
+  String get programmeStatWeeks => 'هفته‌ها';
+
+  @override
+  String get programmeStatSessions => 'جلسات';
+
+  @override
+  String get programmeStatDistance => 'مسافت';
+
+  @override
+  String get programmeRecommended => 'پیشنهاد برای شما';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'نمایش همه $n برنامه';
+  }
+
+  @override
+  String get programmeShowFewer => 'نمایش کمتر';
+
+  @override
+  String get programmeGoalGym => 'باشگاه';
+
+  @override
+  String get programmeGoalRunning => 'دویدن';
+
+  @override
+  String get programmeGoalBoth => 'هر دو';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max روز در هفته';
+  }
+
+  @override
+  String get programmeExperience => 'تجربه';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'روزهای هفته';
+
+  @override
+  String get programmeMoreOptions => 'گزینه‌های بیشتر';
+
+  @override
+  String get programmeMoreOptionsHint => 'حجم، مسابقه، روزها، تجهیزات، تاریخ‌ها';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'نمایش همه $n هفته';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'پنهان کردن هفته‌های اضافه';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n جلسه', one: '۱ جلسه');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n دو', one: '۱ دو');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n جلسه قدرتی', one: '۱ جلسه قدرتی');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'در هفته';
+
+  @override
+  String get programmeAboutPlan => 'درباره این برنامه';
+
+  @override
+  String get programmeScheduleTitle => 'برنامه زمانی';
+
+  @override
+  String get programmePlanSettings => 'تنظیمات برنامه';
+
+  @override
+  String get programmeNoSessionsWeek => 'این هفته جلسه‌ای نیست.';
+
+  @override
+  String get programmeChangeSession => 'تغییر جلسه';
+
+  @override
+  String get programmeSessionLabel => 'جلسه';
+
+  @override
+  String get programmeSelectDay => 'یک روز انتخاب کنید';
+
+  @override
+  String get programmeTrainingSuggestion => 'پیشنهاد تمرینی — آن را بر اساس حال خود تنظیم کنید.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'حجم دویدن پس از هفته $week تنظیم شد.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'حجم دویدن پس از هفته $week کاهش یافت. جلسات ازدست‌رفته در روز برنامه‌ریزی‌شده می‌مانند.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'اهداف قدرتی پس از هفته $week به‌روزرسانی شد.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'رویداد در $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks هفته مانده',
+      one: '۱ هفته مانده',
+      zero: 'همین هفته',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'تاریخ رویداد گذشته است';
+
+  @override
+  String get legal => 'حقوقی';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'این انشعاب دویدن، دوچرخه‌سواری، برنامه‌ها و پیشرفت تطبیقی را اضافه می‌کند. تحت GPL-3.0 با شرط انتساب اضافی مجاز است.';
+
+  @override
+  String get licenceTerms => 'مجوز و شرایط اضافی';
 }

@@ -1091,6 +1091,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareFailed => 'カードを作成できませんでした';
 
   @override
+  String get runExportFailed => 'ランをエクスポートできませんでした';
+
+  @override
   String get shareWeekOf => '過去7日間';
 
   @override
@@ -1363,7 +1366,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importBackup => 'バックアップを読み込む';
 
   @override
-  String get importHint => 'GymManeから書き出した.zip（または旧.json）バックアップを選択してください。メディアを含む現在のデータが置き換わります。';
+  String get importHint => 'Soleusから書き出した.zip（または旧.json）バックアップを選択してください。メディアを含む現在のデータが置き換わります。';
 
   @override
   String get import => '読み込む';
@@ -1415,7 +1418,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'GymManeについて';
+  String get aboutGymmane => 'Soleusについて';
 
   @override
   String get yourProfile => 'プロフィール';
@@ -2011,7 +2014,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planNothing => 'このファイルの種目はライブラリに一致しません';
 
   @override
-  String get planFailed => 'このファイルはGymManeが読み込めるルーティンではありません';
+  String get planFailed => 'このファイルはSoleusが読み込めるルーティンではありません';
 
   @override
   String get routineGroup => 'グループ';
@@ -2157,7 +2160,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymManeがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。';
+      'SoleusがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。';
 
   @override
   String aiMissing(int n) {
@@ -2183,7 +2186,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get awardFirstStepName => '最初の一歩';
 
   @override
-  String get awardFirstStepLine => 'GymManeへようこそ。これはプレゼントです。';
+  String get awardFirstStepLine => 'Soleusへようこそ。これはプレゼントです。';
 
   @override
   String get awardFirstWorkoutName => '最初のワークアウト';
@@ -2773,14 +2776,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name、GymMane でファイルを開いて追加してください。';
+    return '$name、Soleus でファイルを開いて追加してください。';
   }
 
   @override
   String get importRoutines => 'ルーティンを読み込む';
 
   @override
-  String get importPasteHint => 'ここにルーティンを貼り付け：GymMane から共有されたもの、AIの回答、JSON、CSV。';
+  String get importPasteHint => 'ここにルーティンを貼り付け：Soleus から共有されたもの、AIの回答、JSON、CSV。';
 
   @override
   String get pasteAction => '貼り付け';
@@ -2807,10 +2810,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'GymMane が読み込めるものがありません';
+  String get nothingToImport => 'Soleus が読み込めるものがありません';
 
   @override
-  String get aiStepCopy => '依頼文をコピーします。あなたの種目リストと GymMane が読む形式が入っています。';
+  String get aiStepCopy => '依頼文をコピーします。あなたの種目リストと Soleus が読む形式が入っています。';
 
   @override
   String get aiStepAsk => '好きなAIに貼り付けて、希望を伝えましょう：週の日数、目標、何週間か。';
@@ -2957,7 +2960,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareIntroTitle => 'このルーティンを共有';
 
   @override
-  String get shareIntroBody => 'パートナーや友だち、家族に送りましょう。GymMane で開ける小さなファイルが届き、セットや重量ごとワンタップで追加できます。';
+  String get shareIntroBody => 'パートナーや友だち、家族に送りましょう。Soleus で開ける小さなファイルが届き、セットや重量ごとワンタップで追加できます。';
 
   @override
   String get removedFromRoutine => 'ルーティンから外しました';
@@ -3105,7 +3108,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stepsInfoRead => '歩数だけを読み取ります。それ以外は読まず、Health Connect に書き込むこともありません。';
 
   @override
-  String get stepsInfoLocal => '歩数は端末内に残ります。GymMane はインターネットに接続しません。';
+  String get stepsInfoLocal => '歩数は端末内に残ります。Soleus はインターネットに接続しません。';
 
   @override
   String get stepsInfoOff => '設定または Health Connect でいつでもオフにできます。';
@@ -3615,6 +3618,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get weightStepSetting => '重量の刻み';
+
+  @override
+  String get adaptiveSetting => '適応型プログレッション';
+
+  @override
+  String get adaptiveRowHint => 'ルーティンの各種目は、実際に挙げた内容から進みます';
+
+  @override
+  String get adaptiveOptOutTitle => '進めない';
+
+  @override
+  String get adaptiveOptOutHint => '種目をオフにすると、ルーティンの回数と重量のままになります。';
+
+  @override
+  String get adaptiveOptOutEmpty => '選べるようにルーティンにウエイト種目を追加してください。';
 
   @override
   String get weightStepHint => '− と + ボタンで増減する量';
@@ -4468,7 +4486,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      '食事、水、プロテイン、サプリをトレーニングのすぐ隣で記録できるシンプルな機能です。GymMane はまずジムのアプリです。食事はすべてを一か所にまとめるためのもので、本格的なダイエットアプリの代わりではありません。';
+      '食事、水、プロテイン、サプリをトレーニングのすぐ隣で記録できるシンプルな機能です。Soleus はまずジムのアプリです。食事はすべてを一か所にまとめるためのもので、本格的なダイエットアプリの代わりではありません。';
 
   @override
   String get nutritionAboutScanTitle => 'スキャンは今後もなし';
@@ -4482,7 +4500,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。GymMane の他の部分と同じく、すべてあなたのスマホに残ります。';
+      'アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。Soleus の他の部分と同じく、すべてあなたのスマホに残ります。';
 
   @override
   String get nutritionAboutBetaTitle => 'まだベータ版';
@@ -4548,7 +4566,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5431,7 +5449,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ladderTitle => 'プログレッション';
 
   @override
-  String get ladderHint => 'ステップを易しい順に並べます。8回×3セットを2回続けて達成すると（スロー種目は5回）、GymMane が次のステップを提案します。';
+  String get ladderHint => 'ステップを易しい順に並べます。8回×3セットを2回続けて達成すると（スロー種目は5回）、Soleus が次のステップを提案します。';
 
   @override
   String get ladderBuiltIn => 'アプリのプログレッションが元になっています。ステップを追加・削除・並べ替えると、このルーティン専用になります。';
@@ -6371,13 +6389,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane はずっと無料です。広告も隠れた課金もありません。\n\nトレーニングの役に立っていたら、コーヒーをおごってもらえるとうれしいです ☕\n難しければ大丈夫。GitHub のスターでも十分うれしいです ⭐';
+      'Soleus はずっと無料です。広告も隠れた課金もありません。\n\nトレーニングの役に立っていたら、コーヒーをおごってもらえるとうれしいです ☕\n難しければ大丈夫。GitHub のスターでも十分うれしいです ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -6898,7 +6916,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -7053,4 +7071,917 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => '心拍センサー';
+
+  @override
+  String get hrStrapHint =>
+      '胸部ベルトやアームバンドを一度ペアリングしてください。以後のランでは心拍がリアルタイムで表示されます。ベルトがなくても、ラン後に Health Connect から心拍を取得します。';
+
+  @override
+  String get hrStrapOff => 'ベルトなし';
+
+  @override
+  String get hrStrapSearching => '検索中…';
+
+  @override
+  String get hrStrapConnected => '接続済み';
+
+  @override
+  String get hrStrapReconnecting => '再接続中…';
+
+  @override
+  String get hrStrapFailed => '未接続';
+
+  @override
+  String get hrStrapPermission => 'Bluetoothの権限がオフです。ストラップを接続するには許可してください。';
+
+  @override
+  String get hrStrapBluetoothOff => 'Bluetoothがオフです。ストラップを接続するにはオンにしてください。';
+
+  @override
+  String get hrStrapScan => 'ベルトを探す';
+
+  @override
+  String get hrStrapStopScan => '検索を停止';
+
+  @override
+  String get hrStrapForget => 'このベルトを解除';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '電池残量 $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrStrapFound => '近くのベルト';
+
+  @override
+  String get hrStrapEmptyScan => 'まだベルトが見つかりません。ベルトを起こして近くに置いてください。';
+
+  @override
+  String get runStartTitle => 'ランを開始';
+
+  @override
+  String get runSportRun => 'ラン';
+
+  @override
+  String get runSportRide => 'ライド';
+
+  @override
+  String get runTypeTitle => '種類';
+
+  @override
+  String get runTypeBase => 'ベース';
+
+  @override
+  String get runTypeThreshold => '閾値';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => '無酸素';
+
+  @override
+  String get runTypeSprint => 'スプリント';
+
+  @override
+  String get runTypeFree => 'フリー';
+
+  @override
+  String get runStart => 'スタート';
+
+  @override
+  String get runWaitingGps => 'GPS を待っています…';
+
+  @override
+  String get runLocationOff => '位置情報がオフです。このランを記録するには許可してください。';
+
+  @override
+  String get runDistance => '距離';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => 'インターバル';
+
+  @override
+  String get intervalWork => 'ワーク';
+
+  @override
+  String get intervalRecover => 'リカバリー';
+
+  @override
+  String get intervalCooldown => 'クールダウン';
+
+  @override
+  String get intervalAddStep => 'ステップを追加';
+
+  @override
+  String get intervalRepeat => '繰り返す';
+
+  @override
+  String intervalStep(int n) {
+    return 'ステップ $n';
+  }
+
+  @override
+  String get intervalEmpty => 'インターバルのテンプレートはまだありません';
+
+  @override
+  String get intervalAddBlock => 'ブロックを追加';
+
+  @override
+  String get intervalNew => '新規';
+
+  @override
+  String get intervalPlanned => '予定';
+
+  @override
+  String get intervalActual => '実績';
+
+  @override
+  String get intervalInvalid => '名前と1つ以上のステップを追加してください';
+
+  @override
+  String get runPace => 'ペース';
+
+  @override
+  String runZone(int zone) {
+    return 'ゾーン $zone';
+  }
+
+  @override
+  String get runSplits => 'スプリット';
+
+  @override
+  String get runLap => 'ラップ';
+
+  @override
+  String get runPause => '一時停止';
+
+  @override
+  String get runResume => '再開';
+
+  @override
+  String get runStopHold => '長押しで終了';
+
+  @override
+  String get runHoldHint => '保存されるまで長押し';
+
+  @override
+  String get runSaved => 'ランを保存しました';
+
+  @override
+  String get runSplitNow => '現在';
+
+  @override
+  String get runCueStart => 'ラン開始';
+
+  @override
+  String get runCuePause => '一時停止';
+
+  @override
+  String get runCueResume => '再開します';
+
+  @override
+  String get runCueStop => 'ラン終了';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n km、$time';
+  }
+
+  @override
+  String get runCueTooFast => 'ゾーンより上です';
+
+  @override
+  String get runCueTooSlow => 'ゾーンより下です';
+
+  @override
+  String get runCueMute => '音声をオフ';
+
+  @override
+  String get runCueUnmute => '音声をオン';
+
+  @override
+  String get runResumeTitle => '未完了のランがあります';
+
+  @override
+  String get runResumeBody => '保存前に中断されました。';
+
+  @override
+  String get runResumeGo => '再開';
+
+  @override
+  String get runResumeDrop => '破棄';
+
+  @override
+  String get hrTitle => '心拍数';
+
+  @override
+  String get hrMaxHr => '最大心拍数';
+
+  @override
+  String get hrRestingHr => '安静時心拍数';
+
+  @override
+  String get hrRestingFallback => 'Health Connect のデータなし · 60 を使用';
+
+  @override
+  String get hrUseHealth => 'Health Connect を使う';
+
+  @override
+  String get hrZones => 'ゾーン';
+
+  @override
+  String get hrBands => '目標ゾーン';
+
+  @override
+  String get hrBandReset => 'リセット';
+
+  @override
+  String get hrBandDefault => '既定';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'bpm';
+
+  @override
+  String get runMoving => '移動時間';
+
+  @override
+  String get runSpeed => '速度';
+
+  @override
+  String get runAvgPace => '平均';
+
+  @override
+  String get runNow => '現在';
+
+  @override
+  String get runKph => 'km/h';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return 'スプリット $time、1キロ $pace、$hr bpm、ゾーン $zone';
+  }
+
+  @override
+  String get runAutoPause => '自動一時停止';
+
+  @override
+  String get runAutoPauseHint => '止まると一時停止します';
+
+  @override
+  String get runTreadmill => 'トレッドミル';
+
+  @override
+  String get runTreadmillHint => 'GPS なし。距離は走りながら追加';
+
+  @override
+  String get runsTitle => 'ラン';
+
+  @override
+  String get kindAll => 'すべて';
+
+  @override
+  String get runDeleted => 'ランを削除しました';
+
+  @override
+  String get runsEmpty => 'まだランがありません';
+
+  @override
+  String get runMissing => 'このランを読み込めません';
+
+  @override
+  String get runEditTitle => 'ランを編集';
+
+  @override
+  String get trainProfileTitle => 'トレーニング';
+
+  @override
+  String get trainProfileHint => '何をして、何を目指すか';
+
+  @override
+  String get trainProfileAsk => '何をしていますか？';
+
+  @override
+  String get trainProfileAim => '何を目指していますか？';
+
+  @override
+  String get trainLifting => 'ウエイト';
+
+  @override
+  String get trainRunning => 'ランニング';
+
+  @override
+  String get trainCycling => 'サイクリング';
+
+  @override
+  String get trainAimStrength => '筋力をつける';
+
+  @override
+  String get trainAimDistance => '距離を伸ばす';
+
+  @override
+  String get trainAimBoth => '両方';
+
+  @override
+  String get trainAimHealth => '健康維持';
+
+  @override
+  String get widgetStyleTransparent => '透明';
+
+  @override
+  String get addRunWidget => 'ランのウィジェットを追加';
+
+  @override
+  String get addWeekRunWidget => '週間ランのウィジェットを追加';
+
+  @override
+  String get addNextWorkoutWidget => '次のワークアウトのウィジェットを追加';
+
+  @override
+  String get nextWorkout => '次のワークアウト';
+
+  @override
+  String get widgetStyleSetting => 'ウィジェットのテーマ';
+
+  @override
+  String get widgetStyleSystem => 'システム';
+
+  @override
+  String get widgetRunToday => '今日のラン';
+
+  @override
+  String get widgetRunRest => '休み';
+
+  @override
+  String get restIsFine => '休むのは大丈夫。動きたいときだけ動こう。';
+
+  @override
+  String get restLightLift => '軽めの筋トレ';
+
+  @override
+  String get restEasyRun => 'ゆっくりラン';
+
+  @override
+  String get sessionTarget => '目標';
+
+  @override
+  String get runGoalTitle => 'ランニング目標';
+
+  @override
+  String get runGoalSet => '週間距離を設定';
+
+  @override
+  String runGoalWeek(String n) {
+    return '第$n週 / 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return '次回 $km km';
+  }
+
+  @override
+  String get runMigratedFrom => '以前の有酸素ログから';
+
+  @override
+  String get runPurpose => '目的';
+
+  @override
+  String get runPurposeSteady => '一定';
+
+  @override
+  String get runPurposeSpeed => 'スピード';
+
+  @override
+  String get runPurposeLong => 'ロング走';
+
+  @override
+  String get runPurposeMarathonPace => 'マラソンペース';
+
+  @override
+  String get runPurposeTest => 'テスト';
+
+  @override
+  String get runPurposeCrossTraining => 'クロストレーニング';
+
+  @override
+  String get runPaceEasy => 'イージー';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'インターバル';
+
+  @override
+  String get runPaceStrides => '流し';
+
+  @override
+  String get runTargetPace => 'ペース範囲';
+
+  @override
+  String get runTargetEffort => '強度';
+
+  @override
+  String get runTargetNone => '目標なし';
+
+  @override
+  String get programmesTitle => 'プログラム';
+
+  @override
+  String programmeWeekCount(int n) {
+    return '週数: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return '第$n週';
+  }
+
+  @override
+  String get programmeActivate => '有効にする';
+
+  @override
+  String get programmeEmpty => 'プログラムはまだありません。カタログから作成するか、パックをインポートしてください。';
+
+  @override
+  String get programmeMissing => 'セッションが見つかりません';
+
+  @override
+  String get programmeMarkDone => '完了にする';
+
+  @override
+  String get programmeStartToday => '今日開始';
+
+  @override
+  String get programmeTodayTitle => '今日のプログラム';
+
+  @override
+  String programmeStartDate(String date) {
+    return '開始日 $date';
+  }
+
+  @override
+  String get programmePrevWeek => '前の週';
+
+  @override
+  String get programmeNextWeek => '次の週';
+
+  @override
+  String get myWeeklyPlanName => 'マイ週間プラン';
+
+  @override
+  String get myWeeklyPlanHint => '有効なプログラムは別です。ここでの曜日変更はマイ週間プランを更新します。';
+
+  @override
+  String get programmeBrowseFamilies => '利用可能なプログラム';
+
+  @override
+  String get programmeSaved => '保存済みプログラム';
+
+  @override
+  String get programmeGoalHybrid => 'ハイブリッド';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'ハーフマラソン';
+
+  @override
+  String get programmeDistanceMarathon => 'マラソン';
+
+  @override
+  String get programmeTailor => '設定';
+
+  @override
+  String get programmeWizardTitle => 'プログラムを調整';
+
+  @override
+  String get programmeEventDate => 'イベント日（任意）';
+
+  @override
+  String get programmeStartDateTitle => '開始日';
+
+  @override
+  String get programmeRecentRace => '最近のレース（任意）';
+
+  @override
+  String get programmeRaceMinutes => 'レースタイム（分）';
+
+  @override
+  String get programmeRaceDistanceKm => '距離（km）';
+
+  @override
+  String get programmeWeeklyVolume => '現在の週間ボリューム';
+
+  @override
+  String get programmeWeeklyRunKm => '週間ラン km';
+
+  @override
+  String get programmeRunDays => '週間ラン日数';
+
+  @override
+  String get programmeLiftDays => '週間筋トレ日数';
+
+  @override
+  String get programmeAvailableDays => '利用可能な曜日';
+
+  @override
+  String get programmeLongDay => 'ロング／重要日';
+
+  @override
+  String get programmeStrengthDays => '希望する筋トレ日';
+
+  @override
+  String get programmeMaxSessionMinutes => '最大セッション（分）';
+
+  @override
+  String get programmeEquipmentFull => 'フルジム';
+
+  @override
+  String get programmeEquipmentHome => '自宅ウェイト';
+
+  @override
+  String get programmePreviewAction => 'プランをプレビュー';
+
+  @override
+  String get programmeEditSetup => '設定を編集';
+
+  @override
+  String get programmeSaveActivate => '保存して有効化';
+
+  @override
+  String get programmeSavedToast => 'プランを開始しました';
+
+  @override
+  String get programmeWarnings => '警告';
+
+  @override
+  String get programmeSource => '出典';
+
+  @override
+  String get programmeInvalidNumbers => '数値欄を確認してください：数字のみ入力してください。';
+
+  @override
+  String get programmeNeedDay => '利用可能な曜日を1つ以上選択してください。';
+
+  @override
+  String get programmeClear => 'クリア';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n 分';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '週$n日';
+  }
+
+  @override
+  String get programmeEditTitle => 'プログラムを編集';
+
+  @override
+  String get programmeNewBlank => '新しい空のプログラム';
+
+  @override
+  String get programmeNewName => '新しいプログラム';
+
+  @override
+  String get programmeAddWeek => '週を追加';
+
+  @override
+  String get programmeDuplicateWeek => '週を複製';
+
+  @override
+  String get programmeDeleteWeek => '週を削除';
+
+  @override
+  String get programmeAddSlot => 'セッションを追加';
+
+  @override
+  String get programmeSlotEdit => 'セッションを編集';
+
+  @override
+  String get programmeSlotLabel => 'ラベル';
+
+  @override
+  String get programmeSlotLabelHint => '例：AM または PM';
+
+  @override
+  String get programmeRunSessions => 'ランニングセッション';
+
+  @override
+  String get programmeRoutines => 'ルーティン';
+
+  @override
+  String get programmeNewRoutine => '新しいルーティン';
+
+  @override
+  String get programmeEditRoutine => 'ルーティンを編集';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'インターバル作成';
+
+  @override
+  String get programmeTargets => 'ターゲット';
+
+  @override
+  String get programmeEditTarget => 'ターゲットを編集';
+
+  @override
+  String get programmeManualTarget => '手動';
+
+  @override
+  String get programmeResetTarget => 'ルーティンのターゲットを使う';
+
+  @override
+  String get programmePhase => 'フェーズ';
+
+  @override
+  String get programmeNameLabel => '名前';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'プログラムを削除？';
+
+  @override
+  String get programmeDeleteProgrammeBody => 'プログラムとスケジュールが削除されます。ルーティンとアクティビティは残ります。';
+
+  @override
+  String get programmeSeconds => '秒';
+
+  @override
+  String get programmeTabPlan => 'マイプラン';
+
+  @override
+  String get programmeTabBrowse => '探す';
+
+  @override
+  String get programmePhases => 'フェーズ';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return '$from–$to週';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return '$total週中 $n週目';
+  }
+
+  @override
+  String get programmeMoveUp => '上へ移動';
+
+  @override
+  String get programmeMoveDown => '下へ移動';
+
+  @override
+  String get programmeRemoveSlot => 'セッションを削除';
+
+  @override
+  String get programmeWorkingSets => 'ワークセット';
+
+  @override
+  String get programmeWarmupsKept => 'ウォームアップセットはそのままです。この設定はすべてのワークセットに適用されます。';
+
+  @override
+  String get programmeWorkingVaried => '今日のワークセットはばらばらです。保存すると同じ内容にそろいます。';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ウォームアップ');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'なし';
+
+  @override
+  String get programmeRacePair => 'レースのタイムと距離を両方入力するか、両方空欄にしてください。';
+
+  @override
+  String get programmeRacePositive => 'レースのタイムと距離は 0 より大きくしてください。';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'ペース: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint => '一部の値は履歴から入力されています。プレビュー前に編集できます。';
+
+  @override
+  String get programmeActivePlan => '進行中のプラン';
+
+  @override
+  String get programmeNoActivePlan => '進行中のプランなし';
+
+  @override
+  String get programmeStartPlan => 'プランを始める';
+
+  @override
+  String get programmeStartPlanBody => 'プランを選び、週ごとに進めて完了しましょう。';
+
+  @override
+  String get programmeChoosePlan => 'プランを選ぶ';
+
+  @override
+  String get programmeSwitchPlan => 'プランを切り替える';
+
+  @override
+  String get programmeSwitchHint => '新しいプランを始めると現在のプランは置き換わります。';
+
+  @override
+  String get programmeImportPack => 'パックをインポート';
+
+  @override
+  String get programmeFinishPlan => 'プランを終了';
+
+  @override
+  String get programmeFinishTitle => 'このプランを終了しますか？';
+
+  @override
+  String get programmeFinishBody => 'いつでも新しいプランを始められます。記録したセッションは履歴に残ります。';
+
+  @override
+  String get programmeRepeating => '繰り返しの週間プラン';
+
+  @override
+  String get programmeViewSchedule => 'スケジュールを見る';
+
+  @override
+  String get programmeEditWeeklyPlan => '週間プランを編集';
+
+  @override
+  String get programmeComplete => 'プラン完了';
+
+  @override
+  String get programmeCompleteBody => 'おつかれさまでした。準備ができたら次のプランを始めましょう。';
+
+  @override
+  String get programmeStartNext => '次のプランを始める';
+
+  @override
+  String get programmeStatWeeks => '週';
+
+  @override
+  String get programmeStatSessions => 'セッション';
+
+  @override
+  String get programmeStatDistance => '距離';
+
+  @override
+  String get programmeRecommended => 'あなたへのおすすめ';
+
+  @override
+  String programmeShowAll(int n) {
+    return '全 $n プランを表示';
+  }
+
+  @override
+  String get programmeShowFewer => '表示を減らす';
+
+  @override
+  String get programmeGoalGym => 'ジム';
+
+  @override
+  String get programmeGoalRunning => 'ランニング';
+
+  @override
+  String get programmeGoalBoth => '両方';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '週 $min–$max 日';
+  }
+
+  @override
+  String get programmeExperience => '経験';
+
+  @override
+  String get programmeDaysPerWeekLabel => '週の日数';
+
+  @override
+  String get programmeMoreOptions => 'その他のオプション';
+
+  @override
+  String get programmeMoreOptionsHint => '量、レース、曜日、器具、日付';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return '全 $n 週を表示';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => '追加の週を隠す';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n セッション');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ラン');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 筋トレ');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => '週あたり';
+
+  @override
+  String get programmeAboutPlan => 'このプランについて';
+
+  @override
+  String get programmeScheduleTitle => 'スケジュール';
+
+  @override
+  String get programmePlanSettings => 'プラン設定';
+
+  @override
+  String get programmeNoSessionsWeek => '今週のセッションはありません。';
+
+  @override
+  String get programmeChangeSession => 'セッションを変更';
+
+  @override
+  String get programmeSessionLabel => 'セッション';
+
+  @override
+  String get programmeSelectDay => '曜日を選択';
+
+  @override
+  String get programmeTrainingSuggestion => 'トレーニング提案 — 体調に合わせて調整してください。';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return '週 $week の後にランニング量を調整しました。';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return '週 $week の後にランニング量を減らしました。未実施のセッションは予定の曜日に残ります。';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return '週 $week の後に筋トレ目標を更新しました。';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'イベント: $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: 'あと $weeks 週間', zero: '今週');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'イベント日を過ぎました';
+
+  @override
+  String get legal => '法的情報';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice => 'このフォークはランニング、サイクリング、プログラム、適応型進行を追加します。追加の帰属条件付きで GPL-3.0 に基づきライセンスされています。';
+
+  @override
+  String get licenceTerms => 'ライセンスと追加条件';
 }

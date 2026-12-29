@@ -601,7 +601,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kindLabel => 'TÜR';
 
   @override
-  String get kindStrength => 'Kuvvet';
+  String get kindStrength => 'Güç';
 
   @override
   String get kindCalisthenics => 'Kalistenik';
@@ -1140,6 +1140,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareFailed => 'Kart oluşturulamadı';
 
   @override
+  String get runExportFailed => 'Koşu dışa aktarılamadı';
+
+  @override
   String get shareWeekOf => 'SON 7 GÜN';
 
   @override
@@ -1414,7 +1417,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importHint =>
-      'GymMane\'den dışa aktarılmış bir .zip (veya eski .json) yedeği seç. Medya dâhil mevcut verilerinin üzerine yazılacak.';
+      'Soleus\'den dışa aktarılmış bir .zip (veya eski .json) yedeği seç. Medya dâhil mevcut verilerinin üzerine yazılacak.';
 
   @override
   String get import => 'İçe aktar';
@@ -1466,7 +1469,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'GymMane hakkında';
+  String get aboutGymmane => 'Soleus hakkında';
 
   @override
   String get yourProfile => 'PROFİLİN';
@@ -2077,7 +2080,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get planNothing => 'Bu dosyadaki hiçbir egzersiz kütüphanenle eşleşmedi';
 
   @override
-  String get planFailed => 'Bu dosya GymMane\'in okuyabileceği bir program içermiyor';
+  String get planFailed => 'Bu dosya Soleus\'in okuyabileceği bir program içermiyor';
 
   @override
   String get routineGroup => 'Grup';
@@ -2232,7 +2235,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane hiçbir zaman doğrudan bir yapay zekâyla iletişim kurmaz. Egzersiz listesini dışa aktarır, kullandığın asistana yapıştırır ve yanıtını yeniden içe aktarırsın. Hiçbir şey kendiliğinden telefondan çıkmaz.';
+      'Soleus hiçbir zaman doğrudan bir yapay zekâyla iletişim kurmaz. Egzersiz listesini dışa aktarır, kullandığın asistana yapıştırır ve yanıtını yeniden içe aktarırsın. Hiçbir şey kendiliğinden telefondan çıkmaz.';
 
   @override
   String aiMissing(int n) {
@@ -2258,7 +2261,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get awardFirstStepName => 'İlk adım';
 
   @override
-  String get awardFirstStepLine => 'GymMane\'e hoş geldin. Bu bizden.';
+  String get awardFirstStepLine => 'Soleus\'e hoş geldin. Bu bizden.';
 
   @override
   String get awardFirstWorkoutName => 'İlk antrenman';
@@ -2855,7 +2858,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: eklemek için dosyayı GymMane ile aç.';
+    return '$name: eklemek için dosyayı Soleus ile aç.';
   }
 
   @override
@@ -2863,7 +2866,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Buraya bir program yapıştır: GymMane\'den paylaşılan bir program, yapay zekâ yanıtı, JSON veya CSV olabilir.';
+      'Buraya bir program yapıştır: Soleus\'den paylaşılan bir program, yapay zekâ yanıtı, JSON veya CSV olabilir.';
 
   @override
   String get pasteAction => 'Yapıştır';
@@ -2895,10 +2898,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Burada GymMane\'in içe aktarabileceği bir şey yok';
+  String get nothingToImport => 'Burada Soleus\'in içe aktarabileceği bir şey yok';
 
   @override
-  String get aiStepCopy => 'İsteği kopyala. Egzersiz listeni ve GymMane\'in okuduğu biçimi içerir.';
+  String get aiStepCopy => 'İsteği kopyala. Egzersiz listeni ve Soleus\'in okuduğu biçimi içerir.';
 
   @override
   String get aiStepAsk =>
@@ -3049,7 +3052,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Partnerine, bir arkadaşına ya da ailene gönder. GymMane ile açılan küçük dosyayı, setleri ve ağırlıklarıyla birlikte tek dokunuşla ekleyebilirler.';
+      'Partnerine, bir arkadaşına ya da ailene gönder. Soleus ile açılan küçük dosyayı, setleri ve ağırlıklarıyla birlikte tek dokunuşla ekleyebilirler.';
 
   @override
   String get removedFromRoutine => 'Programdan çıkarıldı';
@@ -3199,7 +3202,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca adım sayını okur. Başka hiçbir şey okumaz ve Health Connect\'e yazmaz.';
 
   @override
-  String get stepsInfoLocal => 'Adımların telefonunda kalır. GymMane asla internete bağlanmaz.';
+  String get stepsInfoLocal => 'Adımların telefonunda kalır. Soleus asla internete bağlanmaz.';
 
   @override
   String get stepsInfoOff => 'İstediğin zaman Ayarlar\'dan veya Health Connect\'ten kapatabilirsin.';
@@ -3722,6 +3725,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get weightStepSetting => 'Ağırlık adımı';
+
+  @override
+  String get adaptiveSetting => 'Uyarlanabilir ilerleme';
+
+  @override
+  String get adaptiveRowHint => 'Programdaki her hareket gerçekten kaldırdığına göre ilerler';
+
+  @override
+  String get adaptiveOptOutTitle => 'İlerleme yok';
+
+  @override
+  String get adaptiveOptOutHint => 'Bir hareketi kapat; programın verdiği tekrar ve ağırlığı korur.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Seçim yapabilmek için programa bir ağırlık hareketi ekle.';
 
   @override
   String get weightStepHint => '− ve + düğmelerinin eklediği miktar';
@@ -4608,7 +4626,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Öğünlerini, suyunu, proteinini ve takviyelerini antrenmanlarının hemen yanında kaydetmenin basit bir yolu. GymMane her şeyden önce bir spor salonu uygulaması: Beslenme her şeyi tek bir yerde tutman için var, bir diyet uygulamasının yerini almak için değil.';
+      'Öğünlerini, suyunu, proteinini ve takviyelerini antrenmanlarının hemen yanında kaydetmenin basit bir yolu. Soleus her şeyden önce bir spor salonu uygulaması: Beslenme her şeyi tek bir yerde tutman için var, bir diyet uygulamasının yerini almak için değil.';
 
   @override
   String get nutritionAboutScanTitle => 'Tarayıcı yok, asla';
@@ -4622,7 +4640,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Uygulamada fotoğraflı 500’den fazla yiyecek var. Kendi yiyeceklerini ekleyebilir, fotoğraflarını değiştirebilir ve değerlerini düzenleyebilirsin. GymMane’in geri kalanı gibi her şey telefonunda kalır.';
+      'Uygulamada fotoğraflı 500’den fazla yiyecek var. Kendi yiyeceklerini ekleyebilir, fotoğraflarını değiştirebilir ve değerlerini düzenleyebilirsin. Soleus’in geri kalanı gibi her şey telefonunda kalır.';
 
   @override
   String get nutritionAboutBetaTitle => 'Hâlâ beta';
@@ -4688,7 +4706,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5582,7 +5600,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Adımları kolaydan zora sırala. Üst üste iki antrenmanda 3x8 yaptığında (yavaşlarda 5), GymMane bir sonrakini önerir.';
+      'Adımları kolaydan zora sırala. Üst üste iki antrenmanda 3x8 yaptığında (yavaşlarda 5), Soleus bir sonrakini önerir.';
 
   @override
   String get ladderBuiltIn =>
@@ -6552,13 +6570,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane ücretsiz ve hep öyle kalacak; reklam yok, gizli bir şey yok.\n\nAntrenmanına yardımcı oluyorsa bana bir kahve ısmarlamak günümü güzelleştirir ☕\nOlmazsa sorun değil: GitHub’da bir yıldız da yeter ⭐';
+      'Soleus ücretsiz ve hep öyle kalacak; reklam yok, gizli bir şey yok.\n\nAntrenmanına yardımcı oluyorsa bana bir kahve ısmarlamak günümü güzelleştirir ☕\nOlmazsa sorun değil: GitHub’da bir yıldız da yeter ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -7109,7 +7127,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -7264,4 +7282,934 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Nabız bandı';
+
+  @override
+  String get hrStrapHint =>
+      'Göğüs veya kol bandını bir kez eşleştir. Her koşu nabzı canlı gösterir; bant olmasa da koşu nabzı Health Connect\'ten alır.';
+
+  @override
+  String get hrStrapOff => 'Bant yok';
+
+  @override
+  String get hrStrapSearching => 'Aranıyor…';
+
+  @override
+  String get hrStrapConnected => 'Bağlı';
+
+  @override
+  String get hrStrapReconnecting => 'Yeniden bağlanıyor…';
+
+  @override
+  String get hrStrapFailed => 'Bağlı değil';
+
+  @override
+  String get hrStrapPermission => 'Bluetooth izni kapalı. Göğüs bandını eşleştirmek için izin ver.';
+
+  @override
+  String get hrStrapBluetoothOff => 'Bluetooth kapalı. Göğüs bandını eşleştirmek için aç.';
+
+  @override
+  String get hrStrapScan => 'Bant ara';
+
+  @override
+  String get hrStrapStopScan => 'Aramayı durdur';
+
+  @override
+  String get hrStrapForget => 'Bu bandı unut';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return '%$pct pil';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm atım/dk';
+  }
+
+  @override
+  String get hrStrapFound => 'Yakındaki bantlar';
+
+  @override
+  String get hrStrapEmptyScan => 'Henüz bant bulunamadı. Bandı uyandır ve yakında tut.';
+
+  @override
+  String get runStartTitle => 'Koşu başlat';
+
+  @override
+  String get runSportRun => 'Koşu';
+
+  @override
+  String get runSportRide => 'Bisiklet';
+
+  @override
+  String get runTypeTitle => 'TÜR';
+
+  @override
+  String get runTypeBase => 'Temel';
+
+  @override
+  String get runTypeThreshold => 'Eşik';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Anaerobik';
+
+  @override
+  String get runTypeSprint => 'Sprint';
+
+  @override
+  String get runTypeFree => 'Serbest';
+
+  @override
+  String get runStart => 'BAŞLA';
+
+  @override
+  String get runWaitingGps => 'GPS bekleniyor…';
+
+  @override
+  String get runLocationOff => 'Konum kapalı. Bu koşuyu kaydetmek için izin ver.';
+
+  @override
+  String get runDistance => 'MESAFE';
+
+  @override
+  String get runKm => 'km';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => 'İntervallar';
+
+  @override
+  String get intervalWork => 'Çalışma';
+
+  @override
+  String get intervalRecover => 'Toparlanma';
+
+  @override
+  String get intervalCooldown => 'Soğuma';
+
+  @override
+  String get intervalAddStep => 'Adım ekle';
+
+  @override
+  String get intervalRepeat => 'Tekrarla';
+
+  @override
+  String intervalStep(int n) {
+    return 'Adım $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Henüz interval şablonu yok';
+
+  @override
+  String get intervalAddBlock => 'Blok ekle';
+
+  @override
+  String get intervalNew => 'Yeni';
+
+  @override
+  String get intervalPlanned => 'Planlanan';
+
+  @override
+  String get intervalActual => 'Gerçekleşen';
+
+  @override
+  String get intervalInvalid => 'Bir ad ve en az bir adım ekle';
+
+  @override
+  String get runPace => 'TEMPO';
+
+  @override
+  String runZone(int zone) {
+    return 'Bölge $zone';
+  }
+
+  @override
+  String get runSplits => 'Bölümler';
+
+  @override
+  String get runLap => 'TUR';
+
+  @override
+  String get runPause => 'DURAKLAT';
+
+  @override
+  String get runResume => 'DEVAM';
+
+  @override
+  String get runStopHold => 'DURDURMAK İÇİN BASILI TUT';
+
+  @override
+  String get runHoldHint => 'Kaydedene kadar basılı tut';
+
+  @override
+  String get runSaved => 'Koşu kaydedildi';
+
+  @override
+  String get runSplitNow => 'ŞİMDİ';
+
+  @override
+  String get runCueStart => 'Koşu başladı';
+
+  @override
+  String get runCuePause => 'Duraklatıldı';
+
+  @override
+  String get runCueResume => 'Devam';
+
+  @override
+  String get runCueStop => 'Koşu bitti';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$time içinde $n km';
+  }
+
+  @override
+  String get runCueTooFast => 'Bölgenin üstündesin';
+
+  @override
+  String get runCueTooSlow => 'Bölgenin altındasın';
+
+  @override
+  String get runCueMute => 'Sesli uyarıları kapat';
+
+  @override
+  String get runCueUnmute => 'Sesli uyarıları aç';
+
+  @override
+  String get runResumeTitle => 'Yarım kalmış bir koşu bıraktın';
+
+  @override
+  String get runResumeBody => 'Kaydetmeden önce kesildi.';
+
+  @override
+  String get runResumeGo => 'DEVAM';
+
+  @override
+  String get runResumeDrop => 'VAZGEÇ';
+
+  @override
+  String get hrTitle => 'Nabız';
+
+  @override
+  String get hrMaxHr => 'Maks. nabız';
+
+  @override
+  String get hrRestingHr => 'Dinlenme nabzı';
+
+  @override
+  String get hrRestingFallback => 'Health Connect verisi yok · 60 kullanılıyor';
+
+  @override
+  String get hrUseHealth => 'HEALTH CONNECT KULLAN';
+
+  @override
+  String get hrZones => 'Bölgeler';
+
+  @override
+  String get hrBands => 'Hedef bölgeler';
+
+  @override
+  String get hrBandReset => 'SIFIRLA';
+
+  @override
+  String get hrBandDefault => 'Varsayılan';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'atım/dk';
+
+  @override
+  String get runMoving => 'Hareket';
+
+  @override
+  String get runSpeed => 'Hız';
+
+  @override
+  String get runAvgPace => 'Ort.';
+
+  @override
+  String get runNow => 'Şimdi';
+
+  @override
+  String get runKph => 'km/sa';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time bölüm için, kilometrede $pace, $hr atım, bölge $zone';
+  }
+
+  @override
+  String get runAutoPause => 'Oto duraklat';
+
+  @override
+  String get runAutoPauseHint => 'Durduğunda duraklatır';
+
+  @override
+  String get runTreadmill => 'Koşu bandı';
+
+  @override
+  String get runTreadmillHint => 'GPS yok; mesafeyi sen ekle';
+
+  @override
+  String get runsTitle => 'Koşular';
+
+  @override
+  String get kindAll => 'Tümü';
+
+  @override
+  String get runDeleted => 'Koşu silindi';
+
+  @override
+  String get runsEmpty => 'Henüz koşu yok';
+
+  @override
+  String get runMissing => 'Bu koşu okunamadı';
+
+  @override
+  String get runEditTitle => 'Koşuyu düzenle';
+
+  @override
+  String get trainProfileTitle => 'Antrenman';
+
+  @override
+  String get trainProfileHint => 'Ne yaptığın ve neye hazırlandığın';
+
+  @override
+  String get trainProfileAsk => 'Ne yapıyorsun?';
+
+  @override
+  String get trainProfileAim => 'Neye hazırlanıyorsun?';
+
+  @override
+  String get trainLifting => 'Ağırlık';
+
+  @override
+  String get trainRunning => 'Koşu';
+
+  @override
+  String get trainCycling => 'Bisiklet';
+
+  @override
+  String get trainAimStrength => 'Güçlen';
+
+  @override
+  String get trainAimDistance => 'Mesafe';
+
+  @override
+  String get trainAimBoth => 'İkisi';
+
+  @override
+  String get trainAimHealth => 'Genel sağlık';
+
+  @override
+  String get widgetStyleTransparent => 'Saydam';
+
+  @override
+  String get addRunWidget => 'Koşu widget\'ı ekle';
+
+  @override
+  String get addWeekRunWidget => 'Haftalık koşu widget\'ı ekle';
+
+  @override
+  String get addNextWorkoutWidget => 'Sonraki antrenman widget\'ı ekle';
+
+  @override
+  String get nextWorkout => 'Sonraki antrenman';
+
+  @override
+  String get widgetStyleSetting => 'Widget teması';
+
+  @override
+  String get widgetStyleSystem => 'Sistem';
+
+  @override
+  String get widgetRunToday => 'Bugünkü koşu';
+
+  @override
+  String get widgetRunRest => 'Dinlenme';
+
+  @override
+  String get restIsFine => 'Dinlenmek sorun değil. Sadece canın isterse hareket et.';
+
+  @override
+  String get restLightLift => 'Hafif antrenman';
+
+  @override
+  String get restEasyRun => 'Rahat koşu';
+
+  @override
+  String get sessionTarget => 'Hedef';
+
+  @override
+  String get runGoalTitle => 'Koşu hedefi';
+
+  @override
+  String get runGoalSet => 'Haftalık mesafe hedefi belirle';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Hafta $n/4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Sonraki $km km';
+  }
+
+  @override
+  String get runMigratedFrom => 'Önceki bir kardiyo kaydından';
+
+  @override
+  String get runPurpose => 'Amaç';
+
+  @override
+  String get runPurposeSteady => 'Sabit';
+
+  @override
+  String get runPurposeSpeed => 'Hız';
+
+  @override
+  String get runPurposeLong => 'Uzun koşu';
+
+  @override
+  String get runPurposeMarathonPace => 'Maraton temposu';
+
+  @override
+  String get runPurposeTest => 'Test';
+
+  @override
+  String get runPurposeCrossTraining => 'Çapraz antrenman';
+
+  @override
+  String get runPaceEasy => 'Kolay';
+
+  @override
+  String get runPaceMp => 'MP';
+
+  @override
+  String get runPaceInterval => 'İntervallar';
+
+  @override
+  String get runPaceStrides => 'Hızlanmalar';
+
+  @override
+  String get runTargetPace => 'Tempo aralığı';
+
+  @override
+  String get runTargetEffort => 'Zorluk';
+
+  @override
+  String get runTargetNone => 'Hedef yok';
+
+  @override
+  String get programmesTitle => 'Programlar';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Haftalar: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Hafta $n';
+  }
+
+  @override
+  String get programmeActivate => 'Etkinleştir';
+
+  @override
+  String get programmeEmpty => 'Henüz program yok. Katalogdan bir tane oluştur ya da bir paket içe aktar.';
+
+  @override
+  String get programmeMissing => 'Oturum bulunamadı';
+
+  @override
+  String get programmeMarkDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get programmeStartToday => 'Bugün başla';
+
+  @override
+  String get programmeTodayTitle => 'Bugünün programı';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Başlangıç $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Önceki hafta';
+
+  @override
+  String get programmeNextWeek => 'Sonraki hafta';
+
+  @override
+  String get myWeeklyPlanName => 'Haftalık planım';
+
+  @override
+  String get myWeeklyPlanHint =>
+      'Etkin programın farklı. Buradaki gün değişiklikleri Haftalık planım\'ı günceller.';
+
+  @override
+  String get programmeBrowseFamilies => 'Kullanılabilir programlar';
+
+  @override
+  String get programmeSaved => 'Kayıtlı programlar';
+
+  @override
+  String get programmeGoalHybrid => 'Hibrit';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Yarı maraton';
+
+  @override
+  String get programmeDistanceMarathon => 'Maraton';
+
+  @override
+  String get programmeTailor => 'Ayarla';
+
+  @override
+  String get programmeWizardTitle => 'Programı özelleştir';
+
+  @override
+  String get programmeEventDate => 'Etkinlik tarihi (isteğe bağlı)';
+
+  @override
+  String get programmeStartDateTitle => 'Başlangıç tarihi';
+
+  @override
+  String get programmeRecentRace => 'Son yarış (isteğe bağlı)';
+
+  @override
+  String get programmeRaceMinutes => 'Yarış süresi (dk)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Mesafe (km)';
+
+  @override
+  String get programmeWeeklyVolume => 'Güncel haftalık hacim';
+
+  @override
+  String get programmeWeeklyRunKm => 'Haftalık koşu km';
+
+  @override
+  String get programmeRunDays => 'Haftalık koşu günü';
+
+  @override
+  String get programmeLiftDays => 'Haftalık ağırlık günü';
+
+  @override
+  String get programmeAvailableDays => 'Kullanılabilir günler';
+
+  @override
+  String get programmeLongDay => 'Uzun / ana gün';
+
+  @override
+  String get programmeStrengthDays => 'Tercih edilen ağırlık günleri';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Maks. seans (dk)';
+
+  @override
+  String get programmeEquipmentFull => 'Tam salon';
+
+  @override
+  String get programmeEquipmentHome => 'Ev ağırlıkları';
+
+  @override
+  String get programmePreviewAction => 'Plan önizlemesi';
+
+  @override
+  String get programmeEditSetup => 'Ayarları düzenle';
+
+  @override
+  String get programmeSaveActivate => 'Kaydet ve etkinleştir';
+
+  @override
+  String get programmeSavedToast => 'Plan başlatıldı';
+
+  @override
+  String get programmeWarnings => 'Uyarılar';
+
+  @override
+  String get programmeSource => 'Kaynak';
+
+  @override
+  String get programmeInvalidNumbers => 'Sayısal alanları kontrol et: yalnızca sayı kullan.';
+
+  @override
+  String get programmeNeedDay => 'En az bir kullanılabilir gün seç.';
+
+  @override
+  String get programmeClear => 'Temizle';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n dk';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n gün/hafta';
+  }
+
+  @override
+  String get programmeEditTitle => 'Programı düzenle';
+
+  @override
+  String get programmeNewBlank => 'Yeni boş program';
+
+  @override
+  String get programmeNewName => 'Yeni program';
+
+  @override
+  String get programmeAddWeek => 'Hafta ekle';
+
+  @override
+  String get programmeDuplicateWeek => 'Haftayı çoğalt';
+
+  @override
+  String get programmeDeleteWeek => 'Haftayı sil';
+
+  @override
+  String get programmeAddSlot => 'Seans ekle';
+
+  @override
+  String get programmeSlotEdit => 'Seansı düzenle';
+
+  @override
+  String get programmeSlotLabel => 'Etiket';
+
+  @override
+  String get programmeSlotLabelHint => 'örn. AM veya PM';
+
+  @override
+  String get programmeRunSessions => 'Koşu seansları';
+
+  @override
+  String get programmeRoutines => 'Rutinler';
+
+  @override
+  String get programmeNewRoutine => 'Yeni rutin';
+
+  @override
+  String get programmeEditRoutine => 'Rutini düzenle';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Aralık oluşturucu';
+
+  @override
+  String get programmeTargets => 'Hedefler';
+
+  @override
+  String get programmeEditTarget => 'Hedefi düzenle';
+
+  @override
+  String get programmeManualTarget => 'Manuel';
+
+  @override
+  String get programmeResetTarget => 'Rutin hedefini kullan';
+
+  @override
+  String get programmePhase => 'Faz';
+
+  @override
+  String get programmeNameLabel => 'Ad';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Program silinsin mi?';
+
+  @override
+  String get programmeDeleteProgrammeBody => 'Program ve takvimi silinir. Rutinler ve aktiviteler kalır.';
+
+  @override
+  String get programmeSeconds => 'Saniye';
+
+  @override
+  String get programmeTabPlan => 'Planım';
+
+  @override
+  String get programmeTabBrowse => 'Gözat';
+
+  @override
+  String get programmePhases => 'Aşamalar';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Haftalar $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Hafta $n / $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Yukarı taşı';
+
+  @override
+  String get programmeMoveDown => 'Aşağı taşı';
+
+  @override
+  String get programmeRemoveSlot => 'Oturumu kaldır';
+
+  @override
+  String get programmeWorkingSets => 'Çalışma setleri';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Isınma setleri olduğu gibi kalır; bu tüm çalışma setleri için geçerlidir.';
+
+  @override
+  String get programmeWorkingVaried => 'Bugün çalışma setlerin farklı. Kaydetmek hepsini aynı yapar.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ısınma', one: '1 ısınma');
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Yok';
+
+  @override
+  String get programmeRacePair => 'Yarış süresi ve mesafesini birlikte gir ya da ikisini de boş bırak.';
+
+  @override
+  String get programmeRacePositive => 'Yarış süresi ve mesafesi sıfırdan büyük olmalı.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Tempo: $pace /km';
+  }
+
+  @override
+  String get programmePrefilledHint =>
+      'Bazı değerler geçmişinden dolduruldu. Önizlemeden önce düzenleyebilirsin.';
+
+  @override
+  String get programmeActivePlan => 'Aktif plan';
+
+  @override
+  String get programmeNoActivePlan => 'Aktif plan yok';
+
+  @override
+  String get programmeStartPlan => 'Plan başlat';
+
+  @override
+  String get programmeStartPlanBody => 'Bir plan seç, hafta hafta takip et ve tamamla.';
+
+  @override
+  String get programmeChoosePlan => 'Plan seç';
+
+  @override
+  String get programmeSwitchPlan => 'Plan değiştir';
+
+  @override
+  String get programmeSwitchHint => 'Yeni bir plan başlatmak mevcut planın yerine geçer.';
+
+  @override
+  String get programmeImportPack => 'Paketi içe aktar';
+
+  @override
+  String get programmeFinishPlan => 'Planı bitir';
+
+  @override
+  String get programmeFinishTitle => 'Bu plan bitirilsin mi?';
+
+  @override
+  String get programmeFinishBody =>
+      'İstediğin zaman yeni bir plan başlatabilirsin. Kayıtlı antrenmanlar geçmişinde kalır.';
+
+  @override
+  String get programmeRepeating => 'Tekrarlanan haftalık plan';
+
+  @override
+  String get programmeViewSchedule => 'Programı görüntüle';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Haftalık planı düzenle';
+
+  @override
+  String get programmeComplete => 'Plan tamamlandı';
+
+  @override
+  String get programmeCompleteBody => 'Aferin. Hazır olduğunda yeni bir plan başlat.';
+
+  @override
+  String get programmeStartNext => 'Sonraki planı başlat';
+
+  @override
+  String get programmeStatWeeks => 'Hafta';
+
+  @override
+  String get programmeStatSessions => 'Antrenman';
+
+  @override
+  String get programmeStatDistance => 'Mesafe';
+
+  @override
+  String get programmeRecommended => 'Sana önerilenler';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Tüm $n programı göster';
+  }
+
+  @override
+  String get programmeShowFewer => 'Daha az göster';
+
+  @override
+  String get programmeGoalGym => 'Spor salonu';
+
+  @override
+  String get programmeGoalRunning => 'Koşu';
+
+  @override
+  String get programmeGoalBoth => 'İkisi de';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return 'Haftada $min–$max gün';
+  }
+
+  @override
+  String get programmeExperience => 'Deneyim';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Haftalık gün sayısı';
+
+  @override
+  String get programmeMoreOptions => 'Daha fazla seçenek';
+
+  @override
+  String get programmeMoreOptionsHint => 'hacim, yarış, günler, ekipman, tarihler';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Tüm $n haftayı göster';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Ekstra haftaları gizle';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n antrenman', one: '1 antrenman');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n koşu', one: '1 koşu');
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kuvvet antrenmanı',
+      one: '1 kuvvet antrenmanı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'haftada';
+
+  @override
+  String get programmeAboutPlan => 'Bu plan hakkında';
+
+  @override
+  String get programmeScheduleTitle => 'Program';
+
+  @override
+  String get programmePlanSettings => 'Plan ayarları';
+
+  @override
+  String get programmeNoSessionsWeek => 'Bu hafta antrenman yok.';
+
+  @override
+  String get programmeChangeSession => 'Antrenmanı değiştir';
+
+  @override
+  String get programmeSessionLabel => 'Antrenman';
+
+  @override
+  String get programmeSelectDay => 'Gün seç';
+
+  @override
+  String get programmeTrainingSuggestion =>
+      'Antrenman önerisi — kendini nasıl hissediyorsan ona göre ayarla.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Koşu hacmi $week. haftadan sonra ayarlandı.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Koşu hacmi $week. haftadan sonra azaltıldı. Kaçırılan antrenmanlar planlanan günlerinde kalır.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Kuvvet hedefleri $week. haftadan sonra güncellendi.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Etkinlik: $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks hafta kaldı',
+      one: '1 hafta kaldı',
+      zero: 'Bu hafta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'Etkinlik tarihi geçti';
+
+  @override
+  String get legal => 'Yasal';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Bu çatal koşu, bisiklet, programlar ve uyarlanabilir ilerleme ekler. Ek atıf şartıyla GPL-3.0 altında lisanslanmıştır.';
+
+  @override
+  String get licenceTerms => 'Lisans ve ek şartlar';
 }

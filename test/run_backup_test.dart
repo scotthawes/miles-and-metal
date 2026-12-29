@@ -1,0 +1,109 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/runs/model/run_session.dart';
+import 'package:gymmane/runs/store/run_store.dart';
+import 'package:gymmane/services/backup_zip.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/media_store.dart';
+import 'package:gymmane/services/progress_reminder.dart';
+import 'package:gymmane/services/train_reminder.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Directory runsDir;
+  late Directory mediaDir;
+
+  RunSession run(String id, {String name = 'Run'}) => RunSession(
+        id: id,
+        start: DateTime.utc(2026, 11, 5, 7),
+        end: DateTime.utc(2026, 11, 5, 7, 45),
+        sport: RunSport.run,
+        type: RunType.base,
+        name: name,
+        elapsedSec: 2700,
+        movingSec: 2650,
+        distanceM: 5000,
+        source: RunSource.gps,
+        route: const [GeoPoint(51.5, -0.12, 10, 1762349523000)],
+      );
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    runsDir = await Directory.systemTemp.createTemp('runs_backup');
+    mediaDir = await Directory.systemTemp.createTemp('runs_backup_media');
+    RunStore.instance = RunStore.forTesting(runsDir);
+    await RunStore.instance.init();
+    MediaStore.directory = mediaDir.path;
+    ProgressReminder.instance.enabled = false;
+    TrainReminder.instance.enabled = false;
+    fit.resetAllData();
+  });
+
+  tearDown(() async {
+    MediaStore.directory = null;
+    RunStore.instance = RunStore();
+    for (final dir in [runsDir, mediaDir]) {
+      if (dir.existsSync()) await dir.delete(recursive: true);
+    }
+  });
+
+  test('runs travel in the backup zip and come back', () async {
+    await RunStore.instance.save(run('r1', name: 'Park loop'));
+
+    final zip = await buildBackupZip();
+
+    for (final entry in runsDir.listSync()) {
+      entry.deleteSync(recursive: true);
+    }
+    await RunStore.instance.init();
+    expect(await RunStore.instance.list(), isEmpty);
+
+    expect(await restoreBackupZip(zip), isTrue);
+
+    final runs = await RunStore.instance.list();
+    expect(runs.map((r) => r.name), ['Park loop']);
+    expect((await RunStore.instance.load('r1'))!.distanceM, closeTo(5000, 0.001));
+  });
+
+  test('restoring a run-aware backup with no runs clears the run history', () async {
+    final zip = await buildBackupZip();
+
+    await RunStore.instance.save(run('kept', name: 'Kept'));
+
+    expect(await restoreBackupZip(zip), isTrue);
+    expect(await RunStore.instance.list(), isEmpty);
+  });
+
+  test('restoring an old backup without the marker keeps current runs', () async {
+    final zip = await buildBackupZip();
+    final archive = ZipDecoder().decodeBytes(zip);
+    final out = Archive();
+    for (final f in archive.files) {
+      if (!f.isFile) continue;
+      final bytes = f.readBytes() ?? const <int>[];
+      if (f.name == kBackupJsonEntry) {
+        final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+        data.remove('runsIncluded');
+        final encoded = utf8.encode(jsonEncode(data));
+        out.addFile(ArchiveFile.noCompress(f.name, encoded.length, encoded));
+      } else {
+        out.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
+      }
+    }
+    final old = Uint8List.fromList(ZipEncoder().encode(out));
+
+    await RunStore.instance.save(run('kept', name: 'Kept'));
+
+    expect(await restoreBackupZip(old), isTrue);
+    expect((await RunStore.instance.list()).map((r) => r.id), ['kept']);
+  });
+}

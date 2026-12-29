@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
 import '../models/workout.dart';
+import '../runs/model/run_session.dart';
+import '../runs/recorder/distance.dart';
 
 const _fitEpoch = 631065600;
 const _unknownCategory = 65534;
@@ -120,6 +122,74 @@ Uint8List workoutFit(LoggedSession session, {bool pounds = false}) {
   w.define(5, 34, const [(253, 4, 0x86), (0, 4, 0x86), (1, 2, 0x84), (2, 1, 0x00), (3, 1, 0x00), (4, 1, 0x00), (5, 4, 0x86)]);
   w.data(5, [(4, end), (4, duration * 1000), (2, 1), (1, 0), (1, 26), (1, 1), (4, end + offset)]);
 
+  return w.bytes();
+}
+
+Uint8List runFit(RunSession run) {
+  final start = run.start.toUtc().millisecondsSinceEpoch ~/ 1000 - _fitEpoch;
+  final end = run.end.toUtc().millisecondsSinceEpoch ~/ 1000 - _fitEpoch;
+  final duration = run.movingSec > 0 ? run.movingSec : (end - start).clamp(1, 1 << 30);
+  final elapsed = (end - start).clamp(duration, 1 << 30);
+  final sport = run.sport == RunSport.ride ? 2 : 1;
+  const semi = 2147483648 / 180.0;
+
+  final w = _FitWriter();
+  w.define(0, 0, const [(0, 1, 0x00), (1, 2, 0x84), (2, 2, 0x84), (4, 4, 0x86)]);
+  w.data(0, [(1, 4), (2, 255), (2, 0), (4, start)]);
+
+  w.define(1, 21, const [(253, 4, 0x86), (0, 1, 0x00), (1, 1, 0x00)]);
+  w.data(1, [(4, start), (1, 0), (1, 0)]);
+
+  w.define(2, 20, const [
+    (253, 4, 0x86),
+    (0, 4, 0x85),
+    (1, 4, 0x85),
+    (2, 2, 0x84),
+    (3, 1, 0x02),
+    (5, 4, 0x86),
+    (6, 2, 0x84),
+  ]);
+  var distance = 0.0;
+  GeoPoint? prev;
+  for (final p in run.route) {
+    if (prev != null) distance += haversineMeters(prev.lat, prev.lon, p.lat, p.lon);
+    prev = p;
+    final hr = run.hr.isEmpty
+        ? null
+        : run.hr.reduce((a, b) => (a.ms - p.ms).abs() <= (b.ms - p.ms).abs() ? a : b).bpm;
+    final speed = p.ms > run.route.first.ms && distance > 0
+        ? distance / ((p.ms - run.route.first.ms) / 1000)
+        : 0.0;
+    final x = p.lat * semi, y = p.lon * semi;
+    w.data(2, [
+      (4, (p.ms ~/ 1000) - _fitEpoch),
+      (4, x.round()),
+      (4, y.round()),
+      (2, p.eleM == null ? 65535 : ((p.eleM! + 500) * 5).round().clamp(0, 65534)),
+      (1, hr == null ? 255 : hr.clamp(0, 255)),
+      (4, (distance * 100).round()),
+      (2, (speed * 1000).round().clamp(0, 65534)),
+    ]);
+  }
+
+  w.define(3, 19, const [(253, 4, 0x86), (2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86), (9, 4, 0x86), (0, 1, 0x00), (1, 1, 0x00)]);
+  w.data(3, [(4, end), (4, start), (4, elapsed * 1000), (4, duration * 1000), (4, (run.distanceM * 100).round()), (1, 0), (1, 4)]);
+
+  w.define(4, 18, const [
+    (253, 4, 0x86), (2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86), (9, 4, 0x86),
+    (5, 1, 0x00), (6, 1, 0x00), (16, 1, 0x02), (17, 1, 0x02),
+    (25, 2, 0x84), (26, 2, 0x84), (0, 1, 0x00), (1, 1, 0x00),
+  ]);
+  w.data(4, [
+    (4, end), (4, start), (4, elapsed * 1000), (4, duration * 1000), (4, (run.distanceM * 100).round()),
+    (1, sport), (1, 0),
+    (1, run.avgHr == null ? 255 : run.avgHr!.clamp(0, 255)),
+    (1, run.maxHr == null ? 255 : run.maxHr!.clamp(0, 255)),
+    (2, 0), (2, 1), (1, 8), (1, 1),
+  ]);
+
+  w.define(5, 34, const [(253, 4, 0x86), (0, 4, 0x86), (1, 2, 0x84), (2, 1, 0x00), (3, 1, 0x00), (4, 1, 0x00), (5, 4, 0x86)]);
+  w.data(5, [(4, end), (4, elapsed * 1000), (2, 1), (1, 0), (1, 26), (1, 1), (4, end + run.end.timeZoneOffset.inSeconds)]);
   return w.bytes();
 }
 

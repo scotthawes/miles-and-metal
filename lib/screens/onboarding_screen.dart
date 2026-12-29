@@ -21,6 +21,7 @@ import '../widgets/photo_source_sheet.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/speed_panel.dart';
 import '../widgets/ui_kit.dart';
+import 'training_profile_sheet.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -202,6 +203,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         _unitsStep(gc),
                         _bodyStep(gc),
                         _goalStep(gc),
+                        _trainStep(gc),
                         _placeStep(gc),
                         if (_slow) _speedStep(gc),
                       ])
@@ -397,7 +399,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 2,
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('GymMane',
+                  child: Text('Soleus',
                       style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1)),
                 ),
               ),
@@ -786,7 +788,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _speedStep(GymColors gc) {
     return _step(
       gc,
-      step: 7,
+      step: 8,
       title: t.onbSpeedTitle,
       why: t.onbSpeedWhy,
       child: SpeedPanel(footer: t.onbSpeedLater, rows: [
@@ -796,10 +798,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _placeStep(GymColors gc) {
+  Widget _trainStep(GymColors gc) {
     return _step(
       gc,
       step: 6,
+      title: t.trainProfileTitle,
+      why: t.trainProfileHint,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        child: const TrainingProfileChoices(),
+      ),
+    );
+  }
+
+  Widget _placeStep(GymColors gc) {
+    return _step(
+      gc,
+      step: 7,
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
       hero: (h) {

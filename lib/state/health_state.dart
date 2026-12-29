@@ -15,11 +15,15 @@ mixin HealthState on FitCore {
   final Set<int> hcSeenWeights = {};
 
   Future<bool> setHcWrite(bool on) async {
-    if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
-      await HealthMetrics.requestKeys(['writeWorkouts']);
-      if (!(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
-        notifyListeners();
-        return false;
+    if (on) {
+      final granted = await HealthMetrics.grantedKeys();
+      if (!granted.contains('writeWorkouts') || !granted.contains('writeDistance')) {
+        await HealthMetrics.requestKeys(['writeWorkouts', 'writeDistance']);
+        final after = await HealthMetrics.grantedKeys();
+        if (!after.contains('writeWorkouts') || !after.contains('writeDistance')) {
+          notifyListeners();
+          return false;
+        }
       }
     }
     hcWrite = on;
@@ -40,6 +44,13 @@ mixin HealthState on FitCore {
       for (final s in sessions.where((s) => s.date.isAfter(since)).toList()) {
         if (!hcWrite) break;
         await _sendWorkout(s);
+      }
+      for (final summary in TrainingLog.instance.runs
+          .where((r) => r.start.toLocal().isAfter(since))
+          .toList()) {
+        if (!hcWrite) break;
+        final run = await RunStore.instance.load(summary.id);
+        if (run != null) await healthSaveRun(run, update: true);
       }
     } finally {
       _backfilling = false;
@@ -88,9 +99,34 @@ mixin HealthState on FitCore {
     if (hcWrite) _sendWorkout(s);
   }
 
+  Future<RunSession> healthSaveRun(RunSession run, {bool update = false}) async {
+    if (!hcWrite || run.migratedFrom != null) return run;
+    if (run.hcRecordId != null && !update) return run;
+    final id = run.hcRecordId ?? 'gymmane-run-${run.start.millisecondsSinceEpoch}';
+    final ok = await HealthMetrics.writeRun(
+      id: id,
+      start: run.start,
+      end: run.end,
+      type: run.sport == RunSport.ride
+          ? 'biking'
+          : run.source == RunSource.manual
+              ? 'treadmill'
+              : 'running',
+      title: run.name.trim().isEmpty ? t.healthWorkoutTitle : run.name.trim(),
+      distanceM: run.distanceM,
+      manual: run.source == RunSource.manual,
+    );
+    return ok && run.hcRecordId == null ? run.withHcRecordId(id) : run;
+  }
+
+  Future<void> healthForgetRun(RunSession run) async {
+    final id = run.hcRecordId;
+    if (id != null) await HealthMetrics.deleteRun(id);
+  }
+
   @override
   void healthForget(LoggedSession s) {
-    if (hcWrite) HealthMetrics.deleteWorkout(healthWorkoutId(s));
+    HealthMetrics.deleteWorkout(healthWorkoutId(s));
   }
 
   Future<bool> setHcWeights(bool on) async {
@@ -165,6 +201,26 @@ mixin HealthState on FitCore {
       for (final s in sessions.where((s) => s.hrAvg == null && s.date.isAfter(since)).toList()) {
         final rows = await HealthMetrics.readKey('workoutHr', s.day, s.date);
         if (rows != null && applyWorkoutHeart(s, rows)) dirty = true;
+      }
+      for (final summary in TrainingLog.instance.runs
+          .where((r) => r.avgHr == null && r.start.toLocal().isAfter(since))
+          .toList()) {
+        final run = await RunStore.instance.load(summary.id);
+        if (run == null) continue;
+        final rows = await HealthMetrics.readKey('workoutHr', run.start.toLocal(), run.end.toLocal());
+        if (rows == null) continue;
+        final samples = [
+          for (final r in rows)
+            if (r[0] >= run.start.millisecondsSinceEpoch &&
+                r[0] <= run.end.millisecondsSinceEpoch &&
+                r[1] > 30 &&
+                r[1] < 240)
+              HrSample(r[0].round(), r[1].round()),
+        ];
+        if (samples.length < 3) continue;
+        final summaryHr = HrTracker.summarise(samples);
+        final updated = run.withHr(avgHr: summaryHr.avg, maxHr: summaryHr.max, hr: samples);
+        if (await TrainingLog.instance.saveRun(updated)) dirty = true;
       }
     }
     if (!dirty) return;
@@ -254,6 +310,26 @@ mixin HealthState on FitCore {
 
   List<double>? healthOnDay(HealthMetric m, DateTime day) => healthByDay[m]?[HealthMetrics.dayKey(day)];
 
+  bool pruneUngranted(Set<HealthMetric> granted) {
+    var removed = false;
+    for (final metric in healthByDay.keys.toList()) {
+      if (!granted.contains(metric)) {
+        healthByDay.remove(metric);
+        removed = true;
+      }
+    }
+    return removed;
+  }
+
+  ({int minutes, DateTime? wake})? get sleepLastNight {
+    final values = healthOnDay(HealthMetric.sleep, DateTime.now());
+    if (values == null || values.isEmpty) return null;
+    final wake = values.length > 1 ? DateTime.fromMillisecondsSinceEpoch(values[1].round()) : null;
+    return (minutes: values.first.round(), wake: wake);
+  }
+
+  bool get sleepAvailable => healthShown.contains(HealthMetric.sleep) && sleepLastNight != null;
+
   ({DateTime day, List<double> values})? healthLatest(HealthMetric m) {
     final days = healthByDay[m];
     if (days == null || days.isEmpty) return null;
@@ -280,6 +356,7 @@ mixin HealthState on FitCore {
     final granted = await HealthMetrics.granted();
     var dirty = !setEquals(granted, healthGranted);
     healthGranted = granted;
+    if (pruneUngranted(granted)) dirty = true;
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day - healthDays + 1);
     final to = DateTime(now.year, now.month, now.day + 1);

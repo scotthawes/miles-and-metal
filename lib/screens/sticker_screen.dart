@@ -11,7 +11,12 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
+import '../log/activity_entry.dart';
+import '../log/training_log.dart';
+import '../log/ui/sticker_stats.dart';
 import '../models/workout.dart';
+import '../runs/model/run_session.dart';
+import '../runs/store/run_store.dart';
 import '../services/gallery.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -20,10 +25,20 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
 
 Future<void> showStickerEditor(BuildContext context, LoggedSession session, {int prs = 0}) =>
+    _openSticker(
+      context,
+      StrengthEntry(session, kind: TrainingLog.instance.kindOfSession(session)),
+      prs: prs,
+    );
+
+Future<void> showRunStickerEditor(BuildContext context, RunSession run) =>
+    _openSticker(context, CardioEntry(RunSummary.of(run)));
+
+Future<void> _openSticker(BuildContext context, ActivityEntry entry, {int prs = 0}) =>
     Navigator.of(context).push(PageRouteBuilder<void>(
       transitionDuration: const Duration(milliseconds: 340),
       reverseTransitionDuration: const Duration(milliseconds: 240),
-      pageBuilder: (_, _, _) => StickerEditor(session: session, prs: prs),
+      pageBuilder: (_, _, _) => StickerEditor(entry: entry, prs: prs),
       transitionsBuilder: (_, animation, _, child) {
         final a = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
         return FadeTransition(
@@ -37,9 +52,9 @@ Future<void> showStickerEditor(BuildContext context, LoggedSession session, {int
     ));
 
 class StickerEditor extends StatefulWidget {
-  const StickerEditor({super.key, required this.session, this.prs = 0});
+  const StickerEditor({super.key, required this.entry, this.prs = 0});
 
-  final LoggedSession session;
+  final ActivityEntry entry;
   final int prs;
 
   @override
@@ -108,13 +123,13 @@ class _StickerEditorState extends State<StickerEditor> {
 
   Future<void> _share() => _run((png) async {
         final dir = await getTemporaryDirectory();
-        final file = File('${dir.path}/gymmane-sticker.png');
+        final file = File('${dir.path}/miles-metal-sticker.png');
         await file.writeAsBytes(png, flush: true);
-        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'GymMane'));
+        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Soleus'));
       });
 
   Future<void> _save() => _run((png) async {
-        final ok = await saveImageToGallery(png, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.png');
+        final ok = await saveImageToGallery(png, 'miles-metal-${DateTime.now().millisecondsSinceEpoch}.png');
         if (!ok) throw StateError('save');
         HapticFeedback.lightImpact();
         if (mounted) {
@@ -208,7 +223,7 @@ class _StickerEditorState extends State<StickerEditor> {
                       child: Transform.scale(
                         scale: _scale * unit,
                         child: _Sticker(
-                          session: widget.session,
+                          entry: widget.entry,
                           prs: widget.prs,
                           streak: _streak,
                           layout: _layout,
@@ -358,8 +373,8 @@ class _StickerEditorState extends State<StickerEditor> {
 }
 
 class _Sticker extends StatelessWidget {
-  const _Sticker({
-    required this.session,
+  _Sticker({
+    required this.entry,
     required this.prs,
     required this.streak,
     required this.layout,
@@ -367,12 +382,21 @@ class _Sticker extends StatelessWidget {
     required this.color,
   });
 
-  final LoggedSession session;
+  final ActivityEntry entry;
   final int prs;
   final bool streak;
   final int layout;
   final bool showDate;
   final Color color;
+
+  LoggedSession? get session => entry is StrengthEntry ? (entry as StrengthEntry).session : null;
+
+  DateTime get _when => switch (entry) {
+        StrengthEntry(:final session) => session.date,
+        CardioEntry(:final run) => run.start.toLocal(),
+      };
+
+  late final StickerStats _stats = StickerStats.of(entry, clock: durationClock);
 
   bool get _light => color.computeLuminance() > 0.5;
 
@@ -384,13 +408,9 @@ class _Sticker extends StatelessWidget {
           .copyWith(shadows: _shadow, fontFeatures: const [ui.FontFeature.tabularFigures()]);
 
   String get _dateLine {
-    final d = session.date;
+    final d = _when;
     return '${t.longDate(d)} · ${DateFormat.Hm(intlLocale).format(d)}';
   }
-
-  String get _duration => durationClock(session.durationSec);
-  String get _volume => fit.volumeLabel(session.volume);
-  String get _sets => '${session.setCount}';
 
   static const _widths = [230.0, 300.0, 260.0, 280.0, 280.0, 320.0];
 
@@ -410,7 +430,7 @@ class _Sticker extends StatelessWidget {
           colorBlendMode: BlendMode.srcIn,
         ),
         const SizedBox(width: 5),
-        Text('GymMane', style: _s(size, FontWeight.w900, alpha: 0.9, spacing: 0.2)),
+        Text('Soleus', style: _s(size, FontWeight.w900, alpha: 0.9, spacing: 0.2)),
       ]);
 
   Widget _kicker(String text) =>
@@ -450,9 +470,9 @@ class _Sticker extends StatelessWidget {
           if (showDate) ...[const SizedBox(height: 3), _date()],
           const SizedBox(height: 14),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: _stat(t.duration, _duration, size: 24)),
-            Expanded(child: _stat(t.volume, _volume, size: 24)),
-            Expanded(child: _stat(t.setsCaps, _sets, size: 24)),
+            Expanded(child: _stat(_stats.timeLabel, _stats.time, size: 24)),
+            Expanded(child: _stat(_stats.loadLabel, _stats.load, size: 24)),
+            Expanded(child: _stat(_stats.detailLabel, _stats.detail, size: 24)),
           ]),
           if (prs > 0) ...[const SizedBox(height: 10), _prs()],
           const SizedBox(height: 14),
@@ -463,9 +483,9 @@ class _Sticker extends StatelessWidget {
           _kicker(t.stickerWorkout),
           if (showDate) ...[const SizedBox(height: 3), _date(align: TextAlign.center)],
           const SizedBox(height: 6),
-          FittedBox(child: Text(_volume, style: _s(64, FontWeight.w900, height: 1))),
+          FittedBox(child: Text(_stats.load, style: _s(64, FontWeight.w900, height: 1))),
           const SizedBox(height: 6),
-          Text('$_duration  ·  $_sets ${t.setsCaps.toLowerCase()}', style: _s(15, FontWeight.w700, alpha: 0.85)),
+          Text(_stats.subline, style: _s(15, FontWeight.w700, alpha: 0.85)),
           if (prs > 0) ...[const SizedBox(height: 6), _prs(align: TextAlign.center)],
           const SizedBox(height: 14),
           _mark(),
@@ -479,19 +499,34 @@ class _Sticker extends StatelessWidget {
           if (showDate) ...[const SizedBox(height: 4), _date()],
           const SizedBox(height: 16),
           Row(children: [
-            Expanded(child: _stat(t.duration, _duration, size: 26)),
-            Expanded(child: _stat(t.volume, _volume, size: 26)),
+            Expanded(child: _stat(_stats.timeLabel, _stats.time, size: 26)),
+            Expanded(child: _stat(_stats.loadLabel, _stats.load, size: 26)),
           ]),
           const SizedBox(height: 14),
           Row(children: [
-            Expanded(child: _stat(t.setsCaps, _sets, size: 26)),
-            Expanded(child: _stat(t.exercises, '${session.exercises.length}', size: 26)),
+            Expanded(child: _stat(_stats.detailLabel, _stats.detail, size: 26)),
+            if (session != null)
+              Expanded(child: _stat(t.exercises, '${session!.exercises.length}', size: 26)),
           ]),
           if (prs > 0) ...[const SizedBox(height: 12), _prs()],
         ]));
       case 4:
-        final shown = session.exercises.take(5).toList();
-        final more = session.exercises.length - shown.length;
+        if (session == null) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            _kicker(t.stickerWorkout),
+            if (showDate) ...[const SizedBox(height: 3), _date()],
+            const SizedBox(height: 12),
+            _stat(_stats.timeLabel, _stats.time, size: 28),
+            const SizedBox(height: 10),
+            _stat(_stats.loadLabel, _stats.load, size: 28),
+            const SizedBox(height: 10),
+            _stat(_stats.detailLabel, _stats.detail, size: 28),
+            const SizedBox(height: 14),
+            _mark(),
+          ]);
+        }
+        final shown = session!.exercises.take(5).toList();
+        final more = session!.exercises.length - shown.length;
         return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           _kicker(t.stickerWorkout),
           if (showDate) ...[const SizedBox(height: 3), _date()],
@@ -513,7 +548,7 @@ class _Sticker extends StatelessWidget {
           ],
           Container(height: 1, color: color.withValues(alpha: 0.3)),
           const SizedBox(height: 9),
-          Text('$_duration  ·  $_volume  ·  $_sets ${t.setsCaps.toLowerCase()}',
+          Text(_stats.footer,
               style: _s(12.5, FontWeight.w800, alpha: 0.9)),
           const SizedBox(height: 12),
           _mark(),
@@ -531,13 +566,13 @@ class _Sticker extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
           Row(children: [
-            Expanded(child: _stat(t.duration, _duration, size: 21)),
+            Expanded(child: _stat(_stats.timeLabel, _stats.time, size: 21)),
             sep,
             const SizedBox(width: 12),
-            Expanded(child: _stat(t.volume, _volume, size: 21)),
+            Expanded(child: _stat(_stats.loadLabel, _stats.load, size: 21)),
             sep,
             const SizedBox(width: 12),
-            Expanded(child: _stat(t.setsCaps, _sets, size: 21)),
+            Expanded(child: _stat(_stats.detailLabel, _stats.detail, size: 21)),
           ]),
         ]);
       default:
@@ -545,11 +580,11 @@ class _Sticker extends StatelessWidget {
           _kicker(t.stickerWorkout),
           if (showDate) ...[const SizedBox(height: 3), _date()],
           const SizedBox(height: 16),
-          _stat(t.duration, _duration, size: 34),
+          _stat(_stats.timeLabel, _stats.time, size: 34),
           const SizedBox(height: 12),
-          _stat(t.volume, _volume, size: 34),
+          _stat(_stats.loadLabel, _stats.load, size: 34),
           const SizedBox(height: 12),
-          _stat(t.setsCaps, _sets, size: 34),
+          _stat(_stats.detailLabel, _stats.detail, size: 34),
           if (prs > 0) ...[const SizedBox(height: 12), _prs()],
           const SizedBox(height: 16),
           _mark(),
@@ -568,8 +603,8 @@ class _Sticker extends StatelessWidget {
   Widget _streakBody() {
     final start = fit.weekStartDate;
     final trained = <int>{};
-    for (final s in fit.sessions) {
-      final d = DateTime(s.day.year, s.day.month, s.day.day).difference(start).inDays;
+    for (final day in TrainingLog.instance.activityDays) {
+      final d = day.difference(start).inDays;
       if (d >= 0 && d < 7) trained.add(d);
     }
     final now = DateTime.now();
@@ -668,7 +703,7 @@ class _Sticker extends StatelessWidget {
             _mark(size: 11),
             if (showDate) ...[
               const SizedBox(width: 10),
-              Flexible(child: Text(t.longDate(session.day), maxLines: 1, overflow: TextOverflow.ellipsis,
+              Flexible(child: Text(t.longDate(_when), maxLines: 1, overflow: TextOverflow.ellipsis,
                   style: _s(11, FontWeight.w600, alpha: 0.7))),
             ],
           ]),

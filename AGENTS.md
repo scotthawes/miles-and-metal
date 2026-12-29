@@ -1,23 +1,22 @@
-# GymMane — Agent Instructions
+# Agent instructions
 
-GymMane is a free, offline gym log for Android, written in Flutter/Dart.
-`GLOSSARY.md` owns the domain vocabulary and `docs/adr/` records load-bearing
-decisions — read the ADR touching an area before changing how training data is
-modelled. See `CONTRIBUTING.md` for build and test commands. (Both currently
-live on the feature branches; `main` gains them when those merge.)
+Soleus (a fork of GymMane) is a free, offline gym and running log for Android, written in Flutter/Dart. See `CONTRIBUTING.md` for build and test commands.
+
+## Design docs
+
+Agreed plans live in `docs/plans/`; read the plan for an area before speccing or
+building. Decisions live in `docs/adr/` and vocabulary in `GLOSSARY.md`.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues live in GitHub Issues on `scotthawes/GymMane` (your fork; `upstream` is
-`InlitX/GymMane`, read-only). See `docs/agents/issue-tracker.md`.
+GitHub issues in `scotthawes/miles-and-metal`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-The five canonical triage roles use their default names. See
-`docs/agents/triage-labels.md`.
+Default triage roles, each label string equal to its role name. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

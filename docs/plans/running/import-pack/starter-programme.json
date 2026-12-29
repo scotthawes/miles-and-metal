@@ -1,0 +1,326 @@
+{
+  "name": "GymMane Starter Running + Strength",
+  "routines": [
+    {
+      "name": "Starter Strength A · Hinge & Single Leg",
+      "group": "Starter Programme",
+      "exercises": [
+        {
+          "name": "Barbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 6,
+          "rest": 90
+        },
+        {
+          "name": "Front-Foot Elevated Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "rest": 75
+        },
+        {
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "rest": 75
+        },
+        {
+          "name": "Barbell Standing Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "rest": 60
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "plan": [
+            {
+              "sec": 40
+            },
+            {
+              "sec": 40
+            },
+            {
+              "sec": 40
+            }
+          ],
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "name": "Starter Strength B · Power & Core",
+      "group": "Starter Programme",
+      "exercises": [
+        {
+          "name": "Bodyweight Drop Jump Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 90
+        },
+        {
+          "name": "Dumbbell Step-up",
+          "sets": 3,
+          "reps": 8,
+          "rest": 75
+        },
+        {
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "rest": 75
+        },
+        {
+          "name": "Side Plank Hip Adduction",
+          "sets": 3,
+          "reps": 8,
+          "rest": 60
+        },
+        {
+          "name": "Dead Bug",
+          "sets": 3,
+          "reps": 8,
+          "rest": 45
+        }
+      ]
+    }
+  ],
+  "intervalTemplates": [
+    {
+      "id": "gm-easy-strides",
+      "name": "Easy + strides",
+      "sport": "run",
+      "purpose": "easy",
+      "notes": "Conversational easy run; strides are fast and relaxed.",
+      "source": "GymMane starter programme",
+      "licence": "GPL-3.0-or-later",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "warmup",
+              "sec": 1800,
+              "zone": 2,
+              "target": {
+                "racePace": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "kind": "work",
+              "sec": 20,
+              "target": {
+                "racePace": "strides"
+              }
+            },
+            {
+              "kind": "recover",
+              "sec": 80
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "cooldown",
+              "sec": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gm-tempo",
+      "name": "Tempo 20 min",
+      "sport": "run",
+      "purpose": "threshold",
+      "notes": "Comfortably hard and even; keep the final few minutes controlled.",
+      "source": "GymMane starter programme",
+      "licence": "GPL-3.0-or-later",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "warmup",
+              "sec": 600,
+              "zone": 2
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "work",
+              "sec": 1200,
+              "zone": 4,
+              "target": {
+                "racePace": "threshold"
+              }
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "cooldown",
+              "sec": 600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gm-long",
+      "name": "Long run 60 min",
+      "sport": "run",
+      "purpose": "long_run",
+      "notes": "Steady conversational effort; finish with a relaxed last few minutes.",
+      "source": "GymMane starter programme",
+      "licence": "GPL-3.0-or-later",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "kind": "work",
+              "sec": 3600,
+              "zone": 2,
+              "target": {
+                "racePace": "easy"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "programmes": [
+    {
+      "id": "gm-starter-4w",
+      "name": "Starter Running + Strength · 4 weeks",
+      "notes": "A starter four-week base/build block: three runs and two maintenance lifts per week, easing off in week four. Scale run durations and loads to your own base.",
+      "source": "GymMane starter programme, built from docs/plans/running/training-research.md and import-pack/README.md",
+      "licence": "GPL-3.0-or-later",
+      "weeks": [
+        {
+          "phase": "Base",
+          "days": {
+            "mon": [
+              {
+                "routine": "Starter Strength A · Hinge & Single Leg"
+              }
+            ],
+            "tue": [
+              {
+                "runSessionId": "gm-easy-strides"
+              }
+            ],
+            "thu": [
+              {
+                "runSessionId": "gm-tempo"
+              }
+            ],
+            "fri": [
+              {
+                "routine": "Starter Strength B · Power & Core"
+              }
+            ],
+            "sun": [
+              {
+                "runSessionId": "gm-long"
+              }
+            ]
+          }
+        },
+        {
+          "phase": "Base",
+          "days": {
+            "mon": [
+              {
+                "routine": "Starter Strength A · Hinge & Single Leg"
+              }
+            ],
+            "tue": [
+              {
+                "runSessionId": "gm-easy-strides"
+              }
+            ],
+            "thu": [
+              {
+                "runSessionId": "gm-tempo"
+              }
+            ],
+            "fri": [
+              {
+                "routine": "Starter Strength B · Power & Core"
+              }
+            ],
+            "sun": [
+              {
+                "runSessionId": "gm-long"
+              }
+            ]
+          }
+        },
+        {
+          "phase": "Build",
+          "days": {
+            "mon": [
+              {
+                "routine": "Starter Strength A · Hinge & Single Leg"
+              }
+            ],
+            "tue": [
+              {
+                "runSessionId": "gm-easy-strides"
+              }
+            ],
+            "thu": [
+              {
+                "runSessionId": "gm-tempo"
+              }
+            ],
+            "fri": [
+              {
+                "routine": "Starter Strength B · Power & Core"
+              }
+            ],
+            "sun": [
+              {
+                "runSessionId": "gm-long"
+              }
+            ]
+          }
+        },
+        {
+          "phase": "Recovery",
+          "days": {
+            "mon": [
+              {
+                "routine": "Starter Strength A · Hinge & Single Leg"
+              }
+            ],
+            "tue": [
+              {
+                "runSessionId": "gm-easy-strides"
+              }
+            ],
+            "sun": [
+              {
+                "runSessionId": "gm-long"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

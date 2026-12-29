@@ -34,7 +34,8 @@ void main() {
 
     test('una serie puede llevar su propio descanso solo hoy', () {
       final bench = fit.matchExerciseByName('Bench Press')!.id;
-      fit.startRoutine(routineOf([bench]));
+      final squat = fit.matchExerciseByName('Barbell Squat')!.id;
+      fit.startRoutine(routineOf([bench, squat]));
       fit.endCountdown();
       final normal = fit.normalRestAfter(0, 0);
       fit.setSetRest(0, 0, 240);

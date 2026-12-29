@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/log/training_log.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/runs/model/run_session.dart';
+import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
@@ -401,6 +404,50 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.byType(TrendChart), findsOneWidget);
+    });
+  });
+
+  group('the month card marks absent metrics', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+      setAppLanguage('en');
+    });
+
+    testWidgets('a cardio-only month shows distance and a dash for volume', (tester) async {
+      final now = DateTime.now();
+      TrainingLog.instance = TrainingLog(
+        sessions: () => fit.sessions,
+        isCardio: fit.isCardio,
+        runs: [
+          RunSummary(
+            id: 'run-cardio',
+            start: DateTime(now.year, now.month, now.day, 7),
+            sport: RunSport.run,
+            type: RunType.free,
+            name: 'Morning',
+            distanceM: 5000,
+            movingSec: 1800,
+          ),
+        ],
+      );
+      fit.refreshAwards(silent: true);
+      fit.pendingAwards.clear();
+      fit.resetRoute('settings');
+      fit.goHistory(month: DateTime(now.year, now.month));
+
+      await tester.pumpWidget(const GymManeApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      expect(find.text(t.runDistance), findsOneWidget);
+      expect(find.text('—'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
     });
   });
 }

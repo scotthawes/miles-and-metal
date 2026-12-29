@@ -44,6 +44,16 @@ class RoutinesScreen extends StatelessWidget {
               actions: [
                 Semantics(
                   button: true,
+                  label: t.programmesTitle,
+                  child: RoundAction(
+                    key: const ValueKey('routines-programmes'),
+                    onTap: () => fit.pushRoute('programmes'),
+                    child: Icon(PhosphorIconsRegular.calendarDots, size: 17, color: gc.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Semantics(
+                  button: true,
                   label: t.importRoutines,
                   child: RoundAction(
                     onTap: () => showPlanImportSheet(context),
@@ -63,7 +73,16 @@ class RoutinesScreen extends StatelessWidget {
                 ],
               ],
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 16),
+            _programmeCard(context, gc),
+            const SizedBox(height: 20),
+            if (fit.hasOtherActiveProgramme) ...[
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 10),
+                child: Text(t.myWeeklyPlanHint,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              ),
+            ],
             Row(children: [
               Expanded(
                 child: AnimatedSwitcher(
@@ -179,12 +198,14 @@ class RoutinesScreen extends StatelessWidget {
               label: t.newRoutine,
               onTap: () => fit.openRoutine(fit.createRoutine()),
             ),
-            const SizedBox(height: 10),
-            GhostButton(
-              label: t.templates,
-              icon: PhosphorIconsRegular.stack,
-              onTap: () => _openTemplates(context),
-            ),
+            if (fit.trainsLift) ...[
+              const SizedBox(height: 10),
+              GhostButton(
+                label: t.templates,
+                icon: PhosphorIconsRegular.stack,
+                onTap: () => _openTemplates(context),
+              ),
+            ],
             const SizedBox(height: 10),
             GhostButton(
               label: t.importRoutines,
@@ -202,6 +223,48 @@ class RoutinesScreen extends StatelessWidget {
           ]),
         ),
       ),
+      ),
+    );
+  }
+
+  Widget _programmeCard(BuildContext context, GymColors gc) {
+    final active = fit.activeProgramme;
+    final subtitle = active == null
+        ? t.programmeBrowseFamilies
+        : [
+            active.name,
+            if (fit.programmes.length > 1) t.programmeWeekCount(fit.programmes.length),
+          ].join(' · ');
+    return Pressable(
+      key: const ValueKey('routines-programmes-card'),
+      onTap: () => fit.pushRoute('programmes'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Row(children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(12)),
+            child: Icon(PhosphorIconsRegular.calendarDots, size: 18, color: gc.accent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.programmesTitle,
+                    style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                const SizedBox(height: 2),
+                Text(subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
+            ),
+          ),
+          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+        ]),
       ),
     );
   }
@@ -433,8 +496,9 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.templates, subtitle: t.templatesHint),
               const SizedBox(height: 16),
-              for (final template in kProgramTemplates)
-                _templateCard(context, gc, sheet, template),
+              if (fit.trainsLift)
+                for (final template in kProgramTemplates)
+                  _templateCard(context, gc, sheet, template),
             ],
           ),
         ),
@@ -908,7 +972,7 @@ class RoutinesScreen extends StatelessWidget {
   Widget _dayRow(BuildContext context, GymColors gc, int i) {
     final weekday = fit.weekdayAt(i);
     final day = fit.dateForWeekday(i);
-    final assigned = fit.routinesOn(day);
+    final assigned = fit.myWeeklyPlanRoutinesOn(day);
     final isToday = DateTime.now().weekday == weekday;
     final moved = fit.movedOn(day);
     return Pressable(
@@ -1102,7 +1166,7 @@ class RoutinesScreen extends StatelessWidget {
                 OptionItem(
                   t.backToPlan,
                   icon: PhosphorIconsRegular.arrowCounterClockwise,
-                  detail: fit.routinesOn(day).map(fit.routineTitle).join(' + '),
+                  detail: fit.myWeeklyPlanRoutinesOn(day).map(fit.routineTitle).join(' + '),
                   onTap: () {
                     fit.undoMoves(day);
                     Navigator.pop(sheet);
@@ -1221,7 +1285,7 @@ void showMoveDaySheet(BuildContext context, Routine r) {
                     i == 0 ? t.tomorrow : '${titleCase(t.weekday(d.weekday))} ${d.day}',
                     icon: PhosphorIconsRegular.calendarBlank,
                     detail: () {
-                      final there = fit.routinesOn(d);
+                      final there = fit.myWeeklyPlanRoutinesOn(d);
                       return there.isEmpty ? t.restDayShort : there.map(fit.routineTitle).join(' + ');
                     }(),
                     onTap: () {

@@ -601,7 +601,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get kindLabel => 'ТИП';
 
   @override
-  String get kindStrength => 'Силові';
+  String get kindStrength => 'Сила';
 
   @override
   String get kindCalisthenics => 'Калістеніка';
@@ -1139,6 +1139,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareFailed => 'Не вдалося створити картку';
 
   @override
+  String get runExportFailed => 'Не вдалося експортувати пробіжку';
+
+  @override
   String get shareWeekOf => 'ОСТАННІ 7 ДНІВ';
 
   @override
@@ -1413,7 +1416,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Обери резервну копію .zip (або старий .json), експортовану з GymMane. Поточні дані, включно з медіа, буде замінено.';
+      'Обери резервну копію .zip (або старий .json), експортовану з Soleus. Поточні дані, включно з медіа, буде замінено.';
 
   @override
   String get import => 'Імпортувати';
@@ -1465,7 +1468,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Про GymMane';
+  String get aboutGymmane => 'Про Soleus';
 
   @override
   String get yourProfile => 'ТВІЙ ПРОФІЛЬ';
@@ -2070,7 +2073,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get planNothing => 'Жодна вправа з файлу не відповідає бібліотеці';
 
   @override
-  String get planFailed => 'Цей файл не є програмою, яку GymMane може прочитати';
+  String get planFailed => 'Цей файл не є програмою, яку Soleus може прочитати';
 
   @override
   String get routineGroup => 'Група';
@@ -2223,7 +2226,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane ніколи напряму не зв’язується зі ШІ. Ти експортуєш список вправ, вставляєш його в асистент, яким уже користуєшся, а потім імпортуєш відповідь. Нічого саме не залишає телефон.';
+      'Soleus ніколи напряму не зв’язується зі ШІ. Ти експортуєш список вправ, вставляєш його в асистент, яким уже користуєшся, а потім імпортуєш відповідь. Нічого саме не залишає телефон.';
 
   @override
   String aiMissing(int n) {
@@ -2249,7 +2252,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get awardFirstStepName => 'Перший крок';
 
   @override
-  String get awardFirstStepLine => 'Ласкаво просимо до GymMane. Ця нагорода, подарунок.';
+  String get awardFirstStepLine => 'Ласкаво просимо до Soleus. Ця нагорода, подарунок.';
 
   @override
   String get awardFirstWorkoutName => 'Перше тренування';
@@ -2848,14 +2851,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name, відкрийте файл у GymMane, щоб додати.';
+    return '$name, відкрийте файл у Soleus, щоб додати.';
   }
 
   @override
   String get importRoutines => 'Імпортувати програми';
 
   @override
-  String get importPasteHint => 'Вставте програму сюди: поширену з GymMane, відповідь ШІ, JSON або CSV.';
+  String get importPasteHint =>
+      'Вставте програму сюди: поширену з Soleus, відповідь ШІ, JSON або CSV.';
 
   @override
   String get pasteAction => 'Вставити';
@@ -2894,10 +2898,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Тут немає нічого, що GymMane може імпортувати';
+  String get nothingToImport => 'Тут немає нічого, що Soleus може імпортувати';
 
   @override
-  String get aiStepCopy => 'Скопіюйте запит. У ньому ваш список вправ і формат, який читає GymMane.';
+  String get aiStepCopy => 'Скопіюйте запит. У ньому ваш список вправ і формат, який читає Soleus.';
 
   @override
   String get aiStepAsk =>
@@ -3047,7 +3051,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Надішліть її партнеру, другу чи родині. Вони отримають невеликий файл, який відкривається в GymMane і додає програму одним дотиком, разом із підходами та вагами.';
+      'Надішліть її партнеру, другу чи родині. Вони отримають невеликий файл, який відкривається в Soleus і додає програму одним дотиком, разом із підходами та вагами.';
 
   @override
   String get removedFromRoutine => 'Прибрано з програми';
@@ -3204,7 +3208,8 @@ class AppLocalizationsUk extends AppLocalizations {
       'Читає лише кількість кроків. Більше нічого не читає і нічого не пише в Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Кроки залишаються на телефоні. GymMane ніколи не підключається до інтернету.';
+  String get stepsInfoLocal =>
+      'Кроки залишаються на телефоні. Soleus ніколи не підключається до інтернету.';
 
   @override
   String get stepsInfoOff => 'Можна вимкнути будь-коли в Налаштуваннях або в Health Connect.';
@@ -3737,6 +3742,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get weightStepSetting => 'Крок ваги';
+
+  @override
+  String get adaptiveSetting => 'Адаптивна прогресія';
+
+  @override
+  String get adaptiveRowHint => 'Кожна вправа в програмі зростає від того, що ти реально підняв';
+
+  @override
+  String get adaptiveOptOutTitle => 'Без прогресії';
+
+  @override
+  String get adaptiveOptOutHint => 'Вимкни вправу — вона збереже повтори й вагу з програми.';
+
+  @override
+  String get adaptiveOptOutEmpty => 'Додай силову вправу до програми, щоб було з чого вибирати.';
 
   @override
   String get weightStepHint => 'Скільки додають кнопки − і +';
@@ -4641,7 +4661,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. GymMane, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
+      'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. Soleus, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
 
   @override
   String get nutritionAboutScanTitle => 'Без сканера, ніколи';
@@ -4655,7 +4675,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'У застосунку вже є понад 500 продуктів із фото. Можна додавати свої, змінювати їм фото й редагувати значення. Усе залишається на твоєму телефоні, як і решта GymMane.';
+      'У застосунку вже є понад 500 продуктів із фото. Можна додавати свої, змінювати їм фото й редагувати значення. Усе залишається на твоєму телефоні, як і решта Soleus.';
 
   @override
   String get nutritionAboutBetaTitle => 'Поки що в беті';
@@ -4721,7 +4741,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in GymMane once you\'ve taken it.';
+  String get notifSuppTap => 'Tick it off in Soleus once you\'ve taken it.';
 
   @override
   String get suppNoneToday => 'Nothing to take today.';
@@ -5617,7 +5637,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Розставте кроки від легкого до важкого. Коли зробите 3 підходи по 8 два тренування поспіль (5 у повільних), GymMane запропонує наступний.';
+      'Розставте кроки від легкого до важкого. Коли зробите 3 підходи по 8 два тренування поспіль (5 у повільних), Soleus запропонує наступний.';
 
   @override
   String get ladderBuiltIn =>
@@ -6623,13 +6643,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐';
+      'Soleus безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐';
 
   @override
   String get perfSetting => 'Performance';
 
   @override
-  String get perfSheetHint => 'How much of your phone GymMane uses. You can change each part below.';
+  String get perfSheetHint => 'How much of your phone Soleus uses. You can change each part below.';
 
   @override
   String get perfLite => 'Saver';
@@ -7206,7 +7226,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
 
   @override
   String get noteFolders => 'Folders';
@@ -7361,4 +7381,958 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get voiceAnd => 'and';
+
+  @override
+  String get hrStrapTitle => 'Пульсометр';
+
+  @override
+  String get hrStrapHint =>
+      'Один раз підключіть нагрудний ремінь або браслет. Кожен забіг показуватиме пульс у реальному часі; без ременя забіг усе одно отримає пульс із Health Connect.';
+
+  @override
+  String get hrStrapOff => 'Немає ременя';
+
+  @override
+  String get hrStrapSearching => 'Пошук…';
+
+  @override
+  String get hrStrapConnected => 'Підключено';
+
+  @override
+  String get hrStrapReconnecting => 'Перепідключення…';
+
+  @override
+  String get hrStrapFailed => 'Немає з\'єднання';
+
+  @override
+  String get hrStrapPermission => 'Дозвіл Bluetooth вимкнено. Дозвольте його, щоб підключити ремінь.';
+
+  @override
+  String get hrStrapBluetoothOff => 'Bluetooth вимкнено. Увімкніть його, щоб підключити ремінь.';
+
+  @override
+  String get hrStrapScan => 'Шукати ремені';
+
+  @override
+  String get hrStrapStopScan => 'Зупинити пошук';
+
+  @override
+  String get hrStrapForget => 'Забути цей ремінь';
+
+  @override
+  String hrStrapBattery(int pct) {
+    return 'Заряд $pct%';
+  }
+
+  @override
+  String hrStrapBpm(int bpm) {
+    return '$bpm уд/хв';
+  }
+
+  @override
+  String get hrStrapFound => 'Ремені поруч';
+
+  @override
+  String get hrStrapEmptyScan => 'Ременів поки не знайдено. Розбудіть ремінь і тримайте його поруч.';
+
+  @override
+  String get runStartTitle => 'Почати забіг';
+
+  @override
+  String get runSportRun => 'Забіг';
+
+  @override
+  String get runSportRide => 'Велосипед';
+
+  @override
+  String get runTypeTitle => 'ТИП';
+
+  @override
+  String get runTypeBase => 'База';
+
+  @override
+  String get runTypeThreshold => 'Поріг';
+
+  @override
+  String get runTypeVo2 => 'VO2 max';
+
+  @override
+  String get runTypeAnaerobic => 'Анаеробний';
+
+  @override
+  String get runTypeSprint => 'Спринт';
+
+  @override
+  String get runTypeFree => 'Вільний';
+
+  @override
+  String get runStart => 'СТАРТ';
+
+  @override
+  String get runWaitingGps => 'Очікування GPS…';
+
+  @override
+  String get runLocationOff => 'Геолокацію вимкнено. Дозвольте її, щоб записати цю пробіжку.';
+
+  @override
+  String get runDistance => 'ДИСТАНЦІЯ';
+
+  @override
+  String get runKm => 'км';
+
+  @override
+  String get runM => 'm';
+
+  @override
+  String get intervalTitle => 'Інтервали';
+
+  @override
+  String get intervalWork => 'Робота';
+
+  @override
+  String get intervalRecover => 'Відновлення';
+
+  @override
+  String get intervalCooldown => 'Заминка';
+
+  @override
+  String get intervalAddStep => 'Додати крок';
+
+  @override
+  String get intervalRepeat => 'Повторити';
+
+  @override
+  String intervalStep(int n) {
+    return 'Крок $n';
+  }
+
+  @override
+  String get intervalEmpty => 'Ще немає шаблонів інтервалів';
+
+  @override
+  String get intervalAddBlock => 'Додати блок';
+
+  @override
+  String get intervalNew => 'Новий';
+
+  @override
+  String get intervalPlanned => 'План';
+
+  @override
+  String get intervalActual => 'Факт';
+
+  @override
+  String get intervalInvalid => 'Додайте назву й хоча б один крок';
+
+  @override
+  String get runPace => 'ТЕМП';
+
+  @override
+  String runZone(int zone) {
+    return 'Зона $zone';
+  }
+
+  @override
+  String get runSplits => 'Відрізки';
+
+  @override
+  String get runLap => 'КОЛО';
+
+  @override
+  String get runPause => 'ПАУЗА';
+
+  @override
+  String get runResume => 'ПРОДОВЖИТИ';
+
+  @override
+  String get runStopHold => 'УТРИМУЙТЕ ДЛЯ ЗУПИНКИ';
+
+  @override
+  String get runHoldHint => 'Тримайте, доки не збережеться';
+
+  @override
+  String get runSaved => 'Забіг збережено';
+
+  @override
+  String get runSplitNow => 'ЗАРАЗ';
+
+  @override
+  String get runCueStart => 'Забіг розпочато';
+
+  @override
+  String get runCuePause => 'Пауза';
+
+  @override
+  String get runCueResume => 'Продовжуємо';
+
+  @override
+  String get runCueStop => 'Забіг завершено';
+
+  @override
+  String runCueSplit(int n, String time) {
+    return '$n км за $time';
+  }
+
+  @override
+  String get runCueTooFast => 'Ви вище своєї зони';
+
+  @override
+  String get runCueTooSlow => 'Ви нижче своєї зони';
+
+  @override
+  String get runCueMute => 'Вимкнути підказки';
+
+  @override
+  String get runCueUnmute => 'Увімкнути підказки';
+
+  @override
+  String get runResumeTitle => 'Ви залишили незавершений забіг';
+
+  @override
+  String get runResumeBody => 'Його перервано до збереження.';
+
+  @override
+  String get runResumeGo => 'ПРОДОВЖИТИ';
+
+  @override
+  String get runResumeDrop => 'ВИДАЛИТИ';
+
+  @override
+  String get hrTitle => 'Пульс';
+
+  @override
+  String get hrMaxHr => 'Макс. пульс';
+
+  @override
+  String get hrRestingHr => 'Пульс спокою';
+
+  @override
+  String get hrRestingFallback => 'Немає даних Health Connect · беремо 60';
+
+  @override
+  String get hrUseHealth => 'ВЗЯТИ З HEALTH CONNECT';
+
+  @override
+  String get hrZones => 'Зони';
+
+  @override
+  String get hrBands => 'Цільові зони';
+
+  @override
+  String get hrBandReset => 'СКИНУТИ';
+
+  @override
+  String get hrBandDefault => 'Типова';
+
+  @override
+  String hrZoneShort(int zone) {
+    return 'Z$zone';
+  }
+
+  @override
+  String get hrBpm => 'уд/хв';
+
+  @override
+  String get runMoving => 'У русі';
+
+  @override
+  String get runSpeed => 'Швидкість';
+
+  @override
+  String get runAvgPace => 'Сер.';
+
+  @override
+  String get runNow => 'Зараз';
+
+  @override
+  String get runKph => 'км/год';
+
+  @override
+  String runCueSplitDetail(String time, String pace, int hr, int zone) {
+    return '$time на відрізку, $pace на кілометр, $hr уд/хв, зона $zone';
+  }
+
+  @override
+  String get runAutoPause => 'Автопауза';
+
+  @override
+  String get runAutoPauseHint => 'Пауза, коли ви стоїте';
+
+  @override
+  String get runTreadmill => 'Доріжка';
+
+  @override
+  String get runTreadmillHint => 'Без GPS; додавайте дистанцію по ходу';
+
+  @override
+  String get runsTitle => 'Пробіжки';
+
+  @override
+  String get kindAll => 'Усі';
+
+  @override
+  String get runDeleted => 'Пробіжку видалено';
+
+  @override
+  String get runsEmpty => 'Пробіжок ще немає';
+
+  @override
+  String get runMissing => 'Не вдалося прочитати пробіжку';
+
+  @override
+  String get runEditTitle => 'Змінити пробіжку';
+
+  @override
+  String get trainProfileTitle => 'Тренування';
+
+  @override
+  String get trainProfileHint => 'Що ти робиш і до чого йдеш';
+
+  @override
+  String get trainProfileAsk => 'Що ти робиш?';
+
+  @override
+  String get trainProfileAim => 'До чого ти йдеш?';
+
+  @override
+  String get trainLifting => 'Силові';
+
+  @override
+  String get trainRunning => 'Біг';
+
+  @override
+  String get trainCycling => 'Велосипед';
+
+  @override
+  String get trainAimStrength => 'Стати сильнішим';
+
+  @override
+  String get trainAimDistance => 'Більше дистанції';
+
+  @override
+  String get trainAimBoth => 'І те й те';
+
+  @override
+  String get trainAimHealth => 'Загальне здоров\'я';
+
+  @override
+  String get widgetStyleTransparent => 'Прозорий';
+
+  @override
+  String get addRunWidget => 'Додати віджет бігу';
+
+  @override
+  String get addWeekRunWidget => 'Додати віджет бігу за тиждень';
+
+  @override
+  String get addNextWorkoutWidget => 'Додати віджет наступного тренування';
+
+  @override
+  String get nextWorkout => 'Наступне тренування';
+
+  @override
+  String get widgetStyleSetting => 'Тема віджетів';
+
+  @override
+  String get widgetStyleSystem => 'Система';
+
+  @override
+  String get widgetRunToday => 'Пробіжка сьогодні';
+
+  @override
+  String get widgetRunRest => 'Відпочинок';
+
+  @override
+  String get restIsFine => 'Відпочинок — це добре. Рухайся, лише якщо хочеться.';
+
+  @override
+  String get restLightLift => 'Легке тренування';
+
+  @override
+  String get restEasyRun => 'Спокійна пробіжка';
+
+  @override
+  String get sessionTarget => 'Ціль';
+
+  @override
+  String get runGoalTitle => 'Ціль з бігу';
+
+  @override
+  String get runGoalSet => 'Задати тижневу дистанцію';
+
+  @override
+  String runGoalWeek(String n) {
+    return 'Тиждень $n з 4';
+  }
+
+  @override
+  String runGoalNext(String km) {
+    return 'Далі $km км';
+  }
+
+  @override
+  String get runMigratedFrom => 'З попереднього журналу кардіо';
+
+  @override
+  String get runPurpose => 'Ціль';
+
+  @override
+  String get runPurposeSteady => 'Рівний';
+
+  @override
+  String get runPurposeSpeed => 'Швидкість';
+
+  @override
+  String get runPurposeLong => 'Довгий біг';
+
+  @override
+  String get runPurposeMarathonPace => 'Марафонський темп';
+
+  @override
+  String get runPurposeTest => 'Тест';
+
+  @override
+  String get runPurposeCrossTraining => 'Крос-тренінг';
+
+  @override
+  String get runPaceEasy => 'Легко';
+
+  @override
+  String get runPaceMp => 'МП';
+
+  @override
+  String get runPaceInterval => 'Інтервали';
+
+  @override
+  String get runPaceStrides => 'Прискорення';
+
+  @override
+  String get runTargetPace => 'Діапазон темпу';
+
+  @override
+  String get runTargetEffort => 'Зусилля';
+
+  @override
+  String get runTargetNone => 'Без цілі';
+
+  @override
+  String get programmesTitle => 'Програми';
+
+  @override
+  String programmeWeekCount(int n) {
+    return 'Тижні: $n';
+  }
+
+  @override
+  String programmeWeek(int n) {
+    return 'Тиждень $n';
+  }
+
+  @override
+  String get programmeActivate => 'Активувати';
+
+  @override
+  String get programmeEmpty => 'Програм ще немає. Створіть з каталогу або імпортуйте пакет.';
+
+  @override
+  String get programmeMissing => 'Тренування не знайдено';
+
+  @override
+  String get programmeMarkDone => 'Позначити виконаним';
+
+  @override
+  String get programmeStartToday => 'Почати сьогодні';
+
+  @override
+  String get programmeTodayTitle => 'Програма на сьогодні';
+
+  @override
+  String programmeStartDate(String date) {
+    return 'Початок $date';
+  }
+
+  @override
+  String get programmePrevWeek => 'Попередній тиждень';
+
+  @override
+  String get programmeNextWeek => 'Наступний тиждень';
+
+  @override
+  String get myWeeklyPlanName => 'Мій тижневий план';
+
+  @override
+  String get myWeeklyPlanHint => 'У вас активна інша програма. Зміни днів тут оновлюють Мій тижневий план.';
+
+  @override
+  String get programmeBrowseFamilies => 'Доступні програми';
+
+  @override
+  String get programmeSaved => 'Збережені програми';
+
+  @override
+  String get programmeGoalHybrid => 'Гібрид';
+
+  @override
+  String get programmeDistance5k => '5K';
+
+  @override
+  String get programmeDistance10k => '10K';
+
+  @override
+  String get programmeDistanceHalf => 'Півмарафон';
+
+  @override
+  String get programmeDistanceMarathon => 'Марафон';
+
+  @override
+  String get programmeTailor => 'Налаштувати';
+
+  @override
+  String get programmeWizardTitle => 'Налаштувати програму';
+
+  @override
+  String get programmeEventDate => 'Дата події (необов’язково)';
+
+  @override
+  String get programmeStartDateTitle => 'Дата початку';
+
+  @override
+  String get programmeRecentRace => 'Нещодавній забіг (необов’язково)';
+
+  @override
+  String get programmeRaceMinutes => 'Час забігу (хв)';
+
+  @override
+  String get programmeRaceDistanceKm => 'Дистанція (км)';
+
+  @override
+  String get programmeWeeklyVolume => 'Поточний тижневий обсяг';
+
+  @override
+  String get programmeWeeklyRunKm => 'Км бігу на тиждень';
+
+  @override
+  String get programmeRunDays => 'Днів бігу на тиждень';
+
+  @override
+  String get programmeLiftDays => 'Днів силових на тиждень';
+
+  @override
+  String get programmeAvailableDays => 'Доступні дні';
+
+  @override
+  String get programmeLongDay => 'Довгий / ключовий день';
+
+  @override
+  String get programmeStrengthDays => 'Бажані дні силових';
+
+  @override
+  String get programmeMaxSessionMinutes => 'Макс. тренування (хв)';
+
+  @override
+  String get programmeEquipmentFull => 'Повний зал';
+
+  @override
+  String get programmeEquipmentHome => 'Гантелі вдома';
+
+  @override
+  String get programmePreviewAction => 'Попередній перегляд плану';
+
+  @override
+  String get programmeEditSetup => 'Змінити налаштування';
+
+  @override
+  String get programmeSaveActivate => 'Зберегти й активувати';
+
+  @override
+  String get programmeSavedToast => 'План розпочато';
+
+  @override
+  String get programmeWarnings => 'Попередження';
+
+  @override
+  String get programmeSource => 'Джерело';
+
+  @override
+  String get programmeInvalidNumbers => 'Перевірте числові поля: використовуйте лише цифри.';
+
+  @override
+  String get programmeNeedDay => 'Виберіть принаймні один доступний день.';
+
+  @override
+  String get programmeClear => 'Очистити';
+
+  @override
+  String programmeMinutes(int n) {
+    return '$n хв';
+  }
+
+  @override
+  String programmeDaysPerWeek(int n) {
+    return '$n дн./тиж.';
+  }
+
+  @override
+  String get programmeEditTitle => 'Редагувати програму';
+
+  @override
+  String get programmeNewBlank => 'Нова порожня програма';
+
+  @override
+  String get programmeNewName => 'Нова програма';
+
+  @override
+  String get programmeAddWeek => 'Додати тиждень';
+
+  @override
+  String get programmeDuplicateWeek => 'Дублювати тиждень';
+
+  @override
+  String get programmeDeleteWeek => 'Видалити тиждень';
+
+  @override
+  String get programmeAddSlot => 'Додати тренування';
+
+  @override
+  String get programmeSlotEdit => 'Редагувати тренування';
+
+  @override
+  String get programmeSlotLabel => 'Мітка';
+
+  @override
+  String get programmeSlotLabelHint => 'напр. AM або PM';
+
+  @override
+  String get programmeRunSessions => 'Бігові тренування';
+
+  @override
+  String get programmeRoutines => 'Рутини';
+
+  @override
+  String get programmeNewRoutine => 'Нова рутина';
+
+  @override
+  String get programmeEditRoutine => 'Редагувати рутину';
+
+  @override
+  String get programmeOpenIntervalBuilder => 'Конструктор інтервалів';
+
+  @override
+  String get programmeTargets => 'Цілі';
+
+  @override
+  String get programmeEditTarget => 'Змінити ціль';
+
+  @override
+  String get programmeManualTarget => 'Вручну';
+
+  @override
+  String get programmeResetTarget => 'Використати ціль рутини';
+
+  @override
+  String get programmePhase => 'Фаза';
+
+  @override
+  String get programmeNameLabel => 'Назва';
+
+  @override
+  String get programmeDeleteProgrammeTitle => 'Видалити програму?';
+
+  @override
+  String get programmeDeleteProgrammeBody =>
+      'Програму та розклад буде видалено. Рутини й активності залишаться.';
+
+  @override
+  String get programmeSeconds => 'Секунди';
+
+  @override
+  String get programmeTabPlan => 'Мій план';
+
+  @override
+  String get programmeTabBrowse => 'Огляд';
+
+  @override
+  String get programmePhases => 'Фази';
+
+  @override
+  String programmeWeeksRange(int from, int to) {
+    return 'Тижні $from–$to';
+  }
+
+  @override
+  String programmeWeekOf(int n, int total) {
+    return 'Тиждень $n з $total';
+  }
+
+  @override
+  String get programmeMoveUp => 'Вище';
+
+  @override
+  String get programmeMoveDown => 'Нижче';
+
+  @override
+  String get programmeRemoveSlot => 'Видалити сесію';
+
+  @override
+  String get programmeWorkingSets => 'Робочі підходи';
+
+  @override
+  String get programmeWarmupsKept =>
+      'Розминальні підходи лишаються як є; це стосується всіх робочих підходів.';
+
+  @override
+  String get programmeWorkingVaried =>
+      'Сьогодні робочі підходи різняться. Після збереження вони стануть однаковими.';
+
+  @override
+  String programmeWarmupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count розминальних',
+      many: '$count розминальних',
+      few: '$count розминальних',
+      one: '1 розминальний',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeNone => 'Немає';
+
+  @override
+  String get programmeRacePair => 'Вкажіть час і дистанцію забігу або залиште обидва поля порожніми.';
+
+  @override
+  String get programmeRacePositive => 'Час і дистанція забігу мають бути більшими за нуль.';
+
+  @override
+  String programmeRacePace(String pace) {
+    return 'Темп: $pace /км';
+  }
+
+  @override
+  String get programmePrefilledHint => 'Деякі значення заповнені з історії. Змініть їх перед переглядом.';
+
+  @override
+  String get programmeActivePlan => 'Активний план';
+
+  @override
+  String get programmeNoActivePlan => 'Немає активного плану';
+
+  @override
+  String get programmeStartPlan => 'Почати план';
+
+  @override
+  String get programmeStartPlanBody => 'Виберіть план, дотримуйтесь його тиждень за тижнем і завершіть.';
+
+  @override
+  String get programmeChoosePlan => 'Вибрати план';
+
+  @override
+  String get programmeSwitchPlan => 'Змінити план';
+
+  @override
+  String get programmeSwitchHint => 'Новий план замінить поточний.';
+
+  @override
+  String get programmeImportPack => 'Імпортувати пакет';
+
+  @override
+  String get programmeFinishPlan => 'Завершити план';
+
+  @override
+  String get programmeFinishTitle => 'Завершити цей план?';
+
+  @override
+  String get programmeFinishBody =>
+      'Ви можете почати новий план у будь-який момент. Записані тренування залишаться в історії.';
+
+  @override
+  String get programmeRepeating => 'Повторюваний тижневий план';
+
+  @override
+  String get programmeViewSchedule => 'Відкрити розклад';
+
+  @override
+  String get programmeEditWeeklyPlan => 'Редагувати тижневий план';
+
+  @override
+  String get programmeComplete => 'План завершено';
+
+  @override
+  String get programmeCompleteBody => 'Чудова робота. Почніть новий план, коли будете готові.';
+
+  @override
+  String get programmeStartNext => 'Почати наступний план';
+
+  @override
+  String get programmeStatWeeks => 'Тижні';
+
+  @override
+  String get programmeStatSessions => 'Тренування';
+
+  @override
+  String get programmeStatDistance => 'Дистанція';
+
+  @override
+  String get programmeRecommended => 'Рекомендовано для вас';
+
+  @override
+  String programmeShowAll(int n) {
+    return 'Показати всі плани ($n)';
+  }
+
+  @override
+  String get programmeShowFewer => 'Показати менше';
+
+  @override
+  String get programmeGoalGym => 'Зал';
+
+  @override
+  String get programmeGoalRunning => 'Біг';
+
+  @override
+  String get programmeGoalBoth => 'Обидва';
+
+  @override
+  String programmeDaysPerWeekRange(int min, int max) {
+    return '$min–$max днів на тиждень';
+  }
+
+  @override
+  String get programmeExperience => 'Досвід';
+
+  @override
+  String get programmeDaysPerWeekLabel => 'Днів на тиждень';
+
+  @override
+  String get programmeMoreOptions => 'Більше опцій';
+
+  @override
+  String get programmeMoreOptionsHint => 'обсяг, забіг, дні, спорядження, дати';
+
+  @override
+  String programmeShowAllWeeks(int n) {
+    return 'Показати всі тижні ($n)';
+  }
+
+  @override
+  String get programmeHideExtraWeeks => 'Приховати зайві тижні';
+
+  @override
+  String programmeSessionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n тренувань',
+      many: '$n тренувань',
+      few: '$n тренування',
+      one: '1 тренування',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeRunsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n пробіжок',
+      many: '$n пробіжок',
+      few: '$n пробіжки',
+      one: '1 пробіжка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programmeLiftsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n силових',
+      many: '$n силових',
+      few: '$n силові',
+      one: '1 силове',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmePerWeek => 'на тиждень';
+
+  @override
+  String get programmeAboutPlan => 'Про цей план';
+
+  @override
+  String get programmeScheduleTitle => 'Розклад';
+
+  @override
+  String get programmePlanSettings => 'Налаштування плану';
+
+  @override
+  String get programmeNoSessionsWeek => 'Цього тижня тренувань немає.';
+
+  @override
+  String get programmeChangeSession => 'Змінити тренування';
+
+  @override
+  String get programmeSessionLabel => 'Тренування';
+
+  @override
+  String get programmeSelectDay => 'Виберіть день';
+
+  @override
+  String get programmeTrainingSuggestion => 'Порада щодо тренувань — підлаштовуйте під самопочуття.';
+
+  @override
+  String programmeAdaptedRunMet(int week) {
+    return 'Обсяг бігу скориговано після тижня $week.';
+  }
+
+  @override
+  String programmeAdaptedRunBack(int week) {
+    return 'Обсяг бігу зменшено після тижня $week. Пропущені тренування залишаються у заплановані дні.';
+  }
+
+  @override
+  String programmeAdaptedLift(int week) {
+    return 'Силові цілі оновлено після тижня $week.';
+  }
+
+  @override
+  String programmeEventOn(String date) {
+    return 'Подія $date';
+  }
+
+  @override
+  String programmeEventCountdown(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Залишилося $weeks тижнів',
+      many: 'Залишилося $weeks тижнів',
+      few: 'Залишилося $weeks тижні',
+      one: 'Залишився 1 тиждень',
+      zero: 'Цього тижня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programmeEventPassed => 'Дата події минула';
+
+  @override
+  String get legal => 'Правова інформація';
+
+  @override
+  String get basedOnGymmane => 'Based on GymMane by InlitX';
+
+  @override
+  String get forkNotice =>
+      'Цей форк додає біг, велосипед, програми та адаптивну прогресію. Ліцензія GPL-3.0 з додатковою умовою зазначення авторства.';
+
+  @override
+  String get licenceTerms => 'Ліцензія та додаткові умови';
 }

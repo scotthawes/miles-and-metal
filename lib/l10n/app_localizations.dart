@@ -2080,6 +2080,12 @@ abstract class AppLocalizations {
   /// **'The card could not be built'**
   String get shareFailed;
 
+  /// No description provided for @runExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The run could not be exported'**
+  String get runExportFailed;
+
   /// No description provided for @shareWeekOf.
   ///
   /// In en, this message translates to:
@@ -2593,7 +2599,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose a .zip (or older .json) backup exported from GymMane. This replaces your current data, media included.'**
+  /// **'Choose a .zip (or older .json) backup exported from Soleus. This replaces your current data, media included.'**
   String get importHint;
 
   /// No description provided for @import.
@@ -2665,7 +2671,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutGymmane.
   ///
   /// In en, this message translates to:
-  /// **'About GymMane'**
+  /// **'About Soleus'**
   String get aboutGymmane;
 
   /// No description provided for @yourProfile.
@@ -4075,7 +4081,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In en, this message translates to:
-  /// **'GymMane never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
+  /// **'Soleus never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
   String get aiIntro;
 
   /// No description provided for @aiMissing.
@@ -4111,7 +4117,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardFirstStepLine.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to GymMane. This one is on the house.'**
+  /// **'Welcome to Soleus. This one is on the house.'**
   String get awardFirstStepLine;
 
   /// No description provided for @awardFirstWorkoutName.
@@ -5185,7 +5191,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessage.
   ///
   /// In en, this message translates to:
-  /// **'{name}: open the file with GymMane to add it.'**
+  /// **'{name}: open the file with Soleus to add it.'**
   String shareMessage(String name);
 
   /// No description provided for @importRoutines.
@@ -5197,7 +5203,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteHint.
   ///
   /// In en, this message translates to:
-  /// **'Paste a routine here: one shared from GymMane, an AI answer, JSON or CSV.'**
+  /// **'Paste a routine here: one shared from Soleus, an AI answer, JSON or CSV.'**
   String get importPasteHint;
 
   /// No description provided for @pasteAction.
@@ -5239,13 +5245,13 @@ abstract class AppLocalizations {
   /// No description provided for @nothingToImport.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here GymMane can import'**
+  /// **'Nothing here Soleus can import'**
   String get nothingToImport;
 
   /// No description provided for @aiStepCopy.
   ///
   /// In en, this message translates to:
-  /// **'Copy the request. It carries your exercise list and the format GymMane reads.'**
+  /// **'Copy the request. It carries your exercise list and the format Soleus reads.'**
   String get aiStepCopy;
 
   /// No description provided for @aiStepAsk.
@@ -5515,7 +5521,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareIntroBody.
   ///
   /// In en, this message translates to:
-  /// **'Send it to your partner, a friend or your family. They get a small file that opens in GymMane and adds it in one tap, with its sets and weights.'**
+  /// **'Send it to your partner, a friend or your family. They get a small file that opens in Soleus and adds it in one tap, with its sets and weights.'**
   String get shareIntroBody;
 
   /// No description provided for @removedFromRoutine.
@@ -5785,7 +5791,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepsInfoLocal.
   ///
   /// In en, this message translates to:
-  /// **'Your steps stay on your phone. GymMane never connects to the internet.'**
+  /// **'Your steps stay on your phone. Soleus never connects to the internet.'**
   String get stepsInfoLocal;
 
   /// No description provided for @stepsInfoOff.
@@ -6681,6 +6687,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weight step'**
   String get weightStepSetting;
+
+  /// No description provided for @adaptiveSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive progression'**
+  String get adaptiveSetting;
+
+  /// No description provided for @adaptiveRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each routine exercise moves forward from what you actually lifted'**
+  String get adaptiveRowHint;
+
+  /// No description provided for @adaptiveOptOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not progressing'**
+  String get adaptiveOptOutTitle;
+
+  /// No description provided for @adaptiveOptOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn an exercise off and it keeps the reps and load your routine prescribes.'**
+  String get adaptiveOptOutHint;
+
+  /// No description provided for @adaptiveOptOutEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a routine exercise that lifts to choose from.'**
+  String get adaptiveOptOutEmpty;
 
   /// No description provided for @weightStepHint.
   ///
@@ -8173,7 +8209,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutWhat.
   ///
   /// In en, this message translates to:
-  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. GymMane is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
+  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. Soleus is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
   String get nutritionAboutWhat;
 
   /// No description provided for @nutritionAboutScanTitle.
@@ -8197,7 +8233,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutLocal.
   ///
   /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of GymMane.'**
+  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of Soleus.'**
   String get nutritionAboutLocal;
 
   /// No description provided for @nutritionAboutBetaTitle.
@@ -8305,7 +8341,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSuppTap.
   ///
   /// In en, this message translates to:
-  /// **'Tick it off in GymMane once you\'ve taken it.'**
+  /// **'Tick it off in Soleus once you\'ve taken it.'**
   String get notifSuppTap;
 
   /// No description provided for @suppNoneToday.
@@ -9913,7 +9949,7 @@ abstract class AppLocalizations {
   /// No description provided for @ladderHint.
   ///
   /// In en, this message translates to:
-  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), GymMane offers the next step.'**
+  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), Soleus offers the next step.'**
   String get ladderHint;
 
   /// No description provided for @ladderBuiltIn.
@@ -11581,7 +11617,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportThanksBody.
   ///
   /// In en, this message translates to:
-  /// **'GymMane is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
+  /// **'Soleus is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
   String get supportThanksBody;
 
   /// No description provided for @perfSetting.
@@ -11593,7 +11629,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfSheetHint.
   ///
   /// In en, this message translates to:
-  /// **'How much of your phone GymMane uses. You can change each part below.'**
+  /// **'How much of your phone Soleus uses. You can change each part below.'**
   String get perfSheetHint;
 
   /// No description provided for @perfLite.
@@ -12439,7 +12475,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoProgressHint.
   ///
   /// In en, this message translates to:
-  /// **'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
+  /// **'When you start a workout, Soleus fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
   String get autoProgressHint;
 
   /// No description provided for @noteFolders.
@@ -12675,6 +12711,1704 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'and'**
   String get voiceAnd;
+
+  /// No description provided for @hrStrapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart-rate strap'**
+  String get hrStrapTitle;
+
+  /// No description provided for @hrStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair a chest strap or armband once. Every run then shows live heart rate; without one, the run still gets heart rate from Health Connect.'**
+  String get hrStrapHint;
+
+  /// No description provided for @hrStrapOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No strap'**
+  String get hrStrapOff;
+
+  /// No description provided for @hrStrapSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get hrStrapSearching;
+
+  /// No description provided for @hrStrapConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get hrStrapConnected;
+
+  /// No description provided for @hrStrapReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get hrStrapReconnecting;
+
+  /// No description provided for @hrStrapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hrStrapFailed;
+
+  /// No description provided for @hrStrapPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth permission is off. Allow it to pair a strap.'**
+  String get hrStrapPermission;
+
+  /// No description provided for @hrStrapBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off. Turn it on to pair a strap.'**
+  String get hrStrapBluetoothOff;
+
+  /// No description provided for @hrStrapScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan for straps'**
+  String get hrStrapScan;
+
+  /// No description provided for @hrStrapStopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop scanning'**
+  String get hrStrapStopScan;
+
+  /// No description provided for @hrStrapForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this strap'**
+  String get hrStrapForget;
+
+  /// No description provided for @hrStrapBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% battery'**
+  String hrStrapBattery(int pct);
+
+  /// No description provided for @hrStrapBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'{bpm} bpm'**
+  String hrStrapBpm(int bpm);
+
+  /// No description provided for @hrStrapFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Straps nearby'**
+  String get hrStrapFound;
+
+  /// No description provided for @hrStrapEmptyScan.
+  ///
+  /// In en, this message translates to:
+  /// **'No straps found yet. Wake the strap and keep it close.'**
+  String get hrStrapEmptyScan;
+
+  /// No description provided for @runStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a run'**
+  String get runStartTitle;
+
+  /// No description provided for @runSportRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get runSportRun;
+
+  /// No description provided for @runSportRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get runSportRide;
+
+  /// No description provided for @runTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TYPE'**
+  String get runTypeTitle;
+
+  /// No description provided for @runTypeBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get runTypeBase;
+
+  /// No description provided for @runTypeThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get runTypeThreshold;
+
+  /// No description provided for @runTypeVo2.
+  ///
+  /// In en, this message translates to:
+  /// **'VO2 max'**
+  String get runTypeVo2;
+
+  /// No description provided for @runTypeAnaerobic.
+  ///
+  /// In en, this message translates to:
+  /// **'Anaerobic'**
+  String get runTypeAnaerobic;
+
+  /// No description provided for @runTypeSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get runTypeSprint;
+
+  /// No description provided for @runTypeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get runTypeFree;
+
+  /// No description provided for @runStart.
+  ///
+  /// In en, this message translates to:
+  /// **'START'**
+  String get runStart;
+
+  /// No description provided for @runWaitingGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS…'**
+  String get runWaitingGps;
+
+  /// No description provided for @runLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Allow it to record this run.'**
+  String get runLocationOff;
+
+  /// No description provided for @runDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'DISTANCE'**
+  String get runDistance;
+
+  /// No description provided for @runKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get runKm;
+
+  /// No description provided for @runM.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get runM;
+
+  /// No description provided for @intervalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals'**
+  String get intervalTitle;
+
+  /// No description provided for @intervalWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get intervalWork;
+
+  /// No description provided for @intervalRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover'**
+  String get intervalRecover;
+
+  /// No description provided for @intervalCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool-down'**
+  String get intervalCooldown;
+
+  /// No description provided for @intervalAddStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get intervalAddStep;
+
+  /// No description provided for @intervalRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get intervalRepeat;
+
+  /// No description provided for @intervalStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String intervalStep(int n);
+
+  /// No description provided for @intervalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No interval templates yet'**
+  String get intervalEmpty;
+
+  /// No description provided for @intervalAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add block'**
+  String get intervalAddBlock;
+
+  /// No description provided for @intervalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get intervalNew;
+
+  /// No description provided for @intervalPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get intervalPlanned;
+
+  /// No description provided for @intervalActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get intervalActual;
+
+  /// No description provided for @intervalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and at least one step'**
+  String get intervalInvalid;
+
+  /// No description provided for @runPace.
+  ///
+  /// In en, this message translates to:
+  /// **'PACE'**
+  String get runPace;
+
+  /// No description provided for @runZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone}'**
+  String runZone(int zone);
+
+  /// No description provided for @runSplits.
+  ///
+  /// In en, this message translates to:
+  /// **'Splits'**
+  String get runSplits;
+
+  /// No description provided for @runLap.
+  ///
+  /// In en, this message translates to:
+  /// **'LAP'**
+  String get runLap;
+
+  /// No description provided for @runPause.
+  ///
+  /// In en, this message translates to:
+  /// **'PAUSE'**
+  String get runPause;
+
+  /// No description provided for @runResume.
+  ///
+  /// In en, this message translates to:
+  /// **'RESUME'**
+  String get runResume;
+
+  /// No description provided for @runStopHold.
+  ///
+  /// In en, this message translates to:
+  /// **'HOLD TO STOP'**
+  String get runStopHold;
+
+  /// No description provided for @runHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold until it saves'**
+  String get runHoldHint;
+
+  /// No description provided for @runSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Run saved'**
+  String get runSaved;
+
+  /// No description provided for @runSplitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'NOW'**
+  String get runSplitNow;
+
+  /// No description provided for @runCueStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Run started'**
+  String get runCueStart;
+
+  /// No description provided for @runCuePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get runCuePause;
+
+  /// No description provided for @runCueResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to it'**
+  String get runCueResume;
+
+  /// No description provided for @runCueStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Run stopped'**
+  String get runCueStop;
+
+  /// No description provided for @runCueSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km in {time}'**
+  String runCueSplit(int n, String time);
+
+  /// No description provided for @runCueTooFast.
+  ///
+  /// In en, this message translates to:
+  /// **'You are above your band'**
+  String get runCueTooFast;
+
+  /// No description provided for @runCueTooSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are below your band'**
+  String get runCueTooSlow;
+
+  /// No description provided for @runCueMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute cues'**
+  String get runCueMute;
+
+  /// No description provided for @runCueUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute cues'**
+  String get runCueUnmute;
+
+  /// No description provided for @runResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You left a run unfinished'**
+  String get runResumeTitle;
+
+  /// No description provided for @runResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was interrupted before you saved it.'**
+  String get runResumeBody;
+
+  /// No description provided for @runResumeGo.
+  ///
+  /// In en, this message translates to:
+  /// **'RESUME'**
+  String get runResumeGo;
+
+  /// No description provided for @runResumeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'DISCARD'**
+  String get runResumeDrop;
+
+  /// No description provided for @hrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get hrTitle;
+
+  /// No description provided for @hrMaxHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HR'**
+  String get hrMaxHr;
+
+  /// No description provided for @hrRestingHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting HR'**
+  String get hrRestingHr;
+
+  /// No description provided for @hrRestingFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'No Health Connect data · using 60'**
+  String get hrRestingFallback;
+
+  /// No description provided for @hrUseHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'USE HEALTH CONNECT'**
+  String get hrUseHealth;
+
+  /// No description provided for @hrZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Zones'**
+  String get hrZones;
+
+  /// No description provided for @hrBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Target bands'**
+  String get hrBands;
+
+  /// No description provided for @hrBandReset.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get hrBandReset;
+
+  /// No description provided for @hrBandDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get hrBandDefault;
+
+  /// No description provided for @hrZoneShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Z{zone}'**
+  String hrZoneShort(int zone);
+
+  /// No description provided for @hrBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'bpm'**
+  String get hrBpm;
+
+  /// No description provided for @runMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving'**
+  String get runMoving;
+
+  /// No description provided for @runSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get runSpeed;
+
+  /// No description provided for @runAvgPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg'**
+  String get runAvgPace;
+
+  /// No description provided for @runNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get runNow;
+
+  /// No description provided for @runKph.
+  ///
+  /// In en, this message translates to:
+  /// **'km/h'**
+  String get runKph;
+
+  /// No description provided for @runCueSplitDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} for the split, {pace} per kilometre, {hr} bpm, zone {zone}'**
+  String runCueSplitDetail(String time, String pace, int hr, int zone);
+
+  /// No description provided for @runAutoPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pause'**
+  String get runAutoPause;
+
+  /// No description provided for @runAutoPauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses when you stand still'**
+  String get runAutoPauseHint;
+
+  /// No description provided for @runTreadmill.
+  ///
+  /// In en, this message translates to:
+  /// **'Treadmill'**
+  String get runTreadmill;
+
+  /// No description provided for @runTreadmillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS; add the distance as you go'**
+  String get runTreadmillHint;
+
+  /// No description provided for @runsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs'**
+  String get runsTitle;
+
+  /// No description provided for @kindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get kindAll;
+
+  /// No description provided for @runDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Run deleted'**
+  String get runDeleted;
+
+  /// No description provided for @runsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No runs yet'**
+  String get runsEmpty;
+
+  /// No description provided for @runMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This run could not be read'**
+  String get runMissing;
+
+  /// No description provided for @runEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit run'**
+  String get runEditTitle;
+
+  /// No description provided for @trainProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get trainProfileTitle;
+
+  /// No description provided for @trainProfileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do and what you\'re working toward'**
+  String get trainProfileHint;
+
+  /// No description provided for @trainProfileAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get trainProfileAsk;
+
+  /// No description provided for @trainProfileAim.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working toward?'**
+  String get trainProfileAim;
+
+  /// No description provided for @trainLifting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting'**
+  String get trainLifting;
+
+  /// No description provided for @trainRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get trainRunning;
+
+  /// No description provided for @trainCycling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycling'**
+  String get trainCycling;
+
+  /// No description provided for @trainAimStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Build strength'**
+  String get trainAimStrength;
+
+  /// No description provided for @trainAimDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Build distance'**
+  String get trainAimDistance;
+
+  /// No description provided for @trainAimBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get trainAimBoth;
+
+  /// No description provided for @trainAimHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'General health'**
+  String get trainAimHealth;
+
+  /// No description provided for @widgetStyleTransparent.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent'**
+  String get widgetStyleTransparent;
+
+  /// No description provided for @addRunWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add run widget'**
+  String get addRunWidget;
+
+  /// No description provided for @addWeekRunWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weekly running widget'**
+  String get addWeekRunWidget;
+
+  /// No description provided for @addNextWorkoutWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add next workout widget'**
+  String get addNextWorkoutWidget;
+
+  /// No description provided for @nextWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Next workout'**
+  String get nextWorkout;
+
+  /// No description provided for @widgetStyleSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget theme'**
+  String get widgetStyleSetting;
+
+  /// No description provided for @widgetStyleSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get widgetStyleSystem;
+
+  /// No description provided for @widgetRunToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Run today'**
+  String get widgetRunToday;
+
+  /// No description provided for @widgetRunRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get widgetRunRest;
+
+  /// No description provided for @restIsFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is fine. Move only if you feel like it.'**
+  String get restIsFine;
+
+  /// No description provided for @restLightLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Light lift'**
+  String get restLightLift;
+
+  /// No description provided for @restEasyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy run'**
+  String get restEasyRun;
+
+  /// No description provided for @sessionTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get sessionTarget;
+
+  /// No description provided for @runGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Running goal'**
+  String get runGoalTitle;
+
+  /// No description provided for @runGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set weekly distance target'**
+  String get runGoalSet;
+
+  /// No description provided for @runGoalWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of 4'**
+  String runGoalWeek(String n);
+
+  /// No description provided for @runGoalNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {km} km'**
+  String runGoalNext(String km);
+
+  /// No description provided for @runMigratedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From an earlier cardio log'**
+  String get runMigratedFrom;
+
+  /// No description provided for @runPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get runPurpose;
+
+  /// No description provided for @runPurposeSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get runPurposeSteady;
+
+  /// No description provided for @runPurposeSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get runPurposeSpeed;
+
+  /// No description provided for @runPurposeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long run'**
+  String get runPurposeLong;
+
+  /// No description provided for @runPurposeMarathonPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon pace'**
+  String get runPurposeMarathonPace;
+
+  /// No description provided for @runPurposeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get runPurposeTest;
+
+  /// No description provided for @runPurposeCrossTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-training'**
+  String get runPurposeCrossTraining;
+
+  /// No description provided for @runPaceEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get runPaceEasy;
+
+  /// No description provided for @runPaceMp.
+  ///
+  /// In en, this message translates to:
+  /// **'MP'**
+  String get runPaceMp;
+
+  /// No description provided for @runPaceInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals'**
+  String get runPaceInterval;
+
+  /// No description provided for @runPaceStrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Strides'**
+  String get runPaceStrides;
+
+  /// No description provided for @runTargetPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace range'**
+  String get runTargetPace;
+
+  /// No description provided for @runTargetEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort'**
+  String get runTargetEffort;
+
+  /// No description provided for @runTargetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No target'**
+  String get runTargetNone;
+
+  /// No description provided for @programmesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Programmes'**
+  String get programmesTitle;
+
+  /// No description provided for @programmeWeekCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks: {n}'**
+  String programmeWeekCount(int n);
+
+  /// No description provided for @programmeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n}'**
+  String programmeWeek(int n);
+
+  /// No description provided for @programmeActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make active'**
+  String get programmeActivate;
+
+  /// No description provided for @programmeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No programmes yet. Set one up from the catalogue or import a pack.'**
+  String get programmeEmpty;
+
+  /// No description provided for @programmeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Session not found'**
+  String get programmeMissing;
+
+  /// No description provided for @programmeMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get programmeMarkDone;
+
+  /// No description provided for @programmeStartToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Start today'**
+  String get programmeStartToday;
+
+  /// No description provided for @programmeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s programme'**
+  String get programmeTodayTitle;
+
+  /// No description provided for @programmeStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String programmeStartDate(String date);
+
+  /// No description provided for @programmePrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get programmePrevWeek;
+
+  /// No description provided for @programmeNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get programmeNextWeek;
+
+  /// No description provided for @myWeeklyPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'My weekly plan'**
+  String get myWeeklyPlanName;
+
+  /// No description provided for @myWeeklyPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active programme is different. Day changes here update My weekly plan.'**
+  String get myWeeklyPlanHint;
+
+  /// No description provided for @programmeBrowseFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Available programmes'**
+  String get programmeBrowseFamilies;
+
+  /// No description provided for @programmeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved programmes'**
+  String get programmeSaved;
+
+  /// No description provided for @programmeGoalHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get programmeGoalHybrid;
+
+  /// No description provided for @programmeDistance5k.
+  ///
+  /// In en, this message translates to:
+  /// **'5K'**
+  String get programmeDistance5k;
+
+  /// No description provided for @programmeDistance10k.
+  ///
+  /// In en, this message translates to:
+  /// **'10K'**
+  String get programmeDistance10k;
+
+  /// No description provided for @programmeDistanceHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half marathon'**
+  String get programmeDistanceHalf;
+
+  /// No description provided for @programmeDistanceMarathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get programmeDistanceMarathon;
+
+  /// No description provided for @programmeTailor.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get programmeTailor;
+
+  /// No description provided for @programmeWizardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor programme'**
+  String get programmeWizardTitle;
+
+  /// No description provided for @programmeEventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date (optional)'**
+  String get programmeEventDate;
+
+  /// No description provided for @programmeStartDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get programmeStartDateTitle;
+
+  /// No description provided for @programmeRecentRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent race (optional)'**
+  String get programmeRecentRace;
+
+  /// No description provided for @programmeRaceMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Race time (min)'**
+  String get programmeRaceMinutes;
+
+  /// No description provided for @programmeRaceDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance (km)'**
+  String get programmeRaceDistanceKm;
+
+  /// No description provided for @programmeWeeklyVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Current weekly volume'**
+  String get programmeWeeklyVolume;
+
+  /// No description provided for @programmeWeeklyRunKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Run km per week'**
+  String get programmeWeeklyRunKm;
+
+  /// No description provided for @programmeRunDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Run days per week'**
+  String get programmeRunDays;
+
+  /// No description provided for @programmeLiftDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift days per week'**
+  String get programmeLiftDays;
+
+  /// No description provided for @programmeAvailableDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Available days'**
+  String get programmeAvailableDays;
+
+  /// No description provided for @programmeLongDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Long / key day'**
+  String get programmeLongDay;
+
+  /// No description provided for @programmeStrengthDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred strength days'**
+  String get programmeStrengthDays;
+
+  /// No description provided for @programmeMaxSessionMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Max session (min)'**
+  String get programmeMaxSessionMinutes;
+
+  /// No description provided for @programmeEquipmentFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full gym'**
+  String get programmeEquipmentFull;
+
+  /// No description provided for @programmeEquipmentHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home weights'**
+  String get programmeEquipmentHome;
+
+  /// No description provided for @programmePreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview plan'**
+  String get programmePreviewAction;
+
+  /// No description provided for @programmeEditSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit setup'**
+  String get programmeEditSetup;
+
+  /// No description provided for @programmeSaveActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and activate'**
+  String get programmeSaveActivate;
+
+  /// No description provided for @programmeSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan started'**
+  String get programmeSavedToast;
+
+  /// No description provided for @programmeWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings'**
+  String get programmeWarnings;
+
+  /// No description provided for @programmeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get programmeSource;
+
+  /// No description provided for @programmeInvalidNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the numeric fields: use numbers only.'**
+  String get programmeInvalidNumbers;
+
+  /// No description provided for @programmeNeedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one available day.'**
+  String get programmeNeedDay;
+
+  /// No description provided for @programmeClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get programmeClear;
+
+  /// No description provided for @programmeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String programmeMinutes(int n);
+
+  /// No description provided for @programmeDaysPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days/week'**
+  String programmeDaysPerWeek(int n);
+
+  /// No description provided for @programmeEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit programme'**
+  String get programmeEditTitle;
+
+  /// No description provided for @programmeNewBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'New blank programme'**
+  String get programmeNewBlank;
+
+  /// No description provided for @programmeNewName.
+  ///
+  /// In en, this message translates to:
+  /// **'New programme'**
+  String get programmeNewName;
+
+  /// No description provided for @programmeAddWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Add week'**
+  String get programmeAddWeek;
+
+  /// No description provided for @programmeDuplicateWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate week'**
+  String get programmeDuplicateWeek;
+
+  /// No description provided for @programmeDeleteWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete week'**
+  String get programmeDeleteWeek;
+
+  /// No description provided for @programmeAddSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add session'**
+  String get programmeAddSlot;
+
+  /// No description provided for @programmeSlotEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit session'**
+  String get programmeSlotEdit;
+
+  /// No description provided for @programmeSlotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get programmeSlotLabel;
+
+  /// No description provided for @programmeSlotLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AM or PM'**
+  String get programmeSlotLabelHint;
+
+  /// No description provided for @programmeRunSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Run sessions'**
+  String get programmeRunSessions;
+
+  /// No description provided for @programmeRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get programmeRoutines;
+
+  /// No description provided for @programmeNewRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get programmeNewRoutine;
+
+  /// No description provided for @programmeEditRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get programmeEditRoutine;
+
+  /// No description provided for @programmeOpenIntervalBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval builder'**
+  String get programmeOpenIntervalBuilder;
+
+  /// No description provided for @programmeTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets'**
+  String get programmeTargets;
+
+  /// No description provided for @programmeEditTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit target'**
+  String get programmeEditTarget;
+
+  /// No description provided for @programmeManualTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get programmeManualTarget;
+
+  /// No description provided for @programmeResetTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Use routine target'**
+  String get programmeResetTarget;
+
+  /// No description provided for @programmePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get programmePhase;
+
+  /// No description provided for @programmeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get programmeNameLabel;
+
+  /// No description provided for @programmeDeleteProgrammeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete programme?'**
+  String get programmeDeleteProgrammeTitle;
+
+  /// No description provided for @programmeDeleteProgrammeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The programme and its schedule are deleted. Routines and activities stay.'**
+  String get programmeDeleteProgrammeBody;
+
+  /// No description provided for @programmeSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get programmeSeconds;
+
+  /// No description provided for @programmeTabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get programmeTabPlan;
+
+  /// No description provided for @programmeTabBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get programmeTabBrowse;
+
+  /// No description provided for @programmePhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Phases'**
+  String get programmePhases;
+
+  /// No description provided for @programmeWeeksRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks {from}–{to}'**
+  String programmeWeeksRange(int from, int to);
+
+  /// No description provided for @programmeWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of {total}'**
+  String programmeWeekOf(int n, int total);
+
+  /// No description provided for @programmeMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get programmeMoveUp;
+
+  /// No description provided for @programmeMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get programmeMoveDown;
+
+  /// No description provided for @programmeRemoveSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove session'**
+  String get programmeRemoveSlot;
+
+  /// No description provided for @programmeWorkingSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Working sets'**
+  String get programmeWorkingSets;
+
+  /// No description provided for @programmeWarmupsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up sets stay as they are; this applies to all working sets.'**
+  String get programmeWarmupsKept;
+
+  /// No description provided for @programmeWorkingVaried.
+  ///
+  /// In en, this message translates to:
+  /// **'Your working sets vary today. Saving will make them the same.'**
+  String get programmeWorkingVaried;
+
+  /// No description provided for @programmeWarmupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 warm-up} other{{count} warm-ups}}'**
+  String programmeWarmupCount(int count);
+
+  /// No description provided for @programmeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get programmeNone;
+
+  /// No description provided for @programmeRacePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both race time and distance, or leave both empty.'**
+  String get programmeRacePair;
+
+  /// No description provided for @programmeRacePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Race time and distance must be greater than zero.'**
+  String get programmeRacePositive;
+
+  /// No description provided for @programmeRacePace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace: {pace} /km'**
+  String programmeRacePace(String pace);
+
+  /// No description provided for @programmePrefilledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some values are prefilled from your history. Edit anything before previewing.'**
+  String get programmePrefilledHint;
+
+  /// No description provided for @programmeActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Active plan'**
+  String get programmeActivePlan;
+
+  /// No description provided for @programmeNoActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No active plan'**
+  String get programmeNoActivePlan;
+
+  /// No description provided for @programmeStartPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a plan'**
+  String get programmeStartPlan;
+
+  /// No description provided for @programmeStartPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plan, follow it week by week and finish it.'**
+  String get programmeStartPlanBody;
+
+  /// No description provided for @programmeChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan'**
+  String get programmeChoosePlan;
+
+  /// No description provided for @programmeSwitchPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch plan'**
+  String get programmeSwitchPlan;
+
+  /// No description provided for @programmeSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a new plan replaces your current one.'**
+  String get programmeSwitchHint;
+
+  /// No description provided for @programmeImportPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pack'**
+  String get programmeImportPack;
+
+  /// No description provided for @programmeFinishPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish plan'**
+  String get programmeFinishPlan;
+
+  /// No description provided for @programmeFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this plan?'**
+  String get programmeFinishTitle;
+
+  /// No description provided for @programmeFinishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start a new plan any time. Logged sessions stay in your history.'**
+  String get programmeFinishBody;
+
+  /// No description provided for @programmeRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating weekly plan'**
+  String get programmeRepeating;
+
+  /// No description provided for @programmeViewSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get programmeViewSchedule;
+
+  /// No description provided for @programmeEditWeeklyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit weekly plan'**
+  String get programmeEditWeeklyPlan;
+
+  /// No description provided for @programmeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan complete'**
+  String get programmeComplete;
+
+  /// No description provided for @programmeCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work. Start another plan when you\'re ready.'**
+  String get programmeCompleteBody;
+
+  /// No description provided for @programmeStartNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Start next plan'**
+  String get programmeStartNext;
+
+  /// No description provided for @programmeStatWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get programmeStatWeeks;
+
+  /// No description provided for @programmeStatSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get programmeStatSessions;
+
+  /// No description provided for @programmeStatDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get programmeStatDistance;
+
+  /// No description provided for @programmeRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for you'**
+  String get programmeRecommended;
+
+  /// No description provided for @programmeShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n} programmes'**
+  String programmeShowAll(int n);
+
+  /// No description provided for @programmeShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get programmeShowFewer;
+
+  /// No description provided for @programmeGoalGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get programmeGoalGym;
+
+  /// No description provided for @programmeGoalRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get programmeGoalRunning;
+
+  /// No description provided for @programmeGoalBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get programmeGoalBoth;
+
+  /// No description provided for @programmeDaysPerWeekRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} days/week'**
+  String programmeDaysPerWeekRange(int min, int max);
+
+  /// No description provided for @programmeExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get programmeExperience;
+
+  /// No description provided for @programmeDaysPerWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days per week'**
+  String get programmeDaysPerWeekLabel;
+
+  /// No description provided for @programmeMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get programmeMoreOptions;
+
+  /// No description provided for @programmeMoreOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'volume, race, days, equipment, dates'**
+  String get programmeMoreOptionsHint;
+
+  /// No description provided for @programmeShowAllWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n} weeks'**
+  String programmeShowAllWeeks(int n);
+
+  /// No description provided for @programmeHideExtraWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide extra weeks'**
+  String get programmeHideExtraWeeks;
+
+  /// No description provided for @programmeSessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 session} other{{n} sessions}}'**
+  String programmeSessionsCount(int n);
+
+  /// No description provided for @programmeRunsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 run} other{{n} runs}}'**
+  String programmeRunsCount(int n);
+
+  /// No description provided for @programmeLiftsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 lift} other{{n} lifts}}'**
+  String programmeLiftsCount(int n);
+
+  /// No description provided for @programmePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'per week'**
+  String get programmePerWeek;
+
+  /// No description provided for @programmeAboutPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'About this plan'**
+  String get programmeAboutPlan;
+
+  /// No description provided for @programmeScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get programmeScheduleTitle;
+
+  /// No description provided for @programmePlanSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan settings'**
+  String get programmePlanSettings;
+
+  /// No description provided for @programmeNoSessionsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions this week.'**
+  String get programmeNoSessionsWeek;
+
+  /// No description provided for @programmeChangeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Change session'**
+  String get programmeChangeSession;
+
+  /// No description provided for @programmeSessionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get programmeSessionLabel;
+
+  /// No description provided for @programmeSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day'**
+  String get programmeSelectDay;
+
+  /// No description provided for @programmeTrainingSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Training suggestion — adjust to how you feel.'**
+  String get programmeTrainingSuggestion;
+
+  /// No description provided for @programmeAdaptedRunMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Run volume adjusted after week {week}.'**
+  String programmeAdaptedRunMet(int week);
+
+  /// No description provided for @programmeAdaptedRunBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Run volume scaled back after week {week}. Missed sessions stay on their planned day.'**
+  String programmeAdaptedRunBack(int week);
+
+  /// No description provided for @programmeAdaptedLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift targets updated after week {week}.'**
+  String programmeAdaptedLift(int week);
+
+  /// No description provided for @programmeEventOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Event on {date}'**
+  String programmeEventOn(String date);
+
+  /// No description provided for @programmeEventCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =0{This week} one{1 week to go} other{{weeks} weeks to go}}'**
+  String programmeEventCountdown(int weeks);
+
+  /// No description provided for @programmeEventPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date passed'**
+  String get programmeEventPassed;
+
+  /// No description provided for @legal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get legal;
+
+  /// No description provided for @basedOnGymmane.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get basedOnGymmane;
+
+  /// No description provided for @forkNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This fork adds running, riding, programmes and adaptive progression. Licensed under GPL-3.0 with the additional attribution term.'**
+  String get forkNotice;
+
+  /// No description provided for @licenceTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence and additional terms'**
+  String get licenceTerms;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,12 +1,17 @@
 package com.gymmane.app
 
+import android.content.BroadcastReceiver
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -15,8 +20,10 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
@@ -26,6 +33,35 @@ class MainActivity : FlutterActivity() {
     private var incomingChannel: MethodChannel? = null
     private var rotaryChannel: MethodChannel? = null
     private var openChannel: MethodChannel? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val refreshWidgets = Runnable { MinimalWidgets.refreshAll(applicationContext) }
+    private val configReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == Intent.ACTION_CONFIGURATION_CHANGED) {
+                mainHandler.removeCallbacks(refreshWidgets)
+                mainHandler.postDelayed(refreshWidgets, 250)
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        ContextCompat.registerReceiver(
+            this,
+            configReceiver,
+            IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+    }
+
+    override fun onDestroy() {
+        mainHandler.removeCallbacks(refreshWidgets)
+        try {
+            unregisterReceiver(configReceiver)
+        } catch (_: IllegalArgumentException) {
+        }
+        super.onDestroy()
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -56,7 +92,7 @@ class MainActivity : FlutterActivity() {
                 return@setMethodCallHandler
             }
             val bytes = call.argument<ByteArray>("bytes")
-            val name = call.argument<String>("name") ?: "gymmane.png"
+            val name = call.argument<String>("name") ?: "miles-metal.png"
             if (bytes == null) {
                 result.error("no-bytes", "missing image", null)
                 return@setMethodCallHandler
@@ -146,6 +182,28 @@ class MainActivity : FlutterActivity() {
         }
 
         HealthBridge.attach(this, MethodChannel(messenger, HealthBridge.CHANNEL))
+        HrBridge.attach(this, MethodChannel(messenger, HrBridge.METHOD), EventChannel(messenger, HrBridge.EVENTS))
+        LocationBridge.attach(this, MethodChannel(messenger, LocationBridge.METHOD), EventChannel(messenger, LocationBridge.EVENTS))
+        val run = MethodChannel(messenger, "gymmane/run")
+        run.setMethodCallHandler { call, result ->
+            val args = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
+            when (call.method) {
+                "start" -> {
+                    RunService.start(this, args)
+                    result.success(null)
+                }
+                "update" -> {
+                    RunService.update(this, args)
+                    result.success(null)
+                }
+                "stop" -> {
+                    RunService.stop(this)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+        RunService.dart = run
         BackupBridge.attach(this, MethodChannel(messenger, BackupBridge.CHANNEL))
         SoundBridge.attach(this, MethodChannel(messenger, SoundBridge.CHANNEL))
         VoiceBridge.attach(this, MethodChannel(messenger, VoiceBridge.CHANNEL))
@@ -226,6 +284,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (HealthBridge.onPermissionResult(requestCode, grantResults)) return
+        if (HrBridge.onPermissionResult(requestCode, grantResults)) return
+        if (LocationBridge.onPermissionResult(requestCode, grantResults)) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
@@ -327,7 +387,7 @@ class MainActivity : FlutterActivity() {
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
                 put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/GymMane")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Soleus")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val resolver = contentResolver
@@ -342,7 +402,7 @@ class MainActivity : FlutterActivity() {
 
         val dir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-            "GymMane",
+            "Soleus",
         )
         if (!dir.exists() && !dir.mkdirs()) return false
         val file = File(dir, name)

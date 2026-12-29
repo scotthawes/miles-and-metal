@@ -165,6 +165,7 @@ mixin RoutinesState on FitCore, LibraryState {
         ..clear()
         ..addAll(rotation);
       rotationNextId = next;
+      syncWeeklyPlanToProgramme();
       _persist();
       syncTrainReminder();
       notifyListeners();
@@ -291,8 +292,18 @@ mixin RoutinesState on FitCore, LibraryState {
   @override
   bool hasPlanOn(DateTime day) => routinesOn(day).isNotEmpty;
 
-  List<Routine> routinesOn(DateTime day) =>
-      rotating ? _rotationOn(day) : [for (final id in planIdsFor(day)) ?_routine(id)];
+  /// The built-in My weekly plan schedule, independent of which dated
+  /// programme is active. Used by My weekly plan editing surfaces.
+  List<Routine> myWeeklyPlanRoutinesOn(DateTime day) =>
+      [for (final id in planIdsFor(day)) ?_routine(id)];
+
+  /// The active schedule's routine sessions for [day]. When a dated/imported
+  /// programme is active, its own schedule owns Today (programme slots), so
+  /// the legacy weekday plan does not leak into it.
+  List<Routine> routinesOn(DateTime day) {
+    if (hasOtherActiveProgramme) return const [];
+    return rotating ? _rotationOn(day) : myWeeklyPlanRoutinesOn(day);
+  }
 
   void setRotation(bool on) {
     if (rotation == on) return;
@@ -431,6 +442,7 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _planChanged() {
+    syncWeeklyPlanToProgramme();
     _persist();
     _refreshWidgets();
     syncTrainReminder();
@@ -487,6 +499,7 @@ mixin RoutinesState on FitCore, LibraryState {
       }
     }
     if (extras.isEmpty) planExtras.remove(weekday);
+    syncWeeklyPlanToProgramme();
     _persist();
     _refreshWidgets();
     syncTrainReminder();
@@ -610,6 +623,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (extras.isEmpty) planExtras.remove(day);
     }
     if (activeRoutineId == id) activeRoutineId = null;
+    syncWeeklyPlanToProgramme();
   }
 
   void toggleRoutineExercise(String routineId, String exId) {
@@ -840,6 +854,7 @@ mixin RoutinesState on FitCore, LibraryState {
     } else {
       weeklyPlan[weekday] = routineId;
     }
+    syncWeeklyPlanToProgramme();
     _persist();
     syncTrainReminder();
     notifyListeners();

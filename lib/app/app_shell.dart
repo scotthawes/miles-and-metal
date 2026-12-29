@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../log/training_log.dart';
+import '../log/ui/progress/progress_page.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/compare_screen.dart';
@@ -22,8 +24,9 @@ import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
+import '../screens/programme_editor_screen.dart';
+import '../screens/programme_screen.dart';
 import '../screens/plan_import_sheet.dart';
-import '../screens/progress_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
 import '../screens/session_screen.dart';
@@ -31,6 +34,11 @@ import '../screens/start_sheet.dart';
 import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
+import '../runs/ui/hr_settings_screen.dart';
+import '../runs/ui/run_detail_screen.dart';
+import '../runs/ui/run_list_screen.dart';
+import '../runs/ui/run_screen.dart';
+import '../runs/ui/strap_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
@@ -130,8 +138,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _openFromWidget(String route) {
-    if (!mounted || !fit.onboarded || route != 'nutrition' || fit.isSessionActive) return;
-    if (fit.route != 'nutrition') fit.goNutrition();
+    if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    switch (route) {
+      case 'nutrition':
+        if (fit.route != 'nutrition') fit.goNutrition();
+      case 'run':
+        if (fit.route != 'run') fit.pushRoute('run');
+      case 'runs':
+        if (fit.route != 'runs') fit.pushRoute('runs');
+      case 'routines':
+        if (fit.route != 'routines') fit.goRoutines();
+      case 'progress':
+        if (fit.route != 'progress') fit.goProgress();
+    }
   }
 
   void _showStepsInfo() {
@@ -344,7 +363,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: fit,
+      animation: Listenable.merge([fit, TrainingLog.instance]),
       builder: (context, _) {
         if (!fit.onboarded) return const OnboardingScreen();
         final parked = fit.sessionParked && fit.showNav;
@@ -581,11 +600,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'exercises' => t.exercises,
         'preferences' => t.settings,
         'routines' => t.routines,
+        'programmes' => t.programmesTitle,
+        'programme-edit' => t.programmeEditTitle,
         'tools' => t.tools,
         'measures' => t.measures,
         'awards' => t.awardsTitle,
         'about' => t.about,
         'health' => t.healthTitle,
+        'strap' => t.hrStrapTitle,
+        'run' => t.runStartTitle,
+        'runs' => t.runsTitle,
+        'run-detail' => t.runsTitle,
+        'hr-settings' => t.hrTitle,
         'nutrition' => t.nutrition,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
@@ -621,6 +647,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return AboutScreen();
       case 'routines':
         return RoutinesScreen();
+      case 'programmes':
+        return const ProgrammeScreen();
+      case 'programme-edit':
+        return const ProgrammeEditorScreen();
       case 'ai-plan':
         return AiPlanScreen();
       case 'routine-edit':
@@ -641,6 +671,16 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return NutritionScreen();
       case 'health':
         return const HealthScreen();
+      case 'strap':
+        return const StrapScreen();
+      case 'run':
+        return const RunScreen();
+      case 'runs':
+        return const RunListScreen();
+      case 'run-detail':
+        return const RunDetailScreen();
+      case 'hr-settings':
+        return const HrSettingsScreen();
       case 'note-edit':
         return NoteEditScreen(key: ValueKey(fit.editingNoteId ?? 'new'));
       case 'home':

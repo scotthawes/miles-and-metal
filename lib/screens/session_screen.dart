@@ -110,7 +110,7 @@ class SessionScreen extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: _exerciseHeader(context, gc, ex)),
+                    Expanded(child: _exerciseHeader(context, gc, ex, locked)),
                     const SizedBox(width: 14),
                     SizedBox(
                       width: 104,
@@ -126,7 +126,7 @@ class SessionScreen extends StatelessWidget {
                   ],
                 )
               else
-                _exerciseHeader(context, gc, ex),
+                _exerciseHeader(context, gc, ex, locked),
               if (demo == 'large') ...[
                 const SizedBox(height: 14),
                 _guard(
@@ -650,14 +650,14 @@ class SessionScreen extends StatelessWidget {
     return ex != null && fit.runsClock(ex.id) && (st.sec ?? 30) > 0;
   }
 
-  Widget _holdCell(GymColors gc, int exIdx, int j) {
+  Widget _holdCell(GymColors gc, int exIdx, int j, bool locked) {
     final live = fit.holding && fit.holdEx == exIdx && fit.holdSet == j;
     return Semantics(
       button: true,
       label: live ? t.stopLabel : t.holdLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: live ? fit.stopHold : () => fit.startHoldAt(exIdx, j),
+        onTap: locked ? null : (live ? fit.stopHold : () => fit.startHoldAt(exIdx, j)),
         child: SizedBox(
           width: 44,
           height: 44,
@@ -818,7 +818,7 @@ class SessionScreen extends StatelessWidget {
     return _dashedAction(gc, t.addWarmup, () => fit.addWarmupSets(exIdx));
   }
 
-  Widget _exerciseHeader(BuildContext context, GymColors gc, SessionExercise? ex) {
+  Widget _exerciseHeader(BuildContext context, GymColors gc, SessionExercise? ex, bool locked) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -838,16 +838,24 @@ class SessionScreen extends StatelessWidget {
         Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
             style: AppTheme.f(26, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 8),
-        Row(children: [
+        Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
             child: Text(muscleLabel(ex?.primary ?? ''),
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.ember)),
           ),
-          if (ex != null && !fit.sessionPaused && fit.session?.manual != true) ...[
-            const SizedBox(width: 8),
-            Semantics(
+          if (ex != null && fit.sessionTargetLabel(ex) != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+              child: Text('${t.sessionTarget} · ${fit.sessionTargetLabel(ex)}',
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
+          if (ex != null && !fit.sessionPaused && fit.session?.manual != true)
+            _guard(
+              locked,
+              Semantics(
               button: true,
               label: t.swapExercise,
               child: Pressable(
@@ -867,7 +875,7 @@ class SessionScreen extends StatelessWidget {
                 ),
               ),
             ),
-          ],
+            ),
         ]),
         if (ex != null && WorkoutNoteStrip.offers(ex.id)) ...[
           const SizedBox(height: 12),
@@ -1499,7 +1507,7 @@ class SessionScreen extends StatelessWidget {
         ],
         for (final cell in _cells(gc, exIdx, j, st, mode, repsOnly, list: list)) ...[
           SizedBox(width: gap),
-          Expanded(flex: list ? _cellFlex : 1, child: cell),
+          Expanded(flex: list ? _cellFlex : 1, child: _guard(locked, cell)),
         ],
         if (effort) ...[
           SizedBox(width: gap),
@@ -1507,7 +1515,7 @@ class SessionScreen extends StatelessWidget {
         ],
         SizedBox(width: gap),
         if (list && !st.done && _holdable(exIdx, st))
-          _holdCell(gc, exIdx, j)
+          _holdCell(gc, exIdx, j, locked)
         else
         Semantics(
           button: true,
@@ -1515,7 +1523,7 @@ class SessionScreen extends StatelessWidget {
           label: t.markSet(j + 1),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => list ? fit.toggleSetAt(exIdx, j) : fit.toggleSet(exIdx, j),
+            onTap: locked ? null : (() => list ? fit.toggleSetAt(exIdx, j) : fit.toggleSet(exIdx, j)),
             child: SizedBox(
               width: 44,
               height: 44,
@@ -1980,26 +1988,38 @@ class SessionScreen extends StatelessWidget {
     final pending = ex == null ? -1 : ex.sets.indexWhere((st) => !st.done);
     if (pending >= 0 && ex != null && fit.runsClock(ex.id) && (ex.sets[pending].sec ?? 30) > 0) {
       if (fit.holding && fit.holdEx == exIdx) {
-        return _ticking(() => PrimaryButton(
-              label: fit.holdPaused
-                  ? t.finishHoldNow
-                  : '${t.stopLabel} · ${durationLabel(fit.holdRemaining ?? 0)}',
-              onTap: fit.holdPaused ? fit.completeHold : fit.stopHold,
-              height: 52,
-            ));
+        return _guard(
+          locked,
+          _ticking(() => PrimaryButton(
+                label: fit.holdPaused
+                    ? t.finishHoldNow
+                    : '${t.stopLabel} · ${durationLabel(fit.holdRemaining ?? 0)}',
+                onTap: fit.holdPaused ? fit.completeHold : fit.stopHold,
+                height: 52,
+              )),
+        );
       }
-      return PrimaryButton(
-        label: t.startHold(fit.holdLength(ex.id, ex.sets[pending].sec ?? 30)),
-        icon: Ic.play,
-        onTap: () => fit.startHold(exIdx, pending),
-        height: 52,
+      return _guard(
+        locked,
+        PrimaryButton(
+          label: t.startHold(fit.holdLength(ex.id, ex.sets[pending].sec ?? 30)),
+          icon: Ic.play,
+          onTap: () => fit.startHold(exIdx, pending),
+          height: 52,
+        ),
       );
     }
     if (pending >= 0) {
-      return PrimaryButton(label: t.setDone, onTap: () => fit.toggleSet(exIdx, pending), height: 52);
+      return _guard(
+        locked,
+        PrimaryButton(label: t.setDone, onTap: () => fit.toggleSet(exIdx, pending), height: 52),
+      );
     }
     if (fit.pendingAfter(exIdx) != null) {
-      return PrimaryButton(label: t.nextExercise, onTap: fit.goNextPending, height: 52);
+      return _guard(
+        locked,
+        PrimaryButton(label: t.nextExercise, onTap: fit.goNextPending, height: 52),
+      );
     }
     if (exIdx < total - 1) {
       return _guard(
@@ -2144,14 +2164,14 @@ class SessionScreen extends StatelessWidget {
                 onTap: fit.continueSession,
               ),
             ),
-            if (sets > 0 && fit.sessions.isNotEmpty) ...[
+            if (sets > 0 && fit.filedSession != null) ...[
               const SizedBox(height: 10),
               Rise(
                 index: 5,
                 child: GhostButton(
                   label: t.stickerOpen,
                   icon: PhosphorIconsRegular.imageSquare,
-                  onTap: () => showStickerEditor(context, fit.sessions.last, prs: prs),
+                  onTap: () => showStickerEditor(context, fit.filedSession!, prs: prs),
                 ),
               ),
             ],

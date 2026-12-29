@@ -1,54 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <ImageView
-        android:id="@+id/widget_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="visible"
-        android:contentDescription="GymMane" />
-
-    <ImageView
-        android:id="@+id/widget_image_night"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:visibility="gone"
-        android:contentDescription="GymMane" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/zone_add"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="45" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="55"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:id="@+id/zone_open"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="72" />
-
-            <FrameLayout
-                android:id="@+id/zone_add_low"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="28" />
-        </LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_card" android:orientation="vertical" android:padding="14dp">
+    <TextView android:id="@+id/nutri_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="10sp" android:letterSpacing="0.1" android:textStyle="bold" android:textColor="@color/widget_text_tertiary" android:maxLines="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="bottom">
+        <TextView android:id="@+id/nutri_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="30sp" android:textStyle="bold" android:textColor="@color/widget_text" android:includeFontPadding="false" android:maxLines="1" />
+        <TextView android:id="@+id/nutri_goal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:layout_marginBottom="3dp" android:textSize="12sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" />
     </LinearLayout>
-</FrameLayout>
+    <ProgressBar android:id="@+id/nutri_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="8dp"
+        android:max="100" android:progress="0" android:progressTint="@color/widget_accent" android:progressBackgroundTint="@color/widget_track" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/nutri_pill" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:background="@drawable/widget_pill" android:paddingStart="10dp" android:paddingEnd="10dp"
+        android:paddingTop="5dp" android:paddingBottom="5dp" android:textSize="11sp" android:textStyle="bold"
+        android:textColor="@color/widget_pill_text" android:maxLines="1" />
+    <TextView android:id="@+id/nutri_message" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="10sp" android:textColor="@color/widget_text_secondary" android:maxLines="2" android:visibility="gone" />
+</LinearLayout>
