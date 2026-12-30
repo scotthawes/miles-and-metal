@@ -210,12 +210,10 @@ class FitState extends FitCore
       _loadExerciseUnits(data);
       sessions
         ..clear()
-        ..addAll(((data['sessions'] as List?) ?? [])
-            .map((e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>())));
+        ..addAll(salvageListOf(data['sessions'], LoggedSession.fromJson));
       bodyweight
         ..clear()
-        ..addAll(((data['bodyweight'] as List?) ?? [])
-            .map((e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>())));
+        ..addAll(salvageListOf(data['bodyweight'], BodyweightEntry.fromJson));
       _loadMeasures(data);
       _loadShots(data);
       awards

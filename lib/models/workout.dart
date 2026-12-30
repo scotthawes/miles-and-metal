@@ -1,8 +1,33 @@
 enum SetKind { normal, warmup, drop, failure, restPause, cluster }
 
 SetKind setKindFrom(Object? raw) {
-  final i = (raw as num?)?.toInt() ?? 0;
+  final i = (numOfOrNull(raw) ?? 0).toInt();
   return SetKind.values[i.clamp(0, SetKind.values.length - 1)];
+}
+
+/// Salvage-oriented coercions for stored JSON: legacy or hand-edited records
+/// missing a field (or carrying it as a string) decode with defaults instead
+/// of aborting the whole store load.
+num? numOfOrNull(Object? value) => switch (value) {
+      num n => n,
+      String s => num.tryParse(s),
+      _ => null,
+    };
+
+String stringOfOrEmpty(Object? value) => value is String ? value : value == null ? '' : '$value';
+
+List<T> salvageListOf<T>(Object? raw, T Function(Map<String, dynamic>) parse) {
+  if (raw is! List) return const [];
+  final out = <T>[];
+  for (final entry in raw) {
+    if (entry is! Map) continue;
+    try {
+      out.add(parse(entry.cast<String, dynamic>()));
+    } catch (_) {
+      // One malformed record never loses the rest.
+    }
+  }
+  return out;
 }
 
 const _rpeTable = [
@@ -45,13 +70,13 @@ class LoggedSet {
         if (note.isNotEmpty) 'n': note,
       };
   factory LoggedSet.fromJson(Map<String, dynamic> j) => LoggedSet(
-        (j['r'] as num).toInt(),
-        (j['w'] as num).toDouble(),
+        (numOfOrNull(j['r']) ?? 0).toInt(),
+        (numOfOrNull(j['w']) ?? 0).toDouble(),
         kind: setKindFrom(j['k']),
-        rpe: (j['e'] as num?)?.toDouble(),
-        sec: (j['t'] as num?)?.toInt(),
-        km: (j['km'] as num?)?.toDouble(),
-        note: j['n'] as String? ?? '',
+        rpe: numOfOrNull(j['e'])?.toDouble(),
+        sec: numOfOrNull(j['t'])?.toInt(),
+        km: numOfOrNull(j['km'])?.toDouble(),
+        note: stringOfOrEmpty(j['n']),
       );
 }
 
@@ -109,14 +134,14 @@ class LoggedExercise {
         if (targetWeight != null) 'tw': targetWeight,
       };
   factory LoggedExercise.fromJson(Map<String, dynamic> j) => LoggedExercise(
-        j['id'] as String,
-        j['n'] as String,
-        j['p'] as String,
-        (j['s'] as List).map((e) => LoggedSet.fromJson(e as Map<String, dynamic>)).toList(),
-        incline: (j['g'] as num?)?.toDouble(),
-        kcal: (j['kc'] as num?)?.toInt(),
-        targetReps: (j['tr'] as num?)?.toInt(),
-        targetWeight: (j['tw'] as num?)?.toDouble(),
+        stringOfOrEmpty(j['id']),
+        stringOfOrEmpty(j['n']),
+        stringOfOrEmpty(j['p']),
+        salvageListOf(j['s'], LoggedSet.fromJson),
+        incline: numOfOrNull(j['g'])?.toDouble(),
+        kcal: numOfOrNull(j['kc'])?.toInt(),
+        targetReps: numOfOrNull(j['tr'])?.toInt(),
+        targetWeight: numOfOrNull(j['tw'])?.toDouble(),
       );
 }
 
@@ -150,15 +175,15 @@ class LoggedSession {
         if (deload) 'dl': true,
       };
   factory LoggedSession.fromJson(Map<String, dynamic> j) => LoggedSession(
-        DateTime.parse(j['d'] as String),
-        (j['dur'] as num?)?.toInt() ?? 0,
-        (j['ex'] as List).map((e) => LoggedExercise.fromJson(e as Map<String, dynamic>)).toList(),
-        routineId: j['r'] as String?,
-        name: j['n'] as String?,
-        hrAvg: (j['hra'] as num?)?.toInt(),
-        hrMax: (j['hrm'] as num?)?.toInt(),
-        sleep: (j['sl'] as num?)?.toInt().clamp(1, 5),
-        energy: (j['en'] as num?)?.toInt().clamp(1, 5),
+        (j['d'] is String ? DateTime.tryParse(j['d'] as String) : null) ?? DateTime.utc(1970),
+        numOfOrNull(j['dur'])?.toInt() ?? 0,
+        salvageListOf(j['ex'], LoggedExercise.fromJson),
+        routineId: j['r'] == null ? null : stringOfOrEmpty(j['r']),
+        name: j['n'] == null ? null : stringOfOrEmpty(j['n']),
+        hrAvg: numOfOrNull(j['hra'])?.toInt(),
+        hrMax: numOfOrNull(j['hrm'])?.toInt(),
+        sleep: numOfOrNull(j['sl'])?.toInt().clamp(1, 5),
+        energy: numOfOrNull(j['en'])?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
       );
 }
@@ -245,12 +270,22 @@ class SavedPlan {
         if (multi) 'm': true,
       };
   factory SavedPlan.fromJson(Map<String, dynamic> j) => SavedPlan(
-        j['id'] as String,
-        j['n'] as String? ?? '',
-        ((j['w'] as Map?) ?? const {}).map((k, v) => MapEntry(int.parse(k as String), v as String)),
-        ((j['x'] as Map?) ?? const {})
-            .map((k, v) => MapEntry(int.parse(k as String), (v as List).cast<String>().toList())),
-        multi: j['m'] as bool? ?? false,
+        stringOfOrEmpty(j['id']),
+        stringOfOrEmpty(j['n']),
+        {
+          if (j['w'] is Map)
+            for (final e in (j['w'] as Map).entries)
+              if (int.tryParse('${e.key}') != null) int.parse('${e.key}'): stringOfOrEmpty(e.value),
+        },
+        {
+          if (j['x'] is Map)
+            for (final e in (j['x'] as Map).entries)
+              if (int.tryParse('${e.key}') != null)
+                int.parse('${e.key}'): [
+                  if (e.value is List) for (final v in e.value as List) if (v != null) '$v',
+                ],
+        },
+        multi: j['m'] == true,
       );
 }
 
