@@ -83,6 +83,53 @@ void main() {
     expect(await RunStore.instance.list(), isEmpty);
   });
 
+  test('a legacy-format run in the backup is salvaged, local junk is quarantined', () async {
+    await RunStore.instance.save(run('r1', name: 'Park loop'));
+    final zip = await buildBackupZip();
+    final archive = ZipDecoder().decodeBytes(zip);
+    final out = Archive();
+    for (final f in archive.files) {
+      if (!f.isFile) continue;
+      if (f.name == 'runs/r1.json') {
+        // Older-format shape: numeric strings, no splits/laps keys.
+        final legacy = utf8.encode(jsonEncode({
+          'id': 'r1',
+          'start': '2026-11-05T07:00:00.000Z',
+          'end': '2026-11-05T07:45:00.000Z',
+          'sport': 'run',
+          'type': 'base',
+          'name': 'Park loop',
+          'elapsedSec': '2700',
+          'movingSec': '2650',
+          'distanceM': '5000',
+          'source': 'gps',
+          'avgHr': '148',
+        }));
+        out.addFile(ArchiveFile.noCompress(f.name, legacy.length, legacy));
+      } else {
+        final bytes = f.readBytes() ?? const <int>[];
+        out.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
+      }
+    }
+    final legacyZip = Uint8List.fromList(ZipEncoder().encode(out));
+
+    // A local run the backup does not know about, plus unreadable bytes.
+    await RunStore.instance.save(run('local-only'));
+    File('${runsDir.path}/mystery.json').writeAsStringSync('{"v":0,"id":"mystery"');
+
+    expect(await restoreBackupZip(legacyZip), isTrue);
+
+    final salvaged = await RunStore.instance.load('r1');
+    expect(salvaged, isNotNull, reason: 'the legacy file decodes with defaults');
+    expect(salvaged!.distanceM, closeTo(5000, 0.001));
+    expect(salvaged.avgHr, 148);
+    expect(File('${runsDir.path}/local-only.json').existsSync(), isFalse,
+        reason: 'a parseable run outside the backup is still cleared');
+    expect(File('${runsDir.path}/mystery.json').existsSync(), isFalse);
+    expect(File('${runsDir.path}/mystery.json.quarantine').existsSync(), isTrue,
+        reason: 'unreadable bytes are preserved, never deleted');
+  });
+
   test('restoring an old backup without the marker keeps current runs', () async {
     final zip = await buildBackupZip();
     final archive = ZipDecoder().decodeBytes(zip);

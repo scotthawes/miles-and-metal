@@ -175,13 +175,40 @@ class RunStore {
         if (!name.endsWith('.json')) continue;
         if (name == _indexName || name == _checkpointName) continue;
         final id = name.substring(0, name.length - 5);
-        if (!ids.contains(id)) entry.deleteSync();
+        if (ids.contains(id)) continue;
+        if (_decodes(entry)) {
+          entry.deleteSync();
+        } else {
+          // Never destroy bytes we cannot read: a file this build cannot
+          // decode may be a legacy format a future build can salvage.
+          // Quarantine keeps the bytes on disk, out of the index (the name
+          // no longer ends in .json, so rebuilds skip it).
+          entry.renameSync(_quarantinePath(entry.path));
+        }
       }
       return true;
     } catch (error) {
       debugPrint('RunStore.keepOnly failed: $error');
       return false;
     }
+  }
+
+  bool _decodes(File file) {
+    try {
+      RunSession.fromJson((jsonDecode(file.readAsStringSync()) as Map).cast<String, dynamic>());
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  String _quarantinePath(String path) {
+    var candidate = '$path.quarantine';
+    var n = 1;
+    while (File(candidate).existsSync()) {
+      candidate = '$path.quarantine-${n++}';
+    }
+    return candidate;
   }
 
   Future<bool> clear({bool checkpoint = false}) async {
