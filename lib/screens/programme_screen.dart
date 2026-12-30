@@ -227,7 +227,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
 
   Widget _eventNote(GymColors gc, DateTime now, DateTime eventDate) {
     final today = DateTime(now.year, now.month, now.day);
-    final days = eventDate.difference(today).inDays;
+    final days = daysBetween(today, eventDate);
     final String countdown;
     if (days < 0) {
       countdown = t.programmeEventPassed;
