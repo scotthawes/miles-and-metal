@@ -9,7 +9,8 @@ double haversineMeters(double lat1, double lon1, double lat2, double lon2) {
   final dLon = _radians(lon2 - lon1);
   final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
       math.cos(_radians(lat1)) * math.cos(_radians(lat2)) * math.sin(dLon / 2) * math.sin(dLon / 2);
-  return 2 * _earthRadiusM * math.atan2(math.sqrt(a), math.sqrt(1 - a));
+  final clamped = a.clamp(0.0, 1.0);
+  return 2 * _earthRadiusM * math.atan2(math.sqrt(clamped), math.sqrt(1 - clamped));
 }
 
 double _radians(double degrees) => degrees * math.pi / 180;
@@ -58,10 +59,19 @@ class DistanceAccumulator {
     final speed = fix.speedMps;
 
     if (speed != null) {
-      _anchor = fix;
-      if (speed < minSpeedMps) return false;
+      if (speed < minSpeedMps) {
+        // Standing still: absorb the fix as the new anchor so GPS drift
+        // around a fixed point never accumulates into distance.
+        _anchor = fix;
+        return false;
+      }
+      // Below the step threshold or implausibly fast: keep the anchor.
+      // Re-anchoring here would discard genuine sub-step movement forever
+      // (fast fix rates make every step small) and adopt jump fixes as the
+      // origin for the next comparison.
       if (moved < minStepM) return false;
       if (implied > maxSpeedMps) return false;
+      _anchor = fix;
       _meters += moved;
       return true;
     }
