@@ -204,6 +204,42 @@ void main() {
     expect((await fresh.list()).map((r) => r.id), ['a1']);
   });
 
+  test('the checkpoint file is never listed as a run', () async {
+    await store.save(run('real'));
+    await store.saveCheckpoint(run('real').toJson());
+
+    expect((await store.list()).map((r) => r.id), ['real']);
+    expect((await store.rebuildIndex()).map((r) => r.id), ['real']);
+  });
+
+  test('keepOnly quarantines an unparseable run file instead of deleting it', () async {
+    await store.save(run('kept'));
+    await store.save(run('dropped'));
+    File('${dir.path}/legacy.json').writeAsStringSync('{"v":0,"id":"legacy","start":');
+
+    await store.keepOnly({'kept'});
+
+    expect(File('${dir.path}/kept.json').existsSync(), isTrue);
+    expect(File('${dir.path}/dropped.json').existsSync(), isFalse,
+        reason: 'a parseable run outside the keep set is still deleted');
+    expect(File('${dir.path}/legacy.json').existsSync(), isFalse);
+    final quarantined = File('${dir.path}/legacy.json.quarantine');
+    expect(quarantined.existsSync(), isTrue, reason: 'bytes preserved, not deleted');
+    expect(quarantined.readAsStringSync(), contains('"legacy"'));
+    await store.rebuildIndex(); // what the backup-restore flow does next
+    expect((await store.list()).map((r) => r.id), ['kept'],
+        reason: 'quarantined files stay out of the list');
+  });
+
+  test('keepOnly deletes nothing when the unparseable file is the only other', () async {
+    File('${dir.path}/mine.json').writeAsStringSync('not json at all');
+
+    await store.keepOnly({});
+
+    expect(File('${dir.path}/mine.json.quarantine').existsSync(), isTrue);
+    expect(File('${dir.path}/mine.json').existsSync(), isFalse);
+  });
+
   test('a corrupt run file is skipped and does not break the list', () async {
     await store.save(run('good'));
     File('${dir.path}/broken.json').writeAsStringSync('{"v":1');

@@ -103,6 +103,88 @@ void main() {
     expect(RunSession.fromJson(json).toJson(), json);
   });
 
+  group('legacy salvage', () {
+    test('numeric strings and a numeric id decode instead of throwing', () {
+      final run = RunSession.fromJson({
+        'id': 42,
+        'start': '2026-11-05T07:12:03.000Z',
+        'end': '2026-11-05T08:01:44.000Z',
+        'sport': 'run',
+        'type': 'base',
+        'elapsedSec': '2981',
+        'movingSec': 2870.7,
+        'distanceM': '8420.5',
+        'source': 'gps',
+        'avgHr': '148',
+      });
+
+      expect(run.id, '42');
+      expect(run.elapsedSec, 2981);
+      expect(run.movingSec, 2870);
+      expect(run.distanceM, closeTo(8420.5, 0.0001));
+      expect(run.avgHr, 148);
+    });
+
+    test('malformed entries are skipped individually, good ones survive', () {
+      final run = RunSession.fromJson({
+        'id': 'legacy1',
+        'start': '2026-11-05T07:12:03.000Z',
+        'end': '2026-11-05T08:01:44.000Z',
+        'elapsedSec': 2981,
+        'movingSec': 2870,
+        'distanceM': 8420.5,
+        'route': [
+          [51.5074, -0.1278, 12.0, 1762349523000],
+          'junk',
+          [51.509, -0.1270],
+          [51.5086, -0.1261, null, 1762349525000],
+        ],
+        'hr': [
+          [1762349523000, 132],
+          42,
+          [1762349524000, '135'],
+        ],
+        'splits': [
+          {'ms': 0, 'distM': 1000, 'durSec': 286},
+          {'ms': 'x'},
+          'junk',
+        ],
+        'laps': [
+          {'ms': 0, 'distM': 1000, 'kind': 'auto'},
+          7,
+        ],
+        'zoneSec': [312, '1400', null, 900],
+      });
+
+      expect(run.route.map((p) => p.lat), [51.5074, 51.5086]);
+      expect(run.hr.map((s) => s.bpm), [132, 135]);
+      expect(run.splits.single.durSec, 286);
+      expect(run.laps.single.manual, isFalse);
+      expect(run.zoneSec, [312, 1400, 900]);
+    });
+
+    test('a missing end falls back to start, a missing start to the epoch', () {
+      final noEnd = RunSession.fromJson({
+        'id': 'legacy2',
+        'start': '2026-11-05T07:12:03.000Z',
+        'elapsedSec': 10,
+        'movingSec': 10,
+        'distanceM': 100,
+      });
+      expect(noEnd.end, noEnd.start);
+
+      final noStart = RunSession.fromJson({
+        'id': 'legacy3',
+        'end': '2026-11-05T08:01:44.000Z',
+        'elapsedSec': 10,
+        'movingSec': 10,
+        'distanceM': 100,
+      });
+      expect(noStart.start, DateTime.utc(1970));
+      expect(noStart.end.toUtc(), DateTime.utc(2026, 11, 5, 8, 1, 44));
+    });
+  });
+
   test('an unknown sport or type falls back instead of throwing', () {
     final run = RunSession.fromJson({
       'v': 1,
