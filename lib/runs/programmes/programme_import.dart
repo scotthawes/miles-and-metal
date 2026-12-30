@@ -8,6 +8,7 @@ List<Programme> parseProgrammes(String raw) {
   final list = _programmeList(data);
   if (list == null) return const [];
   final out = <Programme>[];
+  final usedIds = <String>{};
   var n = 0;
   for (final entry in list) {
     if (entry is! Map) continue;
@@ -26,8 +27,21 @@ List<Programme> parseProgrammes(String raw) {
       final goal = _string(_value(map, const ['goal']));
       final level = _string(_value(map, const ['level']));
       final generatedRaw = _value(map, const ['generatedat', 'generated']);
+      // Generated ids must not collide: two same-named programmes in one
+      // payload would otherwise share a slug and overwrite each other on save.
+      var programmeId = id;
+      if (programmeId.isEmpty) {
+        programmeId = 'programme-${_slug(name.isEmpty ? '$n' : name)}';
+        var suffix = 2;
+        while (!usedIds.add(programmeId)) {
+          programmeId = 'programme-${_slug(name.isEmpty ? '$n' : name)}-$suffix';
+          suffix++;
+        }
+      } else {
+        usedIds.add(programmeId);
+      }
       out.add(Programme(
-        id: id.isNotEmpty ? id : 'programme-${_slug(name.isEmpty ? '$n' : name)}',
+        id: programmeId,
         name: name.isEmpty ? 'Programme $n' : name,
         notes: note,
         source: source,
