@@ -23,6 +23,27 @@ void main() {
     expect(acc.meters, closeTo(111.19, 1));
   });
 
+  test('antipodal points give a finite half-circumference, not NaN', () {
+    final d = haversineMeters(0, 0, 0, 180);
+    expect(d.isFinite, isTrue);
+    expect(d, closeTo(20015087, 100));
+    expect(haversineMeters(89.999, 0, -89.999, 180).isFinite, isTrue);
+  });
+
+  test('fast fixes with reported speed accumulate sub-step movement', () {
+    // 5 Hz fixes, 0.3 m apart at 1.5 m/s: every step is under minStepM, but
+    // the movement is real and must accumulate once it adds up.
+    final acc = DistanceAccumulator();
+    var lat = 51.5;
+    acc.add(at(lat, t0, speed: 1.5));
+    for (var i = 1; i <= 100; i++) {
+      lat += 0.3 / 111195;
+      acc.add(at(lat, t0 + i * 200, speed: 1.5));
+    }
+
+    expect(acc.meters, greaterThan(25));
+  });
+
   test('movement under the jitter gate is ignored', () {
     final acc = DistanceAccumulator();
     acc.add(at(51.5, t0));
