@@ -389,6 +389,48 @@ void main() {
     expect(run.route.single.lat, 51.5);
   });
 
+  test('a run auto-paused when killed auto-resumes after restore', () async {
+    final recorder = RunRecorder(location: location, autoPause: true);
+    recorder.start();
+    location.emit(fix(51.5, 0, speed: 3));
+    await settle();
+    for (var i = 1; i <= 6; i++) {
+      location.emit(fix(51.5, i * 1000, speed: 0.2));
+      await settle();
+    }
+    expect(recorder.state, RecorderState.paused);
+    final snapshot = jsonDecode(jsonEncode(recorder.snapshot())) as Map<String, dynamic>;
+
+    final restored = RunRecorder.restore(location: location, checkpoint: snapshot, autoPause: true);
+    restored.start();
+    expect(restored.state, RecorderState.paused);
+
+    // Moving again for the hold period must resume on its own: the pause
+    // was the machine's, not the runner's.
+    for (var s = 7000; s <= 13000; s += 1000) {
+      location.emit(fix(51.5001, s, speed: 3));
+      await settle();
+    }
+    expect(restored.state, RecorderState.running);
+  });
+
+  test('a manually paused run stays paused after restore even if it moves', () async {
+    final recorder = RunRecorder(location: location, autoPause: true);
+    recorder.start();
+    location.emit(fix(51.5, 0, speed: 3));
+    await settle();
+    recorder.pause();
+    final snapshot = jsonDecode(jsonEncode(recorder.snapshot())) as Map<String, dynamic>;
+
+    final restored = RunRecorder.restore(location: location, checkpoint: snapshot, autoPause: true);
+    restored.start();
+    for (var s = 1000; s <= 7000; s += 1000) {
+      location.emit(fix(51.5001, s, speed: 3));
+      await settle();
+    }
+    expect(restored.state, RecorderState.paused);
+  });
+
   test('the fix that ends an auto-pause is a point', () async {
     final recorder = RunRecorder(location: location, autoPause: true);
     recorder.start();
