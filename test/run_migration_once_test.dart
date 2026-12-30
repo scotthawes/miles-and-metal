@@ -54,6 +54,26 @@ void main() {
     expect(await RunStore.instance.list(), hasLength(1));
   });
 
+  test('a failed run save keeps the cardio sessions and does not set the flag', () async {
+    // A store whose directory is a plain file: every save fails.
+    final bogus = File('${dir.path}/not-a-directory');
+    bogus.writeAsStringSync('x');
+    RunStore.instance = RunStore.forTesting(Directory(bogus.path));
+    try {
+      await RunStore.instance.init();
+    } catch (_) {
+      // The store is unusable, which is exactly the outage being simulated;
+      // save() handles it internally and reports failure.
+    }
+    fit.sessions.add(LoggedSession(DateTime(2026, 11, 5, 8, 30), 2700, [cardio(), bench()]));
+
+    await fit.migrateOutdoorCardioOnce();
+
+    expect(fit.sessions.single.exercises.map((e) => e.id), ['outdoor-run', 'bench-press'],
+        reason: 'nothing is dropped until its run is actually saved');
+    expect(Store.instance.note('runsMigratedV1'), isNot('1'), reason: 'retried on a later launch');
+  });
+
   test('a store already flagged as migrated is left untouched', () async {
     Store.instance.setNote('runsMigratedV1', '1');
     fit.sessions.add(LoggedSession(DateTime(2026, 11, 5, 8, 30), 2700, [cardio()]));

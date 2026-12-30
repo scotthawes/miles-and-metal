@@ -164,10 +164,17 @@ mixin HealthState on FitCore {
     for (final r in rows) {
       final at = DateTime.fromMillisecondsSinceEpoch(r[0].round());
       final kg = r[1];
-      final key = r[0].round() ~/ 60000;
-      if (!kg.isFinite || kg < 20 || kg > 400 || !hcSeenWeights.add(key)) continue;
+      // The seen-key carries the value bucket as well as the minute, so two
+      // distinct weigh-ins inside one calendar minute do not collide. And
+      // the duplicate check runs before the key is consumed: a weigh-in
+      // skipped for duplicating a manual entry must stay importable if that
+      // manual entry is later deleted. (Keys persisted by older versions are
+      // bare minute numbers; the duplicate check below still backstops them.)
+      final key = (r[0].round() ~/ 60000) * 100000 + (kg * 10).round();
+      if (!kg.isFinite || kg < 20 || kg > 400 || hcSeenWeights.contains(key)) continue;
       final dup = bodyweight.any((b) => (b.date.difference(at).inMinutes).abs() <= 120 && (b.kg - kg).abs() < 0.06);
       if (dup) continue;
+      hcSeenWeights.add(key);
       bodyweight.add(BodyweightEntry(at, (kg * 100).round() / 100));
       added = true;
     }

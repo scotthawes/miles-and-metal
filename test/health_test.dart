@@ -173,6 +173,32 @@ void main() {
       expect(fit.bodyweight.length, 1);
     });
 
+    test('un duplicado de un pesaje manual no quema la clave de importación', () {
+      final n = DateTime(2026, 10, 21, 8);
+      fit.bodyweight.add(BodyweightEntry(n, 80));
+      final dupeMinute = n.add(const Duration(minutes: 30));
+      final rows = <List<double>>[
+        [dupeMinute.millisecondsSinceEpoch.toDouble(), 80.02],
+      ];
+      // Duplicates the manual entry within 120 min / 0.06 kg: skipped, and
+      // skipping it must not consume the import key…
+      expect(fit.importWeighIns(rows), isFalse);
+      // …so once the manual entry is gone, the Health Connect weigh-in can land.
+      fit.bodyweight.clear();
+      expect(fit.importWeighIns(rows), isTrue);
+      expect(fit.bodyweight.single.kg, 80.02);
+    });
+
+    test('dos pesajes distintos en el mismo minuto no colisionan', () {
+      final n = DateTime(2026, 10, 22, 8, 0, 10);
+      final rows = <List<double>>[
+        [n.millisecondsSinceEpoch.toDouble(), 80.0],
+        [n.add(const Duration(seconds: 20)).millisecondsSinceEpoch.toDouble(), 82.5],
+      ];
+      expect(fit.importWeighIns(rows), isTrue);
+      expect(fit.bodyweight.map((b) => b.kg), [80.0, 82.5]);
+    });
+
     test('el pulso del entreno sale de las muestras de su hora', () {
       final end = DateTime(2026, 10, 20, 19);
       final s = LoggedSession(end, 3600, const []);
