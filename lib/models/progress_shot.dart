@@ -1,3 +1,5 @@
+import 'workout.dart' show numOfOrNull, stringOfOrEmpty;
+
 const List<String> kPoses = ['front', 'side', 'back'];
 
 class ProgressEntry {
@@ -50,14 +52,15 @@ class ProgressEntry {
       };
 
   factory ProgressEntry.fromJson(Map<String, dynamic> j) => ProgressEntry(
-        id: (j['id'] ?? '') as String,
-        date: DateTime.tryParse((j['d'] ?? '') as String) ?? DateTime.now(),
+        id: stringOfOrEmpty(j['id']),
+        date: (j['d'] is String ? DateTime.tryParse(j['d'] as String) : null) ?? DateTime.now(),
         shots: {
-          for (final e in ((j['s'] as Map?) ?? const {}).entries)
-            if (kPoses.contains(e.key) && e.value is String && (e.value as String).isNotEmpty)
-              e.key as String: e.value as String,
+          if (j['s'] is Map)
+            for (final e in (j['s'] as Map).entries)
+              if (kPoses.contains(e.key) && e.value is String && (e.value as String).isNotEmpty)
+                e.key as String: e.value as String,
         },
-        weightKg: (j['w'] as num?)?.toDouble(),
-        note: (j['n'] ?? '') as String,
+        weightKg: numOfOrNull(j['w'])?.toDouble(),
+        note: stringOfOrEmpty(j['n']),
       );
 }

@@ -508,9 +508,7 @@ class FitState extends FitCore
   void _loadShots(Map<String, dynamic> data, {Map<String, String>? restored}) {
     shots
       ..clear()
-      ..addAll(((data['shots'] as List?) ?? const [])
-          .map((e) => ProgressEntry.fromJson((e as Map).cast<String, dynamic>()))
-          .where((e) => !e.isEmpty));
+      ..addAll(salvageListOf(data['shots'], ProgressEntry.fromJson).where((e) => !e.isEmpty));
     if (restored == null) return;
     for (var i = 0; i < shots.length; i++) {
       final e = shots[i];
