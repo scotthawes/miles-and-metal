@@ -20,12 +20,20 @@ String runGpx(RunSession run) {
     )
     ..writeln('  <metadata><name>$name</name><time>${_time(run.start)}</time></metadata>')
     ..writeln('  <trk><name>$name</name><type>$type</type><trkseg>');
-  var hrIndex = 0;
   for (final point in run.route) {
-    while (hrIndex < hr.length && hr[hrIndex].ms <= point.ms) {
-      hrIndex++;
+    // Latest sample at or before this point, found independently per point:
+    // a monotonic pointer would carry a future sample onto an earlier point
+    // when the route is not time-ascending (possible in imported sessions).
+    var lo = 0, hi = hr.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (hr[mid].ms <= point.ms) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
     }
-    final sample = hrIndex > 0 ? hr[hrIndex - 1] : null;
+    final sample = lo > 0 ? hr[lo - 1] : null;
     buffer.write('    <trkpt lat="${point.lat.toStringAsFixed(7)}" lon="${point.lon.toStringAsFixed(7)}">');
     final elevation = point.eleM;
     if (elevation != null) buffer.write('<ele>${elevation.toStringAsFixed(1)}</ele>');

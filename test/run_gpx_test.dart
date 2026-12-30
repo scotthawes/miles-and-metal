@@ -91,6 +91,32 @@ void main() {
     expect(gpx.split('<trkpt')[3], contains('<gpxtpx:hr>143</gpxtpx:hr>')); // 08:10 point
   });
 
+  test('an out-of-order route point never gets a future sample', () {
+    final t0 = DateTime.utc(2026, 11, 8, 8).millisecondsSinceEpoch;
+    final outOfOrder = RunSession(
+      id: 'ooo',
+      start: DateTime.utc(2026, 11, 8, 8),
+      end: DateTime.utc(2026, 11, 8, 8, 1),
+      sport: RunSport.run,
+      type: RunType.free,
+      name: '',
+      elapsedSec: 60,
+      movingSec: 60,
+      distanceM: 300,
+      source: RunSource.gps,
+      route: [
+        GeoPoint(51.502, -0.118, null, t0 + 20000),
+        GeoPoint(51.5, -0.12, null, t0),
+      ],
+      hr: [HrSample(t0, 120), HrSample(t0 + 20000, 150)],
+    );
+    final gpx = runGpx(outOfOrder);
+    final second = gpx.split('<trkpt')[2];
+
+    expect(second, contains('<gpxtpx:hr>120</gpxtpx:hr>'));
+    expect(second, isNot(contains('<gpxtpx:hr>150</gpxtpx:hr>')));
+  });
+
   test('a stale sample past the carry window is not presented as current', () {
     final t0 = DateTime.utc(2026, 11, 8, 8).millisecondsSinceEpoch;
     final gpx = runGpx(run(hr: [HrSample(t0 - 60000, 120)]));
