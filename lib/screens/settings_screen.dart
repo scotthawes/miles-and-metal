@@ -1234,14 +1234,12 @@ class SettingsScreen extends StatelessWidget {
 
     Uint8List? bytes;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['zip', 'json'],
-        withData: true,
       );
-      if (result == null) return;
-      final picked = result.files.single;
-      bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+      if (picked == null) return;
+      bytes = await picked.readAsBytes();
     } catch (_) {
       bytes = null;
     }
@@ -1394,10 +1392,9 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _importFromApp(BuildContext context) async {
     Uint8List? bytes;
     try {
-      final result = await FilePicker.platform.pickFiles(withData: true);
-      if (result == null) return;
-      final picked = result.files.single;
-      bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+      final picked = await FilePicker.pickFile();
+      if (picked == null) return;
+      bytes = await picked.readAsBytes();
     } catch (_) {
       bytes = null;
     }
@@ -1781,8 +1778,8 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _pickBackground() async {
     try {
-      final result = await FilePicker.platform.pickFiles(type: FileType.image);
-      final path = result?.files.single.path;
+      final result = await FilePicker.pickFile(type: FileType.image);
+      final path = result?.path;
       if (path != null) await fit.setBgPhoto(path);
     } catch (_) {}
   }
@@ -1821,12 +1818,11 @@ class SettingsScreen extends StatelessWidget {
     String? path;
     String? name;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: AlarmStore.audioExtensions,
       );
-      if (result == null) return;
-      final picked = result.files.single;
+      if (picked == null) return;
       path = picked.path;
       name = picked.name;
     } catch (_) {

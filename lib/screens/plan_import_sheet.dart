@@ -44,11 +44,13 @@ Future<void> sharePlan(List<Routine> routines, {String? title}) async {
 }
 
 Future<String?> pickTextFile() async {
-  final result = await FilePicker.platform.pickFiles(withData: true);
-  if (result == null) return null;
-  final picked = result.files.single;
-  final bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
-  return bytes == null ? null : utf8.decode(bytes, allowMalformed: true);
+  final picked = await FilePicker.pickFile();
+  if (picked == null) return null;
+  try {
+    return utf8.decode(await picked.readAsBytes(), allowMalformed: true);
+  } catch (_) {
+    return null;
+  }
 }
 
 Future<void> showPlanImportSheet(BuildContext context, {String? text}) =>

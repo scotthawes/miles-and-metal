@@ -76,8 +76,8 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
 
   Future<void> _addMedia() async {
     try {
-      final res = await FilePicker.platform.pickFiles(type: FileType.media, allowMultiple: true);
-      for (final f in res?.files ?? const <PlatformFile>[]) {
+      final res = await FilePicker.pickFiles(type: FileType.media);
+      for (final f in res) {
         final path = f.path;
         if (path == null) continue;
         final saved = await fit.importNoteMedia(path);
