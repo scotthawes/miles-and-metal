@@ -25,7 +25,9 @@ class MediaStore {
   static set directory(String? path) => _dir = path;
 
   static String? pathFor(String basename) =>
-      (_dir == null || basename.isEmpty) ? null : '$_dir/$basename';
+      (_dir == null || basename.isEmpty || basename.contains('/') || basename.contains(r'\'))
+          ? null
+          : '$_dir/$basename';
 
   static Future<String?> importFor(String exerciseId, String srcPath) async {
     if (_dir == null) return null;
@@ -61,9 +63,10 @@ class MediaStore {
   }
 
   static Future<void> delete(String basename) async {
-    if (_dir == null || basename.isEmpty) return;
+    final path = pathFor(basename);
+    if (path == null) return;
     try {
-      final f = File('$_dir/$basename');
+      final f = File(path);
       if (await f.exists()) await f.delete();
     } catch (_) {}
   }
@@ -91,8 +94,15 @@ class MediaStore {
 
   static int _seq = 0;
 
-  static String _newName(String exerciseId, String ext) =>
-      '$exerciseId-${DateTime.now().microsecondsSinceEpoch}-${_seq++}.$ext';
+  // The exercise id and extension are interpolated into a filename, and on
+  // the backup-restore path the id comes from the backup file itself — a
+  // crafted `../../x` must never escape the media directory. Anything that
+  // is not a plain filename character becomes '_'.
+  static String _newName(String exerciseId, String ext) {
+    final safeId = exerciseId.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+    final safeExt = ext.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+    return '$safeId-${DateTime.now().microsecondsSinceEpoch}-${_seq++}.${safeExt.isEmpty ? 'dat' : safeExt}';
+  }
 
   static String extOf(String path) {
     final dot = path.lastIndexOf('.');
