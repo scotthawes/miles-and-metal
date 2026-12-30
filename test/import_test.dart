@@ -225,8 +225,38 @@ void main() {
       expect(r.weights.single.kg, closeTo(81.65, 0.05));
     });
 
+    test('un campo numérico como texto no aborta el resto de la importación', () {
+      final drifted = _openGym.replaceAll('"r": 8', '"r": "8"').replaceAll('"w": 81.4', '"w": "81.4"');
+      final r = parseImport(drifted);
+      expect(r.sessions.single.exercises.first.sets.first.reps, 8);
+      expect(r.weights.single.kg, 81.4);
+    });
+
     test('no confunde un backup de GymMane con uno de openGym', () {
       expect(detectFormat('{"sessions": [], "routines": []}'), ImportFormat.unknown);
+    });
+  });
+
+  group('fechas con barras', () {
+    test('un CSV en dd/MM/yyyy no pierde las filas', () {
+      const csv = '''
+Date,Exercise,Reps,Weight
+25/01/2024,Bench Press,10,60
+02/02/2024,Squat,5,100
+''';
+      final r = parseImport(csv);
+      expect(r.sessions, hasLength(2));
+      expect(r.sessions.map((s) => s.date), [DateTime(2024, 1, 25), DateTime(2024, 2, 2)]);
+    });
+
+    test('un CSV en MM/dd/yyyy se interpreta en ese orden', () {
+      const csv = '''
+Date,Exercise,Reps,Weight
+01/25/2024,Bench Press,10,60
+02/02/2024,Squat,5,100
+''';
+      final r = parseImport(csv);
+      expect(r.sessions.map((s) => s.date), [DateTime(2024, 1, 25), DateTime(2024, 2, 2)]);
     });
   });
 
