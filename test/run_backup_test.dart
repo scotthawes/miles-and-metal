@@ -83,6 +83,51 @@ void main() {
     expect(await RunStore.instance.list(), isEmpty);
   });
 
+  test('drifted backup fields do not abort the restore after state is applied', () async {
+    await RunStore.instance.save(run('r1', name: 'Park loop'));
+    final zip = await buildBackupZip();
+    final archive = ZipDecoder().decodeBytes(zip);
+    final out = Archive();
+    for (final f in archive.files) {
+      if (!f.isFile) continue;
+      final bytes = f.readBytes() ?? const <int>[];
+      if (f.name == kBackupJsonEntry) {
+        final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+        data['alarmSound'] = 123;
+        data['alarmSoundName'] = true;
+        data['media'] = <Object?>[];
+        data['noteMedia'] = 'not-a-map';
+        final encoded = utf8.encode(jsonEncode(data));
+        out.addFile(ArchiveFile.noCompress(f.name, encoded.length, encoded));
+      } else {
+        out.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
+      }
+    }
+    final drifted = Uint8List.fromList(ZipEncoder().encode(out));
+
+    for (final entry in runsDir.listSync()) {
+      entry.deleteSync(recursive: true);
+    }
+    await RunStore.instance.init();
+
+    expect(await restoreBackupZip(drifted), isTrue,
+        reason: 'drifted fields are ignored, not fatal mid-restore');
+    expect((await RunStore.instance.load('r1'))!.name, 'Park loop',
+        reason: 'runs still restore');
+  });
+
+  test('a zip with only run files is not mistaken for a backup', () async {
+    await RunStore.instance.save(run('kept', name: 'Kept'));
+    final out = Archive();
+    final runBytes = utf8.encode(jsonEncode(run('r1').toJson()));
+    out.addFile(ArchiveFile.noCompress('runs/r1.json', runBytes.length, runBytes));
+    final runsOnly = Uint8List.fromList(ZipEncoder().encode(out));
+
+    expect(await restoreBackupZip(runsOnly), isFalse);
+    expect((await RunStore.instance.list()).map((r) => r.id), ['kept'],
+        reason: 'current runs are untouched');
+  });
+
   test('restoring an old backup without the marker keeps current runs', () async {
     final zip = await buildBackupZip();
     final archive = ZipDecoder().decodeBytes(zip);
