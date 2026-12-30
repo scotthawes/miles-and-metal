@@ -108,6 +108,35 @@ void main() {
     expect(distances[2], greaterThan(distances[1]));
   });
 
+  test('un punto lejos de toda muestra no hereda pulsaciones inventadas', () {
+    // One beat at the start, then a route point an hour later (strap dropped):
+    // the far point must export the invalid marker, not that stale beat.
+    final run = RunSession(
+      id: 'r3',
+      start: DateTime.utc(2026, 9, 27, 7),
+      end: DateTime.utc(2026, 9, 27, 8),
+      sport: RunSport.run,
+      type: RunType.base,
+      name: '',
+      elapsedSec: 3600,
+      movingSec: 3600,
+      distanceM: 10000,
+      source: RunSource.gps,
+      route: const [
+        GeoPoint(51.5, -0.12, 10, 1790400000000),
+        GeoPoint(51.6, -0.12, 10, 1790403600000),
+      ],
+      hr: const [HrSample(1790400000000, 130)],
+    );
+    final records = [
+      for (final m in _decodeFit(runFit(run)))
+        if (m.global == 20) m.fields
+    ];
+
+    expect(records[0][3], 130);
+    expect(records[1][3], 255, reason: 'sin muestra cercana, el marcador de ausencia');
+  });
+
   test('la vuelta y la sesión FIT llevan distancia y pulsaciones medias/máximas', () {
     final messages = _decodeFit(runFit(fixtureRun()));
     final lap = messages.singleWhere((m) => m.global == 19).fields;

@@ -149,14 +149,36 @@ Uint8List runFit(RunSession run) {
     (5, 4, 0x86),
     (6, 2, 0x84),
   ]);
+  final hrSamples = [...run.hr]..sort((a, b) => a.ms.compareTo(b.ms));
+  int? heartRateAt(int ms) {
+    if (hrSamples.isEmpty) return null;
+    var lo = 0, hi = hrSamples.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (hrSamples[mid].ms <= ms) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    HrSample? best;
+    for (final candidate in [if (lo > 0) hrSamples[lo - 1], if (lo < hrSamples.length) hrSamples[lo]]) {
+      if (best == null || (candidate.ms - ms).abs() < (best.ms - ms).abs()) best = candidate;
+    }
+    // Bounded nearest join: FIT has always joined each point to its nearest
+    // sample (unlike GPX's causal last-sample-carried within 10 s), which
+    // suits sparse backfilled HR. But the search used to be unbounded, so a
+    // strap dropped for an hour stamped its last beat onto every later
+    // point. Cap the join at a minute: beyond that, export no HR.
+    return best != null && (best.ms - ms).abs() <= 60000 ? best.bpm : null;
+  }
+
   var distance = 0.0;
   GeoPoint? prev;
   for (final p in run.route) {
     if (prev != null) distance += haversineMeters(prev.lat, prev.lon, p.lat, p.lon);
     prev = p;
-    final hr = run.hr.isEmpty
-        ? null
-        : run.hr.reduce((a, b) => (a.ms - p.ms).abs() <= (b.ms - p.ms).abs() ? a : b).bpm;
+    final hr = heartRateAt(p.ms);
     final speed = p.ms > run.route.first.ms && distance > 0
         ? distance / ((p.ms - run.route.first.ms) / 1000)
         : 0.0;

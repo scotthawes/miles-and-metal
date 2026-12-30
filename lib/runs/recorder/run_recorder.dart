@@ -78,6 +78,9 @@ class RunRecorder {
     _restoreGapFromMs = (checkpoint['restoreGapFrom'] as num?)?.toInt() ?? _lastMs;
     _pauseStartMs = (checkpoint['pauseStart'] as num?)?.toInt();
     _restoredPaused = checkpoint['paused'] == true;
+    // Checkpoints written before this was saved have no key; they used to
+    // come back as manual pauses, so absence keeps that behaviour.
+    _restoredManualPaused = checkpoint['manualPaused'] != false;
     _restored = true;
   }
 
@@ -105,6 +108,7 @@ class RunRecorder {
   bool _manualPaused = false;
   bool _restored = false;
   bool _restoredPaused = false;
+  bool _restoredManualPaused = true;
 
   RecorderState get state => _state;
   double get distanceM => _distance.meters;
@@ -133,6 +137,7 @@ class RunRecorder {
         'splitStart': _splits?.splitStartM,
         'splitGapMs': _splits?.pendingGapMs ?? 0,
         'paused': _state == RecorderState.paused,
+        'manualPaused': _manualPaused,
       };
 
   int get elapsedSec {
@@ -172,7 +177,8 @@ class RunRecorder {
       _distance.reset();
       if (_restoredPaused) {
         _restoredPaused = false;
-        _manualPaused = true;
+        _manualPaused = _restoredManualPaused;
+        if (!_manualPaused) _autoPause.paused = true;
         _state = RecorderState.paused;
         _pauseStartMs ??= _lastMs;
       }

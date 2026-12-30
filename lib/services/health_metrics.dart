@@ -200,24 +200,30 @@ class HealthMetrics {
       return best;
     }
     final sums = <String, List<double>>{};
-    final counts = <String, int>{};
+    final counts = <String, List<int>>{};
     for (final r in rows) {
+      if (r.length < 2) continue;
       final t = DateTime.fromMillisecondsSinceEpoch(r[0].round());
       final key = dayKey(t);
       final values = r.sublist(1);
-      final acc = sums[key];
-      if (acc == null) {
-        sums[key] = [...values];
-      } else {
-        for (var i = 0; i < acc.length && i < values.length; i++) {
-          acc[i] += values[i];
-        }
+      final acc = sums.putIfAbsent(key, () => [for (var i = 0; i < values.length; i++) 0.0]);
+      final seen = counts.putIfAbsent(key, () => [for (var i = 0; i < values.length; i++) 0]);
+      // A later row may carry columns the first row of the day lacked (e.g.
+      // a blood-pressure row with only systolic): grow the accumulator and
+      // count each column over the rows that actually carry it.
+      while (acc.length < values.length) {
+        acc.add(0);
+        seen.add(0);
       }
-      counts[key] = (counts[key] ?? 0) + 1;
+      for (var i = 0; i < values.length; i++) {
+        acc[i] += values[i];
+        seen[i]++;
+      }
     }
     if (metric.daily || metric.summed) return sums;
     return {
-      for (final e in sums.entries) e.key: [for (final v in e.value) v / counts[e.key]!],
+      for (final e in sums.entries)
+        e.key: [for (var i = 0; i < e.value.length; i++) e.value[i] / counts[e.key]![i]],
     };
   }
 
