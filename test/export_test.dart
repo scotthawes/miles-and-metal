@@ -40,6 +40,14 @@ void main() {
     expect(csv, contains('"The ""good"" morning"'));
   });
 
+  test('a carriage return in a field is quoted, not emitted raw', () {
+    final csv = store.exportCsv([
+      _session(DateTime(2026, 7, 14), 'Row\rExtra', [LoggedSet(5, 20)]),
+    ]);
+    final row = csv.trim().split('\n')[1];
+    expect(row, contains('"Row\rExtra"'));
+  });
+
   test('weights keep halves but lose noise decimals', () {
     final csv = store.exportCsv([
       _session(DateTime(2026, 7, 14), 'Curl', [LoggedSet(10, 12.5), LoggedSet(10, 20)]),
