@@ -298,9 +298,11 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
     return (i == null || i >= row.length) ? '' : row[i].trim();
   }
 
+  final dayFirst = _inferSlashDayFirst([for (final row in rows.skip(1)) cell(row, dateCol)]);
+
   final out = <ParsedWeight>[];
   for (final row in rows.skip(1)) {
-    final date = _parseDate(cell(row, dateCol));
+    final date = _parseDate(cell(row, dateCol), dayFirst: dayFirst);
     if (date == null) continue;
     final kg = _weightKg(
       kg: cell(row, kgCol),
@@ -341,6 +343,7 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
   final kgCol = _pick(cols, fmt.weightKg);
   final lbCol = _pick(cols, fmt.weightLb);
   final plainCol = _pick(cols, fmt.weightPlain ?? const []);
+  final dayFirst = _inferSlashDayFirst([for (final row in rows.skip(1)) cell(row, fmt.date)]);
 
   final sessions = <String, ParsedSession>{};
   final exercisesOf = <String, Map<String, ParsedExercise>>{};
@@ -363,7 +366,7 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
       continue;
     }
 
-    final date = _parseDate(cell(row, fmt.date));
+    final date = _parseDate(cell(row, fmt.date), dayFirst: dayFirst);
     if (date == null) continue;
     final name = cell(row, fmt.exercise);
     if (name.isEmpty) continue;
@@ -379,7 +382,7 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
     final key = group.isNotEmpty ? '${_dayId(date)}|$group' : _dayId(date);
 
     final session = sessions.putIfAbsent(key, () {
-      final end = _parseDate(cell(row, fmt.endDate));
+      final end = _parseDate(cell(row, fmt.endDate), dayFirst: dayFirst);
       final span = end == null ? 0 : end.difference(date).inSeconds;
       if (span > 0) return ParsedSession(date, span);
       final secs = int.tryParse(cell(row, fmt.durationSec)) ?? 0;
@@ -428,8 +431,16 @@ Map<String, dynamic>? _backupOf(String text) {
   return map['workouts'] is List && map['routines'] is List ? map : null;
 }
 
+/// A backup field as a number, tolerating drifted types (`"8"` for `8`)
+/// instead of throwing on the cast and aborting the whole import.
+num? _asNum(Object? value) => switch (value) {
+      num n => n,
+      String s => num.tryParse(s),
+      _ => null,
+    };
+
 ImportResult _parseOpenGym(Map<String, dynamic> backup) {
-  final isLb = _norm((backup['unit'] as String?) ?? 'kg').startsWith('lb');
+  final isLb = _norm('${backup['unit'] ?? 'kg'}').startsWith('lb');
   final custom = <String, String>{};
   for (final entry in (backup['customEx'] as List?) ?? const []) {
     if (entry is! Map) continue;
@@ -457,9 +468,9 @@ ImportResult _parseOpenGym(Map<String, dynamic> backup) {
         if (rawSet is! Map) continue;
         if (rawSet['done'] != true) continue;
         if (rawSet['phase'] == 'warmup' || rawSet['warmup'] == true) continue;
-        final reps = (rawSet['r'] as num?)?.toInt() ?? 0;
+        final reps = _asNum(rawSet['r'])?.toInt() ?? 0;
         if (reps <= 0) continue;
-        final weight = (rawSet['w'] as num?)?.toDouble() ?? 0;
+        final weight = _asNum(rawSet['w'])?.toDouble() ?? 0;
         exercise.sets.add(ParsedSet(reps, isLb ? weight / _lbPerKg : weight));
       }
       if (exercise.sets.isNotEmpty) session.exercises.add(exercise);
@@ -470,8 +481,8 @@ ImportResult _parseOpenGym(Map<String, dynamic> backup) {
   final weights = <ParsedWeight>[];
   for (final raw in (backup['bodyweight'] as List?) ?? const []) {
     if (raw is! Map) continue;
-    final date = _parseDate((raw['d'] as String?) ?? '');
-    final value = (raw['w'] as num?)?.toDouble() ?? 0;
+    final date = _parseDate('${raw['d'] ?? ''}');
+    final value = _asNum(raw['w'])?.toDouble() ?? 0;
     if (date == null || value <= 0) continue;
     weights.add(ParsedWeight(date, isLb ? value / _lbPerKg : value));
   }
@@ -480,8 +491,8 @@ ImportResult _parseOpenGym(Map<String, dynamic> backup) {
 }
 
 DateTime? _openGymDate(Map<String, dynamic> workout) {
-  final start = (workout['start'] as num?)?.toInt();
-  final day = _parseDate((workout['d'] as String?) ?? '');
+  final start = _asNum(workout['start'])?.toInt();
+  final day = _parseDate('${workout['d'] ?? ''}');
   if (start != null && start > 0) {
     final stamp = DateTime.fromMillisecondsSinceEpoch(start);
     if (day == null || _dayId(stamp) == _dayId(day)) return stamp;
@@ -490,8 +501,8 @@ DateTime? _openGymDate(Map<String, dynamic> workout) {
 }
 
 int _openGymDuration(Map<String, dynamic> workout) {
-  final start = (workout['start'] as num?)?.toInt() ?? 0;
-  final end = (workout['end'] as num?)?.toInt() ?? 0;
+  final start = _asNum(workout['start'])?.toInt() ?? 0;
+  final end = _asNum(workout['end'])?.toInt() ?? 0;
   if (start <= 0 || end <= start) return 0;
   final seconds = (end - start) ~/ 1000;
   return seconds > 24 * 3600 ? 0 : seconds;
@@ -558,10 +569,47 @@ const _months = {
   'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12,
 };
 
-DateTime? _parseDate(String s) {
+final _slashDate = RegExp(r'^(\d{1,2})/(\d{1,2})/(\d{4})(?:[ T](\d{1,2}):(\d{2}))?');
+
+/// Which way round a file's slash dates run, inferred from the values that
+/// cannot be ambiguous: a first component over 12 means day-first, a second
+/// over 12 means month-first. Null when nothing disambiguates (or the file
+/// mixes both, which no real exporter does).
+bool? _inferSlashDayFirst(Iterable<String> cells) {
+  bool? found;
+  for (final cell in cells) {
+    final m = _slashDate.firstMatch(cell.trim());
+    if (m == null) continue;
+    final a = int.parse(m.group(1)!), b = int.parse(m.group(2)!);
+    final says = a > 12 ? true : b > 12 ? false : null;
+    if (says == null) continue;
+    if (found != null && found != says) return null;
+    found = says;
+  }
+  return found;
+}
+
+DateTime? _parseDate(String s, {bool? dayFirst}) {
   if (s.isEmpty) return null;
   final iso = DateTime.tryParse(s.replaceFirst(' ', 'T'));
   if (iso != null) return iso;
+  final slash = _slashDate.firstMatch(s.trim());
+  if (slash != null) {
+    final a = int.parse(slash.group(1)!), b = int.parse(slash.group(2)!);
+    // The file's convention when known; per-value when it is not, defaulting
+    // to month-first (the US gym-exporter convention) for ambiguous values.
+    final firstIsDay = dayFirst ?? (a > 12 ? true : b > 12 ? false : false);
+    final day = firstIsDay ? a : b;
+    final month = firstIsDay ? b : a;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return DateTime(
+      int.parse(slash.group(3)!),
+      month,
+      day,
+      int.tryParse(slash.group(4) ?? '') ?? 0,
+      int.tryParse(slash.group(5) ?? '') ?? 0,
+    );
+  }
   final m = RegExp(r'^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2}))?')
       .firstMatch(s.trim());
   if (m == null) return null;
