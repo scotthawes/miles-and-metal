@@ -774,6 +774,23 @@ void main() {
       expect(back.from, monday);
     });
 
+    test('every-N-days still honours the weekday mask, with or without a start', () {
+      final monday = DateTime(2026, 10, 5); // Monday
+      // Mondays only, every 2 days from a Monday: due Mon 5th, then the next
+      // cycle-aligned Monday is the 19th — never a Wednesday/Friday.
+      final masked = Supplement(id: 'd', name: 'D3', days: 1 << 1, every: 2, from: monday);
+      expect(masked.dueOn(monday), isTrue);
+      expect(masked.dueOn(monday.add(const Duration(days: 2))), isFalse, reason: 'Wednesday is masked out');
+      expect(masked.dueOn(monday.add(const Duration(days: 14))), isTrue);
+
+      // No start date: the mask alone decides (previously due every day,
+      // because the anchor defaulted to the queried day itself).
+      final noStart = Supplement(id: 'e', name: 'K2', days: 1 << 1, every: 2);
+      expect(noStart.dueOn(monday), isTrue);
+      expect(noStart.dueOn(monday.add(const Duration(days: 1))), isFalse);
+      expect(noStart.dueOn(monday.add(const Duration(days: 7))), isTrue);
+    });
+
     test('el calendario del suplemento se guarda y la tarjeta solo cuenta los de hoy', () {
       final today = fit.nutritionDay;
       final notToday = (today.weekday % 7) + 1;
