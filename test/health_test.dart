@@ -56,6 +56,23 @@ void main() {
       expect(days.containsKey(key(1)), isFalse);
     });
 
+    test('una fila vacía no rompe la agregación', () {
+      final days = HealthMetrics.byDay(HealthMetric.bloodPressure, [
+        <double>[],
+        [at(0, 8), 120, 80],
+      ]);
+      expect(days[key(0)], [120, 80]);
+    });
+
+    test('una fila corta primero no pierde las columnas de las demás', () {
+      final days = HealthMetrics.byDay(HealthMetric.bloodPressure, [
+        [at(0, 8), 120],
+        [at(0, 21), 118, 79],
+      ]);
+      expect(days[key(0)]!.first, 119);
+      expect(days[key(0)]!.last, 79);
+    });
+
     test('los totales diarios se quedan tal cual', () {
       final days = HealthMetrics.byDay(HealthMetric.floors, [
         [at(1, 0), 12],
