@@ -71,3 +71,5 @@ Tickets: the live queue is GitHub — [Running in Soleus #1](https://github.com/
 - `flutter analyze` clean and `flutter test` green (681 existing tests plus new ones).
 - Works in airplane mode from start to finish.
 - Backup/restore carries runs, templates and settings.
+
+<!-- ci probe: temporary -->
