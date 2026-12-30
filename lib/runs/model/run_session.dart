@@ -197,8 +197,11 @@ class RunSession {
       ];
     }
 
+    final id = _string(json['id']);
+    if (id.isEmpty) throw const FormatException('run id missing');
+
     return RunSession(
-      id: _string(json['id']),
+      id: id,
       start: start,
       end: _dateOr(json['end'], start),
       sport: _enumByName(RunSport.values, json['sport'], RunSport.run),

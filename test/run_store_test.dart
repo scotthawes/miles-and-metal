@@ -204,6 +204,14 @@ void main() {
     expect((await fresh.list()).map((r) => r.id), ['a1']);
   });
 
+  test('the checkpoint file is never listed as a run', () async {
+    await store.save(run('real'));
+    await store.saveCheckpoint(run('real').toJson());
+
+    expect((await store.list()).map((r) => r.id), ['real']);
+    expect((await store.rebuildIndex()).map((r) => r.id), ['real']);
+  });
+
   test('keepOnly quarantines an unparseable run file instead of deleting it', () async {
     await store.save(run('kept'));
     await store.save(run('dropped'));

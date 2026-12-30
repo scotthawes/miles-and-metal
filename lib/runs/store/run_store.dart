@@ -234,7 +234,7 @@ class RunStore {
     for (final entry in _dir!.listSync()) {
       if (entry is! File) continue;
       final name = entry.uri.pathSegments.last;
-      if (!name.endsWith('.json') || name == _indexName) continue;
+      if (!name.endsWith('.json') || name == _indexName || name == _checkpointName) continue;
       try {
         final decoded = jsonDecode(entry.readAsStringSync());
         summaries.add(RunSummary.of(
