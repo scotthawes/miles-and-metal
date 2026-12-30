@@ -185,7 +185,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
     final now = DateTime.now();
     final day = DateTime(d.year, d.month, d.day);
     final today = DateTime(now.year, now.month, now.day);
-    final days = today.difference(day).inDays;
+    final days = daysBetween(day, today);
     if (days <= 0) return titleCase(t.today);
     if (days < 7) return titleCase(t.thisWeek);
     if (d.year == now.year) return t.monthName(d.month);

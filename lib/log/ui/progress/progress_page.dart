@@ -516,7 +516,7 @@ class ProgressScreen extends StatelessWidget {
     for (final session in fit.sessions) {
       if (TrainingLog.instance.kindOfSession(session) != ActivityKind.strength) continue;
       final day = DateTime(session.day.year, session.day.month, session.day.day);
-      final i = day.difference(start).inDays;
+      final i = daysBetween(start, day);
       if (i >= 0 && i < 7) sets[i] += session.setCount;
     }
     final top = sets.fold(0, (m, v) => v > m ? v : m);

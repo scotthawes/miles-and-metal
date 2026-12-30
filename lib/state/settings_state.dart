@@ -130,7 +130,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState, AdaptiveFlags {
     final start = DateTime(from.year, from.month, from.day - (from.weekday - 1));
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    return (today.difference(start).inDays / 7).floor();
+    return (daysBetween(start, today) / 7).floor();
   }
 
   bool get deloadWeek => deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;

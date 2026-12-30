@@ -604,11 +604,11 @@ class _Sticker extends StatelessWidget {
     final start = fit.weekStartDate;
     final trained = <int>{};
     for (final day in TrainingLog.instance.activityDays) {
-      final d = day.difference(start).inDays;
+      final d = daysBetween(start, day);
       if (d >= 0 && d < 7) trained.add(d);
     }
     final now = DateTime.now();
-    final todayIdx = DateTime(now.year, now.month, now.day).difference(start).inDays;
+    final todayIdx = daysBetween(start, now);
     final days = fit.currentStreak;
 
     Widget week({double dot = 20, double gap = 4}) => Row(mainAxisSize: MainAxisSize.min, children: [

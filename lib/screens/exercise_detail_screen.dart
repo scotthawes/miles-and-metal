@@ -1103,7 +1103,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final share = goal.target <= 0 ? 1.0 : (best / goal.target).clamp(0.0, 1.0);
     final due = goal.due;
     final today = DateTime.now();
-    final days = due == null ? null : DateTime(due.year, due.month, due.day).difference(DateTime(today.year, today.month, today.day)).inDays;
+    final days = due == null ? null : daysBetween(today, due);
     final when = done || due == null
         ? null
         : days! < 0

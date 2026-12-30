@@ -506,8 +506,13 @@ class Supplement {
     final end = until == null ? null : DateTime.utc(until!.year, until!.month, until!.day);
     if (start != null && d.isBefore(start)) return false;
     if (end != null && d.isAfter(end)) return false;
-    if (every > 1) return d.difference(start ?? d).inDays % every == 0;
-    return onWeekday(day.weekday);
+    // Both conditions must hold: the weekday mask is never overridden by the
+    // every-N-days cycle. Without a start date there is no cycle anchor, so
+    // the mask alone decides (previously the anchor defaulted to the queried
+    // day, making every-N-days supplements due daily).
+    if (!onWeekday(day.weekday)) return false;
+    if (every > 1 && start != null) return d.difference(start).inDays % every == 0;
+    return true;
   }
 
   Supplement copyWith({

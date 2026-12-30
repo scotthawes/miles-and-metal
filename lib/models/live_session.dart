@@ -33,15 +33,15 @@ class SessionSet {
         if (note.isNotEmpty) 'n': note,
       };
   factory SessionSet.fromJson(Map<String, dynamic> j) => SessionSet(
-        (j['r'] as num).toInt(),
-        (j['w'] as num).toDouble(),
-        j['d'] as bool? ?? false,
+        (numOfOrNull(j['r']) ?? 0).toInt(),
+        (numOfOrNull(j['w']) ?? 0).toDouble(),
+        j['d'] == true,
         kind: setKindFrom(j['k']),
-        rpe: (j['e'] as num?)?.toDouble(),
-        sec: (j['t'] as num?)?.toInt(),
-        km: (j['km'] as num?)?.toDouble(),
-        rest: (j['rs'] as num?)?.toInt().clamp(0, 3600),
-        note: j['n'] as String? ?? '',
+        rpe: numOfOrNull(j['e'])?.toDouble(),
+        sec: numOfOrNull(j['t'])?.toInt(),
+        km: numOfOrNull(j['km'])?.toDouble(),
+        rest: numOfOrNull(j['rs'])?.toInt().clamp(0, 3600),
+        note: stringOfOrEmpty(j['n']),
       );
 }
 
@@ -70,14 +70,14 @@ class SessionExercise {
         if (targetWeight != null) 'tw': targetWeight,
       };
   factory SessionExercise.fromJson(Map<String, dynamic> j) => SessionExercise(
-        j['id'] as String,
-        j['n'] as String,
-        j['p'] as String,
-        (j['s'] as List).map((e) => SessionSet.fromJson((e as Map).cast<String, dynamic>())).toList(),
-        linkedNext: j['l'] as bool? ?? false,
-        swappedFrom: j['sw'] as String?,
-        targetReps: (j['tr'] as num?)?.toInt(),
-        targetWeight: (j['tw'] as num?)?.toDouble(),
+        stringOfOrEmpty(j['id']),
+        stringOfOrEmpty(j['n']),
+        stringOfOrEmpty(j['p']),
+        salvageListOf(j['s'], SessionSet.fromJson),
+        linkedNext: j['l'] == true,
+        swappedFrom: j['sw'] == null ? null : stringOfOrEmpty(j['sw']),
+        targetReps: numOfOrNull(j['tr'])?.toInt(),
+        targetWeight: numOfOrNull(j['tw'])?.toDouble(),
       );
 }
 
@@ -131,19 +131,18 @@ class WorkoutSession {
       };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
-    ..exercises =
-        (j['ex'] as List).map((e) => SessionExercise.fromJson((e as Map).cast<String, dynamic>())).toList()
-    ..currentIndex = (j['i'] as num?)?.toInt() ?? 0
-    ..complete = j['c'] as bool? ?? false
-    ..manual = j['m'] as bool? ?? false
-    ..deload = j['dl'] as bool? ?? false
-    ..routineId = j['r'] as String?
+    ..exercises = salvageListOf(j['ex'], SessionExercise.fromJson)
+    ..currentIndex = numOfOrNull(j['i'])?.toInt() ?? 0
+    ..complete = j['c'] == true
+    ..manual = j['m'] == true
+    ..deload = j['dl'] == true
+    ..routineId = j['r'] == null ? null : stringOfOrEmpty(j['r'])
     ..programmeSlot = ProgrammeSlotRef.tryParse(j['ps'])
-    ..name = j['n'] as String?
-    ..loggedAt = DateTime.tryParse((j['at'] as String?) ?? '')
-    ..restEndsAt = DateTime.tryParse((j['re'] as String?) ?? '')
-    ..restFrozen = (j['rf'] as num?)?.toInt()
-    ..summaryVolume = (j['sv'] as num?)?.toInt()
-    ..summarySets = (j['ss'] as num?)?.toInt()
-    ..summaryDuration = (j['sd'] as num?)?.toInt();
+    ..name = j['n'] == null ? null : stringOfOrEmpty(j['n'])
+    ..loggedAt = DateTime.tryParse(j['at'] is String ? j['at'] as String : '')
+    ..restEndsAt = DateTime.tryParse(j['re'] is String ? j['re'] as String : '')
+    ..restFrozen = numOfOrNull(j['rf'])?.toInt()
+    ..summaryVolume = numOfOrNull(j['sv'])?.toInt()
+    ..summarySets = numOfOrNull(j['ss'])?.toInt()
+    ..summaryDuration = numOfOrNull(j['sd'])?.toInt();
 }
