@@ -7,7 +7,10 @@ import 'rolling_text.dart';
 
 String clockLabel(int seconds) {
   final s = seconds < 0 ? 0 : seconds;
-  return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+  final mm = (s % 3600) ~/ 60;
+  final ss = (s % 60).toString().padLeft(2, '0');
+  final h = s ~/ 3600;
+  return h > 0 ? '$h:${mm.toString().padLeft(2, '0')}:$ss' : '$mm:$ss';
 }
 
 class TimerPanel extends StatelessWidget {
