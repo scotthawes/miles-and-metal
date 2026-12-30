@@ -557,8 +557,8 @@ void showCreateExerciseSheet(BuildContext context,
           final mediaIsVideo = mediaPath != null && MediaStore.isVideo(mediaPath!);
           Future<void> pickMedia() async {
             try {
-              final res = await FilePicker.platform.pickFiles(type: FileType.media);
-              final path = res?.files.single.path;
+              final res = await FilePicker.pickFile(type: FileType.media);
+              final path = res?.path;
               if (path != null) setSheet(() => mediaPath = path);
             } catch (_) {}
           }

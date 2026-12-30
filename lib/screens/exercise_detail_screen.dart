@@ -41,8 +41,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Future<void> _pickMedia() async {
     try {
-      final res = await FilePicker.platform.pickFiles(type: FileType.media);
-      final path = res?.files.single.path;
+      final res = await FilePicker.pickFile(type: FileType.media);
+      final path = res?.path;
       if (path != null) await fit.attachExerciseMedia(_exId, path);
     } catch (_) {}
   }
