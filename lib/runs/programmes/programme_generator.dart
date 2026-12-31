@@ -747,10 +747,15 @@ class ProgrammeGenerator {
     int qualityCount;
     int strengthDays;
     final runGoal = setup.runGoal;
+    // Contents are fixed by the programme definition alone: 80/20 and
+    // hybrid-kind families include maintenance strength; pure-run
+    // families never do. No setup flag or goal choice can change that.
+    final definesLifts =
+        family.id == 'research-80-20' || family.kind == ProgrammeFamilyKind.hybrid;
     if (family.id == 'research-3q2l') {
       runDays = 3;
       qualityCount = 2;
-      strengthDays = setup.goalType == ProgrammeGoalType.hybrid ? 2 : 0;
+      strengthDays = definesLifts ? 2 : 0;
     } else {
       runDays = _runDaysFor(level: setup.level, goal: runGoal);
       if (family.id == 'research-2q') {
@@ -760,16 +765,7 @@ class ProgrammeGenerator {
       } else {
         qualityCount = 2;
       }
-      // Contents are fixed by the programme focus: hybrid (Both) always
-      // includes strength; running-only never does. There is no per-feature
-      // opt-out — the wizard's focus choice is the single decision.
-      if (setup.goalType == ProgrammeGoalType.hybrid) {
-        strengthDays = family.id == 'research-2q'
-            ? (setup.level == ProgrammeLevel.advanced ? 2 : 1)
-            : 2;
-      } else {
-        strengthDays = 0;
-      }
+      strengthDays = definesLifts ? 2 : 0;
     }
     runDays = runDays.clamp(1, 6);
     qualityCount = qualityCount.clamp(0, math.min(3, runDays - 1));

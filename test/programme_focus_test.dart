@@ -1,5 +1,3 @@
-import 'dart:ui' show Tristate;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/programmes/programme_catalogue.dart';
@@ -20,7 +18,7 @@ void main() {
   });
 
   ProgrammeSetup setupFor({
-    required ProgrammeGoalType goal,
+    ProgrammeGoalType goal = ProgrammeGoalType.running,
     Set<int> days = const {1, 2, 3, 5, 6, 7},
     String familyId = 'research-80-20',
   }) =>
@@ -43,45 +41,52 @@ void main() {
   double peakRunKm(ProgrammeGenerationResult r) =>
       r.weeks.map((w) => w.targetRunKm ?? 0).reduce((a, b) => a > b ? a : b);
 
-  test('focus=both (hybrid) schedules strength every week for 80/20', () {
-    final r = fit.generateProgramme(
-      setupFor(goal: ProgrammeGoalType.hybrid),
-      now: DateTime(2026, 12, 28),
-    );
-    for (final w in r.weeks.take(3)) {
-      expect(w.sessions.where((s) => s.kind == 'strength'), isNotEmpty,
-          reason: 'week ${w.weekIndex + 1} contains lifts');
+  test('80/20 always includes strength, whatever goalType says', () {
+    for (final goal in [ProgrammeGoalType.running, ProgrammeGoalType.hybrid]) {
+      final r = fit.generateProgramme(setupFor(goal: goal), now: DateTime(2026, 12, 28));
+      expect(strengthSlots(r), greaterThan(0), reason: '$goal');
+      final firstWeek = r.weeks.first.sessions.where((s) => s.kind == 'strength').length;
+      expect(firstWeek, 2, reason: '$goal week 1 lifts (6 available days)');
     }
-    expect(strengthSlots(r), greaterThan(0));
   });
 
-  test('focus=run-only schedules no strength at all', () {
+  test('pure-run families never include strength', () {
     final r = fit.generateProgramme(
-      setupFor(goal: ProgrammeGoalType.running),
+      setupFor(goal: ProgrammeGoalType.hybrid, familyId: 'research-2q'),
       now: DateTime(2026, 12, 28),
     );
-    expect(strengthSlots(r), 0);
+    expect(strengthSlots(r), 0, reason: '2Q definition is run-only');
     expect(r.routines, isEmpty);
   });
 
-  test('run volume is essentially unchanged across focus choices', () {
-    final both = fit.generateProgramme(
-      setupFor(goal: ProgrammeGoalType.hybrid),
+  test('3Q2L (hybrid family) includes strength by definition', () {
+    final r = fit.generateProgramme(
+      setupFor(goal: ProgrammeGoalType.running, familyId: 'research-3q2l'),
       now: DateTime(2026, 12, 28),
     );
-    final runOnly = fit.generateProgramme(
+    expect(r.weeks.first.sessions.where((s) => s.kind == 'strength').length, 2);
+  });
+
+  test('contents cannot be opted out of: identical plans across goalType values', () {
+    final a = fit.generateProgramme(
       setupFor(goal: ProgrammeGoalType.running),
       now: DateTime(2026, 12, 28),
     );
-    // Strength occupies days under the same available-days clamp, so the
-    // weakest easy role may be swapped for a lift; peak run km stays within
-    // 10% (measured 33.2 hybrid vs 31.4 run-only at HM/beginner/14 km).
-    expect(peakRunKm(both), closeTo(peakRunKm(runOnly), peakRunKm(runOnly) * 0.1));
+    final b = fit.generateProgramme(
+      setupFor(goal: ProgrammeGoalType.hybrid),
+      now: DateTime(2026, 12, 28),
+    );
+    // Week counts differ by goalType (hybrid defaults shorter), so compare
+    // per-week contents and peak run volume rather than slot totals.
+    int firstWeekStrength(ProgrammeGenerationResult r) =>
+        r.weeks.first.sessions.where((s) => s.kind == 'strength').length;
+    expect(firstWeekStrength(a), firstWeekStrength(b));
+    expect(peakRunKm(a), closeTo(peakRunKm(b), peakRunKm(b) * 0.1));
   });
 
-  test('limited days clamp both-focus strength with a warning', () {
+  test('limited days clamp mandatory strength with a warning', () {
     final r = fit.generateProgramme(
-      setupFor(goal: ProgrammeGoalType.hybrid, days: const {1, 3, 5, 6}),
+      setupFor(days: const {1, 3, 5, 6}),
       now: DateTime(2026, 12, 28),
     );
     expect(r.warnings.any((w) => w.contains('strength')), isTrue, reason: '${r.warnings}');
@@ -89,16 +94,6 @@ void main() {
       expect(w.sessions.where((s) => s.kind == 'strength').length, lessThanOrEqualTo(1));
       expect(w.sessions.length, lessThanOrEqualTo(4));
     }
-  });
-
-  test('2Q hybrid keeps its level-based strength count (beginner=1)', () {
-    final r = fit.generateProgramme(
-      setupFor(goal: ProgrammeGoalType.hybrid, familyId: 'research-2q'),
-      now: DateTime(2026, 12, 28),
-    );
-    final firstWeekStrength =
-        r.weeks.first.sessions.where((s) => s.kind == 'strength').length;
-    expect(firstWeekStrength, 1);
   });
 
   Future<void> pumpWizard(WidgetTester tester, String familyId) async {
@@ -118,39 +113,37 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('80/20 wizard defaults focus to Both and has no lifts toggle', (tester) async {
+  testWidgets('wizard has no focus/toggle/days options; level+goal only, preview includes lifts for 80/20',
+      (tester) async {
     await pumpWizard(tester, 'research-80-20');
 
     expect(find.byKey(const ValueKey('wizard-maintenance-lifts')), findsNothing,
-        reason: 'contents are fixed by focus, not a per-feature toggle');
+        reason: 'no lifts toggle exists any more');
     expect(find.byKey(const ValueKey('wizard-maintenance-lifts-fixed')), findsNothing);
-    expect(tester.getSemantics(find.text('Both')).flagsCollection.isSelected, Tristate.isTrue,
-        reason: '80/20 defaults to Both focus');
+    expect(find.byKey(const ValueKey('wizard-goal-running')), findsNothing,
+        reason: 'no Running/Both focus question');
+    expect(find.byKey(const ValueKey('wizard-days-4')), findsNothing,
+        reason: 'no days-per-week picker');
+    expect(find.byKey(const ValueKey('wizard-more-toggle')), findsNothing,
+        reason: 'no more-options panel with content choices');
+    expect(find.byKey(const ValueKey('wizard-level-beginner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-distance-halfMarathon')), findsOneWidget);
+
+    expect(find.byKey(const ValueKey('wizard-focus-contents')), findsOneWidget,
+        reason: 'fixed contents are stated in setup, not offered as a choice');
 
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
     await tester.tap(find.byKey(const ValueKey('wizard-preview')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Strength'), findsWidgets);
+    expect(find.textContaining('Strength'), findsWidgets, reason: 'preview includes mandatory lifts');
   });
 
-  testWidgets('2Q wizard defaults to Running-only; switching to Both adds lifts', (tester) async {
+  testWidgets('2Q wizard preview is run-only (family definition)', (tester) async {
     await pumpWizard(tester, 'research-2q');
-
-    expect(tester.getSemantics(find.text('Running')).flagsCollection.isSelected, Tristate.isTrue,
-        reason: 'pure-run family defaults to Running-only');
 
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
     await tester.tap(find.byKey(const ValueKey('wizard-preview')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Strength'), findsNothing);
-
-    await tester.tap(find.byKey(const ValueKey('wizard-back-edit')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Both'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
-    await tester.tap(find.byKey(const ValueKey('wizard-preview')));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Strength'), findsWidgets);
   });
 }

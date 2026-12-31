@@ -226,16 +226,17 @@ void main() {
           }
           expect(runSlots, lessThanOrEqualTo(6));
           expect(runSlots, greaterThan(0));
-          // Strength follows the programme focus only: hybrid (Both)
-          // always includes lifts; running-only never does — for every
-          // family, including research-80-20.
-          if (goal == ProgrammeGoalType.running) {
+          // Strength follows the family definition only: 80/20 and
+          // hybrid-kind families (3Q2L) always include lifts; pure-run
+          // families (2Q) never do — whatever goalType the setup carries.
+          final definesLifts = familyId == 'research-80-20' || familyId == 'research-3q2l';
+          if (!definesLifts) {
             expect(strengthSlots, 0);
           } else {
             expect(strengthSlots, greaterThan(0));
           }
         }
-        if (goal == ProgrammeGoalType.running) {
+        if (familyId != 'research-80-20' && familyId != 'research-3q2l') {
           expect(result.routines, isEmpty);
         } else {
           expect(result.routines, isNotEmpty);

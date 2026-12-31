@@ -5,7 +5,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../runs/programmes/programme_catalogue.dart';
 import '../runs/programmes/programme_generator.dart';
-import '../runs/ui/run_screen.dart' show paceText;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -49,28 +48,13 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   late ProgrammeGoalType _goalType;
   late RunDistanceGoal _runGoal;
   late ProgrammeLevel _level;
-  EquipmentTier _equipment = EquipmentTier.fullGym;
   late DateTime _startDate;
   DateTime? _eventDate;
-  final Set<int> _availableDays = {};
-  int _daysPerWeek = 4;
-  int _currentRunDays = 0;
-  int? _longDay;
-  final Set<int> _strengthDays = {};
-  int _maxSession = 75;
-  final TextEditingController _raceMinutes = TextEditingController();
-  final TextEditingController _raceDistance = TextEditingController();
-  final TextEditingController _weeklyRunKm = TextEditingController();
-  final TextEditingController _liftDays = TextEditingController();
   String? _error;
   ProgrammeGenerationResult? _preview;
-  bool _historyPrefilled = false;
-  bool _moreOptions = false;
   bool _showAllWeeks = false;
   bool _showAbout = false;
   final Set<int> _expandedWeeks = {0};
-
-  static const _dayOrder = [1, 2, 4, 6, 3, 5, 7];
 
   @override
   void initState() {
@@ -87,66 +71,20 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           : ProgrammeGoalType.running;
     }
     _runGoal = widget.initialRunGoal;
-    // 80/20's programme contents include maintenance lifts, so its wizard
-    // defaults the focus to Both (strength included); the user can still
-    // switch the focus to Running-only above.
-    if (family.id == 'research-80-20') _goalType = ProgrammeGoalType.hybrid;
+    // The user's only inputs are level and goal (plus the programme
+    // selection itself, made in the catalogue). Level is pre-selected
+    // from history as a default the user can change; everything else —
+    // days, caps, equipment, contents — is fixed by the programme.
     final suggestion = fit.suggestProgrammeSetup(now: DateTime.now());
     _level = suggestion.level;
-    _currentRunDays = suggestion.currentRunDaysPerWeek;
-    _weeklyRunKm.text = _numText(suggestion.currentWeeklyRunKm);
-    if (suggestion.currentLiftDaysPerWeek > 0) _liftDays.text = '${suggestion.currentLiftDaysPerWeek}';
-    final raceMinutes = suggestion.recentRaceTimeSec == null ? null : suggestion.recentRaceTimeSec! / 60;
-    if (raceMinutes != null) _raceMinutes.text = _numText(raceMinutes);
-    if (suggestion.recentRaceDistanceKm != null) {
-      _raceDistance.text = _numText(suggestion.recentRaceDistanceKm!);
-    }
-    _historyPrefilled = suggestion.currentWeeklyRunKm > 0 ||
-        suggestion.currentRunDaysPerWeek > 0 ||
-        suggestion.currentLiftDaysPerWeek > 0 ||
-        suggestion.recentRaceTimeSec != null;
-    if (family.isGym && family.template != null) {
-      for (final day in family.template!.days) {
-        if (day.weekday != null) _availableDays.add(day.weekday!);
-      }
-    }
-    if (_availableDays.isEmpty) {
-      final suggested = suggestion.currentRunDaysPerWeek + suggestion.currentLiftDaysPerWeek;
-      final fallback = family.isGym
-          ? (family.template?.days.length ?? 3)
-          : (_goalType == ProgrammeGoalType.hybrid ? 6 : 4);
-      final count = suggested >= 2 && suggested <= 6 ? suggested : fallback;
-      _availableDays.addAll(_dayOrder.take(count.clamp(2, 6)));
-    }
-    _daysPerWeek = _availableDays.length;
     final now = DateTime.now();
     _startDate = DateTime(now.year, now.month, now.day);
   }
 
   @override
   void dispose() {
-    _raceMinutes.dispose();
-    _raceDistance.dispose();
-    _weeklyRunKm.dispose();
-    _liftDays.dispose();
     super.dispose();
   }
-
-  String _numText(double value) {
-    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
-    return value.toStringAsFixed(1);
-  }
-
-  List<ProgrammeGoalType> get _goalOptions => [
-        for (final goal in ProgrammeGoalType.values)
-          if (widget.family.appliesTo(goal)) goal,
-      ];
-
-  String _goalLabel(ProgrammeGoalType goal) => switch (goal) {
-        ProgrammeGoalType.strength => t.programmeGoalGym,
-        ProgrammeGoalType.running => t.programmeGoalRunning,
-        ProgrammeGoalType.hybrid => t.programmeGoalBoth,
-      };
 
   String _distanceLabel(RunDistanceGoal goal) => switch (goal) {
         RunDistanceGoal.generalBase => t.runTypeBase,
@@ -162,32 +100,9 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         ProgrammeLevel.advanced => t.diffAdvanced,
       };
 
-  String _equipmentLabel(EquipmentTier tier) => switch (tier) {
-        EquipmentTier.fullGym => t.programmeEquipmentFull,
-        EquipmentTier.home => t.programmeEquipmentHome,
-        EquipmentTier.bodyweight => t.equipBodyweight,
-      };
-
   bool get _showsRunOptions => _goalType != ProgrammeGoalType.strength;
-  bool get _showsStrengthPrefs => widget.family.isGym || _goalType == ProgrammeGoalType.hybrid;
-
-  void _setDaysPerWeek(int days) {
-    setState(() {
-      _daysPerWeek = days.clamp(2, 6);
-      while (_availableDays.length > _daysPerWeek) {
-        final removable = _dayOrder.reversed.firstWhere(_availableDays.contains);
-        _availableDays.remove(removable);
-      }
-      for (final day in _dayOrder) {
-        if (_availableDays.length >= _daysPerWeek) break;
-        _availableDays.add(day);
-      }
-      _preview = null;
-    });
-  }
-
-  Future<void> _pickDate({required bool start}) async {
-    final initial = start ? _startDate : (_eventDate ?? _startDate);
+  Future<void> _pickEventDate() async {
+    final initial = _eventDate ?? _startDate;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
@@ -196,85 +111,28 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
     );
     if (picked == null || !mounted) return;
     setState(() {
-      if (start) {
-        _startDate = DateTime(picked.year, picked.month, picked.day);
-      } else {
-        _eventDate = DateTime(picked.year, picked.month, picked.day);
-      }
+      _eventDate = DateTime(picked.year, picked.month, picked.day);
       _preview = null;
     });
   }
 
   bool _validate() {
-    final fields = [_raceMinutes, _raceDistance, _weeklyRunKm, _liftDays];
-    for (final controller in fields) {
-      final text = controller.text.trim();
-      if (text.isEmpty) continue;
-      final ok = controller == _liftDays
-          ? int.tryParse(text) != null
-          : double.tryParse(text.replaceAll(',', '.')) != null;
-      if (!ok) {
-        setState(() => _error = t.programmeInvalidNumbers);
-        return false;
-      }
-    }
-    final raceMinutesText = _raceMinutes.text.trim();
-    final raceDistanceText = _raceDistance.text.trim();
-    final hasRaceMinutes = raceMinutesText.isNotEmpty;
-    final hasRaceDistance = raceDistanceText.isNotEmpty;
-    if (hasRaceMinutes != hasRaceDistance) {
-      setState(() => _error = t.programmeRacePair);
-      return false;
-    }
-    if (hasRaceMinutes && hasRaceDistance) {
-      final minutes = _parseDouble(raceMinutesText)!;
-      final distance = _parseDouble(raceDistanceText)!;
-      if (minutes <= 0 || distance <= 0) {
-        setState(() => _error = t.programmeRacePositive);
-        return false;
-      }
-    }
-    if (_availableDays.isEmpty) {
-      setState(() => _error = t.programmeNeedDay);
-      return false;
-    }
+    // No free-form numeric inputs remain: level and goal are chip choices,
+    // so there is nothing to validate. Kept as the generate gate.
     setState(() => _error = null);
     return true;
   }
 
-  double? _parseDouble(String raw) {
-    final text = raw.trim();
-    if (text.isEmpty) return null;
-    return double.tryParse(text.replaceAll(',', '.'));
-  }
-
-  int? _parseInt(String raw) {
-    final text = raw.trim();
-    if (text.isEmpty) return null;
-    return int.tryParse(text);
-  }
-
   ProgrammeSetup _buildSetup() {
-    final raceMinutes = _parseDouble(_raceMinutes.text);
-    final raceDistance = _parseDouble(_raceDistance.text);
-    final weeklyKm = _parseDouble(_weeklyRunKm.text);
-    final liftDays = _parseInt(_liftDays.text);
-    final hasRace = raceMinutes != null && raceDistance != null && raceDistance > 0;
+    // The programme sets everything else: contents derive from the family
+    // definition, days from the generator's own placement, and defaults
+    // for caps/equipment. The user inputs are level, goal and event date.
     return ProgrammeSetup(
       goalType: _goalType,
       runGoal: _goalType == ProgrammeGoalType.strength ? RunDistanceGoal.generalBase : _runGoal,
       eventDate: _eventDate,
       level: _level,
-      recentRaceTimeSec: hasRace ? (raceMinutes * 60).round() : null,
-      recentRaceDistanceKm: hasRace ? raceDistance : null,
-      currentWeeklyRunKm: weeklyKm ?? 0,
-      currentRunDaysPerWeek: _currentRunDays,
-      currentLiftDaysPerWeek: liftDays ?? 0,
-      availableWeekdays: {..._availableDays},
-      preferredLongDay: _longDay,
-      preferredStrengthDays: {..._strengthDays},
-      maxSessionMinutes: _maxSession,
-      equipment: _equipment,
+      availableWeekdays: const {1, 2, 3, 4, 5, 6, 7},
       startDate: _startDate,
       familyId: widget.family.id,
     );
@@ -286,21 +144,12 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
     final result = fit.generateProgramme(setup, now: DateTime.now());
     setState(() {
       _preview = result;
-      _moreOptions = false;
       _showAllWeeks = false;
       _showAbout = false;
       _expandedWeeks
         ..clear()
         ..add(0);
     });
-  }
-
-  String? get _derivedRacePace {
-    final minutes = _parseDouble(_raceMinutes.text);
-    final distance = _parseDouble(_raceDistance.text);
-    if (minutes == null || distance == null || minutes <= 0 || distance <= 0) return null;
-    final pace = paceText(minutes * 60 / distance);
-    return pace == '—' ? null : pace;
   }
 
   void _save() {
@@ -402,40 +251,6 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
         Text(widget.family.name,
             key: const ValueKey('wizard-family-name'),
             style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textTertiary)),
-        if (_historyPrefilled) ...[
-          const SizedBox(height: 10),
-          Container(
-            key: const ValueKey('wizard-history-hint'),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(PhosphorIconsRegular.info, size: 14, color: gc.accent),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(
-                  t.programmePrefilledHint,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
-                ),
-              ),
-            ]),
-          ),
-        ],
-        const SizedBox(height: 16),
-        _sectionLabel(gc, t.goal),
-        const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final goal in _goalOptions)
-            _choice(
-              key: ValueKey('wizard-goal-${goal.name}'),
-              gc: gc,
-              label: _goalLabel(goal),
-              selected: _goalType == goal,
-              onTap: () => setState(() {
-                _goalType = goal;
-                _preview = null;
-              }),
-            ),
-        ]),
         if (_showsRunOptions) ...[
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [
@@ -454,10 +269,10 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           // Contents are fixed by the focus choice above: Both always
           // includes lifts (subject to day clamps); Running-only never does.
           // There is no per-feature opt-out downstream of this choice.
-          if (_goalType == ProgrammeGoalType.hybrid) ...[
+          if (widget.family.id == 'research-80-20' || widget.family.kind == ProgrammeFamilyKind.hybrid) ...[
             const SizedBox(height: 8),
             Text(
-              '${t.programmeLiftsCount(widget.family.id == 'research-2q' && _level != ProgrammeLevel.advanced ? 1 : 2)} ${t.programmePerWeek}',
+              '${t.programmeLiftsCount(2)} ${t.programmePerWeek}',
               key: const ValueKey('wizard-focus-contents'),
               style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
             ),
@@ -480,225 +295,35 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
             ),
         ]),
         const SizedBox(height: 16),
-        _sectionLabel(gc, t.programmeDaysPerWeekLabel),
-        const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (var days = 2; days <= 6; days++)
-            _choice(
-              key: ValueKey('wizard-days-$days'),
-              gc: gc,
-              label: '$days',
-              selected: _daysPerWeek == days,
-              onTap: () => _setDaysPerWeek(days),
+        Row(children: [
+          Expanded(child: _sectionLabel(gc, t.programmeEventDate)),
+          if (_eventDate != null)
+            GestureDetector(
+              key: const ValueKey('wizard-event-clear'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() {
+                _eventDate = null;
+                _preview = null;
+              }),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Text(t.programmeClear,
+                    style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.accent)),
+              ),
             ),
         ]),
-        const SizedBox(height: 18),
-        Pressable(
-          key: const ValueKey('wizard-more-toggle'),
-          onTap: () => setState(() => _moreOptions = !_moreOptions),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: gc.border),
-            ),
-            child: Row(children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(t.programmeMoreOptions,
-                        style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
-                    const SizedBox(height: 2),
-                    Text(t.programmeMoreOptionsHint,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                _moreOptions ? PhosphorIconsRegular.caretUp : PhosphorIconsRegular.caretDown,
-                size: 15,
-                color: gc.textSecondary,
-              ),
-            ]),
-          ),
+        const SizedBox(height: 8),
+        _dateRow(
+          key: const ValueKey('wizard-event-date'),
+          gc: gc,
+          value: _eventDate == null ? t.programmeNone : t.longDate(_eventDate!),
+          onTap: _pickEventDate,
         ),
-        if (_moreOptions) ...[
-          const SizedBox(height: 10),
-          _moreOptionsPanel(gc),
-        ],
         if (_error != null) ...[
           const SizedBox(height: 12),
           Text(_error!, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.warn)),
         ],
       ];
-
-  Widget _moreOptionsPanel(GymColors gc) => Container(
-        key: const ValueKey('wizard-more-panel'),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _sectionLabel(gc, t.programmeWeeklyVolume),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(
-                child: _field(
-                  key: const ValueKey('wizard-weekly-km'),
-                  controller: _weeklyRunKm,
-                  label: t.programmeWeeklyRunKm,
-                  decimal: true,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _field(
-                  key: const ValueKey('wizard-lift-days-field'),
-                  controller: _liftDays,
-                  label: t.programmeLiftDays,
-                  integer: true,
-                ),
-              ),
-            ]),
-            const SizedBox(height: 14),
-            _sectionLabel(gc, t.programmeRecentRace),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(
-                child: _field(
-                  key: const ValueKey('wizard-race-minutes'),
-                  controller: _raceMinutes,
-                  label: t.programmeRaceMinutes,
-                  decimal: true,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _field(
-                  key: const ValueKey('wizard-race-distance'),
-                  controller: _raceDistance,
-                  label: t.programmeRaceDistanceKm,
-                  decimal: true,
-                ),
-              ),
-            ]),
-            if (_derivedRacePace != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                t.programmeRacePace(_derivedRacePace!),
-                key: const ValueKey('wizard-race-pace'),
-                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.accent),
-              ),
-            ],
-            const SizedBox(height: 14),
-            _sectionLabel(gc, t.programmeAvailableDays),
-            const SizedBox(height: 8),
-            _days(gc, prefix: 'available', selected: _availableDays, onTap: (day) {
-              setState(() {
-                if (!_availableDays.remove(day)) _availableDays.add(day);
-                _daysPerWeek = _availableDays.length;
-                _preview = null;
-              });
-            }),
-            if (_showsRunOptions) ...[
-              const SizedBox(height: 14),
-              _sectionLabel(gc, t.programmeLongDay),
-              const SizedBox(height: 8),
-              _days(
-                gc,
-                prefix: 'long',
-                selected: _longDay == null ? const <int>{} : {_longDay!},
-                optional: true,
-                onTap: (day) => setState(() {
-                  _longDay = _longDay == day ? null : day;
-                  _preview = null;
-                }),
-              ),
-            ],
-            if (_showsStrengthPrefs) ...[
-              const SizedBox(height: 14),
-              _sectionLabel(gc, t.programmeStrengthDays),
-              const SizedBox(height: 8),
-              _days(gc, prefix: 'strength', selected: _strengthDays, onTap: (day) {
-                setState(() {
-                  if (!_strengthDays.remove(day)) _strengthDays.add(day);
-                  _preview = null;
-                });
-              }),
-            ],
-            const SizedBox(height: 14),
-            _sectionLabel(gc, t.programmeMaxSessionMinutes),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final minutes in const [30, 45, 60, 75, 90, 120])
-                _choice(
-                  key: ValueKey('wizard-max-$minutes'),
-                  gc: gc,
-                  label: t.programmeMinutes(minutes),
-                  selected: _maxSession == minutes,
-                  onTap: () => setState(() {
-                    _maxSession = minutes;
-                    _preview = null;
-                  }),
-                ),
-            ]),
-            const SizedBox(height: 14),
-            _sectionLabel(gc, t.equipmentLabel),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final tier in EquipmentTier.values)
-                _choice(
-                  key: ValueKey('wizard-equipment-${tier.name}'),
-                  gc: gc,
-                  label: _equipmentLabel(tier),
-                  selected: _equipment == tier,
-                  onTap: () => setState(() {
-                    _equipment = tier;
-                    _preview = null;
-                  }),
-                ),
-            ]),
-            const SizedBox(height: 14),
-            _sectionLabel(gc, t.programmeStartDateTitle),
-            const SizedBox(height: 8),
-            _dateRow(
-              key: const ValueKey('wizard-start-date'),
-              gc: gc,
-              value: t.longDate(_startDate),
-              onTap: () => _pickDate(start: true),
-            ),
-            const SizedBox(height: 14),
-            Row(children: [
-              Expanded(child: _sectionLabel(gc, t.programmeEventDate)),
-              if (_eventDate != null)
-                GestureDetector(
-                  key: const ValueKey('wizard-event-clear'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() {
-                    _eventDate = null;
-                    _preview = null;
-                  }),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                    child: Text(t.programmeClear,
-                        style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.accent)),
-                  ),
-                ),
-            ]),
-            const SizedBox(height: 8),
-            _dateRow(
-              key: const ValueKey('wizard-event-date'),
-              gc: gc,
-              value: _eventDate == null ? t.programmeNone : t.longDate(_eventDate!),
-              onTap: () => _pickDate(start: false),
-            ),
-          ],
-        ),
-      );
 
   String _perWeekSummary(GeneratedWeekPreview? week) {
     if (week == null) return '';
@@ -1036,62 +661,6 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
       }
     }
     return first != null && peak > first ? (first, peak) : null;
-  }
-
-  Widget _days(
-    GymColors gc, {
-    required String prefix,
-    required Set<int> selected,
-    required void Function(int day) onTap,
-    bool optional = false,
-  }) =>
-      Wrap(spacing: 6, runSpacing: 6, children: [
-        if (optional)
-          _choice(
-            key: ValueKey('wizard-$prefix-auto'),
-            gc: gc,
-            label: t.autoValue,
-            selected: selected.isEmpty,
-            onTap: () {
-              if (selected.isNotEmpty) onTap(selected.first);
-            },
-          ),
-        for (var day = 1; day <= 7; day++)
-          _choice(
-            key: ValueKey('wizard-$prefix-$day'),
-            gc: gc,
-            label: t.weekdayInitial(day),
-            selected: selected.contains(day),
-            onTap: () => onTap(day),
-          ),
-      ]);
-
-  Widget _field({
-    required Key key,
-    required TextEditingController controller,
-    required String label,
-    bool decimal = false,
-    bool integer = false,
-  }) {
-    final gc = context.gc;
-    return TextField(
-      key: key,
-      controller: controller,
-      keyboardType: decimal || integer ? TextInputType.number : TextInputType.text,
-      inputFormatters: decimal || integer
-          ? [FilteringTextInputFormatter.allow(RegExp(decimal ? r'[0-9.,]' : r'[0-9]'))]
-          : null,
-      onChanged: (_) => setState(() => _preview = null),
-      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
-        filled: true,
-        fillColor: gc.bgRaised2,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-      ),
-    );
   }
 
   Widget _dateRow({

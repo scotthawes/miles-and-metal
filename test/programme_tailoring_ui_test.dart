@@ -13,7 +13,6 @@ import 'package:gymmane/screens/routines_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -333,45 +332,26 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('wizard shows core choices up front, hides more options, previews compactly and starts the plan', (tester) async {
+  testWidgets('wizard shows level and goal only, previews compactly and starts the plan', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
     final now = DateTime.now();
-    final runs = <RunSummary>[
-      RunSummary(
-        id: 'r1',
-        start: now.subtract(const Duration(days: 1)),
-        sport: RunSport.run,
-        type: RunType.base,
-        name: 'Long',
-        distanceM: 8000,
-        movingSec: 2400,
-      ),
-      RunSummary(
-        id: 'r2',
-        start: now.subtract(const Duration(days: 5)),
-        sport: RunSport.run,
-        type: RunType.base,
-        name: 'Easy',
-        distanceM: 7000,
-        movingSec: 2200,
-      ),
-      RunSummary(
-        id: 'r3',
-        start: now.subtract(const Duration(days: 9)),
-        sport: RunSport.run,
-        type: RunType.base,
-        name: 'Easy',
-        distanceM: 6000,
-        movingSec: 1900,
-      ),
-    ];
     TrainingLog.instance = TrainingLog(
       sessions: () => fit.sessions,
       isCardio: fit.isCardio,
       store: RunStore.instance,
-      runs: runs,
+      runs: [
+        RunSummary(
+          id: 'r1',
+          start: now.subtract(const Duration(days: 1)),
+          sport: RunSport.run,
+          type: RunType.base,
+          name: 'Long',
+          distanceM: 8000,
+          movingSec: 2400,
+        ),
+      ],
     );
     for (var i = 1; i <= 8; i++) {
       fit.sessions.add(LoggedSession(now.subtract(Duration(days: i)), 1800, const []));
@@ -384,62 +364,30 @@ void main() {
     await settle(tester, 8);
 
     expect(find.text(t.programmeWizardTitle), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-history-hint')), findsOneWidget);
-    expect(find.text(t.programmePrefilledHint), findsOneWidget);
-    // Core choices are visible; advanced fields are hidden until requested.
-    expect(find.byKey(const ValueKey('wizard-goal-hybrid')), findsOneWidget);
+    // The only user inputs are level, goal and event date.
     expect(find.byKey(const ValueKey('wizard-level-advanced')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-days-5')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-more-toggle')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-setup-footer')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-distance-halfMarathon')), findsWidgets);
+    expect(find.byKey(const ValueKey('wizard-event-date')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard-goal-hybrid')), findsNothing,
+        reason: 'no focus question: contents are fixed by the programme');
+    expect(find.byKey(const ValueKey('wizard-days-5')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-more-toggle')), findsNothing);
     expect(find.byKey(const ValueKey('wizard-weekly-km')), findsNothing);
     expect(find.byKey(const ValueKey('wizard-race-minutes')), findsNothing);
     expect(find.byKey(const ValueKey('wizard-start-date')), findsNothing);
-    expect(find.byKey(const ValueKey('wizard-event-date')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-equipment-home')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-max-60')), findsNothing);
 
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-more-toggle')));
-    expect(find.byKey(const ValueKey('wizard-more-panel')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-weekly-km')), findsOneWidget);
-    final weeklyField = tester.widget<TextField>(find.byKey(const ValueKey('wizard-weekly-km')));
-    expect(weeklyField.controller!.text, isNotEmpty);
-    final raceMinField = tester.widget<TextField>(find.byKey(const ValueKey('wizard-race-minutes')));
-    final raceDistField = tester.widget<TextField>(find.byKey(const ValueKey('wizard-race-distance')));
-    expect(raceMinField.controller!.text, '40');
-    expect(raceDistField.controller!.text, '8');
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('wizard-event-date')),
-        matching: find.text(t.programmeNone),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('wizard-start-date')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-race-pace')), findsOneWidget);
-    expect(find.text(t.programmeRacePace('5:00')), findsOneWidget);
-
-    // Edit setup values (upfront and advanced).
-    await tester.enterText(find.byKey(const ValueKey('wizard-weekly-km')), '25');
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-goal-hybrid')));
     await tapVisible(tester, find.byKey(const ValueKey('wizard-level-advanced')));
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-days-5')));
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-max-60')));
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-equipment-home')));
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-long-7')));
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-event-date')));
-    await settle(tester, 6);
-    expect(find.byType(DatePickerDialog), findsOneWidget);
-    await tester.tap(find.text('OK'));
-    await settle(tester, 10);
-    expect(find.byKey(const ValueKey('wizard-event-clear')), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-distance-halfMarathon')));
     await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
 
     expect(find.text(t.programmePreviewAction), findsOneWidget);
     expect(find.byKey(const ValueKey('wizard-preview-summary')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-event-summary')), findsOneWidget);
     expect(find.byKey(const ValueKey('wizard-phase-overview')), findsOneWidget);
     expect(find.text(t.programmeTrainingSuggestion), findsOneWidget);
-    expect(find.textContaining('Base'), findsWidgets);
-    expect(find.byKey(const ValueKey('wizard-regenerate')), findsNothing);
+    expect(find.textContaining('Strength'), findsWidgets,
+        reason: '80/20 contents include mandatory lifts');
     expect(fit.programmes, isEmpty, reason: 'preview does not save yet');
 
     // Only week 1 is shown first; extra weeks stay behind Show all.
@@ -447,33 +395,7 @@ void main() {
     expect(find.byKey(const ValueKey('wizard-week-1')), findsNothing);
     await tapVisible(tester, find.byKey(const ValueKey('wizard-show-weeks')));
     expect(find.byKey(const ValueKey('wizard-week-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsNothing);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-week-toggle-1')));
-    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsOneWidget);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-week-toggle-1')));
-    expect(find.byKey(const ValueKey('wizard-week-session-1-0')), findsNothing);
 
-    // Source notes sit behind About this plan.
-    expect(find.byKey(const ValueKey('wizard-source-notes')), findsNothing);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-about-toggle')));
-    expect(find.byKey(const ValueKey('wizard-source-notes')), findsOneWidget);
-
-    // Footer stays fixed while the plan scrolls.
-    final footerTop = tester.getTopLeft(find.byKey(const ValueKey('wizard-footer'))).dy;
-    await tester.drag(find.byKey(const ValueKey('programme-wizard-scroll')), const Offset(0, -600));
-    await settle(tester, 4);
-    expect(tester.getTopLeft(find.byKey(const ValueKey('wizard-footer'))).dy, footerTop);
-    expect(find.byKey(const ValueKey('wizard-save')).hitTestable(), findsOneWidget);
-
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-edit')));
-    expect(find.text(t.programmeWizardTitle), findsOneWidget);
-    expect(find.byKey(const ValueKey('wizard-weekly-km')), findsNothing);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-more-toggle')));
-    final weeklyAfterEdit = tester.widget<TextField>(find.byKey(const ValueKey('wizard-weekly-km')));
-    expect(weeklyAfterEdit.controller!.text, '25');
-
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
-    expect(find.text(t.programmeStartPlan), findsOneWidget);
     await tapVisible(tester, find.byKey(const ValueKey('wizard-save')));
     await settle(tester, 10);
 
@@ -482,75 +404,31 @@ void main() {
     expect(fit.activeProgrammeId, saved.id);
     expect(saved.familyId, 'research-80-20');
     expect(saved.level, 'advanced');
-    expect(saved.setup['equipment'], 'home');
-    expect(saved.setup['maxSessionMinutes'], 60);
-    expect(saved.setup['currentWeeklyRunKm'], 25.0);
-    expect(saved.weeks, hasLength(8));
-    expect(saved.eventDate, isNotNull);
+    expect(saved.setup['equipment'], 'fullGym', reason: 'programme-defined defaults, not user options');
+    expect(saved.setup['maxSessionMinutes'], 75);
+    expect(saved.weeks, hasLength(8), reason: 'hybrid goalType default plan length (no event date set)');
     expect(find.byKey(const ValueKey('programme-active-card')), findsOneWidget);
-    expect(find.byKey(const ValueKey('programme-event-note')), findsOneWidget);
     expect(find.textContaining('80/20'), findsWidgets);
     expect(find.text(t.programmeSavedToast), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('wizard validation reports invalid numbers and no available days inside more options', (tester) async {
+  testWidgets('wizard has no numeric/day fields left to validate', (tester) async {
     await pumpProgrammes(tester);
     await tapVisible(tester, find.byKey(const ValueKey('programme-choose-plan')));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-goal-strength')));
     await tapVisible(tester, find.byKey(const ValueKey('programme-family-gym-fullbody')));
     await settle(tester, 8);
+
+    expect(find.byKey(const ValueKey('wizard-more-toggle')), findsNothing);
     expect(find.byKey(const ValueKey('wizard-weekly-km')), findsNothing);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-more-toggle')));
+    expect(find.byKey(const ValueKey('wizard-race-minutes')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-available-1')), findsNothing);
 
-    await tester.enterText(find.byKey(const ValueKey('wizard-weekly-km')), '1..2');
     await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
-    expect(find.text(t.programmeInvalidNumbers), findsOneWidget);
-    expect(find.text(t.programmeWizardTitle), findsOneWidget);
-
-    await tester.enterText(find.byKey(const ValueKey('wizard-weekly-km')), '20');
-    for (var day = 1; day <= 7; day++) {
-      final key = ValueKey('wizard-available-$day');
-      final pill = tester.widget<Pill>(find.byKey(key));
-      if (pill.bg == const Color(0xFFFFFFFF)) {
-        await tester.ensureVisible(find.byKey(key));
-        await tester.pump();
-        await tester.tap(find.byKey(key));
-        await tester.pump();
-      }
-    }
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
-    expect(find.text(t.programmeNeedDay), findsOneWidget);
-    expect(fit.programmes, isEmpty);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(milliseconds: 500));
-  });
-
-  testWidgets('wizard race fields validate as a pair and show derived pace', (tester) async {
-    await pumpProgrammes(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('programme-choose-plan')));
-    await tapVisible(tester, find.byKey(const ValueKey('programme-goal-running')));
-    await tapVisible(tester, find.byKey(const ValueKey('programme-family-research-80-20')));
-    await settle(tester, 8);
-    expect(find.byKey(const ValueKey('wizard-history-hint')), findsNothing);
-    expect(find.byKey(const ValueKey('wizard-race-pace')), findsNothing);
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-more-toggle')));
-
-    await tester.enterText(find.byKey(const ValueKey('wizard-race-minutes')), '40');
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
-    expect(find.text(t.programmeRacePair), findsOneWidget);
-    expect(find.text(t.programmeWizardTitle), findsOneWidget);
-
-    await tester.enterText(find.byKey(const ValueKey('wizard-race-distance')), '8');
-    await settle(tester, 2);
-    expect(find.byKey(const ValueKey('wizard-race-pace')), findsOneWidget);
-    expect(find.text(t.programmeRacePace('5:00')), findsOneWidget);
-
-    await tester.enterText(find.byKey(const ValueKey('wizard-race-minutes')), '0');
-    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
-    expect(find.text(t.programmeRacePositive), findsOneWidget);
-    expect(fit.programmes, isEmpty);
-
+    expect(find.text(t.programmePreviewAction), findsOneWidget);
+    expect(fit.programmes, isEmpty, reason: 'preview alone does not save');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });
