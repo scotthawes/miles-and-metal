@@ -226,16 +226,17 @@ void main() {
           }
           expect(runSlots, lessThanOrEqualTo(6));
           expect(runSlots, greaterThan(0));
-          // Strength is mandatory for research-80-20 (any goal) and for
-          // hybrid goals; other running families stay run-only unless the
-          // maintenance-lifts opt-in is set (not set by runSetup here).
-          if (goal == ProgrammeGoalType.running && familyId != 'research-80-20') {
+          // Strength follows the family definition only: 80/20 and
+          // hybrid-kind families (3Q2L) always include lifts; pure-run
+          // families (2Q) never do — whatever goalType the setup carries.
+          final definesLifts = familyId == 'research-80-20' || familyId == 'research-3q2l';
+          if (!definesLifts) {
             expect(strengthSlots, 0);
           } else {
             expect(strengthSlots, greaterThan(0));
           }
         }
-        if (goal == ProgrammeGoalType.running && familyId != 'research-80-20') {
+        if (familyId != 'research-80-20' && familyId != 'research-3q2l') {
           expect(result.routines, isEmpty);
         } else {
           expect(result.routines, isNotEmpty);
