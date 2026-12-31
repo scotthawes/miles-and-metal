@@ -48,6 +48,12 @@ class SqliteDb {
     }
   }
 
+  /// Every row whose bytes are fully present, in index order.
+  ///
+  /// Partial-read semantics for truncated/corrupt files (e.g. an interrupted
+  /// export): a partly-present page is still read, a cell whose pointer,
+  /// header or payload falls outside the available bytes is skipped, and
+  /// this method never throws.
   List<Map<String, Object?>> rows(String table) {
     final t = _tables[table.toLowerCase()];
     if (t == null) return const [];
@@ -72,33 +78,51 @@ class SqliteDb {
   void _walk(int page, List<_Record> out, int depth) {
     if (page < 1 || depth > 32) return;
     final start = (page - 1) * _pageSize;
-    if (start + _pageSize > _bytes.length) return;
+    if (start >= _bytes.length) return;
     final header = page == 1 ? start + 100 : start;
+    if (header + 5 > _bytes.length) return;
     final type = _bytes[header];
     final cells = _be16(_bytes, header + 3);
 
+    // Cell pointers actually backed by bytes: a corrupt cell count, or a
+    // file truncated inside the pointer array, clamps to what is present.
+    int readablePointers(int ptrs) {
+      final byFile = (_bytes.length - ptrs) ~/ 2;
+      final byPage = (start + _pageSize - ptrs) ~/ 2;
+      final available = byFile < byPage ? byFile : byPage;
+      return cells < available ? cells : (available < 0 ? 0 : available);
+    }
+
     if (type == 0x05) {
       final ptrs = header + 12;
-      for (var i = 0; i < cells; i++) {
+      for (var i = 0; i < readablePointers(ptrs); i++) {
         final cell = start + _be16(_bytes, ptrs + i * 2);
+        if (cell + 4 > _bytes.length) continue;
         _walk(_be32(_bytes, cell), out, depth + 1);
       }
-      _walk(_be32(_bytes, header + 8), out, depth + 1);
+      if (header + 12 <= _bytes.length) {
+        _walk(_be32(_bytes, header + 8), out, depth + 1);
+      }
       return;
     }
     if (type != 0x0D) return;
 
     final ptrs = header + 8;
-    for (var i = 0; i < cells; i++) {
+    for (var i = 0; i < readablePointers(ptrs); i++) {
       final cell = start + _be16(_bytes, ptrs + i * 2);
-      var p = cell;
-      final size = _varint(_bytes, p);
-      p += size.length;
-      final rowId = _varint(_bytes, p);
-      p += rowId.length;
-      final payload = _payload(p, size.value);
-      if (payload == null) continue;
-      out.add(_Record(rowId.value, _decode(payload)));
+      try {
+        var p = cell;
+        final size = _varint(_bytes, p);
+        p += size.length;
+        final rowId = _varint(_bytes, p);
+        p += rowId.length;
+        final payload = _payload(p, size.value);
+        if (payload == null) continue;
+        out.add(_Record(rowId.value, _decode(payload)));
+      } catch (_) {
+        // One unreadable cell never loses the rest of the page.
+        continue;
+      }
     }
   }
 
@@ -232,10 +256,12 @@ class SqliteDb {
   static _Varint _varint(Uint8List b, int at) {
     var value = 0;
     for (var i = 0; i < 8; i++) {
+      if (at + i >= b.length) throw const FormatException('truncated varint');
       final byte = b[at + i];
       value = (value << 7) | (byte & 0x7F);
       if (byte & 0x80 == 0) return _Varint(value, i + 1);
     }
+    if (at + 8 >= b.length) throw const FormatException('truncated varint');
     return _Varint((value << 8) | b[at + 8], 9);
   }
 

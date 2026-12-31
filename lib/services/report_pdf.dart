@@ -142,7 +142,7 @@ class _ReportDoc extends _PlanDoc {
     if (r.muscles.isNotEmpty) {
       _section(t.reportMuscles);
       final top = r.muscles.take(10).toList();
-      final max = top.first.sets;
+      final max = top.first.sets <= 0 ? 1 : top.first.sets;
       for (final m in top) {
         _room(18);
         _text(t.muscle(m.muscle), _st(10.5, weight: FontWeight.w700), _margin, _y, 140);

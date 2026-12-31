@@ -28,6 +28,28 @@ void main() {
     setAppLanguage('en');
   });
 
+  test('two programmes with the same name and no ids do not overwrite each other', () {
+    Map<String, Object?> programme() => {
+          'name': '5K Beginner',
+          'weeks': [
+            {
+              'phase': 'Base',
+              'days': {
+                'mon': [
+                  {'routine': 'Known Lift'},
+                ],
+              },
+            },
+          ],
+        };
+    final parsed = parseProgrammes(jsonEncode({
+      'programmes': [programme(), programme()],
+    }));
+    final ids = [for (final p in parsed) p.id];
+    expect(parsed, hasLength(2));
+    expect(ids.toSet(), hasLength(2), reason: 'generated ids must be unique: $ids');
+  });
+
   void applyStarter() {
     fit.applyPlan(parsePlan(starter));
     for (final template in parseIntervalTemplates(starter)) {

@@ -159,7 +159,7 @@ mixin MeasuresState on FitCore {
     final due = nextMeasureDue;
     if (due == null) return null;
     final now = DateTime.now();
-    return due.difference(DateTime(now.year, now.month, now.day)).inDays;
+    return daysBetween(DateTime(now.year, now.month, now.day), due);
   }
 
   void setMeasureEvery(int days) {

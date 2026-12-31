@@ -172,9 +172,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
 
   final previous = MediaStore.names();
   final wanted = <String, String>{};
-  ((data['media'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wanted[k] = v;
-  });
+  for (final e in _mediaEntries(data['media'])) {
+    wanted[e.key] = e.value;
+  }
   final restored = <String, String>{};
   for (final e in wanted.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -184,9 +184,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   }
 
   final wantedNotes = <String, String>{};
-  ((data['noteMedia'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wantedNotes[k] = v;
-  });
+  for (final e in _mediaEntries(data['noteMedia'])) {
+    wantedNotes[e.key] = e.value;
+  }
   final restoredNotes = <String, String>{};
   for (final e in wantedNotes.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -196,9 +196,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   }
 
   final wantedShots = <String, String>{};
-  ((data['shotMedia'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wantedShots[k] = v;
-  });
+  for (final e in _mediaEntries(data['shotMedia'])) {
+    wantedShots[e.key] = e.value;
+  }
   final restoredShots = <String, String>{};
   for (final e in wantedShots.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -208,9 +208,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   }
 
   final wantedMoments = <String, String>{};
-  ((data['momentMedia'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wantedMoments[k] = v;
-  });
+  for (final e in _mediaEntries(data['momentMedia'])) {
+    wantedMoments[e.key] = e.value;
+  }
   final restoredMoments = <String, String>{};
   for (final e in wantedMoments.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -220,9 +220,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   }
 
   final wantedFoods = <String, String>{};
-  ((data['foodMedia'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wantedFoods[k] = v;
-  });
+  for (final e in _mediaEntries(data['foodMedia'])) {
+    wantedFoods[e.key] = e.value;
+  }
   final restoredFoods = <String, String>{};
   for (final e in wantedFoods.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -232,9 +232,9 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   }
 
   final wantedPasses = <String, String>{};
-  ((data['passMedia'] as Map?) ?? {}).forEach((k, v) {
-    if (k is String && v is String && v.isNotEmpty) wantedPasses[k] = v;
-  });
+  for (final e in _mediaEntries(data['passMedia'])) {
+    wantedPasses[e.key] = e.value;
+  }
   final restoredPasses = <String, String>{};
   for (final e in wantedPasses.entries) {
     final bytes = archive.findFile(e.value)?.readBytes();
@@ -268,15 +268,20 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
     if (!added.contains(name)) await MediaStore.delete(name);
   }
 
-  final alarmName = data['alarmSound'] as String?;
+  // Drift-tolerant: a non-string alarm name is ignored, and a named sound
+  // whose bytes are missing from the zip keeps the current sound instead of
+  // clearing it. Only an absent/null name clears (the backup had none).
+  final alarmRaw = data['alarmSound'];
+  final alarmName = alarmRaw is String && alarmRaw.isNotEmpty ? alarmRaw : null;
   String? alarmBase;
-  if (alarmName != null && alarmName.isNotEmpty) {
+  if (alarmName != null) {
     final bytes = archive.findFile('$_alarmDir/$alarmName')?.readBytes();
     if (bytes != null) alarmBase = await AlarmStore.saveBytes(alarmName, bytes);
   }
   if (alarmBase != null) {
-    fit.setAlarmSound(alarmBase, (data['alarmSoundName'] as String?) ?? alarmBase);
-  } else {
+    final label = data['alarmSoundName'];
+    fit.setAlarmSound(alarmBase, label is String && label.isNotEmpty ? label : alarmBase);
+  } else if (alarmName == null) {
     await fit.clearAlarmSound();
   }
 
@@ -299,11 +304,25 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   return true;
 }
 
+/// A media-name map from backup data, tolerating drifted types: anything
+/// that is not a string-to-string map is treated as absent rather than
+/// throwing a cast error partway through a restore.
+List<MapEntry<String, String>> _mediaEntries(Object? raw) => [
+      if (raw is Map)
+        for (final e in raw.entries)
+          if (e.key is String && e.value is String && (e.value as String).isNotEmpty)
+            MapEntry(e.key as String, e.value as String),
+    ];
+
 ArchiveFile? _findJson(Archive a) {
   ArchiveFile? fallback;
   for (final f in a.files) {
     if (!f.isFile || !f.name.toLowerCase().endsWith('.json')) continue;
     if (f.name == kBackupJsonEntry) return f;
+    // Never adopt a run file as the backup payload: a runs-only zip fed to
+    // the state apply would reset app state and media. The fallback exists
+    // for a renamed backup JSON at the archive root.
+    if (f.name.startsWith('$_runsDir/')) continue;
     fallback ??= f;
   }
   return fallback;

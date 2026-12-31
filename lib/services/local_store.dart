@@ -119,7 +119,7 @@ class Store {
   }
 
   static String _csv(String v) =>
-      v.contains(RegExp('[",\n]')) ? '"${v.replaceAll('"', '""')}"' : v;
+      v.contains(RegExp('[",\r\n]')) ? '"${v.replaceAll('"', '""')}"' : v;
 
   static String _num(double v) => v.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
 

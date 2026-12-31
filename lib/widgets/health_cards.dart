@@ -101,7 +101,7 @@ String healthUnit(HealthMetric m) => switch (m) {
 String healthWhen(DateTime day) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
-  final d = today.difference(DateTime(day.year, day.month, day.day)).inDays;
+  final d = daysBetween(day, today);
   return d == 0
       ? t.noteToday
       : d == 1

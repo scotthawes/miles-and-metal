@@ -1,3 +1,5 @@
+import 'workout.dart' show numOfOrNull, stringOfOrEmpty;
+
 enum PassFormat { qr, code128, ean13, ean8, upca, code39, itf, dataMatrix, pdf417, aztec, photo }
 
 PassFormat passFormatFrom(Object? raw) =>
@@ -43,11 +45,11 @@ class GymPass {
       };
 
   factory GymPass.fromJson(Map<String, dynamic> j) => GymPass(
-        id: (j['id'] ?? '') as String,
-        name: (j['n'] ?? '') as String,
-        code: (j['c'] ?? '') as String,
+        id: stringOfOrEmpty(j['id']),
+        name: stringOfOrEmpty(j['n']),
+        code: stringOfOrEmpty(j['c']),
         format: passFormatFrom(j['f']),
-        hue: (j['h'] as num?)?.toInt() ?? 0,
-        member: (j['m'] ?? '') as String,
+        hue: numOfOrNull(j['h'])?.toInt() ?? 0,
+        member: stringOfOrEmpty(j['m']),
       );
 }

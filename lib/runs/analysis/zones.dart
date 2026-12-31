@@ -56,7 +56,11 @@ const Map<RunType, int> defaultZoneByType = {
 TargetBand? bandFor(RunType type, ZoneModel model, {Map<RunType, int> overrides = const {}}) {
   final zone = overrides[type] ?? defaultZoneByType[type] ?? 0;
   if (zone < 1 || zone > ZoneModel.zoneCount) return null;
-  return TargetBand(lowBpm: model.bounds[zone - 1], highBpm: model.upperFor(zone));
+  // upperFor is the next zone's lower bound, and zoneFor assigns that bpm to
+  // the next zone — so the band's inclusive top is one below it (zone 5
+  // keeps maxHr, which zoneFor still classifies as zone 5).
+  final high = zone >= ZoneModel.zoneCount ? model.maxHr : model.upperFor(zone) - 1;
+  return TargetBand(lowBpm: model.bounds[zone - 1], highBpm: high);
 }
 
 int defaultMaxHr(int age) => (220 - age).clamp(120, 210);

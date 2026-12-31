@@ -36,6 +36,15 @@ void main() {
       expect([for (final p in item.plan) p.reps], [8, 12, 12]);
     });
 
+    test('las duraciones compuestas suman todas sus partes', () {
+      final plans = parsePlan(
+          '{"name":"Core","exercises":[{"name":"Plank","rest":"2m30s"},{"name":"Wall Sit","rest":"1h30m"},{"name":"Carry","rest":"90s"}]}');
+      final byName = {for (final i in plans.single.items) i.name: i};
+      expect(byName['Plank']!.restSec, 150);
+      expect(byName['Wall Sit']!.restSec, 5400);
+      expect(byName['Carry']!.restSec, 90);
+    });
+
     test('un archivo que no es un plan devuelve nada', () {
       expect(parsePlan('hola'), isEmpty);
       expect(parsePlan('{"name":"Push"}'), isEmpty);

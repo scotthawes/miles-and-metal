@@ -49,7 +49,7 @@ class RoutineFolder extends StatelessWidget {
     final now = DateTime.now();
     final ago = last == null
         ? null
-        : DateTime(now.year, now.month, now.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+        : daysBetween(last, now);
 
     return Pressable(
       onTap: () => fit.openRoutine(r.id),

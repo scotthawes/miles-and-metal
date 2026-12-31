@@ -220,11 +220,23 @@ int? _seconds(Object? v) {
     final c = clock.group(3);
     return c == null ? a * 60 + b : a * 3600 + b * 60 + int.parse(c);
   }
+  // Compound durations ("1h30m", "2m30s") sum every component; a bare
+  // number keeps the plain-seconds meaning.
+  final parts = RegExp(r'(\d+(?:\.\d+)?)\s*(h|min|m|sec|s)(?![a-z])').allMatches(s).toList();
+  if (parts.isNotEmpty) {
+    var total = 0.0;
+    for (final part in parts) {
+      final value = double.parse(part.group(1)!);
+      total += switch (part.group(2)!) {
+        'h' => value * 3600,
+        'min' || 'm' => value * 60,
+        _ => value,
+      };
+    }
+    return total.round();
+  }
   final n = _double(s);
-  if (n == null) return null;
-  if (s.contains('h')) return (n * 3600).round();
-  if (s.contains('min') || RegExp(r'\d\s*m\b').hasMatch(s)) return (n * 60).round();
-  return n.round();
+  return n?.round();
 }
 
 int _kind(Object? v) {

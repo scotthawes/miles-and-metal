@@ -32,7 +32,9 @@ class SplitBuilder {
   }
 
   void add({required double totalM, required int ms}) {
-    while (totalM - _splitStartM >= splitM) {
+    final closing = ((totalM - _splitStartM) / splitM).floor();
+    if (closing < 1) return;
+    if (closing == 1) {
       final elapsed = ms - _lastMs - _gapMs;
       splits.add(RunSplit(
         startMs: _lastMs,
@@ -42,7 +44,31 @@ class SplitBuilder {
       _lastMs = ms;
       _gapMs = 0;
       _splitStartM += splitM;
+      return;
     }
+    // One fix closed several splits (after a GPS gap, or the first fix after
+    // a restore). The boundaries fell inside this fix's interval at unknown
+    // moments; interpolate them by distance covered rather than stamping
+    // every closed split with the whole interval (which left splits 2..n at
+    // 0 s). Gap time is assigned to the first closing split.
+    final spanStartMs = _lastMs;
+    final gapMs = _gapMs;
+    final spanM = totalM - _splitStartM;
+    final movingMs = ms - spanStartMs - gapMs;
+    var movingBefore = 0;
+    while (totalM - _splitStartM >= splitM) {
+      final movingAtBoundary = (movingMs * ((_splitStartM - (totalM - spanM)) + splitM) / spanM).round();
+      final startMoving = movingBefore;
+      splits.add(RunSplit(
+        startMs: spanStartMs + (movingBefore == 0 ? 0 : gapMs + startMoving),
+        distM: splitM.round(),
+        durSec: ((movingAtBoundary - startMoving) < 0 ? 0 : ((movingAtBoundary - startMoving) / 1000).round()),
+      ));
+      movingBefore = movingAtBoundary;
+      _splitStartM += splitM;
+    }
+    _lastMs = ms;
+    _gapMs = 0;
   }
 
   RunSplit? partial({required double totalM, required int ms}) {

@@ -19,6 +19,7 @@ import '../models/profile.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
+import '../runs/import/run_import.dart';
 import '../services/fitnotes_backup.dart';
 import '../log/training_log.dart';
 import '../services/home_widget_bridge.dart';
@@ -1234,14 +1235,12 @@ class SettingsScreen extends StatelessWidget {
 
     Uint8List? bytes;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['zip', 'json'],
-        withData: true,
       );
-      if (result == null) return;
-      final picked = result.files.single;
-      bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+      if (picked == null) return;
+      bytes = await picked.readAsBytes();
     } catch (_) {
       bytes = null;
     }
@@ -1394,10 +1393,9 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _importFromApp(BuildContext context) async {
     Uint8List? bytes;
     try {
-      final result = await FilePicker.platform.pickFiles(withData: true);
-      if (result == null) return;
-      final picked = result.files.single;
-      bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+      final picked = await FilePicker.pickFile();
+      if (picked == null) return;
+      bytes = await picked.readAsBytes();
     } catch (_) {
       bytes = null;
     }
@@ -1434,6 +1432,23 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
     if (raw == null) {
       _snack(context, t.importReadFailed);
+      return;
+    }
+    if (looksLikeRunXml(raw)) {
+      final runs = parseImportedRuns(raw);
+      if (runs.isEmpty) {
+        _snack(context, t.importUnknownFormat);
+        return;
+      }
+      var saved = 0;
+      for (final run in runs) {
+        // Imported runs carry RunSource.imported, so healthSaveRun is a
+        // pass-through (no Health Connect write-back for foreign records).
+        final withHealth = await fit.healthSaveRun(run, update: true);
+        if (await TrainingLog.instance.saveRun(withHealth)) saved++;
+      }
+      if (!context.mounted) return;
+      _snack(context, saved > 0 ? t.importDone(saved) : t.importNothing);
       return;
     }
     final format = detectFormat(raw);
@@ -1781,8 +1796,8 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _pickBackground() async {
     try {
-      final result = await FilePicker.platform.pickFiles(type: FileType.image);
-      final path = result?.files.single.path;
+      final result = await FilePicker.pickFile(type: FileType.image);
+      final path = result?.path;
       if (path != null) await fit.setBgPhoto(path);
     } catch (_) {}
   }
@@ -1821,12 +1836,11 @@ class SettingsScreen extends StatelessWidget {
     String? path;
     String? name;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: AlarmStore.audioExtensions,
       );
-      if (result == null) return;
-      final picked = result.files.single;
+      if (picked == null) return;
       path = picked.path;
       name = picked.name;
     } catch (_) {

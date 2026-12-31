@@ -35,6 +35,33 @@ void main() {
     expect(runner.records[2].actualSec, 60);
   });
 
+  test('a sparse tick carries its overshoot into the next step', () {
+    final runner = IntervalRunner(const [
+      IntervalStep(kind: IntervalKind.work, seconds: 60),
+      IntervalStep(kind: IntervalKind.recover, seconds: 60),
+    ]);
+
+    runner.update(movingSec: 0, distanceM: 0);
+    final update = runner.update(movingSec: 90, distanceM: 270);
+
+    expect(update.entered.map((e) => e.index), [1]);
+    expect(runner.progress!.remainingSec, 30,
+        reason: 'the 30 s past the boundary belong to step 2, not discarded');
+  });
+
+  test('a distance overshoot carries into the next step', () {
+    final runner = IntervalRunner(const [
+      IntervalStep(kind: IntervalKind.work, meters: 400),
+      IntervalStep(kind: IntervalKind.recover, meters: 400),
+    ]);
+
+    runner.update(movingSec: 0, distanceM: 0);
+    runner.update(movingSec: 100, distanceM: 500);
+
+    expect(runner.progress!.remainingM, 300,
+        reason: '100 m past the boundary already counts toward step 2');
+  });
+
   test('the last three seconds of a step are announced once each', () {
     final runner = IntervalRunner(const [IntervalStep(kind: IntervalKind.work, seconds: 10)]);
     final said = <int>[];

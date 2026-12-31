@@ -53,10 +53,17 @@ void main() {
 
   test('each run type has a default band', () {
     expect(bandFor(RunType.base, model)!.lowBpm, 134);
-    expect(bandFor(RunType.base, model)!.highBpm, 148);
+    expect(bandFor(RunType.base, model)!.highBpm, 147);
 
     expect(bandFor(RunType.threshold, model)!.lowBpm, 162);
-    expect(bandFor(RunType.threshold, model)!.highBpm, 176);
+    expect(bandFor(RunType.threshold, model)!.highBpm, 175);
+
+    // The band's top edge belongs to the band's own zone, never the next.
+    for (final type in [RunType.base, RunType.threshold, RunType.vo2max]) {
+      final band = bandFor(type, model)!;
+      expect(model.zoneFor(band.highBpm), model.zoneFor(band.lowBpm),
+          reason: '$type band ${band.lowBpm}-${band.highBpm} must not overlap the next zone');
+    }
 
     expect(bandFor(RunType.vo2max, model)!.lowBpm, 176);
     expect(bandFor(RunType.vo2max, model)!.highBpm, 190);
@@ -68,7 +75,7 @@ void main() {
     final band = bandFor(RunType.base, model, overrides: const {RunType.base: 3});
 
     expect(band!.lowBpm, 148);
-    expect(band.highBpm, 162);
+    expect(band.highBpm, 161);
   });
 
   test('max heart rate defaults from age and stays in a sane range', () {

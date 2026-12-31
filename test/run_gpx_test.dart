@@ -77,6 +77,14 @@ void main() {
     expect(gpxFileName(run(name: 'x' * 80)).length, lessThanOrEqualTo(60));
   });
 
+  test('the FIT file name sanitises exactly like the GPX one', () {
+    expect(fitFileName(run(name: '5k / 10k')), isNot(contains('/')));
+    expect(fitFileName(run(name: '')), 'miles-metal-run-1.fit');
+    expect(fitFileName(run(name: 'A & B <fast>')), 'miles-metal-A  B fast.fit');
+    expect(fitFileName(run(name: 'x' * 80)).length, lessThanOrEqualTo(60));
+    expect(fitFileName(run(name: 'Morgenlauf über den Hügel')), contains('Morgenlauf'));
+  });
+
   test('heart rate rides on each point from the latest sample at or before it', () {
     final t0 = DateTime.utc(2026, 11, 8, 8).millisecondsSinceEpoch;
     final gpx = runGpx(run(hr: [

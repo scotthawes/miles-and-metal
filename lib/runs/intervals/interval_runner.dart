@@ -140,8 +140,12 @@ class IntervalRunner {
         ..actualSec = elapsed.clamp(0, 1 << 30)
         ..actualM = moved;
       _index++;
-      _startSec = movingSec;
-      _startM = distanceM;
+      // Advance by the completed step's planned amount, not to the current
+      // tick: time/distance past the boundary belongs to the next step.
+      // (With sparse ticks — pauses, backgrounding — resetting to now would
+      // silently discard the overshoot and restart the countdown in full.)
+      _startSec += step.seconds ?? elapsed;
+      _startM += step.meters ?? moved;
       _countdown = -1;
       if (_index >= _steps.length) {
         _finished = true;

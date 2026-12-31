@@ -210,12 +210,10 @@ class FitState extends FitCore
       _loadExerciseUnits(data);
       sessions
         ..clear()
-        ..addAll(((data['sessions'] as List?) ?? [])
-            .map((e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>())));
+        ..addAll(salvageListOf(data['sessions'], LoggedSession.fromJson));
       bodyweight
         ..clear()
-        ..addAll(((data['bodyweight'] as List?) ?? [])
-            .map((e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>())));
+        ..addAll(salvageListOf(data['bodyweight'], BodyweightEntry.fromJson));
       _loadMeasures(data);
       _loadShots(data);
       awards
@@ -510,9 +508,7 @@ class FitState extends FitCore
   void _loadShots(Map<String, dynamic> data, {Map<String, String>? restored}) {
     shots
       ..clear()
-      ..addAll(((data['shots'] as List?) ?? const [])
-          .map((e) => ProgressEntry.fromJson((e as Map).cast<String, dynamic>()))
-          .where((e) => !e.isEmpty));
+      ..addAll(salvageListOf(data['shots'], ProgressEntry.fromJson).where((e) => !e.isEmpty));
     if (restored == null) return;
     for (var i = 0; i < shots.length; i++) {
       final e = shots[i];
@@ -776,9 +772,15 @@ class FitState extends FitCore
   Future<void> migrateOutdoorCardioOnce() async {
     if (Store.instance.note('runsMigratedV1') == '1') return;
     final result = migrateOutdoorCardio(sessions);
+    var allSaved = true;
     for (final run in result.runs) {
-      await RunStore.instance.save(run);
+      // A failed save must not lose the run: the source session still holds
+      // it, and the done-flag is only set once every run is actually stored
+      // (the store latches unavailable after one failure, so a transient
+      // failure retries on a later launch rather than ever).
+      if (!await RunStore.instance.save(run)) allSaved = false;
     }
+    if (!allSaved) return;
     if (result.runs.isNotEmpty) {
       sessions
         ..clear()

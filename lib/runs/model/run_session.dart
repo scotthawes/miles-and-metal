@@ -4,7 +4,7 @@ enum RunSport { run, ride }
 
 enum RunType { base, threshold, vo2max, anaerobic, sprint, free }
 
-enum RunSource { gps, manual }
+enum RunSource { gps, manual, imported }
 
 T _enumByName<T extends Enum>(List<T> values, Object? raw, T fallback) {
   if (raw is String) {
@@ -14,6 +14,31 @@ T _enumByName<T extends Enum>(List<T> values, Object? raw, T fallback) {
   }
   return fallback;
 }
+
+// Salvage-oriented coercions for decoding run files written by older (or
+// hand-edited) versions: a legacy file should come back with defaults for
+// what it lacks rather than vanish from the list.
+num? _num(Object? value) => switch (value) {
+      num n => n,
+      String s => num.tryParse(s),
+      _ => null,
+    };
+
+String _string(Object? value) => value is String ? value : value == null ? '' : '$value';
+
+T? _tryParse<T>(Object? value, T Function(Object?) parse) {
+  try {
+    return parse(value);
+  } catch (_) {
+    return null;
+  }
+}
+
+DateTime _dateOr(Object? value, DateTime fallback) => switch (value) {
+      String s => DateTime.tryParse(s) ?? fallback,
+      num n => DateTime.fromMillisecondsSinceEpoch(n.round(), isUtc: true),
+      _ => fallback,
+    };
 
 class GeoPoint {
   const GeoPoint(this.lat, this.lon, this.eleM, this.ms);
@@ -26,10 +51,10 @@ class GeoPoint {
   List<Object?> toJson() => [lat, lon, eleM, ms];
 
   factory GeoPoint.fromJson(List<dynamic> json) => GeoPoint(
-        (json[0] as num).toDouble(),
-        (json[1] as num).toDouble(),
-        (json[2] as num?)?.toDouble(),
-        (json[3] as num).toInt(),
+        (_num(json[0]) ?? (throw const FormatException('lat'))).toDouble(),
+        (_num(json[1]) ?? (throw const FormatException('lon'))).toDouble(),
+        _num(json[2])?.toDouble(),
+        (_num(json[3]) ?? (throw const FormatException('ms'))).toInt(),
       );
 }
 
@@ -41,8 +66,10 @@ class HrSample {
 
   List<int> toJson() => [ms, bpm];
 
-  factory HrSample.fromJson(List<dynamic> json) =>
-      HrSample((json[0] as num).toInt(), (json[1] as num).toInt());
+  factory HrSample.fromJson(List<dynamic> json) => HrSample(
+        (_num(json[0]) ?? (throw const FormatException('ms'))).toInt(),
+        (_num(json[1]) ?? (throw const FormatException('bpm'))).toInt(),
+      );
 }
 
 class RunSplit {
@@ -55,9 +82,9 @@ class RunSplit {
   Map<String, dynamic> toJson() => {'ms': startMs, 'distM': distM, 'durSec': durSec};
 
   factory RunSplit.fromJson(Map<String, dynamic> json) => RunSplit(
-        startMs: (json['ms'] as num).toInt(),
-        distM: (json['distM'] as num).toInt(),
-        durSec: (json['durSec'] as num).toInt(),
+        startMs: (_num(json['ms']) ?? (throw const FormatException('ms'))).toInt(),
+        distM: (_num(json['distM']) ?? (throw const FormatException('distM'))).toInt(),
+        durSec: (_num(json['durSec']) ?? 0).toInt(),
       );
 }
 
@@ -72,8 +99,8 @@ class RunLap {
       {'ms': startMs, 'distM': distM, 'kind': manual ? 'manual' : 'auto'};
 
   factory RunLap.fromJson(Map<String, dynamic> json) => RunLap(
-        startMs: (json['ms'] as num).toInt(),
-        distM: (json['distM'] as num).toInt(),
+        startMs: (_num(json['ms']) ?? (throw const FormatException('ms'))).toInt(),
+        distM: (_num(json['distM']) ?? (throw const FormatException('distM'))).toInt(),
         manual: json['kind'] == 'manual',
       );
 }
@@ -158,43 +185,50 @@ class RunSession {
         if (programmeSlot != null) 'programmeSlot': programmeSlot!.toJson(),
       };
 
-  factory RunSession.fromJson(Map<String, dynamic> json) => RunSession(
-        id: json['id'] as String,
-        start: DateTime.parse(json['start'] as String),
-        end: DateTime.parse(json['end'] as String),
-        sport: _enumByName(RunSport.values, json['sport'], RunSport.run),
-        type: _enumByName(RunType.values, json['type'], RunType.free),
-        name: json['name'] as String? ?? '',
-        elapsedSec: (json['elapsedSec'] as num?)?.toInt() ?? 0,
-        movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
-        distanceM: (json['distanceM'] as num?)?.toDouble() ?? 0,
-        source: _enumByName(RunSource.values, json['source'], RunSource.gps),
-        avgHr: (json['avgHr'] as num?)?.toInt(),
-        maxHr: (json['maxHr'] as num?)?.toInt(),
-        kcal: (json['kcal'] as num?)?.toInt(),
-        route: [
-          for (final point in (json['route'] as List?) ?? const [])
-            GeoPoint.fromJson(point as List<dynamic>),
-        ],
-        hr: [
-          for (final sample in (json['hr'] as List?) ?? const [])
-            HrSample.fromJson(sample as List<dynamic>),
-        ],
-        splits: [
-          for (final split in (json['splits'] as List?) ?? const [])
-            RunSplit.fromJson(split as Map<String, dynamic>),
-        ],
-        laps: [
-          for (final lap in (json['laps'] as List?) ?? const [])
-            RunLap.fromJson(lap as Map<String, dynamic>),
-        ],
-        interval: (json['interval'] as Map?)?.cast<String, dynamic>(),
-        zoneSec: [for (final seconds in (json['zoneSec'] as List?) ?? const []) (seconds as num).toInt()],
-        note: json['note'] as String? ?? '',
-        hcRecordId: json['hcRecordId'] as String?,
-        migratedFrom: json['migratedFrom'] as String?,
-        programmeSlot: ProgrammeSlotRef.tryParse(json['programmeSlot']),
-      );
+  factory RunSession.fromJson(Map<String, dynamic> json) {
+    final start = _dateOr(json['start'], DateTime.utc(1970));
+    // Legacy salvage: malformed entries inside route/hr/splits/laps are
+    // skipped individually instead of failing the whole run, and scalar
+    // fields tolerate numeric strings and missing values with defaults.
+    List<T> salvage<T>(Object? raw, T Function(Object?) parse) {
+      if (raw is! List) return const [];
+      return [
+        for (final entry in raw) ?_tryParse(entry, parse),
+      ];
+    }
+
+    final id = _string(json['id']);
+    if (id.isEmpty) throw const FormatException('run id missing');
+
+    return RunSession(
+      id: id,
+      start: start,
+      end: _dateOr(json['end'], start),
+      sport: _enumByName(RunSport.values, json['sport'], RunSport.run),
+      type: _enumByName(RunType.values, json['type'], RunType.free),
+      name: _string(json['name']),
+      elapsedSec: _num(json['elapsedSec'])?.toInt() ?? 0,
+      movingSec: _num(json['movingSec'])?.toInt() ?? 0,
+      distanceM: _num(json['distanceM'])?.toDouble() ?? 0,
+      source: _enumByName(RunSource.values, json['source'], RunSource.gps),
+      avgHr: _num(json['avgHr'])?.toInt(),
+      maxHr: _num(json['maxHr'])?.toInt(),
+      kcal: _num(json['kcal'])?.toInt(),
+      route: salvage(json['route'], (e) => GeoPoint.fromJson((e as List).cast<dynamic>())),
+      hr: salvage(json['hr'], (e) => HrSample.fromJson((e as List).cast<dynamic>())),
+      splits: salvage(json['splits'], (e) => RunSplit.fromJson((e as Map).cast<String, dynamic>())),
+      laps: salvage(json['laps'], (e) => RunLap.fromJson((e as Map).cast<String, dynamic>())),
+      interval: (json['interval'] as Map?)?.cast<String, dynamic>(),
+      zoneSec: [
+        for (final seconds in (json['zoneSec'] as List?) ?? const [])
+          if (_num(seconds) != null) _num(seconds)!.toInt(),
+      ],
+      note: _string(json['note']),
+      hcRecordId: json['hcRecordId'] == null ? null : _string(json['hcRecordId']),
+      migratedFrom: json['migratedFrom'] == null ? null : _string(json['migratedFrom']),
+      programmeSlot: ProgrammeSlotRef.tryParse(json['programmeSlot']),
+    );
+  }
 
   RunSession withHr({required int? avgHr, required int? maxHr, List<HrSample>? hr}) => RunSession(
         id: id,

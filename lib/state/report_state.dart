@@ -45,7 +45,7 @@ class RangeReport {
   final double? energy;
   final ({int activities, int sets, double volume})? prev;
 
-  int get days => to.difference(from).inDays + 1;
+  int get days => daysBetween(from, to) + 1;
   double get perWeek => activities / math.max(1, days) * 7;
   bool get empty => activities == 0 && food == null && weightFrom == null;
 }
@@ -144,7 +144,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       return l.isEmpty ? null : l.reduce((x, y) => x + y) / l.length;
     }
 
-    final span = b.difference(a).inDays + 1;
+    final span = daysBetween(a, b) + 1;
     final pa = shiftDays(a, -span);
     final previous = TrainingLog.instance.strengthTotalsInRange(pa, a);
     final previousMetrics = TrainingLog.instance.metricsInRange(pa, a);
