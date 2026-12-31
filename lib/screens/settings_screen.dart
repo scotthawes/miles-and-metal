@@ -19,6 +19,7 @@ import '../models/profile.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
+import '../runs/import/run_import.dart';
 import '../services/fitnotes_backup.dart';
 import '../log/training_log.dart';
 import '../services/home_widget_bridge.dart';
@@ -1431,6 +1432,23 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
     if (raw == null) {
       _snack(context, t.importReadFailed);
+      return;
+    }
+    if (looksLikeRunXml(raw)) {
+      final runs = parseImportedRuns(raw);
+      if (runs.isEmpty) {
+        _snack(context, t.importUnknownFormat);
+        return;
+      }
+      var saved = 0;
+      for (final run in runs) {
+        // Imported runs carry RunSource.imported, so healthSaveRun is a
+        // pass-through (no Health Connect write-back for foreign records).
+        final withHealth = await fit.healthSaveRun(run, update: true);
+        if (await TrainingLog.instance.saveRun(withHealth)) saved++;
+      }
+      if (!context.mounted) return;
+      _snack(context, saved > 0 ? t.importDone(saved) : t.importNothing);
       return;
     }
     final format = detectFormat(raw);

@@ -4,7 +4,7 @@ enum RunSport { run, ride }
 
 enum RunType { base, threshold, vo2max, anaerobic, sprint, free }
 
-enum RunSource { gps, manual }
+enum RunSource { gps, manual, imported }
 
 T _enumByName<T extends Enum>(List<T> values, Object? raw, T fallback) {
   if (raw is String) {

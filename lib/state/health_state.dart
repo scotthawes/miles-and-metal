@@ -100,7 +100,9 @@ mixin HealthState on FitCore {
   }
 
   Future<RunSession> healthSaveRun(RunSession run, {bool update = false}) async {
-    if (!hcWrite || run.migratedFrom != null) return run;
+    // Imported runs (GPX/TCX from other apps) are never written back: the
+    // source app owns that record, mirroring the migratedFrom guard.
+    if (!hcWrite || run.migratedFrom != null || run.source == RunSource.imported) return run;
     if (run.hcRecordId != null && !update) return run;
     final id = run.hcRecordId ?? 'gymmane-run-${run.start.millisecondsSinceEpoch}';
     final ok = await HealthMetrics.writeRun(
