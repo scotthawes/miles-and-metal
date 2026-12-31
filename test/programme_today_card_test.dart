@@ -4,6 +4,7 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/runs/intervals/interval_model.dart';
 import 'package:gymmane/runs/programmes/programme_model.dart';
 import 'package:gymmane/runs/ui/programme_today_card.dart';
+import 'package:gymmane/screens/home_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
@@ -100,6 +101,45 @@ void main() {
     expect(find.byKey(const ValueKey('programme-next-0')), findsOneWidget);
     expect(find.textContaining('Jan 4'), findsOneWidget);
     expect(find.textContaining('Easy + strides'), findsWidgets);
+  });
+
+  testWidgets('Home shows the signup CTA above the focus hero when no programme exists', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: const Scaffold(body: HomeScreen()),
+    ));
+    await settle(tester);
+
+    final cta = find.byKey(const ValueKey('programme-signup-cta'));
+    expect(cta, findsOneWidget, reason: 'no-programme users must see the signup path on Today');
+    final weekCard = find.text('THIS WEEK');
+    expect(weekCard, findsWidgets);
+    expect(tester.getTopLeft(cta).dy, lessThan(tester.getTopLeft(weekCard.first).dy),
+        reason: 'the programme section sits above the week card (and the focus hero when present)');
+    expect(find.text('5K'), findsWidgets, reason: 'goal choices are visible on the CTA');
+    expect(find.text('Marathon'), findsWidgets);
+  });
+
+  testWidgets('weekly-plan-only users do not get the no-programmes CTA', (tester) async {
+    final weekly = Programme(
+      id: myWeeklyPlanProgrammeId,
+      name: 'My weekly plan',
+      weeks: const [
+        ProgrammeWeek(days: {
+          3: [ProgrammeSlot.routine('r1')],
+        }),
+      ],
+    );
+    fit.saveProgramme(weekly);
+    fit.setActiveProgramme(myWeeklyPlanProgrammeId);
+
+    await pumpCard(tester, DateTime(2026, 12, 30, 9));
+
+    expect(find.byKey(const ValueKey('programme-signup-cta')), findsNothing);
   });
 
   testWidgets('a programme that starts later still shows on Today with its start date and first sessions', (tester) async {
