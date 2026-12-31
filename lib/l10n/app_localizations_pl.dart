@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2902,8 +2903,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get nothingToImport => 'Nic tu nie da się zaimportować';
 
   @override
-  String get aiStepCopy =>
-      'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta Soleus.';
+  String get aiStepCopy => 'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta Soleus.';
 
   @override
   String get aiStepAsk =>
@@ -3203,8 +3203,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odczytuje tylko liczbę kroków. Nie czyta nic innego i nigdy nie zapisuje w Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Twoje kroki zostają w telefonie. Soleus nigdy nie łączy się z internetem.';
+  String get stepsInfoLocal => 'Twoje kroki zostają w telefonie. Soleus nigdy nie łączy się z internetem.';
 
   @override
   String get stepsInfoOff => 'Możesz to wyłączyć w każdej chwili w Ustawieniach lub w Health Connect.';
@@ -8068,6 +8067,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return 'Tydzień $n z $total';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

@@ -2748,6 +2748,8 @@
   "@programmeWeeksRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeWeekOf": "Week {n} of {total}",
   "@programmeWeekOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveUp": "Move up",
   "programmeMoveDown": "Move down",
   "programmeRemoveSlot": "Remove session",

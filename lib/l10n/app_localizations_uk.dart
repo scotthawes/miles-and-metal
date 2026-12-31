@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2858,8 +2859,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importRoutines => 'Імпортувати програми';
 
   @override
-  String get importPasteHint =>
-      'Вставте програму сюди: поширену з Soleus, відповідь ШІ, JSON або CSV.';
+  String get importPasteHint => 'Вставте програму сюди: поширену з Soleus, відповідь ШІ, JSON або CSV.';
 
   @override
   String get pasteAction => 'Вставити';
@@ -3208,8 +3208,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Читає лише кількість кроків. Більше нічого не читає і нічого не пише в Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Кроки залишаються на телефоні. Soleus ніколи не підключається до інтернету.';
+  String get stepsInfoLocal => 'Кроки залишаються на телефоні. Soleus ніколи не підключається до інтернету.';
 
   @override
   String get stepsInfoOff => 'Можна вимкнути будь-коли в Налаштуваннях або в Health Connect.';
@@ -8062,6 +8061,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return 'Тиждень $n з $total';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

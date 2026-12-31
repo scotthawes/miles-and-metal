@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5460,8 +5461,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ladderTitle => '단계별 진행';
 
   @override
-  String get ladderHint =>
-      '쉬운 단계부터 어려운 단계 순으로 정렬하세요. 두 번 연속 8회 3세트를 해내면(느린 동작은 5회) Soleus이 다음 단계를 제안해요.';
+  String get ladderHint => '쉬운 단계부터 어려운 단계 순으로 정렬하세요. 두 번 연속 8회 3세트를 해내면(느린 동작은 5회) Soleus이 다음 단계를 제안해요.';
 
   @override
   String get ladderBuiltIn => '앱의 단계에서 시작해요. 단계를 추가, 삭제, 정렬하면 이 루틴만의 단계가 돼요.';
@@ -7763,6 +7763,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return '$total주 중 $n주';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

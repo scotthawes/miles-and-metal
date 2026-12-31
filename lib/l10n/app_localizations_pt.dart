@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1419,8 +1420,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get importBackup => 'Importar backup';
 
   @override
-  String get importHint =>
-      'Escolha um backup .json exportado do Soleus. Isso substituirá seus dados atuais.';
+  String get importHint => 'Escolha um backup .json exportado do Soleus. Isso substituirá seus dados atuais.';
 
   @override
   String get import => 'Importar';
@@ -2897,8 +2897,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nothingToImport => 'Não há nada aqui que o Soleus possa importar';
 
   @override
-  String get aiStepCopy =>
-      'Copie o pedido. Ele leva sua lista de exercícios e o formato que o Soleus lê.';
+  String get aiStepCopy => 'Copie o pedido. Ele leva sua lista de exercícios e o formato que o Soleus lê.';
 
   @override
   String get aiStepAsk =>
@@ -7962,6 +7961,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return 'Semana $n de $total';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

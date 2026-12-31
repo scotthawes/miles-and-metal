@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2940,8 +2941,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importRoutines => 'Импорт программ';
 
   @override
-  String get importPasteHint =>
-      'Вставь сюда программу: из Soleus, из ответа ИИ, в формате JSON или CSV.';
+  String get importPasteHint => 'Вставь сюда программу: из Soleus, из ответа ИИ, в формате JSON или CSV.';
 
   @override
   String get pasteAction => 'Вставить';
@@ -2985,8 +2985,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nothingToImport => 'Здесь нет ничего, что Soleus может импортировать';
 
   @override
-  String get aiStepCopy =>
-      'Скопируй запрос. В нём твой список упражнений и формат, который понимает Soleus.';
+  String get aiStepCopy => 'Скопируй запрос. В нём твой список упражнений и формат, который понимает Soleus.';
 
   @override
   String get aiStepAsk => 'Вставь его в любой ИИ и скажи, что нужно: дни в неделю, цель, сколько недель.';
@@ -3292,8 +3291,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Читает только число шагов. Больше ничего не читает и ничего не пишет в Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Шаги остаются на телефоне. Soleus никогда не подключается к интернету.';
+  String get stepsInfoLocal => 'Шаги остаются на телефоне. Soleus никогда не подключается к интернету.';
 
   @override
   String get stepsInfoOff => 'Можно отключить в любой момент в Настройках или в Health Connect.';
@@ -8202,6 +8200,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return 'Неделя $n из $total';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

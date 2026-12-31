@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -7986,6 +7987,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String programmeWeekOf(int n, int total) {
     return 'Woche $n von $total';
+  }
+
+  @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
   }
 
   @override

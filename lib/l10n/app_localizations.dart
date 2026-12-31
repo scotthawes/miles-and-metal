@@ -90,17 +90,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -14007,6 +14004,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week {n} of {total}'**
   String programmeWeekOf(int n, int total);
+
+  /// No description provided for @programmeLongRunGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Long run {from} → {to} min'**
+  String programmeLongRunGrowth(int from, int to);
 
   /// No description provided for @programmeMoveUp.
   ///
