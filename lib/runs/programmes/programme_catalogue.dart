@@ -35,6 +35,7 @@ class ProgrammeSetup {
     this.equipment = EquipmentTier.fullGym,
     this.startDate,
     this.familyId,
+    this.maintenanceLifts = false,
   });
 
   final ProgrammeGoalType goalType;
@@ -52,6 +53,12 @@ class ProgrammeSetup {
   final int maxSessionMinutes;
   final EquipmentTier equipment;
   final DateTime? startDate;
+
+  /// Running-goal opt-in: schedule up to two maintenance strength sessions
+  /// per week alongside the runs (subject to available-days clamps).
+  /// Hybrid goals always include lifts; this flag matters for running
+  /// goals, where the default remains run-only.
+  final bool maintenanceLifts;
 
   /// Optional preselected family id; when null the engine uses the top-ranked
   /// family for the goal.

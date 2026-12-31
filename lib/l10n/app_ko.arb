@@ -2063,6 +2063,7 @@
   "programmeMoveUp": "위로 이동",
   "programmeLongRunGrowth": "Long run {from} → {to} min",
   "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "programmeMaintenanceLifts": "Add maintenance lifts (up to 2/week)",
   "programmeMoveDown": "아래로 이동",
   "programmeRemoveSlot": "세션 삭제",
   "programmeWorkingSets": "작업 세트",

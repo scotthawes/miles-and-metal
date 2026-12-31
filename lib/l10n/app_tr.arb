@@ -2063,6 +2063,7 @@
   "programmeMoveUp": "Yukarı taşı",
   "programmeLongRunGrowth": "Long run {from} → {to} min",
   "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "programmeMaintenanceLifts": "Add maintenance lifts (up to 2/week)",
   "programmeMoveDown": "Aşağı taşı",
   "programmeRemoveSlot": "Oturumu kaldır",
   "programmeWorkingSets": "Çalışma setleri",

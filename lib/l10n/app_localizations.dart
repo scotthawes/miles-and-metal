@@ -14011,6 +14011,12 @@ abstract class AppLocalizations {
   /// **'Long run {from} → {to} min'**
   String programmeLongRunGrowth(int from, int to);
 
+  /// No description provided for @programmeMaintenanceLifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add maintenance lifts (up to 2/week)'**
+  String get programmeMaintenanceLifts;
+
   /// No description provided for @programmeMoveUp.
   ///
   /// In en, this message translates to:

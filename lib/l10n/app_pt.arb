@@ -2063,6 +2063,7 @@
   "programmeMoveUp": "Mover para cima",
   "programmeLongRunGrowth": "Long run {from} → {to} min",
   "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "programmeMaintenanceLifts": "Add maintenance lifts (up to 2/week)",
   "programmeMoveDown": "Mover para baixo",
   "programmeRemoveSlot": "Remover sessão",
   "programmeWorkingSets": "Séries de trabalho",
