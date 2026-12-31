@@ -51,10 +51,20 @@ void main() {
     expect(firstWeekStrength, inInclusiveRange(1, 2));
   });
 
-  test('toggle off keeps the previous run-only plan (regression guard)', () {
-    final r = fit.generateProgramme(setupFor(lifts: false), now: DateTime(2026, 12, 28));
+  test('toggle off keeps the previous run-only plan for other families (regression guard)', () {
+    final r = fit.generateProgramme(
+      setupFor(lifts: false, familyId: 'research-2q'),
+      now: DateTime(2026, 12, 28),
+    );
 
     expect(strengthSlots(r), 0);
+  });
+
+  test('80/20 always includes strength, even with maintenanceLifts false', () {
+    final r = fit.generateProgramme(setupFor(lifts: false), now: DateTime(2026, 12, 28));
+
+    expect(strengthSlots(r), greaterThan(0),
+        reason: 'mandatory for research-80-20 regardless of the opt-in flag');
   });
 
   test('run volume is unchanged by the lifts toggle', () {
@@ -80,7 +90,7 @@ void main() {
     }
   });
 
-  testWidgets('wizard for 80/20 defaults maintenance lifts ON and can toggle them off', (tester) async {
+  testWidgets('wizard for 80/20 shows lifts as fixed contents (no toggle) and preview includes them', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
@@ -97,18 +107,43 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
+    expect(find.byKey(const ValueKey('wizard-maintenance-lifts')), findsNothing,
+        reason: '80/20 lifts are mandatory contents, not a choice');
+    expect(find.byKey(const ValueKey('wizard-maintenance-lifts-fixed')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
+    await tester.tap(find.byKey(const ValueKey('wizard-preview')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Strength'), findsWidgets, reason: 'preview includes mandatory lifts');
+  });
+
+  testWidgets('wizard for 2Q defaults lifts OFF with a working toggle', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    final family = ProgrammeCatalogue.byId('research-2q')!;
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(
+        body: ProgrammeWizardSheet(
+          family: family,
+          initialGoalType: ProgrammeGoalType.running,
+          initialRunGoal: RunDistanceGoal.tenK,
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
     final toggle = find.byKey(const ValueKey('wizard-maintenance-lifts'));
     expect(toggle, findsOneWidget);
     await tester.ensureVisible(toggle);
     await tester.pumpAndSettle();
 
-    // Default ON for 80/20: preview contains a strength session.
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
     await tester.tap(find.byKey(const ValueKey('wizard-preview')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Strength'), findsWidgets, reason: 'default-on preview includes lifts');
+    expect(find.textContaining('Strength'), findsNothing, reason: 'default off: run-only preview');
 
-    // Back to setup, toggle off, preview again: no strength sessions.
     await tester.tap(find.byKey(const ValueKey('wizard-back-edit')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(toggle);
@@ -117,6 +152,6 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-preview')));
     await tester.tap(find.byKey(const ValueKey('wizard-preview')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Strength'), findsNothing, reason: 'toggled off: run-only preview');
+    expect(find.textContaining('Strength'), findsWidgets, reason: 'toggled on: lifts appear');
   });
 }

@@ -765,6 +765,11 @@ class ProgrammeGenerator {
         strengthDays = family.id == 'research-2q'
             ? (setup.level == ProgrammeLevel.advanced ? 2 : 1)
             : 2;
+      } else if (family.id == 'research-80-20') {
+        // Mandatory for this family: its catalogue/wizard copy promises
+        // maintenance lifts as programme contents, not an opt-in — users
+        // who pick 80/20 get strength sessions (subject to day clamps).
+        strengthDays = 2;
       } else if (setup.maintenanceLifts) {
         // Running goal with the wizard's maintenance-lifts opt-in (default
         // on for research-80-20, whose catalogue copy promises up to two

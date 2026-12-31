@@ -8211,6 +8211,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
 
   @override
+  String get programmeIncludesLifts => 'Includes up to 2 maintenance strength sessions/week';
+
+  @override
   String get programmeMoveUp => 'Выше';
 
   @override

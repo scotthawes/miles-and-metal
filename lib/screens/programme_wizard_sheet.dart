@@ -455,16 +455,21 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           ]),
           if (_goalType == ProgrammeGoalType.running) ...[
             const SizedBox(height: 8),
-            _choice(
-              key: const ValueKey('wizard-maintenance-lifts'),
-              gc: gc,
-              label: t.programmeMaintenanceLifts,
-              selected: _maintenanceLifts,
-              onTap: () => setState(() {
-                _maintenanceLifts = !_maintenanceLifts;
-                _preview = null;
-              }),
-            ),
+            if (widget.family.id == 'research-80-20')
+              Text(t.programmeIncludesLifts,
+                  key: const ValueKey('wizard-maintenance-lifts-fixed'),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary))
+            else
+              _choice(
+                key: const ValueKey('wizard-maintenance-lifts'),
+                gc: gc,
+                label: t.programmeMaintenanceLifts,
+                selected: _maintenanceLifts,
+                onTap: () => setState(() {
+                  _maintenanceLifts = !_maintenanceLifts;
+                  _preview = null;
+                }),
+              ),
           ],
         ],
         const SizedBox(height: 16),
