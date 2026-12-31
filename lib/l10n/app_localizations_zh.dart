@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4454,8 +4455,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutritionAboutLocalTitle => '一切都在你的手机上';
 
   @override
-  String get nutritionAboutLocal =>
-      '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 Soleus 的其他部分一样，一切都留在你的手机上。';
+  String get nutritionAboutLocal => '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 Soleus 的其他部分一样，一切都留在你的手机上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是测试版';
@@ -7458,6 +7458,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 周 / 共 $total 周';
+  }
+
+  @override
   String get programmeActivate => '启用';
 
   @override
@@ -7685,11 +7690,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return '第 $from–$to 周';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '第 $n 周 / 共 $total 周';
   }
 
   @override
@@ -12287,8 +12287,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nutritionAboutLocalTitle => '一切都在你的手機上';
 
   @override
-  String get nutritionAboutLocal =>
-      'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 Soleus 的其他部分一樣，一切都留在你的手機上。';
+  String get nutritionAboutLocal => 'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 Soleus 的其他部分一樣，一切都留在你的手機上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是測試版';
@@ -14409,6 +14408,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 週／共 $total 週';
+  }
+
+  @override
   String get programmeActivate => '啟用';
 
   @override
@@ -14636,11 +14640,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String programmeWeeksRange(int from, int to) {
     return '第 $from–$to 週';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '第 $n 週／共 $total 週';
   }
 
   @override

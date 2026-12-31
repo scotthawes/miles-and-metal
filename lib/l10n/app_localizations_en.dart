@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2858,8 +2859,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importRoutines => 'Import routines';
 
   @override
-  String get importPasteHint =>
-      'Paste a routine here: one shared from Soleus, an AI answer, JSON or CSV.';
+  String get importPasteHint => 'Paste a routine here: one shared from Soleus, an AI answer, JSON or CSV.';
 
   @override
   String get pasteAction => 'Paste';
@@ -2894,8 +2894,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nothingToImport => 'Nothing here Soleus can import';
 
   @override
-  String get aiStepCopy =>
-      'Copy the request. It carries your exercise list and the format Soleus reads.';
+  String get aiStepCopy => 'Copy the request. It carries your exercise list and the format Soleus reads.';
 
   @override
   String get aiStepAsk => 'Paste it into any AI and say what you want: days per week, goal, how many weeks.';
@@ -7697,6 +7696,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'Week $n of $total';
+  }
+
+  @override
   String get programmeActivate => 'Make active';
 
   @override
@@ -7926,11 +7930,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'Weeks $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'Week $n of $total';
   }
 
   @override

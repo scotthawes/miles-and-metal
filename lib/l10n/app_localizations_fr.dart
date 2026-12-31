@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3212,8 +3213,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lit seulement ton nombre de pas. Ne lit rien d’autre et n’écrit jamais dans Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Tes pas restent sur ton téléphone. Soleus ne se connecte jamais à internet.';
+  String get stepsInfoLocal => 'Tes pas restent sur ton téléphone. Soleus ne se connecte jamais à internet.';
 
   @override
   String get stepsInfoOff => 'Désactivable à tout moment dans les Réglages ou dans Health Connect.';
@@ -7758,6 +7758,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'Semaine $n sur $total';
+  }
+
+  @override
   String get programmeActivate => 'Activer';
 
   @override
@@ -7988,11 +7993,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'Semaines $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'Semaine $n sur $total';
   }
 
   @override
