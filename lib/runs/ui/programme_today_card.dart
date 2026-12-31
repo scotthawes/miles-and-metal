@@ -29,7 +29,12 @@ class ProgrammeTodayCard extends StatelessWidget {
         final programme = (current != null && current.programme.id != myWeeklyPlanProgrammeId)
             ? current.programme
             : (active != null && active.id != myWeeklyPlanProgrammeId ? active : null);
-        if (programme == null) return _signupCta(gc);
+        if (programme == null) {
+          // A weekly-plan-only user already has a plan; the no-programmes
+          // copy would be wrong for them.
+          if (fit.myWeeklyPlan != null) return const SizedBox.shrink();
+          return _signupCta(gc);
+        }
 
         final started = current != null;
         final weekIndex = current?.weekIndex ?? 0;
@@ -138,6 +143,28 @@ class ProgrammeTodayCard extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(t.programmeEmpty,
                         style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final goal in [
+                          t.programmeDistance5k,
+                          t.programmeDistance10k,
+                          t.programmeDistanceHalf,
+                          t.programmeDistanceMarathon,
+                        ])
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: gc.bgRaised2,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                            child: Text(goal,
+                                style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
+                          ),
+                      ],
+                    ),
                   ],
                 ),
               ),
