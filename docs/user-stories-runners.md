@@ -2,7 +2,8 @@
 
 Segmented runner stories for Soleus, companion to
 [user-stories.md](user-stories.md) (which remains the general inventory;
-IDs like US-R1/US-D3 refer to it).
+IDs like US-R1/US-D3 refer to it). Testable requirements derived from
+these stories live in [requirements-runners.md](requirements-runners.md).
 
 Tags follow the main document: **shipped** (implemented + tested/working
 code path), **partial** (code exists, device pass or slice outstanding),
