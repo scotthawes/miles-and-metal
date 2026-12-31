@@ -65,8 +65,7 @@ mixin GymPassState on FitCore {
     gymPasses.clear();
     final raw = data['passes'];
     if (raw is List) {
-      gymPasses.addAll(raw
-          .map((e) => GymPass.fromJson((e as Map).cast<String, dynamic>()))
+      gymPasses.addAll(salvageListOf(raw, GymPass.fromJson)
           .map((p) => p.photo && restored != null && restored[p.code] != null
               ? p.copyWith(code: restored[p.code])
               : p)

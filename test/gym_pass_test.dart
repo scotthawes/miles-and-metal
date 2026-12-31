@@ -17,6 +17,31 @@ import 'package:gymmane/widgets/gym_pass_card.dart';
 import 'package:gymmane/widgets/photo_crop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+void _gymPassSalvageTests() {
+  test('a drifted gym pass decodes with defaults', () {
+    final p = GymPass.fromJson({'id': 7, 'n': 'Gym', 'c': 'CODE1', 'h': '3'});
+    expect(p.id, '7');
+    expect(p.code, 'CODE1');
+    expect(p.hue, 3);
+  });
+
+  test('one malformed pass entry does not abort the load', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.addGymPass(name: 'Good', code: 'GOOD');
+    fit.persistNow();
+    final data = Store.instance.load();
+    (data['passes'] as List).add({'id': 'bad', 'c': 99});
+    (data['passes'] as List).add('junk');
+    Store.instance.save(data);
+
+    fit.loadFromStore();
+
+    expect(fit.gymPasses.map((p) => p.code), containsAll(['GOOD', '99']));
+  });
+}
+
 Uint8List _qrPixels(String data, int side) {
   final rgba = Uint8List(side * side * 4)..fillRange(0, side * side * 4, 255);
   final quiet = side * 0.1;
@@ -34,6 +59,8 @@ Uint8List _qrPixels(String data, int side) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  _gymPassSalvageTests();
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
