@@ -465,10 +465,7 @@ class _DaySheet extends StatelessWidget {
                 style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
             _DayRuns(date: date),
             const SizedBox(height: 14),
-            if (s == null) ...[
-              if (TrainingLog.instance.activitiesOn(date).isEmpty)
-                Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary)),
-            ] else ...[
+            if (s != null) ...[
               Row(children: [
                 Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                 const SizedBox(width: 10),
@@ -483,21 +480,27 @@ class _DaySheet extends StatelessWidget {
               const SizedBox(height: 16),
               Text(t.tapToEdit, style: AppTheme.s(11, color: gc.textTertiary)),
               const SizedBox(height: 10),
-              for (final logged in allOnDay) ...[
-                _sessionHeader(context, gc, logged),
-                if (TrainingLog.instance.kindOfSession(logged) == ActivityKind.strength)
-                  for (final ex in [...logged.exercises]) _loggedRow(context, gc, logged, ex)
-                else
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      '${t.kindCardio} · ${logged.exercises.map((e) => t.catalogName(e.id, e.name)).join(' · ')}',
-                      style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textSecondary),
-                    ),
-                  ),
-                const SizedBox(height: 6),
-              ],
             ],
+            // Session rows render even when daySummary is null (cardio-only
+            // day): previously they were inside the strength-summary branch,
+            // so a cardio-only logged session had no header — and therefore
+            // no delete affordance — anywhere in this sheet.
+            for (final logged in allOnDay) ...[
+              _sessionHeader(context, gc, logged),
+              if (TrainingLog.instance.kindOfSession(logged) == ActivityKind.strength)
+                for (final ex in [...logged.exercises]) _loggedRow(context, gc, logged, ex)
+              else
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    '${t.kindCardio} · ${logged.exercises.map((e) => t.catalogName(e.id, e.name)).join(' · ')}',
+                    style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textSecondary),
+                  ),
+                ),
+              const SizedBox(height: 6),
+            ],
+            if (s == null && TrainingLog.instance.activitiesOn(date).isEmpty)
+              Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary)),
             if (!fit.isSessionActive && !_isFuture) ...[
               const SizedBox(height: 14),
               GhostButton(
