@@ -135,10 +135,13 @@ Each persona exists only where a concrete feature path in the code serves it.
   (`lib/services/backup_zip.dart`); drifted fields cannot abort a restore
   mid-apply; legacy run files are salvaged, unreadable ones quarantined,
   never deleted (`lib/runs/store/run_store.dart`).
-- **US-D3 (missing).** As a data owner, I want to import GPX/TCX routes from
-  other apps the way I export them — acceptance: n/a today (GPX is
-  export-only; no TCX parser exists in `lib/`). Proposed as a new issue
-  (see Gap analysis).
+- **US-D3 (shipped, #66).** As a data owner, I want to import GPX/TCX routes from
+  other apps the way I export them — acceptance: GPX trackpoints (incl.
+  `gpxtpx:hr`) and TCX laps import into `RunSession` (lap splits when present),
+  malformed points skipped individually, truncated documents keep their
+  complete prefix, and imported runs are never written back to Health
+  Connect (`lib/runs/import/run_import.dart`, #64). Device file-pick pass
+  outstanding.
 
 ## Journey 6 — Day-to-day surfaces
 
@@ -169,15 +172,12 @@ Nothing here requires new product invention beyond the listed items.
 | Sleep card device pass incl. revoked permission | US-S1 | #11 |
 | Onboarding/first-run human review | US-X3 | #12 (blocked) |
 | CI `pull_request` runs never fire (no merge gate in CI) | all journeys' assurance | #42 (owner settings + prepared patch) |
-| Dependabot disabled; SDK-blocked majors (app_settings 9, notifications 23, video_player 2.14, audioplayers 6.8) | US-E1/US-X1 longevity | #43 (plan posted; awaiting SDK decision; file_picker/share_plus already migrated in #54) |
+| Dependabot disabled; SDK-blocked majors (app_settings 9, notifications 23, video_player 2.14, audioplayers 6.8) | US-E1/US-X1 longevity | #43 (majors executed as stacked PRs #59–#63 on Flutter 3.50.4 and merged into their stacked bases, but **not yet on main** — main still pins Dart ^3.11.5 and the old majors at last check; CI pin line also outstanding. file_picker/share_plus migrated in #54) |
 | home_widget bump landing on main + widget smoke check | US-X1 | commit `c12ada9` on `agent/deps-minor` (merged into stacked base after #49 landed, so not on main at last check) |
-| GPX/TCX import | US-D3 | **proposed new issue** (below) |
+| GPX/TCX import | US-D3 | shipped via #66 (#64); device file-pick pass outstanding |
 | Strava/upload connectivity | US-E4 | missing by design (no INTERNET permission); revisit only via privacy-model decision — not proposed |
 
-### Proposed new issue
+### Resolved since first writing
 
-- **GPX/TCX import for runs** — parse GPX 1.1 trackpoints (and TCX course/
-  activity laps where present) into `RunSession` (route, splits by 1 km,
-  HR/elevation when present), reusing the exporter's coordinate conventions
-  inversely; defensive per-point parsing in the style of the FitNotes/GPX
-  export parsers. Filed as #64 and linked from this document's PR.
+- **GPX/TCX import for runs** — shipped via #66 (#64): GPX trackpoints and
+  TCX laps import into `RunSession` with defensive per-point parsing.
