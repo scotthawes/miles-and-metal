@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2867,8 +2868,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get importRoutines => 'Routines importeren';
 
   @override
-  String get importPasteHint =>
-      'Plak hier een routine: gedeeld vanuit Soleus, een AI-antwoord, JSON of CSV.';
+  String get importPasteHint => 'Plak hier een routine: gedeeld vanuit Soleus, een AI-antwoord, JSON of CSV.';
 
   @override
   String get pasteAction => 'Plakken';
@@ -7737,6 +7737,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'Week $n van $total';
+  }
+
+  @override
   String get programmeActivate => 'Activeren';
 
   @override
@@ -7967,11 +7972,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'Weken $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'Week $n van $total';
   }
 
   @override

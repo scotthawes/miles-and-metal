@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2843,8 +2844,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importRoutines => 'استيراد روتينات';
 
   @override
-  String get importPasteHint =>
-      'الصق روتينًا هنا: مشارك من Soleus أو رد من ذكاء اصطناعي أو JSON أو CSV.';
+  String get importPasteHint => 'الصق روتينًا هنا: مشارك من Soleus أو رد من ذكاء اصطناعي أو JSON أو CSV.';
 
   @override
   String get pasteAction => 'لصق';
@@ -7728,6 +7728,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'الأسبوع $n من $total';
+  }
+
+  @override
   String get programmeActivate => 'تفعيل';
 
   @override
@@ -7955,11 +7960,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'الأسابيع $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'الأسبوع $n من $total';
   }
 
   @override

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -7519,6 +7520,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '$total週中 $n週目';
+  }
+
+  @override
   String get programmeActivate => '有効にする';
 
   @override
@@ -7746,11 +7752,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return '$from–$to週';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '$total週中 $n週目';
   }
 
   @override
