@@ -7728,6 +7728,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'الأسبوع $n من $total';
+  }
+
+  @override
   String get programmeActivate => 'تفعيل';
 
   @override
@@ -7955,11 +7960,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'الأسابيع $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'الأسبوع $n من $total';
   }
 
   @override

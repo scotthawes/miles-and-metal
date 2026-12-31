@@ -7731,6 +7731,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'Hafta $n / $total';
+  }
+
+  @override
   String get programmeActivate => 'Etkinleştir';
 
   @override
@@ -7959,11 +7964,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'Haftalar $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'Hafta $n / $total';
   }
 
   @override

@@ -7458,6 +7458,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 周 / 共 $total 周';
+  }
+
+  @override
   String get programmeActivate => '启用';
 
   @override
@@ -7685,11 +7690,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return '第 $from–$to 周';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '第 $n 周 / 共 $total 周';
   }
 
   @override
@@ -14413,6 +14413,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '第 $n 週／共 $total 週';
+  }
+
+  @override
   String get programmeActivate => '啟用';
 
   @override
@@ -14640,11 +14645,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String programmeWeeksRange(int from, int to) {
     return '第 $from–$to 週';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '第 $n 週／共 $total 週';
   }
 
   @override

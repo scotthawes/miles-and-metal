@@ -57,7 +57,7 @@ walk→run [evidenced-module: programme generator]; no account, works offline
   clock — AC: interval steps advance on time/distance incl. sparse ticks
   (`interval_runner.dart`, overshoot carried); cues tested; device pass
   outstanding (#3/#6).
-- **US-5K2 (shipped, = US-P1).** As a beginner, I want a structured starter
+- **US-5K2 (partial-UX-hidden, = US-P1; fixed by #76 pending merge).** As a beginner, I want a structured starter
   plan that builds gradually, so week 1 feels doable — AC: programme
   generator produces phased weeks (`programme_generator.dart`), Today shows
   the next session (US-P2).
@@ -115,7 +115,7 @@ cues], export plan/run to coach [evidenced: pack export, GPX/FIT].
 
 ### Stories
 
-- **US-HM1 (shipped, = US-P1/P2).** As a half-marathon builder, I want a
+- **US-HM1 (partial-UX-hidden, = US-P1/P2; fixed by #76 pending merge).** As a half-marathon builder, I want a
   phased plan with a progressing long run and taper weeks, shown as a week
   schedule, so the build is legible at a glance — AC: generator emits
   base/build/peak/taper with taper volume factors
@@ -157,7 +157,7 @@ non-slot days free — schedule tests], PB tracking [missing].
   long intervals with target bands and cues, so MP feel is trained
   precisely — AC: interval steps carry pace targets + zones
   (`interval_model.dart` StepTarget, `interval_names.dart:26-32`).
-- **US-M2 (shipped, = US-HM1).** As a marathoner, I want a peak→taper
+- **US-M2 (partial-UX-hidden, = US-HM1; fixed by #76 pending merge).** As a marathoner, I want a peak→taper
   structure with reduced volume late in the plan, so I arrive fresh — AC:
   generator taper phases/volume factors (`programme_generator.dart:622-665`).
 - **US-M3 (missing).** As a marathoner, I want shoe mileage tracked so

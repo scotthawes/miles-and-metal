@@ -7531,6 +7531,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return '$total주 중 $n주';
+  }
+
+  @override
   String get programmeActivate => '활성화';
 
   @override
@@ -7758,11 +7763,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return '$from–$to주';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return '$total주 중 $n주';
   }
 
   @override

@@ -52,10 +52,12 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: riseAll([
             _topBar(gc),
-            if (fit.activeProgramme != null) ...[
-              const SizedBox(height: 14),
-              const ProgrammeTodayCard(),
-            ],
+            // Always in the tree: with no programme it renders the signup
+            // CTA, so programme sign-up is visible on Today instead of
+            // hidden behind the programmes route. (Previously gated on
+            // activeProgramme != null, which made the CTA unreachable.)
+            const SizedBox(height: 14),
+            const ProgrammeTodayCard(),
             const SizedBox(height: 20),
             if (today.isNotEmpty ||
                 fit.showFocus ||

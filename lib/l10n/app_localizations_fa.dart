@@ -7661,6 +7661,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String programmeWeekOf(int n, int total) {
+    return 'هفته $n از $total';
+  }
+
+  @override
   String get programmeActivate => 'فعال‌سازی';
 
   @override
@@ -7890,11 +7895,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String programmeWeeksRange(int from, int to) {
     return 'هفته‌های $from–$to';
-  }
-
-  @override
-  String programmeWeekOf(int n, int total) {
-    return 'هفته $n از $total';
   }
 
   @override

@@ -2668,6 +2668,8 @@
   "@programmeWeekCount": {"placeholders": {"n": {"type": "int"}}},
   "programmeWeek": "Week {n}",
   "@programmeWeek": {"placeholders": {"n": {"type": "int"}}},
+  "programmeWeekOf": "Week {week} of {total}",
+  "@programmeWeekOf": {"placeholders": {"week": {"type": "int"}, "total": {"type": "int"}}},
   "programmeActivate": "Make active",
   "programmeEmpty": "No programmes yet. Set one up from the catalogue or import a pack.",
   "programmeMissing": "Session not found",

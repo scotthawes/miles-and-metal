@@ -13555,6 +13555,12 @@ abstract class AppLocalizations {
   /// **'Week {n}'**
   String programmeWeek(int n);
 
+  /// No description provided for @programmeWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of {total}'**
+  String programmeWeekOf(int n, int total);
+
   /// No description provided for @programmeActivate.
   ///
   /// In en, this message translates to:
@@ -13998,12 +14004,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weeks {from}–{to}'**
   String programmeWeeksRange(int from, int to);
-
-  /// No description provided for @programmeWeekOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Week {n} of {total}'**
-  String programmeWeekOf(int n, int total);
 
   /// No description provided for @programmeLongRunGrowth.
   ///
