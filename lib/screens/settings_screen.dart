@@ -293,7 +293,7 @@ class SettingsScreen extends StatelessWidget {
                     (v) => fit.setWeightStep(double.parse(v)),
                     rowHint: t.weightStepHint,
                   ),
-                  if (!fit.adaptiveOn)
+                  if (!fit.adaptiveOn && !fit.programmeAdaptiveActive)
                     _choiceRow(
                       context,
                       gc,
@@ -309,6 +309,7 @@ class SettingsScreen extends StatelessWidget {
                       hint: t.autoProgressHint,
                       rowHint: t.autoProgressRowHint,
                     ),
+                  if (!fit.programmeAdaptiveActive)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () async {
@@ -333,7 +334,7 @@ class SettingsScreen extends StatelessWidget {
                     child: _prefRow(gc, PhosphorIconsRegular.trendUp, t.adaptiveSetting,
                         TinySwitch(on: fit.adaptiveOn), hint: t.adaptiveRowHint),
                   ),
-                  if (fit.adaptiveOn)
+                  if (fit.adaptiveOn && !fit.programmeAdaptiveActive)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => showAdaptiveSheet(context),

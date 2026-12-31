@@ -7,6 +7,26 @@ mixin AdaptiveFlags on FitCore {
 
   bool adaptiveFor(String exerciseId) => adaptiveOn && !adaptiveOptOut.contains(exerciseId);
 
+  /// During an active programme the programme sets everything: adaptive
+  /// scaling follows programme rules (met/missed scale, lift progression)
+  /// regardless of the user-facing adaptive toggle or per-exercise
+  /// opt-outs. Off-programme, the user toggles keep their old meaning.
+  bool get programmeAdaptiveActive => activeProgramme != null;
+
+  bool _isActiveProgrammeRoutine(String? routineId) {
+    if (routineId == null) return false;
+    final programme = activeProgramme;
+    if (programme == null) return false;
+    return programme.weeks.any(
+      (week) => week.days.values.any(
+        (slots) => slots.any((slot) => slot.routineId == routineId),
+      ),
+    );
+  }
+
+  bool _adaptiveEligible(String exerciseId, {required bool programmeContext}) =>
+      programmeContext || adaptiveFor(exerciseId);
+
   void setAdaptive(bool on) {
     adaptiveOn = on;
     _persist();
@@ -87,7 +107,7 @@ mixin ProgressionState
     if (weekIndex < 0 || weekIndex >= programme.weeks.length) return null;
     final base = programme.weeks[weekIndex].targetKm;
     if (base == null) return null;
-    final scale = adaptiveOn
+    final scale = (adaptiveOn || programme.id == activeProgrammeId)
         ? ((programmeAdaptive[programme.id]?['scale'] as num?)?.toDouble() ?? 1.0)
         : 1.0;
     return ((base * scale) * 10).round() / 10;
@@ -138,7 +158,7 @@ mixin ProgressionState
   /// future normal weeks back. Recovery/deload/taper weeks keep their planned
   /// reduced target and never change the scale.
   void syncProgrammeRunningAdaptive({DateTime? now}) {
-    if (!adaptiveOn || !trainsDistance) return;
+    if ((!adaptiveOn && !programmeAdaptiveActive) || !trainsDistance) return;
     final programme = activeProgramme;
     if (programme == null || programme.weeks.isEmpty) return;
     final start = programme.startDate;
@@ -238,7 +258,8 @@ mixin ProgressionState
   /// Updates future non-manual strength slot targets in a programme after the
   /// existing adaptive lifting rule has advanced the routine default.
   void propagateAdaptiveLiftToProgramme(ProgrammeSlotRef? ref, LoggedSession entry) {
-    if (ref == null || !adaptiveOn || !trainsLift) return;
+    final programmeContext = ref != null && ref.programmeId == activeProgrammeId;
+    if (ref == null || (!adaptiveOn && !programmeContext) || !trainsLift) return;
     final routineId = entry.routineId;
     if (routineId == null) return;
     final routine = routineById(routineId);
@@ -246,7 +267,10 @@ mixin ProgressionState
     if (routine == null || programme == null) return;
     final updated = <String, List<PlannedSet>>{};
     for (final exercise in entry.exercises) {
-      if (!adaptiveFor(exercise.id) || !routine.exerciseIds.contains(exercise.id)) continue;
+      if (!_adaptiveEligible(exercise.id, programmeContext: programmeContext) ||
+          !routine.exerciseIds.contains(exercise.id)) {
+        continue;
+      }
       final mode = modeOf(exercise.id);
       if (mode == 'cardio' || mode == 'time') continue;
       final planned = routine.plan[exercise.id];
@@ -412,11 +436,16 @@ mixin ProgressionState
 
   void applyAdaptive(LoggedSession entry) {
     final id = entry.routineId;
-    if (id == null || entry.deload || !adaptiveOn || !trainsLift) return;
+    final programmeContext = _isActiveProgrammeRoutine(id);
+    if (id == null || entry.deload || (!adaptiveOn && !programmeContext) || !trainsLift) return;
     final r = routineById(id);
     if (r == null) return;
     for (final ex in entry.exercises) {
-      if (!adaptiveFor(ex.id) || !r.exerciseIds.contains(ex.id) || !ex.hadTarget) continue;
+      if (!_adaptiveEligible(ex.id, programmeContext: programmeContext) ||
+          !r.exerciseIds.contains(ex.id) ||
+          !ex.hadTarget) {
+        continue;
+      }
       final mode = modeOf(ex.id);
       if (mode == 'cardio' || mode == 'time') continue;
       final target = LiftTarget(reps: ex.targetReps!, loadKg: ex.targetWeight ?? 0);
