@@ -14017,6 +14017,12 @@ abstract class AppLocalizations {
   /// **'Add maintenance lifts (up to 2/week)'**
   String get programmeMaintenanceLifts;
 
+  /// No description provided for @programmeIncludesLifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes up to 2 maintenance strength sessions/week'**
+  String get programmeIncludesLifts;
+
   /// No description provided for @programmeMoveUp.
   ///
   /// In en, this message translates to:
