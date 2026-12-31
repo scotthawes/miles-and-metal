@@ -136,6 +136,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('wizard-preview')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Strength'), findsWidgets, reason: 'preview includes mandatory lifts');
+    expect(find.textContaining('lifts per week'), findsNothing,
+        reason: 'no fixed weekly lifts count is promised anywhere');
+    expect(find.textContaining('2 lifts'), findsNothing);
+    expect(find.textContaining('Strength A'), findsWidgets,
+        reason: 'actual generated strength sessions are listed');
   });
 
   testWidgets('2Q wizard preview is run-only (family definition)', (tester) async {

@@ -8069,10 +8069,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
+  String get programmeMaintenanceLifts => 'Maintenance lifts are scheduled by the programme';
 
   @override
-  String get programmeIncludesLifts => 'Includes up to 2 maintenance strength sessions/week';
+  String get programmeIncludesLifts => 'Includes maintenance strength sessions scheduled by the programme';
 
   @override
   String get programmeMoveUp => 'Вище';

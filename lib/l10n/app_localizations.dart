@@ -14014,13 +14014,13 @@ abstract class AppLocalizations {
   /// No description provided for @programmeMaintenanceLifts.
   ///
   /// In en, this message translates to:
-  /// **'Add maintenance lifts (up to 2/week)'**
+  /// **'Maintenance lifts are scheduled by the programme'**
   String get programmeMaintenanceLifts;
 
   /// No description provided for @programmeIncludesLifts.
   ///
   /// In en, this message translates to:
-  /// **'Includes up to 2 maintenance strength sessions/week'**
+  /// **'Includes maintenance strength sessions scheduled by the programme'**
   String get programmeIncludesLifts;
 
   /// No description provided for @programmeMoveUp.

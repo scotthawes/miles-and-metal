@@ -266,13 +266,13 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
                 }),
               ),
           ]),
-          // Contents are fixed by the focus choice above: Both always
-          // includes lifts (subject to day clamps); Running-only never does.
-          // There is no per-feature opt-out downstream of this choice.
+          // Contents are determined by the programme from level+goal:
+          // strength sessions appear exactly as generated (day-clamped
+          // as-is); no fixed weekly count is promised here.
           if (widget.family.id == 'research-80-20' || widget.family.kind == ProgrammeFamilyKind.hybrid) ...[
             const SizedBox(height: 8),
             Text(
-              '${t.programmeLiftsCount(2)} ${t.programmePerWeek}',
+              t.programmeIncludesLifts,
               key: const ValueKey('wizard-focus-contents'),
               style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
             ),
@@ -328,10 +328,11 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   String _perWeekSummary(GeneratedWeekPreview? week) {
     if (week == null) return '';
     final runs = week.sessions.where((session) => session.kind == 'run').length;
-    final lifts = week.sessions.length - runs;
+    // Actual scheduled sessions are listed per week below (Strength A/B
+    // as generated); the summary states run volume only, never a
+    // promised weekly lifts count.
     final parts = <String>[
       if (runs > 0) t.programmeRunsCount(runs),
-      if (lifts > 0) t.programmeLiftsCount(lifts),
     ];
     if (parts.isEmpty) return '';
     return '${parts.join(' + ')} ${t.programmePerWeek}';
