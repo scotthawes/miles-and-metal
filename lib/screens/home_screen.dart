@@ -59,9 +59,13 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const ProgrammeTodayCard(),
             const SizedBox(height: 20),
+            // During a real active programme the programme card above sets
+            // today; the hero's suggested focus (e.g. habit-based Pull Day)
+            // would contradict it. The factual today summary still shows.
             if (today.isNotEmpty ||
-                fit.showFocus ||
-                fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
+                (!fit.hasOtherActiveProgramme &&
+                    (fit.showFocus ||
+                        fit.todayRoutine?.exerciseIds.isNotEmpty == true))) ...[
               ScrollAway(
                 radius: 26,
                 child: today.isNotEmpty

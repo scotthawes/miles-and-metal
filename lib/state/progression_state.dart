@@ -7,23 +7,6 @@ mixin AdaptiveFlags on FitCore {
 
   bool adaptiveFor(String exerciseId) => adaptiveOn && !adaptiveOptOut.contains(exerciseId);
 
-  /// During an active programme the programme sets everything: adaptive
-  /// scaling follows programme rules (met/missed scale, lift progression)
-  /// regardless of the user-facing adaptive toggle or per-exercise
-  /// opt-outs. Off-programme, the user toggles keep their old meaning.
-  bool get programmeAdaptiveActive => activeProgramme != null;
-
-  bool _isActiveProgrammeRoutine(String? routineId) {
-    if (routineId == null) return false;
-    final programme = activeProgramme;
-    if (programme == null) return false;
-    return programme.weeks.any(
-      (week) => week.days.values.any(
-        (slots) => slots.any((slot) => slot.routineId == routineId),
-      ),
-    );
-  }
-
   bool _adaptiveEligible(String exerciseId, {required bool programmeContext}) =>
       programmeContext || adaptiveFor(exerciseId);
 
@@ -42,6 +25,23 @@ mixin AdaptiveFlags on FitCore {
 
 mixin ProgressionState
     on FitCore, LibraryState, SettingsState, RoutinesState, AdaptiveFlags, TrainingProfile, ProgrammeState {
+  /// During an active programme the programme sets everything: adaptive
+  /// scaling follows programme rules (met/missed scale, lift progression)
+  /// regardless of the user-facing adaptive toggle or per-exercise
+  /// opt-outs. Off-programme, the user toggles keep their old meaning.
+  bool get programmeAdaptiveActive => activeProgramme != null;
+
+  bool _isActiveProgrammeRoutine(String? routineId) {
+    if (routineId == null) return false;
+    final programme = activeProgramme;
+    if (programme == null) return false;
+    return programme.weeks.any(
+      (week) => week.days.values.any(
+        (slots) => slots.any((slot) => slot.routineId == routineId),
+      ),
+    );
+  }
+
   /// The routine exercises the engine can advance: the lift-mode ones the
   /// routines plan, named and sorted for the opt-out list.
   List<String> get adaptiveCandidates {

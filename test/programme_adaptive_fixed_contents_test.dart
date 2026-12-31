@@ -179,7 +179,6 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text(t.adaptiveSetting));
     expect(find.text(t.adaptiveSetting), findsNothing,
         reason: 'no user adaptive toggle during an active programme');
     expect(find.text(t.adaptiveOptOutTitle), findsNothing,
