@@ -7698,6 +7698,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
+
+  @override
   String get programmeMoveUp => '上移';
 
   @override
@@ -14651,6 +14654,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String programmeLongRunGrowth(int from, int to) {
     return 'Long run $from → $to min';
   }
+
+  @override
+  String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
 
   @override
   String get programmeMoveUp => '上移';

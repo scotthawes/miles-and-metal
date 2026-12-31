@@ -57,6 +57,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   int _currentRunDays = 0;
   int? _longDay;
   final Set<int> _strengthDays = {};
+  late bool _maintenanceLifts;
   int _maxSession = 75;
   final TextEditingController _raceMinutes = TextEditingController();
   final TextEditingController _raceDistance = TextEditingController();
@@ -87,6 +88,10 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           : ProgrammeGoalType.running;
     }
     _runGoal = widget.initialRunGoal;
+    // 80/20's catalogue copy promises up to two maintenance strength days,
+    // so its wizard defaults the lifts toggle ON; other running families
+    // stay run-only unless the user opts in.
+    _maintenanceLifts = family.id == 'research-80-20';
     final suggestion = fit.suggestProgrammeSetup(now: DateTime.now());
     _level = suggestion.level;
     _currentRunDays = suggestion.currentRunDaysPerWeek;
@@ -273,6 +278,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
       equipment: _equipment,
       startDate: _startDate,
       familyId: widget.family.id,
+      maintenanceLifts: _goalType == ProgrammeGoalType.running && _maintenanceLifts,
     );
   }
 
@@ -447,6 +453,19 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
                 }),
               ),
           ]),
+          if (_goalType == ProgrammeGoalType.running) ...[
+            const SizedBox(height: 8),
+            _choice(
+              key: const ValueKey('wizard-maintenance-lifts'),
+              gc: gc,
+              label: t.programmeMaintenanceLifts,
+              selected: _maintenanceLifts,
+              onTap: () => setState(() {
+                _maintenanceLifts = !_maintenanceLifts;
+                _preview = null;
+              }),
+            ),
+          ],
         ],
         const SizedBox(height: 16),
         _sectionLabel(gc, t.programmeExperience),

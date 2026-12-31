@@ -2407,6 +2407,7 @@
   "programmeMoveUp": "Subir",
   "programmeLongRunGrowth": "Long run {from} → {to} min",
   "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "programmeMaintenanceLifts": "Add maintenance lifts (up to 2/week)",
   "programmeMoveDown": "Bajar",
   "programmeRemoveSlot": "Quitar sesión",
   "programmeWorkingSets": "Series efectivas",

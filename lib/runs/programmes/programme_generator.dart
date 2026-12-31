@@ -750,7 +750,8 @@ class ProgrammeGenerator {
     if (family.id == 'research-3q2l') {
       runDays = 3;
       qualityCount = 2;
-      strengthDays = setup.goalType == ProgrammeGoalType.hybrid ? 2 : 0;
+      strengthDays =
+          setup.goalType == ProgrammeGoalType.hybrid || setup.maintenanceLifts ? 2 : 0;
     } else {
       runDays = _runDaysFor(level: setup.level, goal: runGoal);
       if (family.id == 'research-2q') {
@@ -764,6 +765,12 @@ class ProgrammeGenerator {
         strengthDays = family.id == 'research-2q'
             ? (setup.level == ProgrammeLevel.advanced ? 2 : 1)
             : 2;
+      } else if (setup.maintenanceLifts) {
+        // Running goal with the wizard's maintenance-lifts opt-in (default
+        // on for research-80-20, whose catalogue copy promises up to two
+        // maintenance strength days): subject to the available-days
+        // clamps below, which warn when they reduce it.
+        strengthDays = 2;
       } else {
         strengthDays = 0;
       }

@@ -7771,6 +7771,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
+
+  @override
   String get programmeMoveUp => '위로 이동';
 
   @override

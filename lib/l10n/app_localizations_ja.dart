@@ -7760,6 +7760,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get programmeMaintenanceLifts => 'Add maintenance lifts (up to 2/week)';
+
+  @override
   String get programmeMoveUp => '上へ移動';
 
   @override
