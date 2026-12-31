@@ -353,7 +353,19 @@ class ProgrammeGenerator {
       final strengthDays = schedule.strengthDays;
 
       final baseWeeklyKm = _baseWeeklyKm(setup, family);
-      final maxWeeklyKm = baseWeeklyKm * 1.25;
+      final goalWeeklyKm = _goalTableKm(setup, family);
+      final maxWeeklyKm = goalWeeklyKm * 1.25;
+      // Progressive base: week 1 starts at the fitness-clamped base, and the
+      // base ramps linearly to the goal table value by the last pre-taper
+      // week. Phase volume factors (incl. recovery cutbacks and taper) then
+      // apply on top of the ramped base each week.
+      final taperStart = specs.indexWhere((s) => s.phase == 'Taper');
+      final rampDenom = (taperStart < 0 ? specs.length : taperStart) - 1;
+      double rampedBase(int wi) {
+        if (setup.currentWeeklyRunKm <= 0 || rampDenom <= 0) return goalWeeklyKm;
+        final t = (wi.clamp(0, rampDenom)) / rampDenom;
+        return baseWeeklyKm + (goalWeeklyKm - baseWeeklyKm) * t;
+      }
       final strengthByPhase = <String, List<_DayRoutine>>{};
       final strengthExercises = _maintenanceExercises();
       final strengthRoles = strengthDays.isEmpty
@@ -363,8 +375,8 @@ class ProgrammeGenerator {
       for (var wi = 0; wi < specs.length; wi++) {
         final spec = specs[wi];
         final factor = spec.volumeFactor;
-        final weeklyKm = math.min(maxWeeklyKm, baseWeeklyKm * factor);
-        final shares = _runShares(family, runRoles, qualityRoles, easyRoles);
+        final weeklyKm = math.min(maxWeeklyKm, rampedBase(wi) * factor);
+        final shares = _runShares(family, runRoles, qualityRoles, easyRoles, runGoal: setup.runGoal);
         final days = <int, List<ProgrammeSlot>>{};
         final previews = <GeneratedSessionPreview>[];
         var targetKm = 0.0;
@@ -377,7 +389,22 @@ class ProgrammeGenerator {
           final roleKm = math.max(1.5, weeklyKm * share);
           final pace = _paceSec(role.kind, setup);
           var minutes = ((roleKm * pace) / 60).round();
-          final maxMinutes = math.max(10, setup.maxSessionMinutes);
+          // The long run is exempt from the generic session cap up to a
+          // goal-based ceiling, otherwise marathon/HM long runs can never
+          // reach goal scale under the default 75-minute cap.
+          final maxMinutes = math.max(
+            10,
+            role.kind == _RunKind.longRun
+                ? math.max(
+                    setup.maxSessionMinutes,
+                    switch (setup.runGoal) {
+                      RunDistanceGoal.marathon => 180,
+                      RunDistanceGoal.halfMarathon => 120,
+                      _ => setup.maxSessionMinutes,
+                    },
+                  )
+                : setup.maxSessionMinutes,
+          );
           minutes = minutes.clamp(10, maxMinutes);
           if (minutes == maxMinutes && roleKm * pace / 60 > maxMinutes) capped = true;
           final template = _runTemplate(
@@ -928,26 +955,30 @@ class ProgrammeGenerator {
     ProgrammeFamily family,
     List<_RunRole> roles,
     List<_RunRole> qualityRoles,
-    List<_RunRole> easyRoles,
-  ) {
+    List<_RunRole> easyRoles, {
+    RunDistanceGoal runGoal = RunDistanceGoal.generalBase,
+  }) {
     final shares = <String, double>{};
     final long = roles.where((role) => role.kind == _RunKind.longRun).first;
+    // Marathon long runs carry a larger share so peak long duration reaches
+    // goal scale under the ramped base (40% vs the usual 35%).
+    final longShare = runGoal == RunDistanceGoal.marathon ? 0.40 : 0.35;
     if (easyRoles.isEmpty) {
       if (qualityRoles.isEmpty) {
         shares[long.key] = 1;
       } else {
-        shares[long.key] = 0.36;
-        final remaining = 1 - 0.36;
+        shares[long.key] = longShare == 0.35 ? 0.36 : longShare;
+        final remaining = 1 - shares[long.key]!;
         for (final role in qualityRoles) {
           shares[role.key] = remaining / qualityRoles.length;
         }
       }
       return shares;
     }
-    shares[long.key] = 0.35;
+    shares[long.key] = longShare;
     final qualityShare = family.id == 'research-2q' ? 0.40 : 0.30;
     if (qualityRoles.isEmpty) {
-      final easyShare = 1 - 0.35;
+      final easyShare = 1 - longShare;
       for (var i = 0; i < easyRoles.length; i++) {
         shares[easyRoles[i].key] = easyShare / easyRoles.length;
       }
@@ -955,7 +986,7 @@ class ProgrammeGenerator {
       for (final role in qualityRoles) {
         shares[role.key] = qualityShare / qualityRoles.length;
       }
-      final easyShare = 1 - 0.35 - qualityShare;
+      final easyShare = 1 - longShare - qualityShare;
       for (final role in easyRoles) {
         shares[role.key] = easyShare / easyRoles.length;
       }
@@ -963,7 +994,9 @@ class ProgrammeGenerator {
     return shares;
   }
 
-  static double _baseWeeklyKm(ProgrammeSetup setup, ProgrammeFamily family) {
+  /// Goal-table weekly km for the setup's level (the ramp target), with the
+  /// research-3q2l family discount applied.
+  static double _goalTableKm(ProgrammeSetup setup, ProgrammeFamily family) {
     final table = switch (setup.runGoal) {
       RunDistanceGoal.generalBase => const [15.0, 25.0, 35.0],
       RunDistanceGoal.fiveK => const [18.0, 28.0, 40.0],
@@ -971,11 +1004,17 @@ class ProgrammeGenerator {
       RunDistanceGoal.halfMarathon => const [30.0, 48.0, 65.0],
       RunDistanceGoal.marathon => const [40.0, 60.0, 80.0],
     }[setup.level.index];
+    return family.id == 'research-3q2l' ? table * 0.9 : table;
+  }
+
+  /// Conservative starting base: current fitness clamped to 0.6–1.2× the
+  /// goal table (or the table itself with no fitness history).
+  static double _baseWeeklyKm(ProgrammeSetup setup, ProgrammeFamily family) {
+    final table = _goalTableKm(setup, family);
     var base = table;
     if (setup.currentWeeklyRunKm > 0) {
       base = setup.currentWeeklyRunKm.clamp(table * 0.6, table * 1.2).toDouble();
     }
-    if (family.id == 'research-3q2l') base *= 0.9;
     return math.max(8, base);
   }
 
