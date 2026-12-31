@@ -2171,6 +2171,8 @@
   "programmeWeeksRange": "Недели {from}–{to}",
   "programmeWeekOf": "Неделя {n} из {total}",
   "programmeMoveUp": "Выше",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "Ниже",
   "programmeRemoveSlot": "Удалить сессию",
   "programmeWorkingSets": "Рабочие подходы",

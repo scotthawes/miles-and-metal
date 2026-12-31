@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "الأسابيع {from}–{to}",
   "programmeWeekOf": "الأسبوع {n} من {total}",
   "programmeMoveUp": "نقل لأعلى",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "نقل لأسفل",
   "programmeRemoveSlot": "إزالة الجلسة",
   "programmeWorkingSets": "مجموعات العمل",

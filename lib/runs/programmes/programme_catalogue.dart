@@ -10,6 +10,11 @@ enum EquipmentTier { fullGym, home, bodyweight }
 
 enum ProgrammeFamilyKind { gym, running, hybrid }
 
+/// The default per-session cap when the user has not chosen one in the
+/// wizard. The generator treats this exact value as "no explicit cap" for
+/// the long-run goal ceilings (see programme_generator).
+const int kDefaultMaxSessionMinutes = 75;
+
 /// Inputs for the full programme setup wizard. All fields have safe defaults
 /// so partial/empty history can still generate a conservative plan.
 class ProgrammeSetup {
@@ -26,7 +31,7 @@ class ProgrammeSetup {
     this.availableWeekdays = const {1, 2, 3, 4, 5, 6, 7},
     this.preferredLongDay,
     this.preferredStrengthDays = const {},
-    this.maxSessionMinutes = 75,
+    this.maxSessionMinutes = kDefaultMaxSessionMinutes,
     this.equipment = EquipmentTier.fullGym,
     this.startDate,
     this.familyId,

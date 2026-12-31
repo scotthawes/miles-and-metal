@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "{from}–{to}週",
   "programmeWeekOf": "{total}週中 {n}週目",
   "programmeMoveUp": "上へ移動",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "下へ移動",
   "programmeRemoveSlot": "セッションを削除",
   "programmeWorkingSets": "ワークセット",
