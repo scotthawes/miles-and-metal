@@ -27,6 +27,19 @@ void main() {
         ],
       );
 
+  test('duplicate ids in saved data load once, first wins', () {
+    fit.saveIntervalTemplate(template());
+    fit.persistNow();
+    final data = Store.instance.load();
+    final list = data['intervalTemplates'] as List;
+    list.add(list.first);
+    Store.instance.save(data);
+
+    fit.loadFromStore();
+
+    expect(fit.intervalTemplates.where((t) => t.id == 'tpl-1'), hasLength(1));
+  });
+
   test('a template is saved, trimmed and comes back after a reload', () {
     fit.saveIntervalTemplate(template());
     fit.persistNow();

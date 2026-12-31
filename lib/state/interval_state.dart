@@ -39,10 +39,15 @@ mixin IntervalState on FitCore {
   void _loadIntervalTemplates(Object? raw) {
     intervalTemplates
       ..clear()
-      ..addAll([
-        for (final entry in raw as List? ?? const [])
-          if (entry is Map) IntervalTemplate.fromJson(entry.cast<String, dynamic>()),
-      ]);
+      // Salvage per entry, and drop duplicate ids (first wins, matching
+      // intervalTemplateById/saveIntervalTemplate semantics): a duplicated
+      // entry would otherwise persist stale forever alongside the live one.
+      ..addAll(_dedupById(salvageListOf(raw, IntervalTemplate.fromJson)));
+  }
+
+  static List<IntervalTemplate> _dedupById(List<IntervalTemplate> templates) {
+    final seen = <String>{};
+    return [for (final t in templates) if (seen.add(t.id)) t];
   }
 
   List<Map<String, dynamic>> intervalTemplatesJson() =>
