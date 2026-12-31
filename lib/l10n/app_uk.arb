@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "Тижні {from}–{to}",
   "programmeWeekOf": "Тиждень {n} з {total}",
   "programmeMoveUp": "Вище",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "Нижче",
   "programmeRemoveSlot": "Видалити сесію",
   "programmeWorkingSets": "Робочі підходи",

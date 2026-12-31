@@ -14648,6 +14648,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
+  }
+
+  @override
   String get programmeMoveUp => '上移';
 
   @override

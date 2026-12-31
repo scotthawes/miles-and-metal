@@ -391,10 +391,11 @@ class ProgrammeGenerator {
           var minutes = ((roleKm * pace) / 60).round();
           // The long run is exempt from the generic session cap up to a
           // goal-based ceiling, otherwise marathon/HM long runs can never
-          // reach goal scale under the default 75-minute cap.
+          // reach goal scale under the default 75-minute cap. An explicit
+          // user cap (anything other than the default) always wins.
           final maxMinutes = math.max(
             10,
-            role.kind == _RunKind.longRun
+            role.kind == _RunKind.longRun && setup.maxSessionMinutes == kDefaultMaxSessionMinutes
                 ? math.max(
                     setup.maxSessionMinutes,
                     switch (setup.runGoal) {

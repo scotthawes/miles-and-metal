@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "هفته‌های {from}–{to}",
   "programmeWeekOf": "هفته {n} از {total}",
   "programmeMoveUp": "انتقال به بالا",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "انتقال به پایین",
   "programmeRemoveSlot": "حذف جلسه",
   "programmeWorkingSets": "ست‌های کاری",

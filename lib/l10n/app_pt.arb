@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "Semanas {from}–{to}",
   "programmeWeekOf": "Semana {n} de {total}",
   "programmeMoveUp": "Mover para cima",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "Mover para baixo",
   "programmeRemoveSlot": "Remover sessão",
   "programmeWorkingSets": "Séries de trabalho",

@@ -2061,6 +2061,8 @@
   "programmeWeeksRange": "Wochen {from}–{to}",
   "programmeWeekOf": "Woche {n} von {total}",
   "programmeMoveUp": "Nach oben",
+  "programmeLongRunGrowth": "Long run {from} → {to} min",
+  "@programmeLongRunGrowth": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "programmeMoveDown": "Nach unten",
   "programmeRemoveSlot": "Einheit entfernen",
   "programmeWorkingSets": "Arbeitssätze",
