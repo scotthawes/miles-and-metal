@@ -57,7 +57,6 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
   int _currentRunDays = 0;
   int? _longDay;
   final Set<int> _strengthDays = {};
-  late bool _maintenanceLifts;
   int _maxSession = 75;
   final TextEditingController _raceMinutes = TextEditingController();
   final TextEditingController _raceDistance = TextEditingController();
@@ -88,10 +87,10 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
           : ProgrammeGoalType.running;
     }
     _runGoal = widget.initialRunGoal;
-    // 80/20's catalogue copy promises up to two maintenance strength days,
-    // so its wizard defaults the lifts toggle ON; other running families
-    // stay run-only unless the user opts in.
-    _maintenanceLifts = family.id == 'research-80-20';
+    // 80/20's programme contents include maintenance lifts, so its wizard
+    // defaults the focus to Both (strength included); the user can still
+    // switch the focus to Running-only above.
+    if (family.id == 'research-80-20') _goalType = ProgrammeGoalType.hybrid;
     final suggestion = fit.suggestProgrammeSetup(now: DateTime.now());
     _level = suggestion.level;
     _currentRunDays = suggestion.currentRunDaysPerWeek;
@@ -278,7 +277,6 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
       equipment: _equipment,
       startDate: _startDate,
       familyId: widget.family.id,
-      maintenanceLifts: _goalType == ProgrammeGoalType.running && _maintenanceLifts,
     );
   }
 
@@ -453,23 +451,16 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
                 }),
               ),
           ]),
-          if (_goalType == ProgrammeGoalType.running) ...[
+          // Contents are fixed by the focus choice above: Both always
+          // includes lifts (subject to day clamps); Running-only never does.
+          // There is no per-feature opt-out downstream of this choice.
+          if (_goalType == ProgrammeGoalType.hybrid) ...[
             const SizedBox(height: 8),
-            if (widget.family.id == 'research-80-20')
-              Text(t.programmeIncludesLifts,
-                  key: const ValueKey('wizard-maintenance-lifts-fixed'),
-                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary))
-            else
-              _choice(
-                key: const ValueKey('wizard-maintenance-lifts'),
-                gc: gc,
-                label: t.programmeMaintenanceLifts,
-                selected: _maintenanceLifts,
-                onTap: () => setState(() {
-                  _maintenanceLifts = !_maintenanceLifts;
-                  _preview = null;
-                }),
-              ),
+            Text(
+              '${t.programmeLiftsCount(widget.family.id == 'research-2q' && _level != ProgrammeLevel.advanced ? 1 : 2)} ${t.programmePerWeek}',
+              key: const ValueKey('wizard-focus-contents'),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
           ],
         ],
         const SizedBox(height: 16),
