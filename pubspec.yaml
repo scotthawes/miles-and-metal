@@ -29,7 +29,7 @@ dependencies:
   archive: ^4.0.9
   barcode: ^2.2.9
   zxing2: ^0.2.4
-  app_settings: ^8.0.3
+  app_settings: ^9.1.0
 
 dev_dependencies:
   flutter_test:
