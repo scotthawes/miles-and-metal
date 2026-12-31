@@ -14005,6 +14005,12 @@ abstract class AppLocalizations {
   /// **'Weeks {from}–{to}'**
   String programmeWeeksRange(int from, int to);
 
+  /// No description provided for @programmeLongRunGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Long run {from} → {to} min'**
+  String programmeLongRunGrowth(int from, int to);
+
   /// No description provided for @programmeMoveUp.
   ///
   /// In en, this message translates to:

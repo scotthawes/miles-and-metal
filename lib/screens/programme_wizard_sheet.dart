@@ -734,6 +734,15 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               Text(meta,
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
             ],
+            // Scaling made visible: the longest session grows across the
+            // plan (phase volume factors), which the raw week-1 preview
+            // numbers alone do not show.
+            if (_longRunGrowth(result) case final growth?) ...[
+              const SizedBox(height: 4),
+              Text(t.programmeLongRunGrowth(growth.$1, growth.$2),
+                  key: const ValueKey('wizard-long-run-growth'),
+                  style: AppTheme.f(12, weight: FontWeight.w700, color: gc.accent, height: 1.35)),
+            ],
             if (_eventDate != null) ...[
               const SizedBox(height: 5),
               Text(
@@ -982,16 +991,37 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
     required bool selected,
     required VoidCallback onTap,
   }) =>
-      Pill(
-        key: key,
+      Semantics(
+        button: true,
+        selected: selected,
         label: label,
-        bg: selected ? gc.ember : gc.bgRaised,
-        fg: selected ? gc.onEmber : gc.textSecondary,
-        fontSize: 12,
-        hPad: 12,
-        vPad: 7,
-        onTap: onTap,
+        child: Pill(
+          key: key,
+          label: label,
+          bg: selected ? gc.ember : gc.bgRaised,
+          fg: selected ? gc.onEmber : gc.textSecondary,
+          fontSize: 12,
+          hPad: 12,
+          vPad: 7,
+          onTap: onTap,
+        ),
       );
+
+  /// (first-week long run minutes, peak long run minutes) from the actual
+  /// generated previews, or null when there is no long run or no growth.
+  (int, int)? _longRunGrowth(ProgrammeGenerationResult result) {
+    int? first;
+    var peak = 0;
+    for (final week in result.weeks) {
+      for (final s in week.sessions) {
+        if (s.kind == 'run' && s.title.contains('Long run')) {
+          first ??= s.estimatedMinutes;
+          if (s.estimatedMinutes > peak) peak = s.estimatedMinutes;
+        }
+      }
+    }
+    return first != null && peak > first ? (first, peak) : null;
+  }
 
   Widget _days(
     GymColors gc, {

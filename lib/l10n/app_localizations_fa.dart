@@ -7898,6 +7898,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String programmeLongRunGrowth(int from, int to) {
+    return 'Long run $from → $to min';
+  }
+
+  @override
   String get programmeMoveUp => 'انتقال به بالا';
 
   @override
