@@ -11,15 +11,21 @@ import '../activity_entry.dart';
 import '../metrics.dart';
 import '../training_log.dart';
 
+/// The trailing 30-calendar-day window ending tomorrow at local midnight.
+/// Calendar arithmetic (not `Duration` subtraction) so the start stays at
+/// local midnight across DST transitions.
+({DateTime start, DateTime end}) cardioWindow(DateTime now) {
+  final end = DateTime(now.year, now.month, now.day + 1);
+  return (start: DateTime(end.year, end.month, end.day - 30), end: end);
+}
+
 class CardioProgressCard extends StatelessWidget {
   const CardioProgressCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final today = DateTime.now();
-    final end = DateTime(today.year, today.month, today.day + 1);
-    final start = end.subtract(const Duration(days: 30));
+    final (:start, :end) = cardioWindow(DateTime.now());
     final entries = TrainingLog.instance
         .activitiesInRange(start, end)
         .where((entry) => entry.kind == ActivityKind.cardio)
