@@ -101,7 +101,7 @@ cues missing under FR-RUN-19's second clause). FR-RUN-21 remains partial
 |---|---|---|---|
 | FR-RUN-06 walk→run progression model | partial (UX-hidden element added by #76 signup) | No week-by-week walk:run ramp in generator — hinders 5k segment | new issue (below) |
 | FR-RUN-08 injury-aware adjustment | missing | hinders HM/marathon | #69 |
-| FR-RUN-13 cadence | missing | could (all segments) | #77 (new, needs-triage) |
+| FR-RUN-13 cadence | partial | could (all segments) | #77 — field, GPX/TCX import, manual entry, detail/history/split display and GPX/FIT/CSV export shipped; live cadence sensors not modelled |
 | FR-RUN-15 best efforts | missing | blocks-goal (defining metric for 10k/HM/M) | #67 |
 | FR-RUN-16 VO2max estimate | missing | could; model choice undecided (Open Q3) | none — decision first |
 | FR-RUN-17 training load | missing | hinders (HM/marathon must) | #69 |
@@ -144,4 +144,6 @@ registration are device-verified.
   `RunSession`/recorder; sensors/watch sources not modelled. Filed as #77
   (needs-triage) as the only clearly-missing *measurement* gap not already
   tracked. (VO2max, FR-RUN-16, deliberately not filed: model choice is an
-  open owner question first.)
+  open owner question first.) **Update:** #77 shipped the field, GPX/TCX
+  import parsing, manual entry, display and GPX/FIT/CSV export; a live
+  cadence sensor remains unmodelled.

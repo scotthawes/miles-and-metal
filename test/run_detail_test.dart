@@ -76,8 +76,7 @@ void main() {
         avgHr: 150,
         maxHr: 178,
         route: [
-          for (var i = 0; i < 6; i++)
-            GeoPoint(51.5 + i * 0.0001, -0.12, 10.0 + i * 4, i * 60000),
+          for (var i = 0; i < 6; i++) GeoPoint(51.5 + i * 0.0001, -0.12, 10.0 + i * 4, i * 60000),
         ],
         hr: [for (var i = 0; i < 6; i++) HrSample(i * 5000, 130 + i * 8)],
         splits: const [
@@ -85,6 +84,31 @@ void main() {
           RunSplit(startMs: 600000, distM: 1000, durSec: 600),
         ],
         zoneSec: storedZones ? const [60, 300, 600, 500, 240] : const [],
+      );
+
+  RunSession cadenceRun() => RunSession(
+        id: 'run-cad',
+        start: DateTime.utc(2026, 11, 6, 7),
+        end: DateTime.utc(2026, 11, 6, 7, 30),
+        sport: RunSport.run,
+        type: RunType.free,
+        name: 'Tempo',
+        elapsedSec: 1800,
+        movingSec: 1800,
+        distanceM: 5000,
+        source: RunSource.gps,
+        avgCadence: 178,
+        maxCadence: 190,
+        cadence: const [
+          CadenceSample(0, 170),
+          CadenceSample(60000, 180),
+          CadenceSample(600000, 186),
+          CadenceSample(660000, 190),
+        ],
+        splits: const [
+          RunSplit(startMs: 0, distM: 1000, durSec: 600),
+          RunSplit(startMs: 600000, distM: 1000, durSec: 600),
+        ],
       );
 
   Widget page(Widget child) => MaterialApp(theme: AppTheme.dark, home: Scaffold(body: child));
@@ -136,6 +160,72 @@ void main() {
     expect(find.text('${t.hrTitle} · 150 ${t.hrBpm} · ${t.hrMaxShort(178)}'), findsOneWidget);
     expect(find.text('${t.healthElevation} · 20 ${t.runM}'), findsOneWidget);
     expect(find.text('1.00 ${t.runKm} · 150 ${t.hrBpm}'), findsOneWidget);
+  });
+
+  testWidgets('a run with cadence shows it in the stats and per split', (tester) async {
+    await tester.pumpWidget(page(RunDetailScreen(seed: cadenceRun())));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(
+        find.text('${t.runCadence} · 178 ${t.runCadenceSpm} · ${t.runCadenceMaxShort(190)}'), findsOneWidget);
+    expect(find.text('1.00 ${t.runKm} · 175 ${t.runCadenceSpm}'), findsOneWidget);
+    expect(find.text('1.00 ${t.runKm} · 188 ${t.runCadenceSpm}'), findsOneWidget);
+  });
+
+  testWidgets('a ride shows its cadence in revolutions per minute', (tester) async {
+    final ride = cadenceRun();
+    final rideRun = RunSession(
+      id: ride.id,
+      start: ride.start,
+      end: ride.end,
+      sport: RunSport.ride,
+      type: ride.type,
+      name: ride.name,
+      elapsedSec: ride.elapsedSec,
+      movingSec: ride.movingSec,
+      distanceM: ride.distanceM,
+      source: ride.source,
+      avgCadence: 92,
+      maxCadence: 105,
+    );
+
+    await tester.pumpWidget(page(RunDetailScreen(seed: rideRun)));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(
+        find.text('${t.runCadence} · 92 ${t.runCadenceRpm} · ${t.runCadenceMaxShort(105)}'), findsOneWidget);
+  });
+
+  testWidgets('a run without cadence shows no cadence line', (tester) async {
+    await tester.pumpWidget(page(RunDetailScreen(seed: treadmill())));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.textContaining(t.runCadence), findsNothing);
+  });
+
+  testWidgets('the edit sheet saves the cadence the user typed', (tester) async {
+    RunSession? edited;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => edited = await showRunEditSheet(context, treadmill()),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).last, '176');
+    await tester.tap(find.text(t.save));
+    await tester.pumpAndSettle();
+
+    expect(edited?.avgCadence, 176);
   });
 
   testWidgets('samples without stored zone time still draw the bars', (tester) async {
@@ -208,8 +298,7 @@ void main() {
     expect((await store.load(run.id))?.name, 'Treadmill Test');
   });
 
-  testWidgets('the list shows saved runs and says so when there are none',
-      (tester) async {
+  testWidgets('the list shows saved runs and says so when there are none', (tester) async {
     await tester.pumpWidget(page(const RunListScreen(seed: [])));
     await tester.pump();
 

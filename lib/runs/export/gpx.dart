@@ -10,13 +10,15 @@ String runGpx(RunSession run) {
   final name = _escape(run.name.trim().isEmpty ? 'Soleus' : run.name.trim());
   final type = run.sport == RunSport.ride ? 'cycling' : 'running';
   final hr = [...run.hr]..sort((a, b) => a.ms.compareTo(b.ms));
+  final cadence = [...run.cadence]..sort((a, b) => a.ms.compareTo(b.ms));
   final hasHr = hr.isNotEmpty;
+  final hasExtensions = hasHr || cadence.isNotEmpty;
   final buffer = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
     ..writeln(
       '<gpx version="1.1" creator="${_escape('Soleus')}" '
       'xmlns="http://www.topografix.com/GPX/1/1"'
-      '${hasHr ? ' xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1"' : ''}>',
+      '${hasExtensions ? ' xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1"' : ''}>',
     )
     ..writeln('  <metadata><name>$name</name><time>${_time(run.start)}</time></metadata>')
     ..writeln('  <trk><name>$name</name><type>$type</type><trkseg>');
@@ -34,15 +36,18 @@ String runGpx(RunSession run) {
       }
     }
     final sample = lo > 0 ? hr[lo - 1] : null;
+    final cadSample = _latestAtOrBefore(cadence, (s) => s.ms, point.ms);
     buffer.write('    <trkpt lat="${point.lat.toStringAsFixed(7)}" lon="${point.lon.toStringAsFixed(7)}">');
     final elevation = point.eleM;
     if (elevation != null) buffer.write('<ele>${elevation.toStringAsFixed(1)}</ele>');
     buffer.write('<time>${_time(DateTime.fromMillisecondsSinceEpoch(point.ms, isUtc: true))}</time>');
-    if (sample != null && point.ms - sample.ms <= _hrCarryMs) {
-      buffer.write(
-        '<extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>${sample.bpm}</gpxtpx:hr>'
-        '</gpxtpx:TrackPointExtension></extensions>',
-      );
+    final hrCarried = sample != null && point.ms - sample.ms <= _hrCarryMs;
+    final cadCarried = cadSample != null && point.ms - cadSample.ms <= _hrCarryMs;
+    if (hrCarried || cadCarried) {
+      buffer.write('<extensions><gpxtpx:TrackPointExtension>');
+      if (hrCarried) buffer.write('<gpxtpx:hr>${sample.bpm}</gpxtpx:hr>');
+      if (cadCarried) buffer.write('<gpxtpx:cad>${cadSample.spm}</gpxtpx:cad>');
+      buffer.write('</gpxtpx:TrackPointExtension></extensions>');
     }
     buffer.writeln('</trkpt>');
   }
@@ -50,6 +55,19 @@ String runGpx(RunSession run) {
     ..writeln('  </trkseg></trk>')
     ..writeln('</gpx>');
   return buffer.toString();
+}
+
+T? _latestAtOrBefore<T>(List<T> sorted, int Function(T) msOf, int ms) {
+  var lo = 0, hi = sorted.length;
+  while (lo < hi) {
+    final mid = (lo + hi) >> 1;
+    if (msOf(sorted[mid]) <= ms) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo > 0 ? sorted[lo - 1] : null;
 }
 
 String _time(DateTime at) => at.toUtc().toIso8601String();

@@ -1922,6 +1922,11 @@
   "runAvgPace": "平均",
   "runNow": "現在",
   "runKph": "km/h",
+  "runCadence": "ケイデンス",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "最大{n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "スプリット {time}、1キロ {pace}、{hr} bpm、ゾーン {zone}",
 

@@ -1922,6 +1922,11 @@
   "runAvgPace": "Сер.",
   "runNow": "Зараз",
   "runKph": "км/год",
+  "runCadence": "Каденс",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "макс. {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} на відрізку, {pace} на кілометр, {hr} уд/хв, зона {zone}",
 

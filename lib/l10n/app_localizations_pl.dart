@@ -7652,6 +7652,20 @@ class AppLocalizationsPl extends AppLocalizations {
   String get runKph => 'km/h';
 
   @override
+  String get runCadence => 'Kadencja';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return 'maks. $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time na odcinku, $pace na kilometr, $hr uderzeń, strefa $zone';
   }

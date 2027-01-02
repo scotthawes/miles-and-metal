@@ -1922,6 +1922,11 @@
   "runAvgPace": "Gem.",
   "runNow": "Nu",
   "runKph": "km/h",
+  "runCadence": "Cadans",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "max {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} voor het segment, {pace} per kilometer, {hr} bpm, zone {zone}",
 

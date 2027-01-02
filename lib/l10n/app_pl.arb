@@ -1922,6 +1922,11 @@
   "runAvgPace": "Śred.",
   "runNow": "Teraz",
   "runKph": "km/h",
+  "runCadence": "Kadencja",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "maks. {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} na odcinku, {pace} na kilometr, {hr} uderzeń, strefa {zone}",
 

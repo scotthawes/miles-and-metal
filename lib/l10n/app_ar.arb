@@ -1922,6 +1922,11 @@
   "runAvgPace": "المتوسط",
   "runNow": "الآن",
   "runKph": "كم/س",
+  "runCadence": "إيقاع الخطوات",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "الأقصى {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} للمقطع، {pace} لكل كيلومتر، {hr} نبضة، النطاق {zone}",
 

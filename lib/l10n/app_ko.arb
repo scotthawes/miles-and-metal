@@ -1922,6 +1922,11 @@
   "runAvgPace": "평균",
   "runNow": "현재",
   "runKph": "km/h",
+  "runCadence": "케이던스",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "최대 {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "구간 {time}, 1킬로미터 {pace}, {hr} bpm, 존 {zone}",
 

@@ -128,11 +128,21 @@ behind a strength activity (or a cardio one, when every exercise is cardio).
 ## Runs
 
 **Run** (`RunSession`) — a recorded run or ride: route, splits, laps, heart-rate
-samples and zone time. Stored as one JSON file per run.
+samples and zone time, and cadence samples when a source supplied them. Stored
+as one JSON file per run.
+
+**Cadence** — steps per minute for a run, pedal revolutions per minute for a
+ride. Average and maximum belong to the run; samples belong to the run payload
+and come from an import (GPX/TCX) that carried them, or are absent. A manually
+entered average (the edit sheet) is recorded, never estimated: no pace- or
+sensor-derived value is presented as cadence. Cadence is detail, not a summary
+metric — a run's steps per minute and a ride's revolutions per minute do not
+average together.
 
 **Run summary** (`RunSummary`) — the index row for a run: id, start, sport,
-type, name, distance, moving time, average heart rate. What the training log
-holds in memory; the full run is loaded only when its detail screen opens.
+type, name, distance, moving time, average heart rate, average and maximum
+cadence. What the training log holds in memory; the full run is loaded only
+when its detail screen opens.
 
 **Run store** (`RunStore`) — the files behind runs: `<id>.json` per run, a
 rebuildable `index.json`, and `checkpoint.json` for a live run. Not a training

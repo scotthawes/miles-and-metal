@@ -72,6 +72,20 @@ class HrSample {
       );
 }
 
+class CadenceSample {
+  const CadenceSample(this.ms, this.spm);
+
+  final int ms;
+  final int spm;
+
+  List<int> toJson() => [ms, spm];
+
+  factory CadenceSample.fromJson(List<dynamic> json) => CadenceSample(
+        (_num(json[0]) ?? (throw const FormatException('ms'))).toInt(),
+        (_num(json[1]) ?? (throw const FormatException('spm'))).toInt(),
+      );
+}
+
 class RunSplit {
   const RunSplit({required this.startMs, required this.distM, required this.durSec});
 
@@ -119,9 +133,12 @@ class RunSession {
     required this.source,
     this.avgHr,
     this.maxHr,
+    this.avgCadence,
+    this.maxCadence,
     this.kcal,
     this.route = const [],
     this.hr = const [],
+    this.cadence = const [],
     this.splits = const [],
     this.laps = const [],
     this.interval,
@@ -146,9 +163,12 @@ class RunSession {
   final RunSource source;
   final int? avgHr;
   final int? maxHr;
+  final int? avgCadence;
+  final int? maxCadence;
   final int? kcal;
   final List<GeoPoint> route;
   final List<HrSample> hr;
+  final List<CadenceSample> cadence;
   final List<RunSplit> splits;
   final List<RunLap> laps;
   final Map<String, dynamic>? interval;
@@ -172,9 +192,12 @@ class RunSession {
         'source': source.name,
         if (avgHr != null) 'avgHr': avgHr,
         if (maxHr != null) 'maxHr': maxHr,
+        if (avgCadence != null) 'avgCadence': avgCadence,
+        if (maxCadence != null) 'maxCadence': maxCadence,
         if (kcal != null) 'kcal': kcal,
         if (route.isNotEmpty) 'route': [for (final point in route) point.toJson()],
         if (hr.isNotEmpty) 'hr': [for (final sample in hr) sample.toJson()],
+        if (cadence.isNotEmpty) 'cadence': [for (final sample in cadence) sample.toJson()],
         if (splits.isNotEmpty) 'splits': [for (final split in splits) split.toJson()],
         if (laps.isNotEmpty) 'laps': [for (final lap in laps) lap.toJson()],
         if (interval != null) 'interval': interval,
@@ -213,9 +236,12 @@ class RunSession {
       source: _enumByName(RunSource.values, json['source'], RunSource.gps),
       avgHr: _num(json['avgHr'])?.toInt(),
       maxHr: _num(json['maxHr'])?.toInt(),
+      avgCadence: _num(json['avgCadence'])?.toInt(),
+      maxCadence: _num(json['maxCadence'])?.toInt(),
       kcal: _num(json['kcal'])?.toInt(),
       route: salvage(json['route'], (e) => GeoPoint.fromJson((e as List).cast<dynamic>())),
       hr: salvage(json['hr'], (e) => HrSample.fromJson((e as List).cast<dynamic>())),
+      cadence: salvage(json['cadence'], (e) => CadenceSample.fromJson((e as List).cast<dynamic>())),
       splits: salvage(json['splits'], (e) => RunSplit.fromJson((e as Map).cast<String, dynamic>())),
       laps: salvage(json['laps'], (e) => RunLap.fromJson((e as Map).cast<String, dynamic>())),
       interval: (json['interval'] as Map?)?.cast<String, dynamic>(),
@@ -243,9 +269,12 @@ class RunSession {
         source: source,
         avgHr: avgHr,
         maxHr: maxHr,
+        avgCadence: avgCadence,
+        maxCadence: maxCadence,
         kcal: kcal,
         route: route,
         hr: hr ?? this.hr,
+        cadence: cadence,
         splits: splits,
         laps: laps,
         interval: interval,
@@ -269,9 +298,12 @@ class RunSession {
         source: source,
         avgHr: avgHr,
         maxHr: maxHr,
+        avgCadence: avgCadence,
+        maxCadence: maxCadence,
         kcal: kcal,
         route: route,
         hr: hr,
+        cadence: cadence,
         splits: splits,
         laps: laps,
         interval: interval,
@@ -281,6 +313,37 @@ class RunSession {
         migratedFrom: migratedFrom,
         programmeSlot: programmeSlot,
       );
+
+  RunSession withCadence({required int? avgCadence, required int? maxCadence, List<CadenceSample>? cadence}) => RunSession(
+        id: id,
+        start: start,
+        end: end,
+        sport: sport,
+        type: type,
+        name: name,
+        elapsedSec: elapsedSec,
+        movingSec: movingSec,
+        distanceM: distanceM,
+        source: source,
+        avgHr: avgHr,
+        maxHr: maxHr,
+        avgCadence: avgCadence,
+        maxCadence: maxCadence,
+        kcal: kcal,
+        route: route,
+        hr: hr,
+        cadence: cadence ?? this.cadence,
+        splits: splits,
+        laps: laps,
+        interval: interval,
+        zoneSec: zoneSec,
+        note: note,
+        hcRecordId: hcRecordId,
+        migratedFrom: migratedFrom,
+        programmeSlot: programmeSlot,
+      );
+
+  RunSession withAvgCadence(int? value) => _copy(newAvgCadence: value, replaceAvgCadence: true);
 
   RunSession withName(String value) => _copy(name: value);
 
@@ -305,9 +368,12 @@ class RunSession {
         source: source,
         avgHr: avgHr,
         maxHr: maxHr,
+        avgCadence: avgCadence,
+        maxCadence: maxCadence,
         kcal: kcal,
         route: route,
         hr: hr,
+        cadence: cadence,
         splits: splits ?? this.splits,
         laps: laps,
         interval: interval,
@@ -325,6 +391,8 @@ class RunSession {
     String? newHcRecordId,
     ProgrammeSlotRef? newProgrammeSlot,
     bool replaceProgrammeSlot = false,
+    int? newAvgCadence,
+    bool replaceAvgCadence = false,
   }) =>
       RunSession(
         id: id,
@@ -339,9 +407,12 @@ class RunSession {
         source: source,
         avgHr: avgHr,
         maxHr: maxHr,
+        avgCadence: replaceAvgCadence ? newAvgCadence : avgCadence,
+        maxCadence: maxCadence,
         kcal: kcal,
         route: route,
         hr: hr,
+        cadence: cadence,
         splits: splits,
         laps: laps,
         interval: newInterval ?? interval,

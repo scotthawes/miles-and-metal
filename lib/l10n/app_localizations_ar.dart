@@ -7547,6 +7547,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runKph => 'كم/س';
 
   @override
+  String get runCadence => 'إيقاع الخطوات';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return 'الأقصى $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time للمقطع، $pace لكل كيلومتر، $hr نبضة، النطاق $zone';
   }

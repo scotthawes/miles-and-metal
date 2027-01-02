@@ -7480,6 +7480,20 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runKph => 'کیلومتر/ساعت';
 
   @override
+  String get runCadence => 'کادانس';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return 'بیشینه $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time برای بخش، $pace در کیلومتر، $hr ضربه، ناحیه $zone';
   }

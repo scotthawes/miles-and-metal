@@ -7350,6 +7350,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runKph => 'km/h';
 
   @override
+  String get runCadence => '케이던스';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return '최대 $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '구간 $time, 1킬로미터 $pace, $hr bpm, 존 $zone';
   }

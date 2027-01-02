@@ -146,32 +146,38 @@ Uint8List runFit(RunSession run) {
     (1, 4, 0x85),
     (2, 2, 0x84),
     (3, 1, 0x02),
+    (4, 1, 0x02),
     (5, 4, 0x86),
     (6, 2, 0x84),
   ]);
   final hrSamples = [...run.hr]..sort((a, b) => a.ms.compareTo(b.ms));
-  int? heartRateAt(int ms) {
-    if (hrSamples.isEmpty) return null;
-    var lo = 0, hi = hrSamples.length;
+  final cadenceSamples = [...run.cadence]..sort((a, b) => a.ms.compareTo(b.ms));
+  int? nearestAt<T>(List<T> samples, int Function(T) msOf, int Function(T) valueOf, int ms) {
+    if (samples.isEmpty) return null;
+    var lo = 0, hi = samples.length;
     while (lo < hi) {
       final mid = (lo + hi) >> 1;
-      if (hrSamples[mid].ms <= ms) {
+      if (msOf(samples[mid]) <= ms) {
         lo = mid + 1;
       } else {
         hi = mid;
       }
     }
-    HrSample? best;
-    for (final candidate in [if (lo > 0) hrSamples[lo - 1], if (lo < hrSamples.length) hrSamples[lo]]) {
-      if (best == null || (candidate.ms - ms).abs() < (best.ms - ms).abs()) best = candidate;
+    T? best;
+    for (final candidate in [if (lo > 0) samples[lo - 1], if (lo < samples.length) samples[lo]]) {
+      if (best == null || (msOf(candidate) - ms).abs() < (msOf(best) - ms).abs()) best = candidate;
     }
     // Bounded nearest join: FIT has always joined each point to its nearest
     // sample (unlike GPX's causal last-sample-carried within 10 s), which
     // suits sparse backfilled HR. But the search used to be unbounded, so a
     // strap dropped for an hour stamped its last beat onto every later
     // point. Cap the join at a minute: beyond that, export no HR.
-    return best != null && (best.ms - ms).abs() <= 60000 ? best.bpm : null;
+    return best != null && (msOf(best) - ms).abs() <= 60000 ? valueOf(best) : null;
   }
+
+  int? heartRateAt(int ms) => nearestAt(hrSamples, (s) => s.ms, (s) => s.bpm, ms);
+
+  int? cadenceAt(int ms) => nearestAt(cadenceSamples, (s) => s.ms, (s) => s.spm, ms);
 
   var distance = 0.0;
   GeoPoint? prev;
@@ -179,6 +185,7 @@ Uint8List runFit(RunSession run) {
     if (prev != null) distance += haversineMeters(prev.lat, prev.lon, p.lat, p.lon);
     prev = p;
     final hr = heartRateAt(p.ms);
+    final cadence = cadenceAt(p.ms);
     final speed = p.ms > run.route.first.ms && distance > 0
         ? distance / ((p.ms - run.route.first.ms) / 1000)
         : 0.0;
@@ -189,6 +196,7 @@ Uint8List runFit(RunSession run) {
       (4, y.round()),
       (2, p.eleM == null ? 65535 : ((p.eleM! + 500) * 5).round().clamp(0, 65534)),
       (1, hr == null ? 255 : hr.clamp(0, 255)),
+      (1, cadence == null ? 255 : cadence.clamp(0, 254)),
       (4, (distance * 100).round()),
       (2, (speed * 1000).round().clamp(0, 65534)),
     ]);
@@ -199,7 +207,7 @@ Uint8List runFit(RunSession run) {
 
   w.define(4, 18, const [
     (253, 4, 0x86), (2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86), (9, 4, 0x86),
-    (5, 1, 0x00), (6, 1, 0x00), (16, 1, 0x02), (17, 1, 0x02),
+    (5, 1, 0x00), (6, 1, 0x00), (16, 1, 0x02), (17, 1, 0x02), (18, 1, 0x02), (19, 1, 0x02),
     (25, 2, 0x84), (26, 2, 0x84), (0, 1, 0x00), (1, 1, 0x00),
   ]);
   w.data(4, [
@@ -207,6 +215,8 @@ Uint8List runFit(RunSession run) {
     (1, sport), (1, 0),
     (1, run.avgHr == null ? 255 : run.avgHr!.clamp(0, 255)),
     (1, run.maxHr == null ? 255 : run.maxHr!.clamp(0, 255)),
+    (1, run.avgCadence == null ? 255 : run.avgCadence!.clamp(0, 254)),
+    (1, run.maxCadence == null ? 255 : run.maxCadence!.clamp(0, 254)),
     (2, 0), (2, 1), (1, 8), (1, 1),
   ]);
 

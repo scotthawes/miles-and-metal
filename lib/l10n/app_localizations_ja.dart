@@ -7339,6 +7339,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runKph => 'km/h';
 
   @override
+  String get runCadence => 'ケイデンス';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return '最大$n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return 'スプリット $time、1キロ $pace、$hr bpm、ゾーン $zone';
   }

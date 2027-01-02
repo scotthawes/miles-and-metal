@@ -13213,6 +13213,30 @@ abstract class AppLocalizations {
   /// **'km/h'**
   String get runKph;
 
+  /// No description provided for @runCadence.
+  ///
+  /// In en, this message translates to:
+  /// **'Cadence'**
+  String get runCadence;
+
+  /// No description provided for @runCadenceSpm.
+  ///
+  /// In en, this message translates to:
+  /// **'spm'**
+  String get runCadenceSpm;
+
+  /// No description provided for @runCadenceRpm.
+  ///
+  /// In en, this message translates to:
+  /// **'rpm'**
+  String get runCadenceRpm;
+
+  /// No description provided for @runCadenceMaxShort.
+  ///
+  /// In en, this message translates to:
+  /// **'max {n}'**
+  String runCadenceMaxShort(int n);
+
   /// No description provided for @runCueSplitDetail.
   ///
   /// In en, this message translates to:

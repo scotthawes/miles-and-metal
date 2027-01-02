@@ -1922,6 +1922,11 @@
   "runAvgPace": "میانگین",
   "runNow": "اکنون",
   "runKph": "کیلومتر/ساعت",
+  "runCadence": "کادانس",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "بیشینه {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} برای بخش، {pace} در کیلومتر، {hr} ضربه، ناحیه {zone}",
 

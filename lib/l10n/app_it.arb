@@ -1922,6 +1922,11 @@
   "runAvgPace": "Media",
   "runNow": "Ora",
   "runKph": "km/h",
+  "runCadence": "Cadenza",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "max {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} sul parziale, {pace} al chilometro, {hr} bpm, zona {zone}",
 

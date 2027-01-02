@@ -7647,6 +7647,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get runKph => 'км/год';
 
   @override
+  String get runCadence => 'Каденс';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return 'макс. $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '$time на відрізку, $pace на кілометр, $hr уд/хв, зона $zone';
   }

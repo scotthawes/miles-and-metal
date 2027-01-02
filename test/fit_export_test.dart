@@ -9,7 +9,8 @@ import 'package:gymmane/runs/model/run_session.dart';
 void main() {
   final session = LoggedSession(DateTime(2026, 9, 27, 19, 30), 3000, [
     LoggedExercise('b', 'Barbell Bench Press', 'chest', [LoggedSet(8, 80), LoggedSet(6, 85)]),
-    LoggedExercise('s', 'Barbell Full Squat', 'quads', [LoggedSet(5, 100, kind: SetKind.warmup), LoggedSet(5, 120)]),
+    LoggedExercise(
+        's', 'Barbell Full Squat', 'quads', [LoggedSet(5, 100, kind: SetKind.warmup), LoggedSet(5, 120)]),
   ]);
 
   test('el fichero FIT es válido', () {
@@ -82,7 +83,10 @@ void main() {
 
   test('las grabaciones FIT llevan posición, hora, altitud y pulsaciones', () {
     final messages = _decodeFit(runFit(fixtureRun()));
-    final records = [for (final m in messages) if (m.global == 20) m.fields];
+    final records = [
+      for (final m in messages)
+        if (m.global == 20) m.fields
+    ];
 
     expect(records, hasLength(3));
     const semi = 2147483648 / 180.0;
@@ -150,6 +154,42 @@ void main() {
     expect(session[5], 1); // sport: running
   });
 
+  test('las grabaciones y la sesión FIT llevan la cadencia', () {
+    final run = RunSession(
+      id: 'rcad',
+      start: DateTime.utc(2026, 9, 27, 7),
+      end: DateTime.utc(2026, 9, 27, 7, 30),
+      sport: RunSport.run,
+      type: RunType.base,
+      name: 'Cadence run',
+      elapsedSec: 1800,
+      movingSec: 1750,
+      distanceM: 5000,
+      source: RunSource.gps,
+      avgCadence: 178,
+      maxCadence: 190,
+      route: const [
+        GeoPoint(51.5, -0.12, 10, 1790400000000),
+        GeoPoint(51.501, -0.12, 11, 1790400060000),
+        GeoPoint(51.502, -0.12, 12, 1790403720000),
+      ],
+      cadence: const [
+        CadenceSample(1790400000000, 172),
+        CadenceSample(1790400060000, 184),
+      ],
+    );
+    final messages = _decodeFit(runFit(run));
+    final records = [
+      for (final m in messages)
+        if (m.global == 20) m.fields
+    ];
+    final session = messages.singleWhere((m) => m.global == 18).fields;
+
+    expect(records.map((r) => r[4]), [172, 184, 255]);
+    expect(session[18], 178); // avg_cadence
+    expect(session[19], 190); // max_cadence
+  });
+
   test('sin pulsaciones las grabaciones llevan el marcador de ausencia (255)', () {
     final run = RunSession(
       id: 'r2',
@@ -169,9 +209,12 @@ void main() {
     final session = messages.singleWhere((m) => m.global == 18).fields;
 
     expect(record[3], 255); // heart_rate invalid
+    expect(record[4], 255); // cadence invalid
     expect(record[2], 65535); // altitude invalid without elevation
     expect(session[16], 255);
     expect(session[17], 255);
+    expect(session[18], 255); // avg_cadence invalid
+    expect(session[19], 255); // max_cadence invalid
     expect(session[5], 2); // sport: cycling
   });
 }

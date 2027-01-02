@@ -7277,6 +7277,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runKph => '公里/时';
 
   @override
+  String get runCadence => '步频';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return '最高 $n';
+  }
+
+  @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {
     return '本段 $time，配速 $pace 每公里，$hr 次/分，区间 $zone';
   }
@@ -14236,6 +14250,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runKph => '公里/時';
+
+  @override
+  String get runCadence => '步頻';
+
+  @override
+  String get runCadenceSpm => 'spm';
+
+  @override
+  String get runCadenceRpm => 'rpm';
+
+  @override
+  String runCadenceMaxShort(int n) {
+    return '最高 $n';
+  }
 
   @override
   String runCueSplitDetail(String time, String pace, int hr, int zone) {

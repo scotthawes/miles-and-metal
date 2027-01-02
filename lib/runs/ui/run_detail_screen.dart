@@ -24,6 +24,7 @@ import '../export/run_export.dart';
 import '../intervals/interval_names.dart';
 import '../intervals/interval_runner.dart';
 import '../model/run_session.dart';
+import '../recorder/cadence_tracker.dart';
 import '../store/run_store.dart';
 import 'run_hr_chart.dart';
 import 'run_screen.dart' show paceText;
@@ -104,8 +105,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
             title: t.runsTitle,
             onBack: fit.popRoute,
             children: [
-              Text(t.runMissing,
-                  style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
+              Text(t.runMissing, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
             ],
           );
         }
@@ -215,6 +215,19 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
               ].join(' · '),
             ),
           ],
+          if (run.avgCadence != null || run.maxCadence != null) ...[
+            const SizedBox(height: 8),
+            _line(
+              gc,
+              PhosphorIconsRegular.footprints,
+              [
+                t.runCadence,
+                if (run.avgCadence != null)
+                  '${run.avgCadence} ${run.sport == RunSport.ride ? t.runCadenceRpm : t.runCadenceSpm}',
+                if (run.maxCadence != null) t.runCadenceMaxShort(run.maxCadence!),
+              ].join(' · '),
+            ),
+          ],
           if (gain != null) ...[
             const SizedBox(height: 8),
             _line(gc, PhosphorIconsRegular.mountains, '${t.healthElevation} · $gain ${t.runM}'),
@@ -261,9 +274,8 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         IntervalRecord.fromJson(row.cast<String, dynamic>()),
     ];
     if (steps.isEmpty) return const SizedBox.shrink();
-    String planned(IntervalRecord record) => record.step.seconds != null
-        ? clockLabel(record.step.seconds!)
-        : '${record.step.meters} ${t.runM}';
+    String planned(IntervalRecord record) =>
+        record.step.seconds != null ? clockLabel(record.step.seconds!) : '${record.step.meters} ${t.runM}';
     String actual(IntervalRecord record) => !record.reached
         ? '—'
         : record.step.seconds != null
@@ -273,8 +285,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(t.intervalTitle.toUpperCase(),
-            style: AppTheme.f(10.5,
-                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
         const SizedBox(height: 8),
         Row(children: [
           const SizedBox(width: 110),
@@ -311,8 +322,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(t.runSplits.toUpperCase(),
-              style: AppTheme.f(10.5,
-                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           const SizedBox(height: 8),
           for (var i = 0; i < run.splits.length; i++)
             _splitRow(
@@ -320,14 +330,19 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
               '${i + 1}',
               run.splits[i],
               averageHrIn(run.hr, run.splits[i].startMs, run.splits[i].durSec),
+              averageCadenceIn(run.cadence, run.splits[i].startMs, run.splits[i].durSec),
+              run.sport == RunSport.ride ? t.runCadenceRpm : t.runCadenceSpm,
             ),
         ],
       );
 
-  Widget _splitRow(GymColors gc, String number, RunSplit split, int? avgHr) {
+  Widget _splitRow(
+      GymColors gc, String number, RunSplit split, int? avgHr, int? avgCadence, String cadenceUnit) {
     final km = split.distM / 1000;
     final pace = split.durSec <= 0 || km <= 0 ? null : (split.durSec / km).round();
-    final distance = '${km.toStringAsFixed(2)} ${t.runKm}${avgHr == null ? '' : ' · $avgHr ${t.hrBpm}'}';
+    final distance = '${km.toStringAsFixed(2)} ${t.runKm}'
+        '${avgHr == null ? '' : ' · $avgHr ${t.hrBpm}'}'
+        '${avgCadence == null ? '' : ' · $avgCadence $cadenceUnit'}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(children: [
@@ -350,8 +365,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         SizedBox(
           width: 62,
           child: Text(clockLabel(split.durSec),
-              textAlign: TextAlign.end,
-              style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+              textAlign: TextAlign.end, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
         ),
       ]),
     );
@@ -361,8 +375,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(t.runLap,
-              style: AppTheme.f(10.5,
-                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           const SizedBox(height: 8),
           for (var i = 0; i < run.laps.length; i++)
             Padding(
@@ -398,8 +411,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
       );
 }
 
-Future<RunSession?> showRunEditSheet(BuildContext context, RunSession run) =>
-    showAppSheet<RunSession>(
+Future<RunSession?> showRunEditSheet(BuildContext context, RunSession run) => showAppSheet<RunSession>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
@@ -416,13 +428,15 @@ class _RunEditSheet extends StatefulWidget {
 }
 
 class _RunEditSheetState extends State<_RunEditSheet> {
-  late final TextEditingController _name =
-      TextEditingController(text: widget.run.name);
+  late final TextEditingController _name = TextEditingController(text: widget.run.name);
+  late final TextEditingController _cadence =
+      TextEditingController(text: widget.run.avgCadence?.toString() ?? '');
   late RunType _type = widget.run.type;
 
   @override
   void dispose() {
     _name.dispose();
+    _cadence.dispose();
     super.dispose();
   }
 
@@ -438,12 +452,10 @@ class _RunEditSheetState extends State<_RunEditSheet> {
         children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          Text(t.runEditTitle,
-              style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
+          Text(t.runEditTitle, style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
           const SizedBox(height: 16),
           Text(t.nameLabel,
-              style: AppTheme.f(10.5,
-                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -457,8 +469,7 @@ class _RunEditSheetState extends State<_RunEditSheet> {
           ),
           const SizedBox(height: 16),
           Text(t.runTypeTitle.toUpperCase(),
-              style: AppTheme.f(10.5,
-                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -477,19 +488,37 @@ class _RunEditSheetState extends State<_RunEditSheet> {
                     child: Text(
                       runTypeName(type),
                       style: AppTheme.f(13,
-                          weight: FontWeight.w600,
-                          color: _type == type ? gc.onEmber : gc.textSecondary),
+                          weight: FontWeight.w600, color: _type == type ? gc.onEmber : gc.textSecondary),
                     ),
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '${t.runCadence.toUpperCase()} · ${widget.run.sport == RunSport.ride ? t.runCadenceRpm : t.runCadenceSpm}',
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+            child: TextField(
+              controller: _cadence,
+              keyboardType: TextInputType.number,
+              style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text),
+              decoration: const InputDecoration(border: InputBorder.none),
+            ),
           ),
           const SizedBox(height: 22),
           PrimaryButton(
             label: t.save,
             icon: Ic.checkBold,
             onTap: () => Navigator.of(context).pop(
-              widget.run.withName(_name.text.trim()).withType(_type),
+              widget.run
+                  .withName(_name.text.trim())
+                  .withType(_type)
+                  .withAvgCadence(parseCadence(_cadence.text)),
             ),
           ),
         ],

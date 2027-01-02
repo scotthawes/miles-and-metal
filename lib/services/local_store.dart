@@ -96,7 +96,7 @@ class Store {
 
   String exportRunsCsv(Iterable<RunSummary> runs) {
     final rows = StringBuffer(
-        'date,sport,type,name,distance_km,moving_s,pace_s_per_km,avg_hr,max_hr\n');
+        'date,sport,type,name,distance_km,moving_s,pace_s_per_km,avg_hr,max_hr,avg_cadence,max_cadence\n');
     final ordered = [...runs]..sort((a, b) => a.start.compareTo(b.start));
     for (final r in ordered) {
       final day = r.start.toLocal().toIso8601String().split('T').first;
@@ -113,6 +113,8 @@ class Store {
         pace,
         r.avgHr ?? '',
         r.maxHr ?? '',
+        r.avgCadence ?? '',
+        r.maxCadence ?? '',
       ].join(','));
     }
     return rows.toString();

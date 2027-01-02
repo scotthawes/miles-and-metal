@@ -1,5 +1,6 @@
 import '../analysis/splits.dart';
 import '../model/run_session.dart';
+import '../recorder/cadence_tracker.dart';
 import '../recorder/distance.dart';
 import '../recorder/hr_tracker.dart';
 
@@ -38,6 +39,7 @@ List<RunSession> _parseGpx(String xml) {
     final block = blocks[i];
     final points = <GeoPoint>[];
     final hr = <HrSample>[];
+    final cadence = <CadenceSample>[];
     for (final seg in _segments(block, 'trkpt')) {
       final lat = _attr(seg, 'lat');
       final lon = _attr(seg, 'lon');
@@ -48,6 +50,8 @@ List<RunSession> _parseGpx(String xml) {
       points.add(GeoPoint(lat, lon, ele, ms));
       final bpm = int.tryParse(_tagText(seg, 'hr') ?? '');
       if (bpm != null && bpm > 0) hr.add(HrSample(ms, bpm));
+      final spm = int.tryParse(_tagText(seg, 'cad') ?? '');
+      if (spm != null && spm > 0) cadence.add(CadenceSample(ms, spm));
     }
     if (points.length < 2) continue;
     final type = _tagText(block, 'type')?.toLowerCase();
@@ -57,6 +61,7 @@ List<RunSession> _parseGpx(String xml) {
       sport: type == 'cycling' ? RunSport.ride : RunSport.run,
       route: points,
       hr: hr,
+      cadence: cadence,
     ));
   }
   return runs;
@@ -68,6 +73,7 @@ RunSession? _parseTcx(String xml) {
 
   final points = <GeoPoint>[];
   final hr = <HrSample>[];
+  final cadence = <CadenceSample>[];
   final lapStarts = <int>[];
   final lapDist = <double>[];
   final lapSec = <double>[];
@@ -89,6 +95,8 @@ RunSession? _parseTcx(String xml) {
           .firstMatch(seg);
       final hrValue = hrBpm == null ? null : int.tryParse(_tagText(hrBpm.group(0)!, 'Value') ?? '');
       if (hrValue != null && hrValue > 0) hr.add(HrSample(ms, hrValue));
+      final spm = int.tryParse(_tagText(seg, 'Cadence') ?? '');
+      if (spm != null && spm > 0) cadence.add(CadenceSample(ms, spm));
     }
   }
   if (points.length < 2) return null;
@@ -122,6 +130,7 @@ RunSession? _parseTcx(String xml) {
     sport: sport,
     route: points,
     hr: hr,
+    cadence: cadence,
     lapSplits: lapSplits,
     laps: laps,
     lapMovingSec: lapMovingSec,
@@ -134,6 +143,7 @@ RunSession _buildRun({
   required RunSport sport,
   required List<GeoPoint> route,
   required List<HrSample> hr,
+  required List<CadenceSample> cadence,
   List<RunSplit>? lapSplits,
   List<RunLap>? laps,
   int? lapMovingSec,
@@ -159,6 +169,7 @@ RunSession _buildRun({
   }
 
   final summary = HrTracker.summarise(hr);
+  final cadenceSummary = CadenceTracker.summarise(cadence);
   return RunSession(
     id: id,
     start: DateTime.fromMillisecondsSinceEpoch(startMs, isUtc: true),
@@ -172,8 +183,11 @@ RunSession _buildRun({
     source: RunSource.imported,
     avgHr: summary.avg,
     maxHr: summary.max,
+    avgCadence: cadenceSummary.avg,
+    maxCadence: cadenceSummary.max,
     route: route,
     hr: hr,
+    cadence: cadence,
     splits: lapSplits ?? builder.splits,
     laps: laps ?? const [],
   );
@@ -182,7 +196,8 @@ RunSession _buildRun({
 /// Text content of the first `<localName>…</localName>` element in [xml],
 /// tolerant of any namespace prefix.
 String? _tagText(String xml, String localName) {
-  final m = RegExp('<(?:[\\w.-]+:)?$localName(?:\\s[^>]*)?>([^<]*)</(?:[\\w.-]+:)?$localName>').firstMatch(xml);
+  final m =
+      RegExp('<(?:[\\w.-]+:)?$localName(?:\\s[^>]*)?>([^<]*)</(?:[\\w.-]+:)?$localName>').firstMatch(xml);
   return m?.group(1)?.trim();
 }
 

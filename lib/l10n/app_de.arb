@@ -1922,6 +1922,11 @@
   "runAvgPace": "Ø",
   "runNow": "Jetzt",
   "runKph": "km/h",
+  "runCadence": "Kadenz",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "max. {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} für den Abschnitt, {pace} pro Kilometer, {hr} bpm, Zone {zone}",
 

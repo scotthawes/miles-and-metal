@@ -28,6 +28,8 @@ class RunHistoryCard extends StatelessWidget {
       clock,
       clockLabel(run.movingSec),
       if (run.avgHr != null) '\u2665 ${run.avgHr}',
+      if (run.avgCadence != null)
+        '${run.avgCadence} ${run.sport == RunSport.ride ? t.runCadenceRpm : t.runCadenceSpm}',
     ].join(' · ');
     return Pressable(
       scale: 0.98,
@@ -46,7 +48,8 @@ class RunHistoryCard extends StatelessWidget {
             child: Column(children: [
               Text(t.weekdayShort(day.weekday).toUpperCase(),
                   style: AppTheme.f(9, weight: FontWeight.w800, color: gc.accent, letterSpacing: 0.8)),
-              Text('${day.day}', style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+              Text('${day.day}',
+                  style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.15)),
             ]),
           ),
           const SizedBox(width: 12),

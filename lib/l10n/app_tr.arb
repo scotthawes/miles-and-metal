@@ -1922,6 +1922,11 @@
   "runAvgPace": "Ort.",
   "runNow": "Şimdi",
   "runKph": "km/sa",
+  "runCadence": "Kadans",
+  "runCadenceSpm": "spm",
+  "runCadenceRpm": "rpm",
+  "runCadenceMaxShort": "maks {n}",
+  "@runCadenceMaxShort": {"placeholders": {"n": {"type": "int"}}},
 
   "runCueSplitDetail": "{time} bölüm için, kilometrede {pace}, {hr} atım, bölge {zone}",
 
