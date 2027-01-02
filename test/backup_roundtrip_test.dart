@@ -89,6 +89,9 @@ void main() {
 
     final place = fit.addPlace('Gym', equipment: {'Barbell'});
     fit.setActivePlace(place);
+    final shoe = fit.addShoe('Pegasus 41');
+    fit.setShoeRetireKm(shoe, 600);
+    fit.setShoeRetired(shoe, true);
     fit.setPlatePairs(place, 20, 2);
 
     final push = fit.createRoutine('Push');

@@ -227,6 +227,16 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
               '${t.runMigratedFrom} · ${t.longDate(DateTime.tryParse(from)?.toLocal() ?? run.start.toLocal())}',
             ),
           ],
+          if (fit.shoeById(run.shoeId) case final shoe?) ...[
+            const SizedBox(height: 8),
+            _line(
+              gc,
+              PhosphorIconsRegular.sneaker,
+              fit.shoeMileageOf(shoe.id).runs > 0
+                  ? '${shoe.name} · ${fit.distanceLabel(fit.shoeMileageOf(shoe.id).distanceM / 1000)}'
+                  : shoe.name,
+            ),
+          ],
         ],
       ),
     );
@@ -419,12 +429,30 @@ class _RunEditSheetState extends State<_RunEditSheet> {
   late final TextEditingController _name =
       TextEditingController(text: widget.run.name);
   late RunType _type = widget.run.type;
+  late String? _shoeId = widget.run.shoeId;
 
   @override
   void dispose() {
     _name.dispose();
     super.dispose();
   }
+
+  Widget _shoeChip(GymColors gc, String label, String? id) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => _shoeId = id),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: _shoeId == id ? gc.accent : gc.bgRaised,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Text(
+            label,
+            style: AppTheme.f(13,
+                weight: FontWeight.w600, color: _shoeId == id ? gc.onEmber : gc.textSecondary),
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -484,12 +512,31 @@ class _RunEditSheetState extends State<_RunEditSheet> {
                 ),
             ],
           ),
+          if (fit.shoes.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(t.shoesTitle.toUpperCase(),
+                style: AppTheme.f(10.5,
+                    weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _shoeChip(gc, t.shoeNone, null),
+                for (final shoe in [
+                  ...fit.activeShoes,
+                  if (fit.shoeById(_shoeId) case final current? when current.retired) current,
+                ])
+                  _shoeChip(gc, shoe.name, shoe.id),
+              ],
+            ),
+          ],
           const SizedBox(height: 22),
           PrimaryButton(
             label: t.save,
             icon: Ic.checkBold,
             onTap: () => Navigator.of(context).pop(
-              widget.run.withName(_name.text.trim()).withType(_type),
+              widget.run.withName(_name.text.trim()).withType(_type).withShoeId(_shoeId),
             ),
           ),
         ],

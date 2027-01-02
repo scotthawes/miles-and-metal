@@ -130,6 +130,7 @@ class RunSession {
     this.hcRecordId,
     this.migratedFrom,
     this.programmeSlot,
+    this.shoeId,
   });
 
   static const schemaVersion = 1;
@@ -157,6 +158,7 @@ class RunSession {
   final String? hcRecordId;
   final String? migratedFrom;
   final ProgrammeSlotRef? programmeSlot;
+  final String? shoeId;
 
   Map<String, dynamic> toJson() => {
         'v': schemaVersion,
@@ -183,6 +185,7 @@ class RunSession {
         if (hcRecordId != null) 'hcRecordId': hcRecordId,
         if (migratedFrom != null) 'migratedFrom': migratedFrom,
         if (programmeSlot != null) 'programmeSlot': programmeSlot!.toJson(),
+        if (shoeId != null && shoeId!.isNotEmpty) 'shoeId': shoeId,
       };
 
   factory RunSession.fromJson(Map<String, dynamic> json) {
@@ -227,6 +230,7 @@ class RunSession {
       hcRecordId: json['hcRecordId'] == null ? null : _string(json['hcRecordId']),
       migratedFrom: json['migratedFrom'] == null ? null : _string(json['migratedFrom']),
       programmeSlot: ProgrammeSlotRef.tryParse(json['programmeSlot']),
+      shoeId: json['shoeId'] is String && (json['shoeId'] as String).isNotEmpty ? json['shoeId'] as String : null,
     );
   }
 
@@ -254,6 +258,7 @@ class RunSession {
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
         programmeSlot: programmeSlot,
+        shoeId: shoeId,
       );
 
   RunSession withZoneSec(List<int> zoneSec) => RunSession(
@@ -280,6 +285,7 @@ class RunSession {
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
         programmeSlot: programmeSlot,
+        shoeId: shoeId,
       );
 
   RunSession withName(String value) => _copy(name: value);
@@ -291,6 +297,8 @@ class RunSession {
   RunSession withHcRecordId(String value) => _copy(newHcRecordId: value);
 
   RunSession withProgrammeSlot(ProgrammeSlotRef? value) => _copy(newProgrammeSlot: value, replaceProgrammeSlot: true);
+
+  RunSession withShoeId(String? value) => _copy(newShoeId: value, replaceShoeId: true);
 
   RunSession withTiming({required int elapsedSec, required int movingSec, List<RunSplit>? splits}) => RunSession(
         id: id,
@@ -316,6 +324,7 @@ class RunSession {
         hcRecordId: hcRecordId,
         migratedFrom: migratedFrom,
         programmeSlot: programmeSlot,
+        shoeId: shoeId,
       );
 
   RunSession _copy({
@@ -325,6 +334,8 @@ class RunSession {
     String? newHcRecordId,
     ProgrammeSlotRef? newProgrammeSlot,
     bool replaceProgrammeSlot = false,
+    String? newShoeId,
+    bool replaceShoeId = false,
   }) =>
       RunSession(
         id: id,
@@ -350,5 +361,6 @@ class RunSession {
         hcRecordId: newHcRecordId ?? hcRecordId,
         migratedFrom: migratedFrom,
         programmeSlot: replaceProgrammeSlot ? newProgrammeSlot : programmeSlot,
+        shoeId: replaceShoeId ? newShoeId : shoeId,
       );
 }

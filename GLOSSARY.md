@@ -137,3 +137,12 @@ holds in memory; the full run is loaded only when its detail screen opens.
 **Run store** (`RunStore`) — the files behind runs: `<id>.json` per run, a
 rebuildable `index.json`, and `checkpoint.json` for a live run. Not a training
 log: it answers “what runs exist”, not “what did I do on this day”.
+
+**Shoe** (`RunningShoe`) — a pair of running shoes the user tracks. It has a
+name, an optional retirement distance, and a retired flag. It is gym-store
+data, like places; a run references it by id.
+
+**Shoe mileage** — the distance of the runs assigned to a shoe. Derived from
+logged runs on read (`shoeMileageFor` over the run index), never stored:
+rides and unassigned runs contribute nothing, and a run with no shoe appears
+in no shoe's mileage.

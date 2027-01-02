@@ -23,12 +23,14 @@ import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
+import '../models/shoe.dart';
 import '../models/workout.dart';
 import '../progression/adaptive.dart';
 import '../log/activity_entry.dart';
 import '../log/metrics.dart';
 import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
+import '../runs/analysis/shoe_mileage.dart';
 import '../runs/analysis/zones.dart';
 import '../runs/model/run_session.dart';
 import '../runs/programmes/programme_catalogue.dart';
@@ -76,6 +78,7 @@ part 'progression_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
 part 'settings_state.dart';
+part 'shoe_state.dart';
 part 'stats_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
@@ -83,7 +86,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgrammeState, ProgressionState, ProgrammeGenerationState, WorkoutState {
+    with ToolsState, LibraryState, AdaptiveFlags, TrainingProfile, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, IntervalState, NutritionState, ReportState, AwardsState, RoutinesState, ProgrammeState, ProgressionState, ProgrammeGenerationState, WorkoutState, ShoeState {
   FitState() {
     TrainingLog.instance = TrainingLog(
       sessions: () => sessions,
@@ -156,6 +159,7 @@ class FitState extends FitCore
       restingHr = (data['restHr'] as num?)?.toInt();
       _readZoneBands(data['zoneBands']);
       _loadIntervalTemplates(data['intervalTemplates']);
+      _loadShoes(data);
       final strap = (data['hrStrap'] as Map?)?.cast<String, dynamic>();
       hrStrapId = strap?['id'] as String?;
       hrStrapName = strap?['name'] as String?;
@@ -595,6 +599,7 @@ class FitState extends FitCore
         if (zoneBands.isNotEmpty)
           'zoneBands': {for (final entry in zoneBands.entries) entry.key.name: entry.value},
         if (intervalTemplates.isNotEmpty) 'intervalTemplates': intervalTemplatesJson(),
+        if (shoes.isNotEmpty) 'shoes': shoes.map((s) => s.toJson()).toList(),
         ...programmeJson(),
         if (hrStrapId != null) 'hrStrap': {'id': hrStrapId, 'name': hrStrapName ?? ''},
         'language': language,
@@ -859,6 +864,7 @@ class FitState extends FitCore
     activePlaceId = '';
     gymPasses.clear();
     lastPassId = '';
+    shoes.clear();
     checkins.clear();
     daysOff.clear();
     routines.clear();
@@ -1087,6 +1093,7 @@ class FitState extends FitCore
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _loadIntervalTemplates(map['intervalTemplates']);
+    _loadShoes(map);
     _loadProgrammes(map);
     reconcileWeeklyPlanProgramme();
     _seedCalculatorsFromProfile();
@@ -1584,6 +1591,8 @@ class FitState extends FitCore
         backFromPlaces();
       case 'passes':
         backFromGymPasses();
+      case 'shoes':
+        backFromShoes();
       case 'timeline':
         backFromTimeline();
       case 'compare':

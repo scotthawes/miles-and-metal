@@ -14,8 +14,9 @@ tied to code or tracker evidence.
 
 Verified absences (searched `lib/`, 2026-12-31): no personal-best/best-effort
 computation, no race-time predictor or pace calculator (the `RacePace` enum
-is labels only), no training-load model (CTL/ATL/TSB-style), no shoe/gear
-tracking, no explicit injury/return-from-injury state.
+is labels only), no training-load model (CTL/ATL/TSB-style), no explicit
+injury/return-from-injury state. (Shoe tracking shipped as the #70 core
+slice after this audit; see US-M3.)
 
 ## Shared runner expectations (all segments)
 
@@ -30,7 +31,7 @@ tracking, no explicit injury/return-from-injury state.
 | Personal bests / best efforts per distance | **missing** | No best-effort code in `lib/` (searched) |
 | Race predictor / pace calculator | **missing** | No predictor code; `RacePace` is an enum of labels (`lib/runs/intervals/interval_names.dart:26`) |
 | Training load / fitness-freshness model | **missing** | No CTL/ATL/TSB-style code; nearest signals are sleep card + readiness ratings (US-S1/S2) |
-| Shoe/gear mileage | **missing** | No shoe/gear tracking in `lib/` |
+| Shoe/gear mileage | **shipped (core)** | Shoe list + per-run assignment; mileage derived from logged runs (`lib/models/shoe.dart`, `lib/runs/analysis/shoe_mileage.dart`) |
 | Injury-aware plan adjustment | **missing** (adjacent: adaptive opt-out, below) | No injury state in programmes/progression code |
 
 ---
@@ -145,7 +146,7 @@ exports lose lap/HR detail.
 **Expected checklist.** Long structured plans with peak/taper
 [evidenced: generator], MP (marathon-pace) sessions [evidenced-module:
 `RacePace.mp` label exists in interval targets], load management
-[missing], shoe rotation/mileage [missing], in-run fueling cues [partial,
+[missing], shoe rotation/mileage [shipped core, #70], in-run fueling cues [partial,
 see US-HM4], race-day pacing export to watch/coach [partial: GPX/FIT
 export shipped; no guided race-pace execution beyond interval targets],
 rest days explicit in the week [evidenced-module: programme slots leave
@@ -160,9 +161,14 @@ non-slot days free — schedule tests], PB tracking [missing].
 - **US-M2 (partial-UX-hidden, = US-HM1; fixed by #76 pending merge).** As a marathoner, I want a peak→taper
   structure with reduced volume late in the plan, so I arrive fresh — AC:
   generator taper phases/volume factors (`programme_generator.dart:622-665`).
-- **US-M3 (missing).** As a marathoner, I want shoe mileage tracked so
-  rotation/retirement is data-driven — AC: none today (no shoe/gear model
-  in `lib/`). Proposed issue (see Gaps), lowest priority of the set.
+- **US-M3 (shipped core, #70).** As a marathoner, I want shoe mileage
+  tracked so rotation/retirement is data-driven — AC: shoes are named
+  entities (`RunningShoe`); a run is assigned a shoe at start or in run
+  edit; mileage/run count/last-used are derived from logged runs only
+  (`shoe_mileage.dart`, rides excluded); an optional user-set retirement
+  distance flags pairs past it; retire/unretire is manual. No rotation
+  suggestions, wear prediction or notifications — demand beyond this core
+  stays unvalidated (FR-RUN-20).
 - **US-M4 (missing).** As a marathoner, I want best marathon/half times and
   a load trend across the build — AC: none today (shared missing PB/load
   items). Proposed issues (see Gaps).
@@ -179,7 +185,7 @@ Device-pass items (#3, #4, #8, #10, #11, #54 picker pass) gate the
 | Race predictor / goal-pace calculator from recent runs | US-10K3 | #68 (new, needs-triage) |
 | Training load / freshness trend (weekly load, spike flag) | US-HM3, US-M4 | **proposed new issue** |
 | Injury-aware adjustment (pain/flag → volume back-off in adaptive progression) | US-HM2 | #69 (new, needs-triage; includes load trend) |
-| Shoe/gear rotation mileage | US-M3 | #70 (new, needs-triage; lowest priority, validate demand first) |
+| Shoe/gear rotation mileage | US-M3 | #70 shipped as core slice (lowest priority; beyond-core demand still to validate) |
 | In-run fueling cues | US-HM4 | partial today (nutrition reminders exist); no issue proposed until validated with users |
 
 Proposed issues #67–#70 are filed (needs-triage) and linked above; each is

@@ -14424,6 +14424,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licence and additional terms'**
   String get licenceTerms;
+
+  /// No description provided for @shoesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes'**
+  String get shoesTitle;
+
+  /// No description provided for @shoesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage comes from the runs you assign to each pair.'**
+  String get shoesHint;
+
+  /// No description provided for @shoeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New shoe'**
+  String get shoeNew;
+
+  /// No description provided for @shoeNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Pegasus 41'**
+  String get shoeNamePlaceholder;
+
+  /// No description provided for @shoeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shoe'**
+  String get shoeNone;
+
+  /// No description provided for @shoeRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 run} other{{count} runs}}'**
+  String shoeRuns(int count);
+
+  /// No description provided for @shoeLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {date}'**
+  String shoeLastUsed(String date);
+
+  /// No description provided for @shoeRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get shoeRetired;
+
+  /// No description provided for @shoeRetire.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get shoeRetire;
+
+  /// No description provided for @shoeUnretire.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get shoeUnretire;
+
+  /// No description provided for @shoeRetireAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire at {distance}'**
+  String shoeRetireAt(String distance);
+
+  /// No description provided for @shoePastRetirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Past your retirement distance'**
+  String get shoePastRetirement;
+
+  /// No description provided for @shoeRetireDistanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Retirement distance'**
+  String get shoeRetireDistanceTitle;
+
+  /// No description provided for @shoeRetireDistanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In {unit}. 0 clears it.'**
+  String shoeRetireDistanceHint(String unit);
+
+  /// No description provided for @shoeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shoes yet'**
+  String get shoeEmptyTitle;
+
+  /// No description provided for @shoeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the pair you run in most, then pick it when you start a run.'**
+  String get shoeEmptyBody;
+
+  /// No description provided for @shoeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this shoe?'**
+  String get shoeDeleteTitle;
+
+  /// No description provided for @shoeDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The pair leaves this list. Runs already done keep their recorded distance.'**
+  String get shoeDeleteBody;
+
+  /// No description provided for @shoeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoe deleted'**
+  String get shoeDeleted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

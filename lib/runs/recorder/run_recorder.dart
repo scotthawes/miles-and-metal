@@ -23,6 +23,7 @@ class RunRecorder {
     this.type = RunType.free,
     this.sport = RunSport.run,
     this.source = RunSource.gps,
+    this.shoeId,
   });
 
   final LocationSource location;
@@ -33,6 +34,7 @@ class RunRecorder {
   final RunType type;
   final RunSport sport;
   final RunSource source;
+  final String? shoeId;
 
   RunRecorder.restore({
     required this.location,
@@ -43,6 +45,7 @@ class RunRecorder {
     this.type = RunType.free,
     this.sport = RunSport.run,
     this.source = RunSource.gps,
+    this.shoeId,
     required Map<String, dynamic> checkpoint,
   }) {
     final start = (checkpoint['start'] as num?)?.toInt();
@@ -121,6 +124,7 @@ class RunRecorder {
         'sport': sport.name,
         'type': type.name,
         'source': source.name,
+        if (shoeId != null && shoeId!.isNotEmpty) 'shoeId': shoeId,
         'start': _startMs,
         'last': _lastMs,
         'pausedMs': _pausedMs,
@@ -256,6 +260,7 @@ class RunRecorder {
       splits: List.of(splits),
       laps: List.of(_laps),
       route: List.of(_route),
+      shoeId: shoeId,
     );
   }
 

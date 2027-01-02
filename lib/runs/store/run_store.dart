@@ -17,6 +17,7 @@ class RunSummary {
     required this.movingSec,
     this.avgHr,
     this.maxHr,
+    this.shoeId,
   });
 
   final String id;
@@ -28,6 +29,7 @@ class RunSummary {
   final int movingSec;
   final int? avgHr;
   final int? maxHr;
+  final String? shoeId;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -39,6 +41,7 @@ class RunSummary {
         'movingSec': movingSec,
         if (avgHr != null) 'avgHr': avgHr,
         if (maxHr != null) 'maxHr': maxHr,
+        if (shoeId != null && shoeId!.isNotEmpty) 'shoeId': shoeId,
       };
 
   factory RunSummary.fromJson(Map<String, dynamic> json) => RunSummary(
@@ -57,6 +60,7 @@ class RunSummary {
         movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
         avgHr: (json['avgHr'] as num?)?.toInt(),
         maxHr: (json['maxHr'] as num?)?.toInt(),
+        shoeId: json['shoeId'] is String && (json['shoeId'] as String).isNotEmpty ? json['shoeId'] as String : null,
       );
 
   factory RunSummary.of(RunSession run) => RunSummary(
@@ -69,6 +73,7 @@ class RunSummary {
         movingSec: run.movingSec,
         avgHr: run.avgHr,
         maxHr: run.maxHr,
+        shoeId: run.shoeId,
       );
 }
 

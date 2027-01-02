@@ -117,6 +117,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     RunSetup.checkpoint = null;
     _programmeSlot = RunSetup.programmeSlot;
     RunSetup.programmeSlot = null;
+    RunSetup.shoeId = null;
     _run = RunController(
       recorder: recorder,
       store: RunStore.instance,

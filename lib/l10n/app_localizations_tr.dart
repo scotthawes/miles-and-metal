@@ -8224,4 +8224,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get licenceTerms => 'Lisans ve ek şartlar';
+
+  @override
+  String get shoesTitle => 'Shoes';
+
+  @override
+  String get shoesHint => 'Mileage comes from the runs you assign to each pair.';
+
+  @override
+  String get shoeNew => 'New shoe';
+
+  @override
+  String get shoeNamePlaceholder => 'e.g. Pegasus 41';
+
+  @override
+  String get shoeNone => 'No shoe';
+
+  @override
+  String shoeRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count runs', one: '1 run');
+    return '$_temp0';
+  }
+
+  @override
+  String shoeLastUsed(String date) {
+    return 'Last used $date';
+  }
+
+  @override
+  String get shoeRetired => 'Retired';
+
+  @override
+  String get shoeRetire => 'Retire';
+
+  @override
+  String get shoeUnretire => 'Bring back';
+
+  @override
+  String shoeRetireAt(String distance) {
+    return 'Retire at $distance';
+  }
+
+  @override
+  String get shoePastRetirement => 'Past your retirement distance';
+
+  @override
+  String get shoeRetireDistanceTitle => 'Retirement distance';
+
+  @override
+  String shoeRetireDistanceHint(String unit) {
+    return 'In $unit. 0 clears it.';
+  }
+
+  @override
+  String get shoeEmptyTitle => 'No shoes yet';
+
+  @override
+  String get shoeEmptyBody => 'Add the pair you run in most, then pick it when you start a run.';
+
+  @override
+  String get shoeDeleteTitle => 'Delete this shoe?';
+
+  @override
+  String get shoeDeleteBody => 'The pair leaves this list. Runs already done keep their recorded distance.';
+
+  @override
+  String get shoeDeleted => 'Shoe deleted';
 }

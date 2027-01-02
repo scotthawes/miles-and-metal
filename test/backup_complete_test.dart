@@ -89,6 +89,9 @@ void main() {
 
     final place = fit.addPlace('Casa', equipment: {'Barbell', 'Dumbbell'});
     fit.setActivePlace(place);
+    final shoe = fit.addShoe('Pegasus 41');
+    fit.setShoeRetireKm(shoe, 700);
+    fit.setShoeRetired(shoe, true);
     fit.setPlatePairs(place, 20, 2);
     fit.setPlatePairs(place, 10, 3);
     fit.setPlaceBar(place, 15);
@@ -147,6 +150,7 @@ void main() {
       'propios': fit.customExercises.length,
       'rutinas': fit.routines.length,
       'sitios': fit.places.length,
+      'zapatos': fit.shoes.length,
     };
     final rpeBefore = fit.sessions.first.exercises.first.sets.first.rpe;
     final zip = await buildBackupZip();
@@ -169,6 +173,9 @@ void main() {
     expect(fit.customExercises.length, before['propios']);
     expect(fit.routines.length, before['rutinas']);
     expect(fit.places.length, before['sitios']);
+    expect(fit.shoes.length, before['zapatos']);
+    expect(fit.shoes.single.retireM, 700000);
+    expect(fit.shoes.single.retired, isTrue);
   });
 
   test('vuelven todas las fotos, los vídeos y el fondo, byte a byte', () async {

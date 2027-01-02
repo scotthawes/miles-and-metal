@@ -78,7 +78,7 @@ Current generator rules (verified, `programme_generator.dart`):
 | FR-RUN-17 | Training load trend (weekly load, spike flag) | could | should | must | must | **missing** — no load model (searched CTL/ATL/TSB). Tracker: #69 (slice 1) |
 | FR-RUN-18 | Sleep + readiness context on Today/Progress | should | should | must | must | partial — sleep card + ratings shipped; device pass outstanding (#11) |
 | FR-RUN-19 | Nutrition checkpoints (fuel reminders, supplement schedule) | could | should | must | must | partial — food/supplement logging + reminders shipped (beta); in-run fuel cues missing (US-HM4) |
-| FR-RUN-20 | Shoe/gear mileage | could **[inferred]** | could | should | must **[inferred]** | **missing** — no shoe/gear model. Tracker: #70 |
+| FR-RUN-20 | Shoe/gear mileage | could **[inferred]** | could | should | must **[inferred]** | shipped (core, #70) — `RunningShoe` + per-run assignment; mileage derived from logged runs; optional retirement distance. Beyond-core (rotation advice, wear prediction) unvalidated |
 
 ## 3. Performance targets
 
@@ -104,8 +104,8 @@ owner decision (Open Q4).
 - **Half-marathon (c):** must — FR-RUN-02/03/04/07/12/14/17/18; shipped
   02/03/04/07/12/14. Gaps: load (#69), injury-aware (#69), PBs (#67).
 - **Marathon (d):** must — as HM plus FR-RUN-19/20; shipped plan skeleton
-  (FR-RUN-01–04, 07). Gaps: load/injury (#69), shoes (#70), PBs/predictor
-  (#67/#68), fuel cues (unvalidated, US-HM4).
+  (FR-RUN-01–04, 07) and shoe mileage core (FR-RUN-20). Gaps: load/injury
+  (#69), PBs/predictor (#67/#68), fuel cues (unvalidated, US-HM4).
 
 ## 5. Non-goals and open questions
 
@@ -132,5 +132,9 @@ owner decision (Open Q4).
    no shipped defaults without content review.
 5. **Load model (#69):** which score (duration×rating, distance-based, HRSS)
    and what spike threshold warrants a flag? Needs a decision before slice 1.
-6. **Shoe tracking value (#70):** validate demand with segment (d) users
-   before building; currently **[inferred]** only.
+6. **Shoe tracking value (#70):** the core mileage slice shipped (#70) as
+   the demand probe — named shoes, per-run assignment, mileage derived
+   from logged runs, manual retirement. Anything beyond that core
+   (rotation suggestions, wear prediction, notifications) stays gated on
+   segment (d) demand evidenced after the core ships; the demand itself
+   was **[inferred]** only.

@@ -38,6 +38,8 @@ class _RunListScreenState extends State<RunListScreen> {
             eyebrow: t.history,
             onBack: fit.popRoute,
             children: [
+              _shoesRow(gc),
+              const SizedBox(height: 10),
               if (runs.isEmpty)
                 _empty(gc)
               else
@@ -57,7 +59,9 @@ class _RunListScreenState extends State<RunListScreen> {
     );
   }
 
-  Widget _row(GymColors gc, RunSummary summary) => GestureDetector(
+  Widget _row(GymColors gc, RunSummary summary) {
+    final shoe = fit.shoeById(summary.shoeId);
+    return GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
           fit.activeRunId = summary.id;
@@ -87,7 +91,7 @@ class _RunListScreenState extends State<RunListScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${t.longDate(summary.start.toLocal())} · ${(summary.distanceM / 1000).toStringAsFixed(2)} ${t.runKm}',
+                    '${t.longDate(summary.start.toLocal())} · ${(summary.distanceM / 1000).toStringAsFixed(2)} ${t.runKm}${shoe == null ? '' : ' · ${shoe.name}'}',
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
                   ),
                 ],
@@ -96,6 +100,28 @@ class _RunListScreenState extends State<RunListScreen> {
             const SizedBox(width: 10),
             Text(clockLabel(summary.movingSec),
                 style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+          ]),
+        ),
+      );
+  }
+
+  Widget _shoesRow(GymColors gc) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: fit.goShoes,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.sneaker, size: 20, color: gc.accent),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(t.shoesTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+            ),
+            const SizedBox(width: 10),
+            Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
           ]),
         ),
       );

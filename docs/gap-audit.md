@@ -85,7 +85,7 @@ US-10K4≈US-R3, US-HM2/US-M2≈US-P1/P2/P3) with these segment-specific deltas:
 | US-HM4 fueling checkpoints | partial | Nutrition/supplement reminders (beta); no in-run fuel cues | hinders | unvalidated — no issue yet |
 | US-M1 marathon-pace intervals | verified-shipped | StepTarget pace bands + cues tested | — | — |
 | US-M2 peak→taper structure | partial-UX-hidden → fixed by #76 | as US-HM1 | blocks-goal | #76 |
-| US-M3 shoe mileage | missing | No shoe/gear model | nice-to-have | #70 |
+| US-M3 shoe mileage | shipped core (#70) | `RunningShoe` + run assignment; mileage derived from logged runs; manual retire + optional retirement distance | nice-to-have | #70 (beyond-core demand unvalidated) |
 | US-M4 marathon/HM PBs + load trend | missing | as US-5K3/US-HM3 | hinders | #67/#69 |
 
 ## Requirement audit — requirements-runners.md (FR-RUN-*)
@@ -105,7 +105,7 @@ cues missing under FR-RUN-19's second clause). FR-RUN-21 remains partial
 | FR-RUN-15 best efforts | missing | blocks-goal (defining metric for 10k/HM/M) | #67 |
 | FR-RUN-16 VO2max estimate | missing | could; model choice undecided (Open Q3) | none — decision first |
 | FR-RUN-17 training load | missing | hinders (HM/marathon must) | #69 |
-| FR-RUN-20 shoe mileage | missing | nice-to-have | #70 |
+| FR-RUN-20 shoe mileage | shipped core (#70) | nice-to-have | #70 |
 | FR-RUN-22 goal-pace calculator | missing | hinders | #68 |
 | FR-RUN-23 race predictor | missing | hinders | #68 |
 | FR-RUN-24 race-day pacing plan | missing | nice-to-have; depends on #68 output shape | #68 (follow-on) |

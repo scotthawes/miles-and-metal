@@ -27,6 +27,7 @@ class RunSetup {
   static IntervalTemplate? interval;
   static Map<String, dynamic>? checkpoint;
   static ProgrammeSlotRef? programmeSlot;
+  static String? shoeId;
 
   static RunRecorder recorder({required LocationSource location, HrSource? hr}) {
     final pause = treadmill ? false : autoPause;
@@ -40,16 +41,19 @@ class RunSetup {
         sport: sport,
         source: source,
         autoPause: pause,
+        shoeId: sport == RunSport.run ? shoeId : null,
       );
     }
+    final restoredSport = RunSport.values.firstWhere((s) => s.name == saved['sport'], orElse: () => sport);
     return RunRecorder.restore(
       location: location,
       hrSource: hr,
       autoPause: pause,
       source: source,
       checkpoint: saved,
-      sport: RunSport.values.firstWhere((s) => s.name == saved['sport'], orElse: () => sport),
+      sport: restoredSport,
       type: RunType.values.firstWhere((v) => v.name == saved['type'], orElse: () => type),
+      shoeId: restoredSport == RunSport.run ? (saved['shoeId'] as String?) ?? shoeId : null,
     );
   }
 
@@ -61,6 +65,7 @@ class RunSetup {
     interval = null;
     checkpoint = null;
     programmeSlot = null;
+    shoeId = null;
   }
 }
 
@@ -117,6 +122,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   bool _treadmill = false;
   Map<String, dynamic>? _checkpoint;
   IntervalTemplate? _interval;
+  String? _shoeId;
 
   @override
   void initState() {
@@ -127,6 +133,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
       _sport = template.sport == 'ride' ? RunSport.ride : RunSport.run;
       _type = runTypeForPurpose(template.purpose);
     }
+    _shoeId = fit.defaultShoeId;
     _loadCheckpoint();
   }
 
@@ -143,6 +150,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     RunSetup.interval = _interval;
     RunSetup.checkpoint = null;
     RunSetup.programmeSlot = widget.programmeSlot;
+    RunSetup.shoeId = _sport == RunSport.run ? _shoeId : null;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
   }
@@ -150,6 +158,7 @@ class _RunStartSheetState extends State<_RunStartSheet> {
   void _resume() {
     RunSetup.interval = null;
     RunSetup.programmeSlot = null;
+    RunSetup.shoeId = null;
     RunSetup.checkpoint = _checkpoint;
     Navigator.of(context).popUntil((route) => route.isFirst);
     fit.pushRoute('run');
@@ -159,6 +168,23 @@ class _RunStartSheetState extends State<_RunStartSheet> {
     await RunStore.instance.clearCheckpoint();
     if (mounted) setState(() => _checkpoint = null);
   }
+
+  Widget _shoeChip(GymColors gc, String label, String? id) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => _shoeId = id),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: _shoeId == id ? gc.accent : gc.bgRaised,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Text(
+            label,
+            style: AppTheme.f(13,
+                weight: FontWeight.w600, color: _shoeId == id ? gc.onEmber : gc.textSecondary),
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -258,6 +284,21 @@ class _RunStartSheetState extends State<_RunStartSheet> {
             Text(
               '${t.hrZoneShort(fit.zoneBand(_type))} · ${band.lowBpm}–${band.highBpm} ${t.hrBpm}',
               style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
+          ],
+          if (_sport == RunSport.run && fit.activeShoes.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(t.shoesTitle.toUpperCase(),
+                style: AppTheme.f(10.5,
+                    weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _shoeChip(gc, t.shoeNone, null),
+                for (final shoe in fit.activeShoes) _shoeChip(gc, shoe.name, shoe.id),
+              ],
             ),
           ],
           const SizedBox(height: 12),

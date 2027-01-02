@@ -24,6 +24,7 @@ import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
+import '../screens/shoes_screen.dart';
 import '../screens/programme_editor_screen.dart';
 import '../screens/programme_screen.dart';
 import '../screens/plan_import_sheet.dart';
@@ -610,6 +611,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'strap' => t.hrStrapTitle,
         'run' => t.runStartTitle,
         'runs' => t.runsTitle,
+        'shoes' => t.shoesTitle,
         'run-detail' => t.runsTitle,
         'hr-settings' => t.hrTitle,
         'nutrition' => t.nutrition,
@@ -659,6 +661,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return MeasuresScreen();
       case 'places':
         return PlacesScreen();
+      case 'shoes':
+        return const ShoesScreen();
       case 'timeline':
         return TimelineScreen();
       case 'compare':
