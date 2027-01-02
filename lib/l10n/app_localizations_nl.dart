@@ -6317,6 +6317,42 @@ class AppLocalizationsNl extends AppLocalizations {
   String get readinessLast30 => 'Gemiddelde van de laatste 30 dagen';
 
   @override
+  String get trainingLoadTitle => 'Trainingsbelasting';
+
+  @override
+  String get trainingLoadHint =>
+      'Conditie, vermoeidheid en vorm uit je geregistreerde training. Een schatting, geen medisch advies.';
+
+  @override
+  String get trainingLoadFitness => 'Conditie';
+
+  @override
+  String get trainingLoadFatigue => 'Vermoeidheid';
+
+  @override
+  String get trainingLoadForm => 'Vorm';
+
+  @override
+  String get trainingLoadWeek => 'Laatste 7 dagen';
+
+  @override
+  String get trainingLoadSpike => 'Belasting piekt — doe deze week rustiger aan';
+
+  @override
+  String get trainingLoadStale => 'Deze week niets getraind — de conditie zakt weg';
+
+  @override
+  String get injuryFlag => 'Blessure markeren';
+
+  @override
+  String get injuryClear => 'Ik ben hersteld';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Loopdoelen verlaagd naar $pct%';
+  }
+
+  @override
   String get kindSport => 'Sport';
 
   @override

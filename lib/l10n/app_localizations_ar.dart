@@ -6298,6 +6298,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readinessLast30 => 'متوسط آخر 30 يومًا';
 
   @override
+  String get trainingLoadTitle => 'حمل التدريب';
+
+  @override
+  String get trainingLoadHint => 'اللياقة والإجهاد والحالة من تدريبك المسجل. تقدير، وليس نصيحة طبية.';
+
+  @override
+  String get trainingLoadFitness => 'اللياقة';
+
+  @override
+  String get trainingLoadFatigue => 'الإجهاد';
+
+  @override
+  String get trainingLoadForm => 'الحالة';
+
+  @override
+  String get trainingLoadWeek => 'آخر 7 أيام';
+
+  @override
+  String get trainingLoadSpike => 'الحمل يرتفع بشدة — خفف هذا الأسبوع';
+
+  @override
+  String get trainingLoadStale => 'لا تدريب هذا الأسبوع — اللياقة تتراجع';
+
+  @override
+  String get injuryFlag => 'الإبلاغ عن إصابة';
+
+  @override
+  String get injuryClear => 'لقد تعافيت';
+
+  @override
+  String injuryActive(int pct) {
+    return 'خُفضت أهداف الجري إلى $pct%';
+  }
+
+  @override
   String get kindSport => 'رياضة';
 
   @override

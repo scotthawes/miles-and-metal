@@ -1,6 +1,8 @@
 # ADR 0003 — Activity metrics are a closed, scoped vocabulary
 
-Status: accepted 2026-11-07
+Status: accepted 2026-11-07 (the "never a combined load" consequence is
+scoped to summary totals by ADR 0009, which sanctions one derived training
+load in the log seam; this vocabulary is unchanged)
 Context: the hybrid-athlete spec, wayfinder ticket "Shared metrics contract for
 summaries", and ADR 0001 (two stores, one seam).
 

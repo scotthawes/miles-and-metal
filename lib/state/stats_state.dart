@@ -1760,6 +1760,18 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   bool get trainedToday => _activityDays.contains(_dayKey(DateTime.now()));
 
+  TrainingLoad get trainingLoad {
+    final today = _dayKey(DateTime.now());
+    final from = today.subtract(const Duration(days: 365));
+    final entries = TrainingLog.instance.activitiesInRange(from, today.add(const Duration(days: 1)));
+    return trainingLoadOf(
+      entries,
+      through: today,
+      maxHr: maxHr ?? defaultMaxHr(profile.age),
+      restingHr: restingHr ?? 60,
+    );
+  }
+
   ({String title, String subtitle, List<String> muscles}) get suggestedFocus {
     final table = {
       'push': (title: t.pushDay, subtitle: t.pushFocus, muscles: ['chest', 'shoulders', 'triceps']),

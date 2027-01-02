@@ -27,6 +27,7 @@ import '../models/workout.dart';
 import '../progression/adaptive.dart';
 import '../log/activity_entry.dart';
 import '../log/metrics.dart';
+import '../log/training_load.dart';
 import '../runs/intervals/interval_model.dart';
 import '../log/training_log.dart';
 import '../runs/analysis/zones.dart';
@@ -344,6 +345,9 @@ class FitState extends FitCore
     runBlockWeek = (data['runWeek'] as num?)?.toInt() ?? 1;
     runBlockWeekKey = data['runWeekKey'] as String?;
     runGoalAsked = data['runGoalAsked'] as bool? ?? false;
+    final injuryRaw = data['injuryFrom'];
+    final injuryParsed = injuryRaw is String ? DateTime.tryParse(injuryRaw) : null;
+    injuryFrom = injuryParsed == null ? null : _dayKey(injuryParsed);
     disciplines
       ..clear()
       ..addAll(((data['disciplines'] as List?) ?? const ['lift']).whereType<String>().where(TrainingProfile.disciplineIds.contains));
@@ -623,6 +627,7 @@ class FitState extends FitCore
         if (runBlockWeek != 1) 'runWeek': runBlockWeek,
         if (runBlockWeekKey != null) 'runWeekKey': runBlockWeekKey,
         if (runGoalAsked) 'runGoalAsked': true,
+        if (injuryFrom != null) 'injuryFrom': injuryFrom!.toIso8601String(),
         if (!setEquals(disciplines, const {'lift'})) 'disciplines': disciplines.toList(),
         if (aim != 'strength') 'aim': aim,
         'heatLabels': heatmapLabels,
@@ -928,6 +933,7 @@ class FitState extends FitCore
     runBlockWeek = 1;
     runBlockWeekKey = null;
     runGoalAsked = false;
+    injuryFrom = null;
     disciplines
       ..clear()
       ..add('lift');

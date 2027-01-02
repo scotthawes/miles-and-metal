@@ -32,6 +32,7 @@ import '../../../widgets/progress/log_bodyweight_sheet.dart';
 import '../../../widgets/progress/muscle_map_card.dart';
 import '../../../widgets/progress/pr_card.dart';
 import '../../../widgets/progress/readiness_card.dart';
+import '../../../widgets/progress/training_load_card.dart';
 import '../../../widgets/progress/strength_card.dart';
 import '../../../widgets/report_sheet.dart';
 import '../../../widgets/timer_panel.dart' show clockLabel;
@@ -712,6 +713,7 @@ class ProgressScreen extends StatelessWidget {
       if (kind != ProgressView.strength && (fit.hasRunningGoal || fit.hasProgrammeRunGoal))
         const RunGoalCard(compact: true),
       if (kind != ProgressView.strength) const CardioProgressCard(),
+      if (fit.trainingLoad.present || fit.injuryActive) TrainingLoadCard(),
       if (fit.readinessRecent.rated > 0) ReadinessCard(),
       if (fit.shotCount > 0) _timelineCard(gc),
       if (fit.measures.isNotEmpty) _measuresCard(gc),

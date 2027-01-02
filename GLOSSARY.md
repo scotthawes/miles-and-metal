@@ -78,9 +78,32 @@ and a down week.
 **Weekly running target** — the distance a week aims for. A week that falls
 short holds the target instead of raising it.
 
-**Load** — a single number for how hard training was, comparable across kinds.
-The app has none: volume is strength's, distance is cardio's, duration is time,
-and the consistency heatmap's shade is gym volume, not a hybrid load.
+**Load** — a single number for how hard training was, comparable across kinds:
+an activity's minutes weighted by intensity (the fraction of heart-rate
+reserve when an average heart rate was recorded, a stated default of 0.7 when
+none was). Volume stays strength's and distance cardio's; load is derived in
+the log seam from logged activities, never a summary metric, and is an
+estimate, not medical advice.
+
+**Fitness (CTL)** — the 42-day exponentially weighted average of daily load:
+the chronic training load.
+
+**Fatigue (ATL)** — the 7-day exponentially weighted average of daily load:
+the acute training load.
+
+**Form (TSB)** — fitness minus fatigue, each as of the previous day. Positive
+is fresh, negative is carrying fatigue.
+
+**Load spike** — fatigue more than 1.3× fitness after at least 28 days of
+series. A flag, not a diagnosis.
+
+**Stale week** — a week with no load at all after training has been logged.
+Fitness decays while nothing is trained.
+
+**Injury back-off** — a user-flagged injury (the load card's flag, or the
+calendar's Injury day off) that scales adaptive run targets: 50% in week one,
+70% in week two, 85% in week three, then restored. Strength targets are not
+cut. A week met at the cut target counts as met.
 
 **Moving time** — the duration of a recorded cardio activity, excluding pauses
 and restore gaps. An activity's duration is this for a run or ride and the

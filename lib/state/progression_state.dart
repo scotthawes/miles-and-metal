@@ -46,6 +46,34 @@ mixin ProgressionState
   int runBlockWeek = 1;
   String? runBlockWeekKey;
   bool runGoalAsked = false;
+  DateTime? injuryFrom;
+
+  InjuryBackOff? get injury => injuryFrom == null ? null : InjuryBackOff(startDay: injuryFrom!);
+
+  bool get injuryActive => injury?.activeOn(DateTime.now()) ?? false;
+
+  double injuryScaleOn(DateTime day) => injury?.scaleOn(day) ?? 1;
+
+  double _injuryScaleForWeek(DateTime weekStart, DateTime today) {
+    final day = _dayKey(today);
+    final start = _dayKey(weekStart);
+    final effective = !day.isBefore(start) && day.isBefore(start.add(const Duration(days: 7))) ? day : start;
+    return injuryScaleOn(effective);
+  }
+
+  void flagInjury({DateTime? now}) {
+    injuryFrom = _dayKey(now ?? DateTime.now());
+    _persist();
+    notifyListeners();
+  }
+
+  void clearInjury({DateTime? on}) {
+    if (injuryFrom == null) return;
+    if (on != null && injuryFrom != _dayKey(on)) return;
+    injuryFrom = null;
+    _persist();
+    notifyListeners();
+  }
 
   RunningBlock? get runningBlock {
     final start = runBlockStartKm;
@@ -83,28 +111,31 @@ mixin ProgressionState
     return (programme: programme, weekIndex: index);
   }
 
-  double? programmeWeekTargetKm(Programme programme, int weekIndex) {
+  double? programmeWeekTargetKm(Programme programme, int weekIndex, {DateTime? now}) {
     if (weekIndex < 0 || weekIndex >= programme.weeks.length) return null;
     final base = programme.weeks[weekIndex].targetKm;
     if (base == null) return null;
     final scale = adaptiveOn
         ? ((programmeAdaptive[programme.id]?['scale'] as num?)?.toDouble() ?? 1.0)
         : 1.0;
-    return ((base * scale) * 10).round() / 10;
+    final start = programme.startDate;
+    final weekStart = start == null ? _dayKey(now ?? DateTime.now()) : _dayKey(start).add(Duration(days: weekIndex * 7));
+    final injuryScale = _injuryScaleForWeek(weekStart, now ?? DateTime.now());
+    return ((base * scale * injuryScale) * 10).round() / 10;
   }
 
   double? activeProgrammeRunTargetKm({DateTime? now}) {
     final current = _activeRunWeek(now: now);
     if (current == null) return null;
-    return programmeWeekTargetKm(current.programme, current.weekIndex);
+    return programmeWeekTargetKm(current.programme, current.weekIndex, now: now);
   }
 
   double? activeProgrammeRunNextKm({DateTime? now}) {
     final current = _activeRunWeek(now: now);
     if (current == null) return null;
-    final target = programmeWeekTargetKm(current.programme, current.weekIndex);
+    final target = programmeWeekTargetKm(current.programme, current.weekIndex, now: now);
     if (target == null) return null;
-    return programmeWeekTargetKm(current.programme, current.weekIndex + 1) ?? target;
+    return programmeWeekTargetKm(current.programme, current.weekIndex + 1, now: now) ?? target;
   }
 
   int? activeProgrammeRunWeekNumber({DateTime? now}) {
@@ -164,8 +195,8 @@ mixin ProgressionState
         changed = true;
         continue;
       }
-      final effective = ((generated * scale) * 10).round() / 10;
       final from = _dayKey(start).add(Duration(days: weekIndex * 7));
+      final effective = ((generated * scale * injuryScaleOn(from)) * 10).round() / 10;
       final actual = _runKmBetween(from, from.add(const Duration(days: 7)));
       final met = actual + 0.05 >= effective;
       final overridePhase = _isVolumeOverridePhase(week.phase);
@@ -328,13 +359,18 @@ mixin ProgressionState
     return true;
   }
 
-  double? get weeklyRunTargetKm => hasRunningGoal ? runningBlock!.targetKm : null;
+  double? get weeklyRunTargetKm {
+    if (!hasRunningGoal) return null;
+    final target = runningBlock!.targetKm * injuryScaleOn(DateTime.now());
+    return (target * 10).round() / 10;
+  }
 
   double? get weeklyRunNextKm {
     final block = runningBlock;
     if (!hasRunningGoal || block == null) return null;
     final next = block.after(block.targetKm);
-    return next?.targetKm ?? block.targetKm;
+    final target = (next?.targetKm ?? block.targetKm) * injuryScaleOn(DateTime.now().add(const Duration(days: 7)));
+    return (target * 10).round() / 10;
   }
 
   DateTime _runWeekStart(DateTime day) {
@@ -400,7 +436,8 @@ mixin ProgressionState
     while (key.isBefore(cur)) {
       final next = key.add(const Duration(days: 7));
       final km = _runKmBetween(key, next);
-      block = block.after(km) ?? block;
+      final scale = injuryScaleOn(key);
+      block = block.after(scale > 0 ? km / scale : km) ?? block;
       key = next;
     }
     runBlockStartKm = block.startKm;

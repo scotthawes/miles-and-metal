@@ -6489,6 +6489,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readinessLast30 => 'Среднее за последние 30 дней';
 
   @override
+  String get trainingLoadTitle => 'Тренировочная нагрузка';
+
+  @override
+  String get trainingLoadHint =>
+      'Форма, усталость и состояние по записанным тренировкам. Оценка, а не медицинская рекомендация.';
+
+  @override
+  String get trainingLoadFitness => 'Форма';
+
+  @override
+  String get trainingLoadFatigue => 'Усталость';
+
+  @override
+  String get trainingLoadForm => 'Состояние';
+
+  @override
+  String get trainingLoadWeek => 'Последние 7 дней';
+
+  @override
+  String get trainingLoadSpike => 'Нагрузка резко растёт — сбавьте на этой неделе';
+
+  @override
+  String get trainingLoadStale => 'На этой неделе ничего не тренировали — форма падает';
+
+  @override
+  String get injuryFlag => 'Отметить травму';
+
+  @override
+  String get injuryClear => 'Я восстановился';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Цели по бегу снижены до $pct%';
+  }
+
+  @override
   String get kindSport => 'Спорт';
 
   @override

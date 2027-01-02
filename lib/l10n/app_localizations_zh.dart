@@ -6082,6 +6082,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readinessLast30 => '最近 30 天平均';
 
   @override
+  String get trainingLoadTitle => '训练负荷';
+
+  @override
+  String get trainingLoadHint => '根据已记录的训练得出的体能、疲劳和状态。这是估算，不是医疗建议。';
+
+  @override
+  String get trainingLoadFitness => '体能';
+
+  @override
+  String get trainingLoadFatigue => '疲劳';
+
+  @override
+  String get trainingLoadForm => '状态';
+
+  @override
+  String get trainingLoadWeek => '最近 7 天';
+
+  @override
+  String get trainingLoadSpike => '负荷激增 — 本周请放缓';
+
+  @override
+  String get trainingLoadStale => '本周没有训练 — 体能正在下降';
+
+  @override
+  String get injuryFlag => '记录伤病';
+
+  @override
+  String get injuryClear => '我已康复';
+
+  @override
+  String injuryActive(int pct) {
+    return '跑步目标已降至 $pct%';
+  }
+
+  @override
   String get kindSport => '运动';
 
   @override
@@ -13551,6 +13586,41 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get readinessLast30 => '最近 30 天平均';
+
+  @override
+  String get trainingLoadTitle => '訓練負荷';
+
+  @override
+  String get trainingLoadHint => '根據已記錄的訓練得出的體能、疲勞和狀態。這是估算，不是醫療建議。';
+
+  @override
+  String get trainingLoadFitness => '體能';
+
+  @override
+  String get trainingLoadFatigue => '疲勞';
+
+  @override
+  String get trainingLoadForm => '狀態';
+
+  @override
+  String get trainingLoadWeek => '最近 7 天';
+
+  @override
+  String get trainingLoadSpike => '負荷激增 — 本週請放緩';
+
+  @override
+  String get trainingLoadStale => '本週沒有訓練 — 體能正在下降';
+
+  @override
+  String get injuryFlag => '記錄傷病';
+
+  @override
+  String get injuryClear => '我已康復';
+
+  @override
+  String injuryActive(int pct) {
+    return '跑步目標已降至 $pct%';
+  }
 
   @override
   String get kindSport => '運動';

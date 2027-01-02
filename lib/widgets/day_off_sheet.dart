@@ -53,7 +53,16 @@ void showDayOffSheet(BuildContext context, DateTime day) {
               dayOffLabel(r),
               icon: dayOffIcon(r),
               selected: now == r,
-              onTap: () => pick(() => fit.setDayOff(day, now == r ? null : r)),
+              onTap: () => pick(() {
+                fit.setDayOff(day, now == r ? null : r);
+                if (r == 'injury' && !future) {
+                  if (now == r) {
+                    fit.clearInjury(on: day);
+                  } else {
+                    fit.flagInjury(now: day);
+                  }
+                }
+              }),
             ),
         ]),
       ]);

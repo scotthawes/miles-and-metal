@@ -6262,6 +6262,42 @@ class AppLocalizationsFa extends AppLocalizations {
   String get readinessLast30 => 'میانگین ۳۰ روز اخیر';
 
   @override
+  String get trainingLoadTitle => 'بار تمرین';
+
+  @override
+  String get trainingLoadHint =>
+      'آمادگی، خستگی و وضعیت از تمرین ثبت‌شدهٔ شما. یک برآورد است، نه توصیهٔ پزشکی.';
+
+  @override
+  String get trainingLoadFitness => 'آمادگی';
+
+  @override
+  String get trainingLoadFatigue => 'خستگی';
+
+  @override
+  String get trainingLoadForm => 'وضعیت';
+
+  @override
+  String get trainingLoadWeek => '7 روز گذشته';
+
+  @override
+  String get trainingLoadSpike => 'بار به‌شدت بالا می‌رود — این هفته آسان‌تر بگیرید';
+
+  @override
+  String get trainingLoadStale => 'این هفته تمرینی انجام نشده — آمادگی در حال کاهش است';
+
+  @override
+  String get injuryFlag => 'ثبت آسیب‌دیدگی';
+
+  @override
+  String get injuryClear => 'بهبود یافته‌ام';
+
+  @override
+  String injuryActive(int pct) {
+    return 'اهداف دویدن به $pct% کاهش یافت';
+  }
+
+  @override
   String get kindSport => 'ورزش';
 
   @override

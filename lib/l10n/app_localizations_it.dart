@@ -6318,6 +6318,42 @@ class AppLocalizationsIt extends AppLocalizations {
   String get readinessLast30 => 'Media degli ultimi 30 giorni';
 
   @override
+  String get trainingLoadTitle => 'Carico di allenamento';
+
+  @override
+  String get trainingLoadHint =>
+      'Forma, fatica e condizione dai tuoi allenamenti registrati. Una stima, non un consiglio medico.';
+
+  @override
+  String get trainingLoadFitness => 'Forma';
+
+  @override
+  String get trainingLoadFatigue => 'Fatica';
+
+  @override
+  String get trainingLoadForm => 'Condizione';
+
+  @override
+  String get trainingLoadWeek => 'Ultimi 7 giorni';
+
+  @override
+  String get trainingLoadSpike => 'Carico in forte aumento — rallenta questa settimana';
+
+  @override
+  String get trainingLoadStale => 'Niente allenamento questa settimana — la forma sta calando';
+
+  @override
+  String get injuryFlag => 'Segnala un infortunio';
+
+  @override
+  String get injuryClear => 'Sono guarito';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Obiettivi di corsa ridotti al $pct%';
+  }
+
+  @override
   String get kindSport => 'Sport';
 
   @override

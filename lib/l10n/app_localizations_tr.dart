@@ -6307,6 +6307,42 @@ class AppLocalizationsTr extends AppLocalizations {
   String get readinessLast30 => 'Son 30 günün ortalaması';
 
   @override
+  String get trainingLoadTitle => 'Antrenman yükü';
+
+  @override
+  String get trainingLoadHint =>
+      'Kayıtlı antrenmanlarından kondisyon, yorgunluk ve form. Bir tahmindir, tıbbi tavsiye değildir.';
+
+  @override
+  String get trainingLoadFitness => 'Kondisyon';
+
+  @override
+  String get trainingLoadFatigue => 'Yorgunluk';
+
+  @override
+  String get trainingLoadForm => 'Form';
+
+  @override
+  String get trainingLoadWeek => 'Son 7 gün';
+
+  @override
+  String get trainingLoadSpike => 'Yük hızla artıyor — bu hafta yavaşla';
+
+  @override
+  String get trainingLoadStale => 'Bu hafta antrenman yok — kondisyon düşüyor';
+
+  @override
+  String get injuryFlag => 'Sakatlığı işaretle';
+
+  @override
+  String get injuryClear => 'İyileştim';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Koşu hedefleri %$pct seviyesine indirildi';
+  }
+
+  @override
   String get kindSport => 'Spor';
 
   @override

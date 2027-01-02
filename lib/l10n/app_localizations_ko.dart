@@ -6148,6 +6148,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String get readinessLast30 => '최근 30일 평균';
 
   @override
+  String get trainingLoadTitle => '훈련 부하';
+
+  @override
+  String get trainingLoadHint => '기록된 훈련을 바탕으로 한 체력, 피로, 컨디션. 의료 조언이 아닌 추정입니다.';
+
+  @override
+  String get trainingLoadFitness => '체력';
+
+  @override
+  String get trainingLoadFatigue => '피로';
+
+  @override
+  String get trainingLoadForm => '컨디션';
+
+  @override
+  String get trainingLoadWeek => '지난 7일';
+
+  @override
+  String get trainingLoadSpike => '부하가 급증하고 있습니다 — 이번 주는 강도를 낮추세요';
+
+  @override
+  String get trainingLoadStale => '이번 주에는 훈련이 없습니다 — 체력이 떨어지고 있습니다';
+
+  @override
+  String get injuryFlag => '부상 기록하기';
+
+  @override
+  String get injuryClear => '회복했습니다';
+
+  @override
+  String injuryActive(int pct) {
+    return '러닝 목표가 $pct%로 낮아졌습니다';
+  }
+
+  @override
   String get kindSport => '스포츠';
 
   @override

@@ -6137,6 +6137,41 @@ class AppLocalizationsJa extends AppLocalizations {
   String get readinessLast30 => '直近30日の平均';
 
   @override
+  String get trainingLoadTitle => 'トレーニング負荷';
+
+  @override
+  String get trainingLoadHint => '記録したトレーニングから見たフィットネス、疲労、コンディション。医療アドバイスではなく推定です。';
+
+  @override
+  String get trainingLoadFitness => 'フィットネス';
+
+  @override
+  String get trainingLoadFatigue => '疲労';
+
+  @override
+  String get trainingLoadForm => 'コンディション';
+
+  @override
+  String get trainingLoadWeek => '過去7日間';
+
+  @override
+  String get trainingLoadSpike => '負荷が急上昇しています — 今週は控えめに';
+
+  @override
+  String get trainingLoadStale => '今週はトレーニングしていません — フィットネスが低下しています';
+
+  @override
+  String get injuryFlag => 'けがを記録';
+
+  @override
+  String get injuryClear => '回復しました';
+
+  @override
+  String injuryActive(int pct) {
+    return 'ランニング目標を$pct%に引き下げました';
+  }
+
+  @override
   String get kindSport => 'スポーツ';
 
   @override

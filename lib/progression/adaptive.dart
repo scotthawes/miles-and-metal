@@ -132,3 +132,29 @@ class RunningBlock {
 }
 
 double _tenth(double value) => (value * 10).round() / 10;
+
+class InjuryBackOff {
+  const InjuryBackOff({required this.startDay});
+
+  static const restoreDays = 21;
+
+  final DateTime startDay;
+
+  DateTime get restoredDay => startDay.add(const Duration(days: restoreDays));
+
+  double scaleOn(DateTime day) {
+    final elapsed = DateTime(day.year, day.month, day.day).difference(DateTime(startDay.year, startDay.month, startDay.day)).inDays;
+    if (elapsed < 0 || elapsed >= restoreDays) return 1;
+    if (elapsed < 7) return 0.5;
+    if (elapsed < 14) return 0.7;
+    return 0.85;
+  }
+
+  bool activeOn(DateTime day) => scaleOn(day) < 1;
+
+  @override
+  bool operator ==(Object other) => other is InjuryBackOff && other.startDay == startDay;
+
+  @override
+  int get hashCode => startDay.hashCode;
+}

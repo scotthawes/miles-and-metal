@@ -12,10 +12,10 @@ norms (Strava/Garmin-class apps) are marked **[inferred]** where they are
 owner hypotheses to validate, not evidenced requests; everything else is
 tied to code or tracker evidence.
 
-Verified absences (searched `lib/`, 2026-12-31): no personal-best/best-effort
-computation, no race-time predictor or pace calculator (the `RacePace` enum
-is labels only), no training-load model (CTL/ATL/TSB-style), no shoe/gear
-tracking, no explicit injury/return-from-injury state.
+Verified absences (searched `lib/`, 2026-12-31; load and injury entries
+since shipped by #69): no personal-best/best-effort computation, no
+race-time predictor or pace calculator (the `RacePace` enum is labels
+only), no shoe/gear tracking.
 
 ## Shared runner expectations (all segments)
 
@@ -29,9 +29,9 @@ tracking, no explicit injury/return-from-injury state.
 | Import history from other apps | shipped | CSV/FitNotes/OpenGym import (US-D1); GPX/TCX import (#66, US-D3) |
 | Personal bests / best efforts per distance | **missing** | No best-effort code in `lib/` (searched) |
 | Race predictor / pace calculator | **missing** | No predictor code; `RacePace` is an enum of labels (`lib/runs/intervals/interval_names.dart:26`) |
-| Training load / fitness-freshness model | **missing** | No CTL/ATL/TSB-style code; nearest signals are sleep card + readiness ratings (US-S1/S2) |
+| Training load / fitness-freshness model | shipped | CTL/ATL/TSB + weekly load + spike/stale flags in `lib/log/training_load.dart`, shown on the Progress load card (#69); sleep card + readiness ratings (US-S1/S2) remain the sleep signals |
 | Shoe/gear mileage | **missing** | No shoe/gear tracking in `lib/` |
-| Injury-aware plan adjustment | **missing** (adjacent: adaptive opt-out, below) | No injury state in programmes/progression code |
+| Injury-aware plan adjustment | shipped | Injury flag (load card or calendar Injury day off) scales adaptive run targets 50%/70%/85% over three weeks, then restores (#69); adaptive opt-out remains for exercises |
 
 ---
 
@@ -108,8 +108,9 @@ generator phases + run volume], taper weeks [evidenced:
 `programme_generator.dart:622-665` taper phases & volume factors], week
 view of what's done/ahead [evidenced: schedule/Today], adaptation after
 missed/completed sessions [evidenced-module: `progression_state.dart`
-adaptive volume + per-exercise opt-out], training load [missing],
-injury-aware back-off [missing], fueling checkpoints on long runs
+adaptive volume + per-exercise opt-out], training load [shipped: CTL/ATL/TSB
+load card, #69],
+injury-aware back-off [shipped: three-week ramp, #69], fueling checkpoints on long runs
 [partial: nutrition/supplement reminders exist (beta) — no in-run fuel
 cues], export plan/run to coach [evidenced: pack export, GPX/FIT].
 
@@ -120,15 +121,17 @@ cues], export plan/run to coach [evidenced: pack export, GPX/FIT].
   schedule, so the build is legible at a glance — AC: generator emits
   base/build/peak/taper with taper volume factors
   (`programme_generator.dart:622-665`); Today/schedule integration tested.
-- **US-HM2 (partial).** As a builder, I want the plan to adjust when I miss
+- **US-HM2 (shipped).** As a builder, I want the plan to adjust when I miss
   or complete sessions (and to opt an exercise/session out) — AC: adaptive
   progression + opt-out shipped (`progression_state.dart:4-17`); *injury-
-  specific* adjustment (pain flag → volume cut) is **missing**: no injury
-  state exists in programme/progression code. Proposed issue (see Gaps).
-- **US-HM3 (missing).** As a builder, I want a simple load/freshness signal
-  so a spike or a stale week is visible before race day — AC: none today
-  (no CTL/ATL-style model; sleep card US-S1 covers only sleep). Proposed
-  issue (see Gaps).
+  specific* adjustment shipped by #69: flagging an injury (load card or the
+  calendar's Injury day off) scales run targets to 50%/70%/85% over three
+  weeks, then restores (`InjuryBackOff` in `adaptive.dart`).
+- **US-HM3 (shipped).** As a builder, I want a simple load/freshness signal
+  so a spike or a stale week is visible before race day — AC: CTL/ATL/TSB
+  plus weekly load, spike and stale flags from logged activities
+  (`lib/log/training_load.dart`), on the Progress load card (#69); sleep
+  card US-S1 still covers only sleep.
 - **US-HM4 (partial).** As a long-runner, I want fueling checkpoints
   (reminders to eat/drink on long runs) — AC: supplement/food reminders
   exist in nutrition (beta, `lib/models/nutrition.dart`); in-run fuel cues
@@ -145,7 +148,7 @@ exports lose lap/HR detail.
 **Expected checklist.** Long structured plans with peak/taper
 [evidenced: generator], MP (marathon-pace) sessions [evidenced-module:
 `RacePace.mp` label exists in interval targets], load management
-[missing], shoe rotation/mileage [missing], in-run fueling cues [partial,
+[shipped: load card + injury back-off, #69], shoe rotation/mileage [missing], in-run fueling cues [partial,
 see US-HM4], race-day pacing export to watch/coach [partial: GPX/FIT
 export shipped; no guided race-pace execution beyond interval targets],
 rest days explicit in the week [evidenced-module: programme slots leave
@@ -163,9 +166,9 @@ non-slot days free — schedule tests], PB tracking [missing].
 - **US-M3 (missing).** As a marathoner, I want shoe mileage tracked so
   rotation/retirement is data-driven — AC: none today (no shoe/gear model
   in `lib/`). Proposed issue (see Gaps), lowest priority of the set.
-- **US-M4 (missing).** As a marathoner, I want best marathon/half times and
-  a load trend across the build — AC: none today (shared missing PB/load
-  items). Proposed issues (see Gaps).
+- **US-M4 (partial).** As a marathoner, I want best marathon/half times and
+  a load trend across the build — AC: load trend shipped by #69 (CTL/ATL/TSB
+  card); best times still missing (#67).
 
 ## Gap analysis
 
@@ -177,8 +180,8 @@ Device-pass items (#3, #4, #8, #10, #11, #54 picker pass) gate the
 |---|---|---|
 | Best efforts / PBs per distance (5k, 10k, HM, marathon, mile) from recorded/imported runs | US-5K3, US-10K2, US-M4 | #67 (new, needs-triage) |
 | Race predictor / goal-pace calculator from recent runs | US-10K3 | #68 (new, needs-triage) |
-| Training load / freshness trend (weekly load, spike flag) | US-HM3, US-M4 | **proposed new issue** |
-| Injury-aware adjustment (pain/flag → volume back-off in adaptive progression) | US-HM2 | #69 (new, needs-triage; includes load trend) |
+| Training load / freshness trend (weekly load, spike flag) | US-HM3, US-M4 | #69 shipped |
+| Injury-aware adjustment (pain/flag → volume back-off in adaptive progression) | US-HM2 | #69 shipped |
 | Shoe/gear rotation mileage | US-M3 | #70 (new, needs-triage; lowest priority, validate demand first) |
 | In-run fueling cues | US-HM4 | partial today (nutrition reminders exist); no issue proposed until validated with users |
 

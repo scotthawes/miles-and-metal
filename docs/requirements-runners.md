@@ -61,7 +61,7 @@ Current generator rules (verified, `programme_generator.dart`):
 | ID | Requirement | Priority | Status | Acceptance |
 |---|---|---|---|---|
 | FR-RUN-07 | Completing/missing planned sessions adjusts future targets (adaptive progression), visible to the user | must (HM/marathon), should (10k) | shipped | `progression_state.dart` adaptive volume + opt-out (`adaptiveOptOut`, line 5); programme adaptive tests |
-| FR-RUN-08 | Injury-aware adjustment: user flags pain/injury → run volume is cut for a defined block, then restored | should (HM/marathon), could (5k/10k) | **missing** | No injury state in programme/progression code (searched). Tracker: #69 (slice 2) |
+| FR-RUN-08 | Injury-aware adjustment: user flags pain/injury → run volume is cut for a defined block, then restored | should (HM/marathon), could (5k/10k) | shipped | `InjuryBackOff` in `adaptive.dart` (50%/70%/85% over three weeks, then restored) scales programme week targets and the running block target and the target a week is judged against; flag on the Progress load card or via the calendar Injury day off; `test/injury_adjustment_test.dart`. Tracker: #69 (slice 2) |
 | FR-RUN-09 | Rest days are explicit: non-scheduled days carry no run target | must (all) | shipped | Programme slots occupy specific weekdays only; schedule/Today tests (US-P2) |
 
 ## 2. Metrics per segment
@@ -75,7 +75,7 @@ Current generator rules (verified, `programme_generator.dart`):
 | FR-RUN-14 | Elevation gain per run | could | should | must | must | shipped — `lib/runs/analysis/elevation.dart` (3 m anchor), shown in detail |
 | FR-RUN-15 | Best efforts per standard distance (1k, 1 mi, 5k, 10k, HM, marathon) | must | must | must | must | **missing** — no best-effort computation in `lib/`. Tracker: #67 |
 | FR-RUN-16 | VO2max / fitness estimate | could **[inferred]** | should **[inferred]** | should **[inferred]** | could **[inferred]** | **missing** — no estimate model in `lib/`; readiness ratings exist (US-S2) but are self-rated, not physiological. Open Q3 |
-| FR-RUN-17 | Training load trend (weekly load, spike flag) | could | should | must | must | **missing** — no load model (searched CTL/ATL/TSB). Tracker: #69 (slice 1) |
+| FR-RUN-17 | Training load trend (weekly load, spike flag) | could | should | must | must | shipped — CTL (τ=42) / ATL (τ=7) / TSB over daily load (minutes × heart-rate-reserve fraction, stated 0.7 default without a recorded heart rate) in `lib/log/training_load.dart`; spike at ATL/CTL > 1.3 after ≥28 days, stale on a load-free week; Progress load card; `test/training_load_test.dart`. Tracker: #69 (slice 1) |
 | FR-RUN-18 | Sleep + readiness context on Today/Progress | should | should | must | must | partial — sleep card + ratings shipped; device pass outstanding (#11) |
 | FR-RUN-19 | Nutrition checkpoints (fuel reminders, supplement schedule) | could | should | must | must | partial — food/supplement logging + reminders shipped (beta); in-run fuel cues missing (US-HM4) |
 | FR-RUN-20 | Shoe/gear mileage | could **[inferred]** | could | should | must **[inferred]** | **missing** — no shoe/gear model. Tracker: #70 |
@@ -102,9 +102,9 @@ owner decision (Open Q4).
 - **10k (b):** must — FR-RUN-01, 12, 15, 21; shipped FR-RUN-12 (US-10K1).
   Gaps: PBs (#67), predictor/calculator (#68).
 - **Half-marathon (c):** must — FR-RUN-02/03/04/07/12/14/17/18; shipped
-  02/03/04/07/12/14. Gaps: load (#69), injury-aware (#69), PBs (#67).
+  02/03/04/07/12/14/17, injury-aware (FR-RUN-08). Gaps: PBs (#67).
 - **Marathon (d):** must — as HM plus FR-RUN-19/20; shipped plan skeleton
-  (FR-RUN-01–04, 07). Gaps: load/injury (#69), shoes (#70), PBs/predictor
+  (FR-RUN-01–04, 07), load/injury (#69). Gaps: shoes (#70), PBs/predictor
   (#67/#68), fuel cues (unvalidated, US-HM4).
 
 ## 5. Non-goals and open questions
@@ -130,7 +130,8 @@ owner decision (Open Q4).
    all, or is self-rated readiness (already shipped) the intended signal?
 4. **Goal defaults (FR-RUN-25):** confirm example presets stay examples —
    no shipped defaults without content review.
-5. **Load model (#69):** which score (duration×rating, distance-based, HRSS)
-   and what spike threshold warrants a flag? Needs a decision before slice 1.
+5. **Load model (#69):** resolved — minutes × heart-rate-reserve fraction
+   (stated 0.7 default with no recorded average heart rate), CTL τ=42 / ATL
+   τ=7 / TSB, spike flag at ATL/CTL > 1.3 after ≥28 days. See ADR 0009.
 6. **Shoe tracking value (#70):** validate demand with segment (d) users
    before building; currently **[inferred]** only.

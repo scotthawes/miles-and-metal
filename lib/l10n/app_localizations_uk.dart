@@ -6353,6 +6353,42 @@ class AppLocalizationsUk extends AppLocalizations {
   String get readinessLast30 => 'Середнє за останні 30 днів';
 
   @override
+  String get trainingLoadTitle => 'Тренувальне навантаження';
+
+  @override
+  String get trainingLoadHint =>
+      'Форма, втома та стан за записаними тренуваннями. Оцінка, а не медична порада.';
+
+  @override
+  String get trainingLoadFitness => 'Форма';
+
+  @override
+  String get trainingLoadFatigue => 'Втома';
+
+  @override
+  String get trainingLoadForm => 'Стан';
+
+  @override
+  String get trainingLoadWeek => 'Останні 7 днів';
+
+  @override
+  String get trainingLoadSpike => 'Навантаження різко зростає — пригальмуйте цього тижня';
+
+  @override
+  String get trainingLoadStale => 'Цього тижня нічого не тренували — форма падає';
+
+  @override
+  String get injuryFlag => 'Позначити травму';
+
+  @override
+  String get injuryClear => 'Я одужав';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Цілі з бігу знижено до $pct%';
+  }
+
+  @override
   String get kindSport => 'Спорт';
 
   @override

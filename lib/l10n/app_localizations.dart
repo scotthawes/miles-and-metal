@@ -11191,6 +11191,72 @@ abstract class AppLocalizations {
   /// **'Average of the last 30 days'**
   String get readinessLast30;
 
+  /// No description provided for @trainingLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training load'**
+  String get trainingLoadTitle;
+
+  /// No description provided for @trainingLoadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness, fatigue and form from your logged training. An estimate, not medical advice.'**
+  String get trainingLoadHint;
+
+  /// No description provided for @trainingLoadFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get trainingLoadFitness;
+
+  /// No description provided for @trainingLoadFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get trainingLoadFatigue;
+
+  /// No description provided for @trainingLoadForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get trainingLoadForm;
+
+  /// No description provided for @trainingLoadWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get trainingLoadWeek;
+
+  /// No description provided for @trainingLoadSpike.
+  ///
+  /// In en, this message translates to:
+  /// **'Load spiking — ease off this week'**
+  String get trainingLoadSpike;
+
+  /// No description provided for @trainingLoadStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing trained this week — fitness is fading'**
+  String get trainingLoadStale;
+
+  /// No description provided for @injuryFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag an injury'**
+  String get injuryFlag;
+
+  /// No description provided for @injuryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m recovered'**
+  String get injuryClear;
+
+  /// No description provided for @injuryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Run targets cut to {pct}%'**
+  String injuryActive(int pct);
+
   /// No description provided for @kindSport.
   ///
   /// In en, this message translates to:

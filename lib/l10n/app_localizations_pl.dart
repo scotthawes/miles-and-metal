@@ -6362,6 +6362,42 @@ class AppLocalizationsPl extends AppLocalizations {
   String get readinessLast30 => 'Średnia z ostatnich 30 dni';
 
   @override
+  String get trainingLoadTitle => 'Obciążenie treningowe';
+
+  @override
+  String get trainingLoadHint =>
+      'Forma, zmęczenie i dyspozycja z zarejestrowanego treningu. Szacunek, nie porada medyczna.';
+
+  @override
+  String get trainingLoadFitness => 'Forma';
+
+  @override
+  String get trainingLoadFatigue => 'Zmęczenie';
+
+  @override
+  String get trainingLoadForm => 'Dyspozycja';
+
+  @override
+  String get trainingLoadWeek => 'Ostatnie 7 dni';
+
+  @override
+  String get trainingLoadSpike => 'Obciążenie gwałtownie rośnie — zwolnij w tym tygodniu';
+
+  @override
+  String get trainingLoadStale => 'W tym tygodniu nic nie trenowałeś — forma spada';
+
+  @override
+  String get injuryFlag => 'Zgłoś kontuzję';
+
+  @override
+  String get injuryClear => 'Wróciłem do zdrowia';
+
+  @override
+  String injuryActive(int pct) {
+    return 'Cele biegowe obniżone do $pct%';
+  }
+
+  @override
   String get kindSport => 'Sport';
 
   @override
