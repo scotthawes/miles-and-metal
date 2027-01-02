@@ -4,6 +4,9 @@ name: Build & Release
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+  push:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -18,7 +21,7 @@ permissions:
 # Pinned Flutter version. F-Droid extracts this exact value from the recipe so
 # its build matches upstream. Defined once here and reused by both jobs.
 env:
-  FLUTTER_VERSION: '3.41.9'
+  FLUTTER_VERSION: '3.50.4'
 
 jobs:
   build:
