@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/runs/programmes/programme_model.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -452,5 +454,36 @@ void main() {
       ));
       expect(find.byType(Transform), findsNothing);
     });
+  });
+
+  testWidgets('active programme suppresses the routine hero (no Pull Day focus)', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    setAppLanguage('en');
+    fit.onboarded = true;
+    final ex = fit.allExercises.first.id;
+    final pull = fit.createRoutine('Pull Day');
+    fit.toggleRoutineExercise(pull, ex);
+    fit.weeklyPlan[DateTime.now().weekday] = pull;
+    fit.saveProgramme(Programme(
+      id: 'p-hero',
+      name: 'Hero block',
+      startDate: DateTime.now(),
+      weeks: const [ProgrammeWeek(phase: 'Base')],
+    ));
+    fit.setActiveProgramme('p-hero');
+
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.programmeTodayTitle.toUpperCase()), findsOneWidget,
+        reason: 'programme card is on Home');
+    expect(find.text(t.todaysFocus.toUpperCase()), findsNothing,
+        reason: 'the focus hero (suggestedFocus = Pull Day) must not contradict the active programme');
+    expect(find.text(t.todaysRoutine), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
   });
 }
