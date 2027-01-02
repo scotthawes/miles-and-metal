@@ -1934,6 +1934,11 @@
   "runTreadmillHint": "Без GPS; додавайте дистанцію по ходу",
 
   "runsTitle": "Пробіжки",
+  "runBestEfforts": "Найкращі результати",
+  "runPersonalBests": "Особисті рекорди",
+  "runPb": "PB",
+  "bestEffort1k": "1 км",
+  "bestEffortMile": "1 миля",
   "kindAll": "Усі",
   "runDeleted": "Пробіжку видалено",
   "runsEmpty": "Пробіжок ще немає",

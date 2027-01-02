@@ -13261,6 +13261,36 @@ abstract class AppLocalizations {
   /// **'Runs'**
   String get runsTitle;
 
+  /// No description provided for @runBestEfforts.
+  ///
+  /// In en, this message translates to:
+  /// **'Best efforts'**
+  String get runBestEfforts;
+
+  /// No description provided for @runPersonalBests.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal bests'**
+  String get runPersonalBests;
+
+  /// No description provided for @runPb.
+  ///
+  /// In en, this message translates to:
+  /// **'PB'**
+  String get runPb;
+
+  /// No description provided for @bestEffort1k.
+  ///
+  /// In en, this message translates to:
+  /// **'1 km'**
+  String get bestEffort1k;
+
+  /// No description provided for @bestEffortMile.
+  ///
+  /// In en, this message translates to:
+  /// **'1 mile'**
+  String get bestEffortMile;
+
   /// No description provided for @kindAll.
   ///
   /// In en, this message translates to:

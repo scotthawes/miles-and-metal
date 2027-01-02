@@ -7597,6 +7597,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runsTitle => 'Läufe';
 
   @override
+  String get runBestEfforts => 'Bestleistungen';
+
+  @override
+  String get runPersonalBests => 'Persönliche Bestzeiten';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 Meile';
+
+  @override
   String get kindAll => 'Alle';
 
   @override

@@ -1934,6 +1934,11 @@
   "runTreadmillHint": "GPS yok; mesafeyi sen ekle",
 
   "runsTitle": "Koşular",
+  "runBestEfforts": "En iyi dereceler",
+  "runPersonalBests": "Kişisel rekorlar",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1 mil",
   "kindAll": "Tümü",
   "runDeleted": "Koşu silindi",
   "runsEmpty": "Henüz koşu yok",

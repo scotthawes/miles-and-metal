@@ -7582,6 +7582,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runsTitle => 'Hardlopen';
 
   @override
+  String get runBestEfforts => 'Beste prestaties';
+
+  @override
+  String get runPersonalBests => 'Persoonlijke records';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 mijl';
+
+  @override
   String get kindAll => 'Alles';
 
   @override

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:path_provider/path_provider.dart';
 
+import '../analysis/best_efforts.dart';
 import '../model/run_session.dart';
 
 class RunSummary {
@@ -17,6 +18,7 @@ class RunSummary {
     required this.movingSec,
     this.avgHr,
     this.maxHr,
+    this.efforts = const [],
   });
 
   final String id;
@@ -28,6 +30,7 @@ class RunSummary {
   final int movingSec;
   final int? avgHr;
   final int? maxHr;
+  final List<BestEffort> efforts;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -39,25 +42,34 @@ class RunSummary {
         'movingSec': movingSec,
         if (avgHr != null) 'avgHr': avgHr,
         if (maxHr != null) 'maxHr': maxHr,
+        if (efforts.isNotEmpty) 'efforts': [for (final effort in efforts) effort.toJson()],
       };
 
-  factory RunSummary.fromJson(Map<String, dynamic> json) => RunSummary(
-        id: json['id'] as String,
-        start: DateTime.parse(json['start'] as String),
-        sport: RunSport.values.firstWhere(
-          (value) => value.name == json['sport'],
-          orElse: () => RunSport.run,
-        ),
-        type: RunType.values.firstWhere(
-          (value) => value.name == json['type'],
-          orElse: () => RunType.free,
-        ),
-        name: json['name'] as String? ?? '',
-        distanceM: (json['distanceM'] as num?)?.toDouble() ?? 0,
-        movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
-        avgHr: (json['avgHr'] as num?)?.toInt(),
-        maxHr: (json['maxHr'] as num?)?.toInt(),
-      );
+  factory RunSummary.fromJson(Map<String, dynamic> json) {
+    final id = json['id'] as String;
+    final start = DateTime.parse(json['start'] as String);
+    return RunSummary(
+      id: id,
+      start: start,
+      sport: RunSport.values.firstWhere(
+        (value) => value.name == json['sport'],
+        orElse: () => RunSport.run,
+      ),
+      type: RunType.values.firstWhere(
+        (value) => value.name == json['type'],
+        orElse: () => RunType.free,
+      ),
+      name: json['name'] as String? ?? '',
+      distanceM: (json['distanceM'] as num?)?.toDouble() ?? 0,
+      movingSec: (json['movingSec'] as num?)?.toInt() ?? 0,
+      avgHr: (json['avgHr'] as num?)?.toInt(),
+      maxHr: (json['maxHr'] as num?)?.toInt(),
+      efforts: [
+        for (final raw in (json['efforts'] as List?) ?? const [])
+          ?BestEffort.tryFromJson(raw, runId: id, runStart: start),
+      ],
+    );
+  }
 
   factory RunSummary.of(RunSession run) => RunSummary(
         id: run.id,
@@ -69,7 +81,21 @@ class RunSummary {
         movingSec: run.movingSec,
         avgHr: run.avgHr,
         maxHr: run.maxHr,
+        efforts: bestEffortsInRun(run),
       );
+}
+
+Map<BestEffortDistance, BestEffort> personalBests(List<RunSummary> runs) {
+  final bests = <BestEffortDistance, BestEffort>{};
+  for (final run in runs) {
+    for (final effort in run.efforts) {
+      final current = bests[effort.distance];
+      if (current == null || compareBestEfforts(effort, current) < 0) {
+        bests[effort.distance] = effort;
+      }
+    }
+  }
+  return bests;
 }
 
 class RunStore {
@@ -80,7 +106,7 @@ class RunStore {
   static RunStore instance = RunStore();
 
   static const _indexName = 'index.json';
-  static const _indexVersion = 1;
+  static const _indexVersion = 2;
 
   Directory? _dir;
   bool _unavailable = false;
@@ -141,8 +167,9 @@ class RunStore {
     final index = File(_path(_indexName));
     if (index.existsSync()) {
       try {
-        final decoded = jsonDecode(index.readAsStringSync());
-        final runs = (decoded as Map)['runs'] as List;
+        final decoded = (jsonDecode(index.readAsStringSync()) as Map).cast<String, dynamic>();
+        if (decoded['v'] != _indexVersion) return await rebuildIndex();
+        final runs = decoded['runs'] as List;
         return [for (final run in runs) RunSummary.fromJson((run as Map).cast<String, dynamic>())];
       } catch (_) {}
     }

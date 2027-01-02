@@ -7572,6 +7572,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get runsTitle => 'Corridas';
 
   @override
+  String get runBestEfforts => 'Melhores esforços';
+
+  @override
+  String get runPersonalBests => 'Recordes pessoais';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 milha';
+
+  @override
   String get kindAll => 'Tudo';
 
   @override

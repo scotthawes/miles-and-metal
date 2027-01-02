@@ -1934,6 +1934,11 @@
   "runTreadmillHint": "GPS なし。距離は走りながら追加",
 
   "runsTitle": "ラン",
+  "runBestEfforts": "ベストエフォート",
+  "runPersonalBests": "自己ベスト",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1マイル",
   "kindAll": "すべて",
   "runDeleted": "ランを削除しました",
   "runsEmpty": "まだランがありません",

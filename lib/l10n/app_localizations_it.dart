@@ -7592,6 +7592,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get runsTitle => 'Corse';
 
   @override
+  String get runBestEfforts => 'Migliori prestazioni';
+
+  @override
+  String get runPersonalBests => 'Record personali';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 miglio';
+
+  @override
   String get kindAll => 'Tutto';
 
   @override

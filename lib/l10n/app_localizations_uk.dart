@@ -7673,6 +7673,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get runsTitle => 'Пробіжки';
 
   @override
+  String get runBestEfforts => 'Найкращі результати';
+
+  @override
+  String get runPersonalBests => 'Особисті рекорди';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 км';
+
+  @override
+  String get bestEffortMile => '1 миля';
+
+  @override
   String get kindAll => 'Усі';
 
   @override

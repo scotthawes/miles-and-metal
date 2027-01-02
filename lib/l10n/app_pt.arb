@@ -1934,6 +1934,11 @@
   "runTreadmillHint": "Sem GPS; adiciona a distância à medida que corres",
 
   "runsTitle": "Corridas",
+  "runBestEfforts": "Melhores esforços",
+  "runPersonalBests": "Recordes pessoais",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1 milha",
   "kindAll": "Tudo",
   "runDeleted": "Corrida eliminada",
   "runsEmpty": "Ainda sem corridas",

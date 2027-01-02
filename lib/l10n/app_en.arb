@@ -2613,6 +2613,11 @@
   "runTreadmillHint": "No GPS; add the distance as you go",
 
   "runsTitle": "Runs",
+  "runBestEfforts": "Best efforts",
+  "runPersonalBests": "Personal bests",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1 mile",
   "kindAll": "All",
   "runDeleted": "Run deleted",
   "runsEmpty": "No runs yet",

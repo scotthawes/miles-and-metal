@@ -7303,6 +7303,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runsTitle => '跑步';
 
   @override
+  String get runBestEfforts => '最佳表现';
+
+  @override
+  String get runPersonalBests => '个人最好成绩';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 公里';
+
+  @override
+  String get bestEffortMile => '1 英里';
+
+  @override
   String get kindAll => '全部';
 
   @override
@@ -14304,6 +14319,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get runsTitle => '跑步';
+
+  @override
+  String get runBestEfforts => '最佳表現';
+
+  @override
+  String get runPersonalBests => '個人最佳成績';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 公里';
+
+  @override
+  String get bestEffortMile => '1 英里';
 
   @override
   String get kindAll => '全部';

@@ -7576,6 +7576,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get runsTitle => 'Koşular';
 
   @override
+  String get runBestEfforts => 'En iyi dereceler';
+
+  @override
+  String get runPersonalBests => 'Kişisel rekorlar';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 mil';
+
+  @override
   String get kindAll => 'Tümü';
 
   @override
