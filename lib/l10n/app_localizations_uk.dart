@@ -2241,10 +2241,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Підтримувані застосунки';
+  String get importApps => 'Підтримувані застосунки та файли';
 
   @override
   String get importOtherCsv => 'Будь-який інший CSV з датою, вправою, повтореннями та вагою';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Потрібен інший застосунок? Попроси додати його';
@@ -6275,7 +6281,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importCardTitle => 'Перенесіть сюди свої тренування';
 
   @override
-  String get importCardBody => 'З Hevy, Strong, FitNotes та інших';
+  String get importCardBody => 'З Hevy, Strong, FitNotes, GPX/TCX та інших';
 
   @override
   String get checkInTitle => 'Як ти почувався?';

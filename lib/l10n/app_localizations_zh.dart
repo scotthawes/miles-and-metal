@@ -2149,10 +2149,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get importApps => '支持哪些 app';
+  String get importApps => '支持哪些 app 和文件';
 
   @override
   String get importOtherCsv => '任何含日期、动作、次数和重量的 CSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => '需要其他 app？告诉我';
@@ -6005,7 +6011,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importCardTitle => '把你的训练记录搬过来';
 
   @override
-  String get importCardBody => '支持 Hevy、Strong、FitNotes 等';
+  String get importCardBody => '支持 Hevy、Strong、FitNotes、GPX/TCX 等';
 
   @override
   String get checkInTitle => '状态怎么样？';
@@ -10077,10 +10083,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get importApps => '支援的應用程式';
+  String get importApps => '支援的應用程式與檔案';
 
   @override
   String get importOtherCsv => '任何包含日期、動作、次數與重量的 CSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => '需要其他應用程式？請求加入支援';
@@ -13476,7 +13488,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get importCardTitle => '把你的訓練紀錄搬過來';
 
   @override
-  String get importCardBody => '支援 Hevy、Strong、FitNotes 等';
+  String get importCardBody => '支援 Hevy、Strong、FitNotes、GPX/TCX 等';
 
   @override
   String get checkInTitle => '狀態如何？';

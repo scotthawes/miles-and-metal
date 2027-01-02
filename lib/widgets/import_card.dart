@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'ui_kit.dart';
 
-const kImportApps = ['Hevy', 'Strong', 'FitNotes', 'Lyfta', 'openGym', 'CSV'];
+const kImportApps = ['Hevy', 'Strong', 'FitNotes', 'Lyfta', 'openGym', 'CSV', 'GPX/TCX'];
 
 class ImportCard extends StatelessWidget {
   const ImportCard({super.key, required this.onTap});
@@ -76,7 +76,7 @@ class AppMarquee extends StatefulWidget {
 class _AppMarqueeState extends State<AppMarquee> with SingleTickerProviderStateMixin {
   static const _tile = 104.0;
   static const _gap = 10.0;
-  static const _period = (_tile + _gap) * 6;
+  static final _period = (_tile + _gap) * kImportApps.length;
 
   late final AnimationController _ctrl =
       AnimationController(vsync: this, duration: const Duration(seconds: 15));

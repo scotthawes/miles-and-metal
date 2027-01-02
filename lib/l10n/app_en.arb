@@ -781,8 +781,10 @@
   "aiIntro": "Soleus never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.",
   "aiMissing": "{n, plural, one{1 name was not in your library} other{{n} names were not in your library}}",
   "@aiMissing": { "placeholders": { "n": { "type": "int" } } },
-  "importApps": "Which apps it reads",
+  "importApps": "Which apps and files it reads",
   "importOtherCsv": "Any other CSV with date, exercise, reps and weight",
+  "importGpxTcx": "Run files (.gpx, .tcx): route, splits and heart rate",
+  "importAppsHint": "Imported exports are added to your existing data. Nothing is replaced.",
   "importAskApp": "Need another app? Ask for it",
   "awardFirstStepName": "First step",
   "awardFirstStepLine": "Welcome to Soleus. This one is on the house.",
@@ -2135,7 +2137,7 @@
   "settingsLook": "How it looks",
 
   "importCardTitle": "Bring your workouts here",
-  "importCardBody": "From Hevy, Strong, FitNotes and more",
+  "importCardBody": "From Hevy, Strong, FitNotes, GPX/TCX and more",
 
   "checkInTitle": "How did you show up?",
   "checkInSleep": "Sleep",

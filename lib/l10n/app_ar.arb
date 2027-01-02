@@ -602,8 +602,10 @@
   "aiRoutine": "روتين بالذكاء الاصطناعي",
   "aiIntro": "لا يتواصل Soleus مباشرةً مع أي ذكاء اصطناعي. تصدّر قائمة تمارينك وتلصقها في المساعد الذي تستخدمه ثم تستورد رده. لا شيء يغادر هاتفك تلقائيًا.",
   "aiMissing": "{n, plural, =1{اسم واحد غير موجود في مكتبتك} other{{n} أسماء غير موجودة في مكتبتك}}",
-  "importApps": "التطبيقات المدعومة",
+  "importApps": "التطبيقات والملفات المدعومة",
   "importOtherCsv": "أي ملف CSV آخر يحتوي على التاريخ والتمرين والتكرارات والوزن",
+  "importGpxTcx": "Run files (.gpx, .tcx): route, splits and heart rate",
+  "importAppsHint": "Imported exports are added to your existing data. Nothing is replaced.",
   "importAskApp": "تحتاج تطبيقًا آخر؟ اطلب إضافته",
   "awardFirstStepName": "الخطوة الأولى",
   "awardFirstStepLine": "مرحبًا بك في Soleus. هذه هدية لك.",
@@ -1679,7 +1681,7 @@
   "settingsLook": "المظهر",
 
   "importCardTitle": "انقل تمارينك إلى هنا",
-  "importCardBody": "من Hevy وStrong وFitNotes وغيرها",
+  "importCardBody": "من Hevy وStrong وFitNotes وGPX/TCX وغيرها",
 
   "homeCardsTitle": "بطاقات الرئيسية",
   "homeCardsHint": "ما تفعّله يظهر في الرئيسية",

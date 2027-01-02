@@ -2188,10 +2188,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get importApps => '지원 앱';
+  String get importApps => '지원 앱 및 파일';
 
   @override
   String get importOtherCsv => '날짜, 운동, 반복, 중량이 포함된 다른 CSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => '다른 앱이 필요한가요? 추가를 요청하세요';
@@ -6071,7 +6077,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get importCardTitle => '운동 기록을 여기로 가져오세요';
 
   @override
-  String get importCardBody => 'Hevy, Strong, FitNotes 등에서';
+  String get importCardBody => 'Hevy, Strong, FitNotes, GPX/TCX 등에서';
 
   @override
   String get checkInTitle => '컨디션은 어땠나요?';

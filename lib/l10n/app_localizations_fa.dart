@@ -2230,10 +2230,16 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'کدام اپ‌ها را می‌خواند';
+  String get importApps => 'کدام اپ‌ها و فایل‌ها را می‌خواند';
 
   @override
   String get importOtherCsv => 'هر CSV دیگری با تاریخ، حرکت، تکرار و وزن';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'اپ دیگری می‌خواهی؟ بخواهش';
@@ -6185,7 +6191,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get importCardTitle => 'تمرین‌هایت را اینجا بیاور';
 
   @override
-  String get importCardBody => 'از Hevy، Strong، FitNotes و بیشتر';
+  String get importCardBody => 'از Hevy، Strong، FitNotes، GPX/TCX و بیشتر';
 
   @override
   String get checkInTitle => 'چطور بودی؟';

@@ -2175,10 +2175,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get importApps => '対応アプリ';
+  String get importApps => '対応アプリとファイル';
 
   @override
   String get importOtherCsv => '日付、種目、回数、重量を含むその他のCSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => '別のアプリが必要ですか？追加をリクエスト';
@@ -6060,7 +6066,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importCardTitle => 'ワークアウトをここに移そう';
 
   @override
-  String get importCardBody => 'Hevy、Strong、FitNotes などから';
+  String get importCardBody => 'Hevy、Strong、FitNotes、GPX/TCX などから';
 
   @override
   String get checkInTitle => '調子はどうだった？';
