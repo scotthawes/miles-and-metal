@@ -1932,6 +1932,11 @@
   "runTreadmillHint": "Geen GPS; afstand onderweg toevoegen",
 
   "runsTitle": "Hardlopen",
+  "runBestEfforts": "Beste prestaties",
+  "runPersonalBests": "Persoonlijke records",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1 mijl",
   "kindAll": "Alles",
   "runDeleted": "Loop verwijderd",
   "runsEmpty": "Nog geen runs",

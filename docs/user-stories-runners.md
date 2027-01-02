@@ -27,7 +27,7 @@ tracking, no explicit injury/return-from-injury state.
 | Runs beside strength work in history/week views | shipped | `TrainingLog` integration (US-V2), programme schedule/Today (US-P2) |
 | Works fully offline; no account; data exportable | shipped | No `INTERNET` permission (manifest), README privacy stance; GPX/FIT/CSV export (US-E1/E2) |
 | Import history from other apps | shipped | CSV/FitNotes/OpenGym import (US-D1); GPX/TCX import (#66, US-D3) |
-| Personal bests / best efforts per distance | **missing** | No best-effort code in `lib/` (searched) |
+| Personal bests / best efforts per distance | **shipped** | `lib/runs/analysis/best_efforts.dart`; kept on the run summary, shown in run detail + list |
 | Race predictor / pace calculator | **missing** | No predictor code; `RacePace` is an enum of labels (`lib/runs/intervals/interval_names.dart:26`) |
 | Training load / fitness-freshness model | **missing** | No CTL/ATL/TSB-style code; nearest signals are sleep card + readiness ratings (US-S1/S2) |
 | Shoe/gear mileage | **missing** | No shoe/gear tracking in `lib/` |
@@ -48,7 +48,7 @@ structure [evidenced-module: intervals US-P4]; forgiving pace display that
 doesn't shame walk breaks [inferred — validate]; audio cues so they can stop
 checking the phone [evidenced: cue engine]; a plan that progresses gently
 walk→run [evidenced-module: programme generator]; no account, works offline
-[Evidenced: US-E4 design]; a PB to chase later [missing, shared table].
+[Evidenced: US-E4 design]; a PB to chase later [shipped, shared table].
 
 ### Stories
 
@@ -61,9 +61,10 @@ walk→run [evidenced-module: programme generator]; no account, works offline
   plan that builds gradually, so week 1 feels doable — AC: programme
   generator produces phased weeks (`programme_generator.dart`), Today shows
   the next session (US-P2).
-- **US-5K3 (missing).** As a casual 5k runner, I want my best 5k (and best
-  mile) kept automatically, so I can see improvement — AC: none; no
-  best-effort computation exists in `lib/`. Proposed issue (see Gaps).
+- **US-5K3 (shipped).** As a casual 5k runner, I want my best 5k (and best
+  mile) kept automatically, so I can see improvement — AC: best efforts are
+  computed per run (`best_efforts.dart`), stored on the run summary, and the
+  fastest per distance is shown as a personal best in the run list (#67).
 - **US-5K4 (shipped).** As a beginner, I want my run saved with route, splits
   and a shareable GPX, so progress is mine to keep — AC: US-V1/US-E1.
 
@@ -75,7 +76,7 @@ paywalled training-load charts, PBs buried in feeds.
 
 **Expected checklist.** Threshold/interval sessions with target bands and
 breach alerts [evidenced: zones `bandFor`, cue engine]; PB tracking
-[missing]; race predictor to set a realistic goal [missing]; weekly volume
+[shipped]; race predictor to set a realistic goal [missing]; weekly volume
 trend [evidenced-module: weekly distance in progress, US-V2]; HR zones from
 max/resting HR [evidenced: `zones.dart` Karvonen]; export to coach/platform
 [evidenced: GPX/FIT].
@@ -86,9 +87,10 @@ max/resting HR [evidenced: `zones.dart` Karvonen]; export to coach/platform
   a target HR band and an alert when I drift out for 20 s, so quality days
   stay quality — AC: band edges classify into their own zone
   (`zones.dart:56-63` post-fix), cue debounce tested.
-- **US-10K2 (missing).** As an improver, I want best 5k/10k times kept
+- **US-10K2 (shipped).** As an improver, I want best 5k/10k times kept
   automatically from my runs, so "am I faster?" is answered at a glance —
-  AC: none today (no best-effort code). Proposed issue (see Gaps).
+  AC: fastest 5k/10k across all runs head the run list as personal bests,
+  and the run detail marks which of its efforts are personal bests (#67).
 - **US-10K3 (missing).** As an improver, I want a predicted finish time from
   recent training to pick a goal race pace — AC: none today (`RacePace` is
   labels only). Proposed issue (see Gaps).
@@ -149,7 +151,7 @@ exports lose lap/HR detail.
 see US-HM4], race-day pacing export to watch/coach [partial: GPX/FIT
 export shipped; no guided race-pace execution beyond interval targets],
 rest days explicit in the week [evidenced-module: programme slots leave
-non-slot days free — schedule tests], PB tracking [missing].
+non-slot days free — schedule tests], PB tracking [shipped].
 
 ### Stories
 
@@ -163,9 +165,9 @@ non-slot days free — schedule tests], PB tracking [missing].
 - **US-M3 (missing).** As a marathoner, I want shoe mileage tracked so
   rotation/retirement is data-driven — AC: none today (no shoe/gear model
   in `lib/`). Proposed issue (see Gaps), lowest priority of the set.
-- **US-M4 (missing).** As a marathoner, I want best marathon/half times and
-  a load trend across the build — AC: none today (shared missing PB/load
-  items). Proposed issues (see Gaps).
+- **US-M4 (partial).** As a marathoner, I want best marathon/half times and
+  a load trend across the build — AC: best marathon/half times shipped
+  (#67, `best_efforts.dart`); the load trend remains missing (#69).
 
 ## Gap analysis
 
@@ -175,7 +177,7 @@ Device-pass items (#3, #4, #8, #10, #11, #54 picker pass) gate the
 
 | Gap | Stories | Tracker |
 |---|---|---|
-| Best efforts / PBs per distance (5k, 10k, HM, marathon, mile) from recorded/imported runs | US-5K3, US-10K2, US-M4 | #67 (new, needs-triage) |
+| Best efforts / PBs per distance (5k, 10k, HM, marathon, mile) from recorded/imported runs | US-5K3, US-10K2, US-M4 | #67 shipped (`best_efforts.dart`, summary-persisted) |
 | Race predictor / goal-pace calculator from recent runs | US-10K3 | #68 (new, needs-triage) |
 | Training load / freshness trend (weekly load, spike flag) | US-HM3, US-M4 | **proposed new issue** |
 | Injury-aware adjustment (pain/flag → volume back-off in adaptive progression) | US-HM2 | #69 (new, needs-triage; includes load trend) |

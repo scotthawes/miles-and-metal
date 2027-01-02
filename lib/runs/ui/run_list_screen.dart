@@ -9,8 +9,10 @@ import '../../theme/app_theme.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/sheet_page.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
+import '../analysis/best_efforts.dart';
 import '../model/run_session.dart';
 import '../store/run_store.dart';
+import 'run_detail_screen.dart' show bestEffortDistanceLabel;
 import 'run_start_sheet.dart' show runTypeName;
 
 class RunListScreen extends StatefulWidget {
@@ -40,7 +42,11 @@ class _RunListScreenState extends State<RunListScreen> {
             children: [
               if (runs.isEmpty)
                 _empty(gc)
-              else
+              else ...[
+                if (personalBests(runs).isNotEmpty) ...[
+                  _personalBests(gc, runs),
+                  const SizedBox(height: 14),
+                ],
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -50,10 +56,50 @@ class _RunListScreenState extends State<RunListScreen> {
                     ],
                   ],
                 ),
+              ],
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _personalBests(GymColors gc, List<RunSummary> runs) {
+    final bests = personalBests(runs);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t.runPersonalBests.toUpperCase(),
+              style: AppTheme.f(10.5,
+                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          const SizedBox(height: 10),
+          for (final distance in BestEffortDistance.values)
+            if (bests[distance] case final effort?)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Row(children: [
+                  SizedBox(
+                    width: 110,
+                    child: Text(bestEffortDistanceLabel(distance),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+                  ),
+                  Expanded(
+                    child: Text(t.longDate(effort.runStart.toLocal()),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary)),
+                  ),
+                  Text(clockLabel(effort.durationSec.round()),
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                ]),
+              ),
+        ],
+      ),
     );
   }
 

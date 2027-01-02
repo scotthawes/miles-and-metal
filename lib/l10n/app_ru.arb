@@ -2042,6 +2042,11 @@
   "runTreadmillHint": "Без GPS; добавляйте дистанцию по ходу",
 
   "runsTitle": "Пробежки",
+  "runBestEfforts": "Лучшие результаты",
+  "runPersonalBests": "Личные рекорды",
+  "runPb": "PB",
+  "bestEffort1k": "1 км",
+  "bestEffortMile": "1 миля",
   "kindAll": "Все",
   "runDeleted": "Пробежка удалена",
   "runsEmpty": "Пробежек пока нет",

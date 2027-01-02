@@ -7370,6 +7370,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runsTitle => '러닝';
 
   @override
+  String get runBestEfforts => '베스트 에포트';
+
+  @override
+  String get runPersonalBests => '개인 최고 기록';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1마일';
+
+  @override
   String get kindAll => '전체';
 
   @override

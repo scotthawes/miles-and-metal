@@ -7500,6 +7500,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get runsTitle => 'دویدن';
 
   @override
+  String get runBestEfforts => 'بهترین تلاش‌ها';
+
+  @override
+  String get runPersonalBests => 'رکوردهای شخصی';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 کیلومتر';
+
+  @override
+  String get bestEffortMile => '1 مایل';
+
+  @override
   String get kindAll => 'همه';
 
   @override

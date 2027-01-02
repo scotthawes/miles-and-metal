@@ -137,3 +137,12 @@ holds in memory; the full run is loaded only when its detail screen opens.
 **Run store** (`RunStore`) — the files behind runs: `<id>.json` per run, a
 rebuildable `index.json`, and `checkpoint.json` for a live run. Not a training
 log: it answers “what runs exist”, not “what did I do on this day”.
+
+**Best effort** — the fastest time to cover a standard distance (1 km, 1 mile,
+5k, 10k, half marathon, marathon) inside one run, computed from its recorded
+splits (its route, when splits are absent). A run earns an effort only for
+distances its recorded detail actually covers; rides earn none. Kept on the
+run summary so personal bests need no re-read of every run file.
+
+**Personal best** — the fastest **best effort** for a distance across all
+runs. A tie keeps the earlier run.

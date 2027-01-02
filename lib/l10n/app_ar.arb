@@ -1932,6 +1932,11 @@
   "runTreadmillHint": "بدون GPS؛ أضف المسافة أثناء الجري",
 
   "runsTitle": "الجري",
+  "runBestEfforts": "أفضل الجهود",
+  "runPersonalBests": "الأرقام القياسية الشخصية",
+  "runPb": "PB",
+  "bestEffort1k": "1 كم",
+  "bestEffortMile": "1 ميل",
   "kindAll": "الكل",
   "runDeleted": "تم حذف الجري",
   "runsEmpty": "لا توجد جولات بعد",

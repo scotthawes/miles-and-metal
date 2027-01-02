@@ -1932,6 +1932,11 @@
   "runTreadmillHint": "بدون GPS؛ مسافت را خودت اضافه کن",
 
   "runsTitle": "دویدن",
+  "runBestEfforts": "بهترین تلاش‌ها",
+  "runPersonalBests": "رکوردهای شخصی",
+  "runPb": "PB",
+  "bestEffort1k": "1 کیلومتر",
+  "bestEffortMile": "1 مایل",
   "kindAll": "همه",
   "runDeleted": "دویدن حذف شد",
   "runsEmpty": "هنوز دویدنی ثبت نشده",

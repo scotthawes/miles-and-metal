@@ -73,7 +73,7 @@ Current generator rules (verified, `programme_generator.dart`):
 | FR-RUN-12 | HR zones (Karvonen from max/resting), target bands, time-in-zone | should | must | must | must | shipped — `zones.dart`; band-edge fix in #55 |
 | FR-RUN-13 | Cadence | could **[inferred]** | could | should **[inferred]** | should **[inferred]** | **missing** — no cadence field in `RunSession`/recorder (searched) |
 | FR-RUN-14 | Elevation gain per run | could | should | must | must | shipped — `lib/runs/analysis/elevation.dart` (3 m anchor), shown in detail |
-| FR-RUN-15 | Best efforts per standard distance (1k, 1 mi, 5k, 10k, HM, marathon) | must | must | must | must | **missing** — no best-effort computation in `lib/`. Tracker: #67 |
+| FR-RUN-15 | Best efforts per standard distance (1k, 1 mi, 5k, 10k, HM, marathon) | must | must | must | must | shipped — `lib/runs/analysis/best_efforts.dart` (splits track with route fallback, kept on the run summary; #67) |
 | FR-RUN-16 | VO2max / fitness estimate | could **[inferred]** | should **[inferred]** | should **[inferred]** | could **[inferred]** | **missing** — no estimate model in `lib/`; readiness ratings exist (US-S2) but are self-rated, not physiological. Open Q3 |
 | FR-RUN-17 | Training load trend (weekly load, spike flag) | could | should | must | must | **missing** — no load model (searched CTL/ATL/TSB). Tracker: #69 (slice 1) |
 | FR-RUN-18 | Sleep + readiness context on Today/Progress | should | should | must | must | partial — sleep card + ratings shipped; device pass outstanding (#11) |

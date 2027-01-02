@@ -1932,6 +1932,11 @@
   "runTreadmillHint": "无 GPS；跑动时自行添加距离",
 
   "runsTitle": "跑步",
+  "runBestEfforts": "最佳表现",
+  "runPersonalBests": "个人最好成绩",
+  "runPb": "PB",
+  "bestEffort1k": "1 公里",
+  "bestEffortMile": "1 英里",
   "kindAll": "全部",
   "runDeleted": "跑步已删除",
   "runsEmpty": "暂无跑步",

@@ -7805,6 +7805,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runsTitle => 'Пробежки';
 
   @override
+  String get runBestEfforts => 'Лучшие результаты';
+
+  @override
+  String get runPersonalBests => 'Личные рекорды';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 км';
+
+  @override
+  String get bestEffortMile => '1 миля';
+
+  @override
   String get kindAll => 'Все';
 
   @override

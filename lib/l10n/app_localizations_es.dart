@@ -7582,6 +7582,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get runsTitle => 'Carreras';
 
   @override
+  String get runBestEfforts => 'Mejores esfuerzos';
+
+  @override
+  String get runPersonalBests => 'Mejores marcas personales';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1 milla';
+
+  @override
   String get kindAll => 'Todo';
 
   @override

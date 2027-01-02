@@ -7567,6 +7567,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get runsTitle => 'الجري';
 
   @override
+  String get runBestEfforts => 'أفضل الجهود';
+
+  @override
+  String get runPersonalBests => 'الأرقام القياسية الشخصية';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 كم';
+
+  @override
+  String get bestEffortMile => '1 ميل';
+
+  @override
   String get kindAll => 'الكل';
 
   @override

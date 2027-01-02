@@ -17,6 +17,7 @@ import '../../widgets/sheet_page.dart';
 import '../../widgets/svg_icon.dart';
 import '../../widgets/timer_panel.dart' show clockLabel;
 import '../../widgets/ui_kit.dart';
+import '../analysis/best_efforts.dart';
 import '../analysis/elevation.dart';
 import '../analysis/route_simplify.dart';
 import '../analysis/zones.dart';
@@ -28,6 +29,15 @@ import '../store/run_store.dart';
 import 'run_hr_chart.dart';
 import 'run_screen.dart' show paceText;
 import 'run_start_sheet.dart' show runTypeName;
+
+String bestEffortDistanceLabel(BestEffortDistance distance) => switch (distance) {
+      BestEffortDistance.oneKilometre => t.bestEffort1k,
+      BestEffortDistance.oneMile => t.bestEffortMile,
+      BestEffortDistance.fiveKilometres => t.programmeDistance5k,
+      BestEffortDistance.tenKilometres => t.programmeDistance10k,
+      BestEffortDistance.halfMarathon => t.programmeDistanceHalf,
+      BestEffortDistance.marathon => t.programmeDistanceMarathon,
+    };
 
 class RunDetailScreen extends StatefulWidget {
   const RunDetailScreen({super.key, this.seed});
@@ -111,6 +121,14 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         }
         final zones = zoneTimeOf(run, fit.zoneModel);
         final hasRoute = run.route.length > 1;
+        final efforts = bestEffortsInRun(run);
+        final bests = personalBests(TrainingLog.instance.runs);
+        bool isPersonalBest(BestEffort effort) {
+          final stored = bests[effort.distance];
+          return stored == null ||
+              stored.runId == effort.runId ||
+              compareBestEfforts(effort, stored) < 0;
+        }
         return RiseScope(
           id: 'run-detail',
           child: SheetPage(
@@ -157,6 +175,10 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
               ],
               const SizedBox(height: 22),
               Rise(index: 2, child: _splits(gc, run)),
+              if (efforts.isNotEmpty) ...[
+                const SizedBox(height: 22),
+                Rise(index: 7, child: _bestEfforts(gc, efforts, isPersonalBest)),
+              ],
               if (run.laps.isNotEmpty) ...[
                 const SizedBox(height: 18),
                 Rise(index: 3, child: _laps(gc, run)),
@@ -356,6 +378,37 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
       ]),
     );
   }
+
+  Widget _bestEfforts(GymColors gc, List<BestEffort> efforts, bool Function(BestEffort) isPersonalBest) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t.runBestEfforts.toUpperCase(),
+              style: AppTheme.f(10.5,
+                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          const SizedBox(height: 8),
+          for (final effort in efforts)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(children: [
+                Expanded(
+                  child: Text(bestEffortDistanceLabel(effort.distance),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+                ),
+                if (isPersonalBest(effort)) ...[
+                  Text(t.runPb,
+                      style: AppTheme.f(11, weight: FontWeight.w800, color: gc.accent)),
+                  const SizedBox(width: 10),
+                ],
+                Text(clockLabel(effort.durationSec.round()),
+                    textAlign: TextAlign.end,
+                    style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+              ]),
+            ),
+        ],
+      );
 
   Widget _laps(GymColors gc, RunSession run) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

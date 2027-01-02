@@ -1932,6 +1932,11 @@
   "runTreadmillHint": "GPS 없음. 거리는 직접 추가",
 
   "runsTitle": "러닝",
+  "runBestEfforts": "베스트 에포트",
+  "runPersonalBests": "개인 최고 기록",
+  "runPb": "PB",
+  "bestEffort1k": "1 km",
+  "bestEffortMile": "1마일",
   "kindAll": "전체",
   "runDeleted": "러닝이 삭제되었습니다",
   "runsEmpty": "아직 러닝이 없습니다",

@@ -7359,6 +7359,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get runsTitle => 'ラン';
 
   @override
+  String get runBestEfforts => 'ベストエフォート';
+
+  @override
+  String get runPersonalBests => '自己ベスト';
+
+  @override
+  String get runPb => 'PB';
+
+  @override
+  String get bestEffort1k => '1 km';
+
+  @override
+  String get bestEffortMile => '1マイル';
+
+  @override
   String get kindAll => 'すべて';
 
   @override
