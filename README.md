@@ -22,7 +22,8 @@ progression and a start-to-finish programme workflow.
 
 ## Build
 
-Requirements: Flutter stable and Android SDK.
+Requirements: Dart SDK `^3.14.0` or later (the `environment` constraint in
+`pubspec.yaml`; CI pins Flutter 3.50.4) and the Android SDK.
 
 ```bash
 flutter pub get
