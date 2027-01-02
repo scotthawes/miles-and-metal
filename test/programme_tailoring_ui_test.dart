@@ -94,7 +94,7 @@ void main() {
     expect(find.byKey(const ValueKey('programme-family-research-2q')), findsOneWidget);
     expect(familyCardCount(tester), 3);
     expect(find.byKey(const ValueKey('programme-show-all')), findsNothing);
-    expect(find.text('Best for building aerobic volume with mostly easy miles.'), findsOneWidget);
+    expect(find.text(t.programmeFamilySummary('research-80-20')), findsOneWidget);
     expect(find.text(t.programmeDaysPerWeekRange(3, 6)), findsWidgets);
     expect(find.byKey(const ValueKey('programme-distance-fiveK')), findsOneWidget);
     // Long descriptions and source notes stay out of the browse cards.
@@ -465,6 +465,26 @@ void main() {
     await settle(tester);
     await tapVisible(tester, find.byKey(const ValueKey('programme-today-open')));
     expect(fit.route, 'programmes');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('programme flow renders family summary, warning and source note in Spanish', (tester) async {
+    setAppLanguage('es');
+    addTearDown(() => setAppLanguage('en'));
+    await pumpProgrammes(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('programme-choose-plan')));
+    await tapVisible(tester, find.byKey(const ValueKey('programme-goal-hybrid')));
+    expect(find.text('Ideal para ganar volumen aeróbico con carreras fáciles en su mayoría.'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('programme-family-research-80-20')));
+    await settle(tester, 8);
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-level-advanced')));
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-distance-marathon')));
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-preview')));
+    expect(find.textContaining('Los días disponibles redujeron las sesiones de fuerza'), findsWidgets);
+    await tapVisible(tester, find.byKey(const ValueKey('wizard-about-toggle')));
+    expect(find.textContaining('Inspirado en 80/20 Endurance'), findsOneWidget);
+    expect(find.text(t.programmeSourceDisclaimer), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 500));
   });

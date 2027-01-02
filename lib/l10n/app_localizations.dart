@@ -14365,6 +14365,312 @@ abstract class AppLocalizations {
   /// **'Training suggestion — adjust to how you feel.'**
   String get programmeTrainingSuggestion;
 
+  /// No description provided for @programmeGymFullbodySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Three balanced full-body sessions.'**
+  String get programmeGymFullbodySummary;
+
+  /// No description provided for @programmeGymPplSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull and legs across the week.'**
+  String get programmeGymPplSummary;
+
+  /// No description provided for @programmeGymArnoldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest/back, shoulders/arms and legs.'**
+  String get programmeGymArnoldSummary;
+
+  /// No description provided for @programmeGymUpperlowerSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternating upper- and lower-body days.'**
+  String get programmeGymUpperlowerSummary;
+
+  /// No description provided for @programmeGymAbcdSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Four focused lifting days.'**
+  String get programmeGymAbcdSummary;
+
+  /// No description provided for @programmeGymAbcdeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'One body-part focus per session.'**
+  String get programmeGymAbcdeSummary;
+
+  /// No description provided for @programmeGymStrongliftsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Squat, bench, deadlift and press.'**
+  String get programmeGymStrongliftsSummary;
+
+  /// No description provided for @programmeGymStartingstrengthSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Linear progression on the main lifts.'**
+  String get programmeGymStartingstrengthSummary;
+
+  /// No description provided for @programmeGymRrSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced calisthenics and strength work.'**
+  String get programmeGymRrSummary;
+
+  /// No description provided for @programmeGymHomeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Bodyweight sessions with no equipment.'**
+  String get programmeGymHomeSummary;
+
+  /// No description provided for @programmeGymGzclpSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiered progression for the main lifts.'**
+  String get programmeGymGzclpSummary;
+
+  /// No description provided for @programmeGymPhulSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Power and hypertrophy across four days.'**
+  String get programmeGymPhulSummary;
+
+  /// No description provided for @programmeGymRedditPplSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'High-volume push, pull and legs.'**
+  String get programmeGymRedditPplSummary;
+
+  /// No description provided for @programmeGymIvysaurSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner progression on the big lifts.'**
+  String get programmeGymIvysaurSummary;
+
+  /// No description provided for @programmeResearch3q2lSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for busy weeks: three key runs plus two lifts.'**
+  String get programmeResearch3q2lSummary;
+
+  /// No description provided for @programmeResearch8020Summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for building aerobic volume with mostly easy miles.'**
+  String get programmeResearch8020Summary;
+
+  /// No description provided for @programmeResearch2qSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for 5K–10K speed with two focused quality sessions.'**
+  String get programmeResearch2qSummary;
+
+  /// No description provided for @programmeFamilySummaryDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced gym template.'**
+  String get programmeFamilySummaryDefault;
+
+  /// No description provided for @programmeGymFamilyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions per week based on the existing {name} gym template, wrapped in accumulation, intensification and deload phases.'**
+  String programmeGymFamilyDescription(int count, String name);
+
+  /// No description provided for @programmeResearch3q2lDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Three key runs (intervals, tempo, long run) plus two strength days per week. Best for time-crunched hybrid athletes.'**
+  String get programmeResearch3q2lDescription;
+
+  /// No description provided for @programmeResearch8020Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly easy aerobic running with up to two quality sessions, plus maintenance strength sessions scheduled by the programme.'**
+  String get programmeResearch8020Description;
+
+  /// No description provided for @programmeResearch2qDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Two quality sessions per week plus easy volume and a long run.'**
+  String get programmeResearch2qDescription;
+
+  /// No description provided for @programmeFamilyDescriptionDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'A structured training plan generated by Soleus rules.'**
+  String get programmeFamilyDescriptionDefault;
+
+  /// No description provided for @programmeGymFamilySourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing Soleus gym template \"{name}\". Phases are generated by Soleus rules.'**
+  String programmeGymFamilySourceNote(String name);
+
+  /// No description provided for @programmeResearch3q2lSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspired by FIRST / Run Less, Run Faster (three quality runs + two cross-training days), research note §5.1 and §6. Generated by Soleus rules; not a copied coach schedule.'**
+  String get programmeResearch3q2lSourceNote;
+
+  /// No description provided for @programmeResearch8020SourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspired by 80/20 Endurance and the research note §1, §5.1 and §6. Generated by Soleus rules; not a copied coach schedule.'**
+  String get programmeResearch8020SourceNote;
+
+  /// No description provided for @programmeResearch2qSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspired by Jack Daniels\' Running Formula 2Q structure and the research note §5.1. Generated by Soleus rules; not a copied coach schedule.'**
+  String get programmeResearch2qSourceNote;
+
+  /// No description provided for @programmeFamilySourceNoteDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated by Soleus rules; not a copied coach schedule.'**
+  String get programmeFamilySourceNoteDefault;
+
+  /// No description provided for @programmeSourceDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Training suggestion — adjust to how you feel; this is not medical advice.'**
+  String get programmeSourceDisclaimer;
+
+  /// No description provided for @programmeGeneratedWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks'**
+  String programmeGeneratedWeeks(int weeks);
+
+  /// No description provided for @programmeGoalHybridDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid {goal}'**
+  String programmeGoalHybridDistance(String goal);
+
+  /// No description provided for @programmeTierFullGym.
+  ///
+  /// In en, this message translates to:
+  /// **'full gym'**
+  String get programmeTierFullGym;
+
+  /// No description provided for @programmeTierHome.
+  ///
+  /// In en, this message translates to:
+  /// **'home'**
+  String get programmeTierHome;
+
+  /// No description provided for @programmeTierBodyweight.
+  ///
+  /// In en, this message translates to:
+  /// **'bodyweight'**
+  String get programmeTierBodyweight;
+
+  /// No description provided for @programmeWarningExerciseNotInCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise \"{name}\" is not in the catalog and was skipped.'**
+  String programmeWarningExerciseNotInCatalog(String name);
+
+  /// No description provided for @programmeWarningNoEquipmentSubstitute.
+  ///
+  /// In en, this message translates to:
+  /// **'No {equipment} substitute for {exercise}; it was skipped.'**
+  String programmeWarningNoEquipmentSubstitute(String equipment, String exercise);
+
+  /// No description provided for @programmeWarningEquipmentSubstituted.
+  ///
+  /// In en, this message translates to:
+  /// **'Substituted {original} with {substitute} for the {equipment} equipment tier.'**
+  String programmeWarningEquipmentSubstituted(String original, String substitute, String equipment);
+
+  /// No description provided for @programmeWarningFamilyGoalMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Family {family} does not support {goal} goals; using the best match instead.'**
+  String programmeWarningFamilyGoalMismatch(String family, String goal);
+
+  /// No description provided for @programmeWarningUnknownFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown programme family \"{familyId}\"; using the best match instead.'**
+  String programmeWarningUnknownFamily(String familyId);
+
+  /// No description provided for @programmeWarningSessionMinutesCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Session durations were capped at {minutes} minutes.'**
+  String programmeWarningSessionMinutesCapped(int minutes);
+
+  /// No description provided for @programmeWarningNoAvailableWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'No available weekdays were selected; using all seven days.'**
+  String get programmeWarningNoAvailableWeekdays;
+
+  /// No description provided for @programmeWarningEventDateGymOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date is only used by running/hybrid plans; using the gym block default.'**
+  String get programmeWarningEventDateGymOnly;
+
+  /// No description provided for @programmeWarningEventDateBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date is before the start date; using the default plan length.'**
+  String get programmeWarningEventDateBeforeStart;
+
+  /// No description provided for @programmeWarningEventDateFitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date was fitted to {weeks} weeks (safe range {min}–{max}).'**
+  String programmeWarningEventDateFitted(int weeks, int min, int max);
+
+  /// No description provided for @programmeWarningGymTemplateReduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {available} available days for a {templateDays}-day template; reduced to {count} sessions.'**
+  String programmeWarningGymTemplateReduced(int available, int templateDays, int count);
+
+  /// No description provided for @programmeWarningPreferredStrengthUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some preferred strength days were unavailable and were replaced.'**
+  String get programmeWarningPreferredStrengthUnavailable;
+
+  /// No description provided for @programmeWarningStrengthReducedFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited available days reduced strength sessions from {from} to {to}.'**
+  String programmeWarningStrengthReducedFromTo(int from, int to);
+
+  /// No description provided for @programmeWarningRunningSessionsReduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited available days reduced the running sessions by {count}.'**
+  String programmeWarningRunningSessionsReduced(int count);
+
+  /// No description provided for @programmeWarningStrengthReducedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited available days reduced strength sessions to {count}.'**
+  String programmeWarningStrengthReducedTo(int count);
+
+  /// No description provided for @programmeWarningStrengthBeforeKeyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength on {day} sits immediately before a key run or long run on {nextDay}; consider moving it.'**
+  String programmeWarningStrengthBeforeKeyRun(String day, String nextDay);
+
+  /// No description provided for @programmeWarningPreferredLongDayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred long-run day was unavailable; using another available day.'**
+  String get programmeWarningPreferredLongDayUnavailable;
+
   /// No description provided for @programmeAdaptedRunMet.
   ///
   /// In en, this message translates to:

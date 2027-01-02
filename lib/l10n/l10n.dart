@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
+import '../runs/programmes/programme_catalogue.dart';
+import '../runs/programmes/programme_warnings.dart';
 import 'app_localizations.dart';
 import 'catalog_es.dart';
 import 'catalog_it.dart';
@@ -129,6 +131,113 @@ extension GymL10n on AppLocalizations {
         'startingstrength' => tplStartingstrength,
         'rr' => tplRr,
         _ => tplHome,
+      };
+
+  String programmeFamilySummary(String familyId) => switch (familyId) {
+        'gym-fullbody' => programmeGymFullbodySummary,
+        'gym-ppl' => programmeGymPplSummary,
+        'gym-arnold' => programmeGymArnoldSummary,
+        'gym-upperlower' => programmeGymUpperlowerSummary,
+        'gym-abcd' => programmeGymAbcdSummary,
+        'gym-abcde' => programmeGymAbcdeSummary,
+        'gym-stronglifts' => programmeGymStrongliftsSummary,
+        'gym-startingstrength' => programmeGymStartingstrengthSummary,
+        'gym-rr' => programmeGymRrSummary,
+        'gym-home' => programmeGymHomeSummary,
+        'gym-gzclp' => programmeGymGzclpSummary,
+        'gym-phul' => programmeGymPhulSummary,
+        'gym-reddit_ppl' => programmeGymRedditPplSummary,
+        'gym-ivysaur' => programmeGymIvysaurSummary,
+        'research-3q2l' => programmeResearch3q2lSummary,
+        'research-80-20' => programmeResearch8020Summary,
+        'research-2q' => programmeResearch2qSummary,
+        _ => programmeFamilySummaryDefault,
+      };
+
+  String programmeFamilyDescription(String familyId) {
+    if (familyId == 'research-3q2l') return programmeResearch3q2lDescription;
+    if (familyId == 'research-80-20') return programmeResearch8020Description;
+    if (familyId == 'research-2q') return programmeResearch2qDescription;
+    final family = ProgrammeCatalogue.byId(familyId);
+    if (family?.isGym == true) {
+      return programmeGymFamilyDescription(family!.template!.days.length, family.name);
+    }
+    return programmeFamilyDescriptionDefault;
+  }
+
+  String programmeFamilySourceNote(String familyId) {
+    if (familyId == 'research-3q2l') return programmeResearch3q2lSourceNote;
+    if (familyId == 'research-80-20') return programmeResearch8020SourceNote;
+    if (familyId == 'research-2q') return programmeResearch2qSourceNote;
+    final family = ProgrammeCatalogue.byId(familyId);
+    if (family?.isGym == true) return programmeGymFamilySourceNote(family!.name);
+    return programmeFamilySourceNoteDefault;
+  }
+
+  String programmeGoalLabel(ProgrammeGoalType type, RunDistanceGoal goal) {
+    if (type == ProgrammeGoalType.strength) return kindStrength;
+    final distance = switch (goal) {
+      RunDistanceGoal.generalBase => runTypeBase,
+      RunDistanceGoal.fiveK => programmeDistance5k,
+      RunDistanceGoal.tenK => programmeDistance10k,
+      RunDistanceGoal.halfMarathon => programmeDistanceHalf,
+      RunDistanceGoal.marathon => programmeDistanceMarathon,
+    };
+    return type == ProgrammeGoalType.hybrid ? programmeGoalHybridDistance(distance) : distance;
+  }
+
+  String programmeEquipmentTier(EquipmentTier tier) => switch (tier) {
+        EquipmentTier.fullGym => programmeTierFullGym,
+        EquipmentTier.home => programmeTierHome,
+        EquipmentTier.bodyweight => programmeTierBodyweight,
+      };
+
+  String programmeWarning(ProgrammeWarning warning) => switch (warning.code) {
+        ProgrammeWarningCode.exerciseNotInCatalog =>
+          programmeWarningExerciseNotInCatalog(warning.name!),
+        ProgrammeWarningCode.noEquipmentSubstitute => programmeWarningNoEquipmentSubstitute(
+            programmeEquipmentTier(warning.equipment!),
+            catalogName(warning.exerciseId!, warning.exerciseName!),
+          ),
+        ProgrammeWarningCode.equipmentSubstituted => programmeWarningEquipmentSubstituted(
+            catalogName(warning.exerciseId!, warning.exerciseName!),
+            catalogName(warning.substituteId!, warning.substituteName!),
+            programmeEquipmentTier(warning.equipment!),
+          ),
+        ProgrammeWarningCode.familyGoalMismatch => programmeWarningFamilyGoalMismatch(
+            warning.familyName!,
+            programmeGoalLabel(warning.goalType!, warning.runGoal!),
+          ),
+        ProgrammeWarningCode.unknownFamily => programmeWarningUnknownFamily(warning.familyId!),
+        ProgrammeWarningCode.sessionMinutesCapped =>
+          programmeWarningSessionMinutesCapped(warning.minutes!),
+        ProgrammeWarningCode.noAvailableWeekdays => programmeWarningNoAvailableWeekdays,
+        ProgrammeWarningCode.eventDateGymOnly => programmeWarningEventDateGymOnly,
+        ProgrammeWarningCode.eventDateBeforeStart => programmeWarningEventDateBeforeStart,
+        ProgrammeWarningCode.eventDateFitted =>
+          programmeWarningEventDateFitted(warning.weeks!, warning.minWeeks!, warning.maxWeeks!),
+        ProgrammeWarningCode.gymTemplateReduced => programmeWarningGymTemplateReduced(
+            warning.availableDays!,
+            warning.templateDays!,
+            warning.count!,
+          ),
+        ProgrammeWarningCode.preferredStrengthUnavailable =>
+          programmeWarningPreferredStrengthUnavailable,
+        ProgrammeWarningCode.strengthReducedFromTo =>
+          programmeWarningStrengthReducedFromTo(warning.from!, warning.to!),
+        ProgrammeWarningCode.runningSessionsReduced =>
+          programmeWarningRunningSessionsReduced(warning.count!),
+        ProgrammeWarningCode.strengthReducedTo => programmeWarningStrengthReducedTo(warning.count!),
+        ProgrammeWarningCode.strengthBeforeKeyRun => programmeWarningStrengthBeforeKeyRun(
+            weekday(warning.weekday!),
+            weekday(warning.nextWeekday!),
+          ),
+        ProgrammeWarningCode.preferredLongDayUnavailable => programmeWarningPreferredLongDayUnavailable,
+      };
+
+  String programmeSourceNote(ProgrammeSourceNote note) => switch (note.kind) {
+        ProgrammeSourceNoteKind.family => programmeFamilySourceNote(note.familyId),
+        ProgrammeSourceNoteKind.disclaimer => programmeSourceDisclaimer,
       };
 
   String toolDesc(String id) => switch (id) {

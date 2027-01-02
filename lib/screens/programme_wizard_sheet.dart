@@ -462,7 +462,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
               for (final warning in result.warnings)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: Text('• $warning',
+                  child: Text('• ${t.programmeWarning(warning)}',
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                 ),
             ],
@@ -519,7 +519,7 @@ class _ProgrammeWizardSheetState extends State<ProgrammeWizardSheet> {
                 for (final note in result.sourceNotes)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(note,
+                    child: Text(t.programmeSourceNote(note),
                         style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                   ),
               ],

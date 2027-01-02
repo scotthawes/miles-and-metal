@@ -5,7 +5,9 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/runs/intervals/interval_model.dart';
 import 'package:gymmane/runs/model/run_session.dart';
 import 'package:gymmane/runs/programmes/programme_catalogue.dart';
+import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/runs/programmes/programme_generator.dart';
+import 'package:gymmane/runs/programmes/programme_warnings.dart';
 import 'package:gymmane/runs/store/run_store.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -13,6 +15,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => setAppLanguage('en'));
+  tearDown(() => setAppLanguage('en'));
 
   final fixedNow = DateTime(2026, 12, 28, 9);
   final start = DateTime(2026, 12, 28);
@@ -76,7 +80,9 @@ void main() {
         expect(family.template, same(template));
       }
       for (final family in ProgrammeCatalogue.researchFamilies) {
-        expect(family.sourceNote, isNotEmpty);
+        expect(t.programmeFamilySourceNote(family.id), isNotEmpty);
+        expect(t.programmeFamilySummary(family.id), isNotEmpty);
+        expect(t.programmeFamilyDescription(family.id), isNotEmpty);
         expect(family.name, isNot(contains('Soleus starter')));
       }
       expect(ProgrammeCatalogue.researchFamilies.map((f) => f.name),
@@ -146,7 +152,7 @@ void main() {
           expect(routine.plan, isNotEmpty);
           expect(routine.exerciseIds.every((id) => kExercises.any((e) => e.id == id)), isTrue);
         }
-        expect(result.warnings.where((w) => w.contains('not in the catalog')), isEmpty,
+        expect(result.warnings.where((w) => w.code == ProgrammeWarningCode.exerciseNotInCatalog), isEmpty,
             reason: '${family.name} template names should resolve');
       }
     });
@@ -169,7 +175,7 @@ void main() {
           expect(exercise.equipment, 'Bodyweight', reason: '${exercise.name} should be bodyweight');
         }
       }
-      expect(bodyweight.warnings.any((w) => w.contains('Substituted') || w.contains('substitute')), isTrue);
+      expect(bodyweight.warnings.any((w) => w.code == ProgrammeWarningCode.equipmentSubstituted || w.code == ProgrammeWarningCode.noEquipmentSubstitute), isTrue);
 
       final home = generate(gymSetup('gym-fullbody').copyWithEquipment(EquipmentTier.home));
       const homeEquipment = {'Bodyweight', 'Dumbbell', 'Kettlebell', 'Band', 'Weighted'};
@@ -179,7 +185,7 @@ void main() {
           expect(homeEquipment, contains(exercise.equipment));
         }
       }
-      expect(home.warnings.any((w) => w.contains('Substituted')), isTrue);
+      expect(home.warnings.any((w) => w.code == ProgrammeWarningCode.equipmentSubstituted), isTrue);
     });
   });
 
@@ -245,7 +251,7 @@ void main() {
         expect(result.runSessions.every((t) => t.source!.contains(programme.name.split(' · ').first)), isTrue);
         expect(result.sourceNotes, isNotEmpty);
         expect(programme.notes, contains('Training suggestion'));
-        expect(result.warnings.where((w) => w.contains('doubles')), isEmpty);
+        expect(result.warnings.where((w) => t.programmeWarning(w).contains('doubles')), isEmpty);
       }
     });
 
@@ -302,7 +308,7 @@ void main() {
         eventDate: start.subtract(const Duration(days: 7)),
       ));
       expect(pastEvent.programme.weeks, hasLength(12));
-      expect(pastEvent.warnings.any((w) => w.contains('before the start date')), isTrue);
+      expect(pastEvent.warnings.any((w) => w.code == ProgrammeWarningCode.eventDateBeforeStart), isTrue);
 
       final clamped = generate(runSetup(
         ProgrammeGoalType.running,
@@ -311,7 +317,7 @@ void main() {
         eventDate: start.add(const Duration(days: 400)),
       ));
       expect(clamped.programme.weeks, hasLength(24));
-      expect(clamped.warnings.any((w) => w.contains('fitted to 24 weeks')), isTrue);
+      expect(clamped.warnings.any((w) => w.code == ProgrammeWarningCode.eventDateFitted && w.weeks == 24), isTrue);
     });
 
     test('recovery and taper weeks lower volume while build/peak progress', () {
@@ -342,7 +348,7 @@ void main() {
       expect(spaced.programme.weeks.first.slotsOn(7).single.isRun, isTrue);
       expect(spaced.programme.weeks.first.slotsOn(2).single.isStrength, isTrue);
       expect(spaced.programme.weeks.first.slotsOn(5).single.isStrength, isTrue);
-      expect(spaced.warnings.any((w) => w.contains('immediately before')), isFalse);
+      expect(spaced.warnings.any((w) => w.code == ProgrammeWarningCode.strengthBeforeKeyRun), isFalse);
 
       final clashing = generate(runSetup(
         ProgrammeGoalType.hybrid,
@@ -353,7 +359,7 @@ void main() {
       ));
       expect(clashing.programme.weeks.first.slotsOn(2).single.isRun, isTrue);
       expect(clashing.programme.weeks.first.slotsOn(1).single.isStrength, isTrue);
-      expect(clashing.warnings.any((w) => w.contains('immediately before')), isTrue);
+      expect(clashing.warnings.any((w) => w.code == ProgrammeWarningCode.strengthBeforeKeyRun), isTrue);
     });
 
     test('limited available days reduce sessions instead of adding doubles', () {
@@ -365,7 +371,13 @@ void main() {
       ));
       expect(limited.programme.weeks.first.days.values.every((slots) => slots.length == 1), isTrue);
       expect(limited.programme.weeks.first.days.keys.toSet().difference({1, 3, 5}), isEmpty);
-      expect(limited.warnings.any((w) => w.contains('available days')), isTrue);
+      const reductionCodes = {
+        ProgrammeWarningCode.strengthReducedFromTo,
+        ProgrammeWarningCode.runningSessionsReduced,
+        ProgrammeWarningCode.strengthReducedTo,
+        ProgrammeWarningCode.preferredStrengthUnavailable,
+      };
+      expect(limited.warnings.any((w) => reductionCodes.contains(w.code)), isTrue);
     });
 
     test('max session time caps durations and empty availability falls back with warning', () {
@@ -375,7 +387,7 @@ void main() {
         runGoal: RunDistanceGoal.marathon,
         maxSessionMinutes: 30,
       ));
-      expect(capped.warnings.any((w) => w.contains('capped at 30 minutes')), isTrue);
+      expect(capped.warnings.any((w) => w.code == ProgrammeWarningCode.sessionMinutesCapped && w.minutes == 30), isTrue);
       for (final week in capped.weeks) {
         for (final session in week.sessions) {
           if (session.kind == 'run') expect(session.estimatedMinutes, lessThanOrEqualTo(30));
@@ -389,7 +401,7 @@ void main() {
         available: const {},
       ));
       expect(emptyDays.programme.weeks.first.days, isNotEmpty);
-      expect(emptyDays.warnings.any((w) => w.contains('No available weekdays')), isTrue);
+      expect(emptyDays.warnings.any((w) => w.code == ProgrammeWarningCode.noAvailableWeekdays), isTrue);
     });
   });
 
@@ -493,7 +505,7 @@ void main() {
       );
       final result = generate(unknown);
       expect(result.programme.familyId, isNotNull);
-      expect(result.warnings.any((w) => w.contains('Unknown programme family')), isTrue);
+      expect(result.warnings.any((w) => w.code == ProgrammeWarningCode.unknownFamily), isTrue);
 
       final incompatible = ProgrammeSetup(
         goalType: ProgrammeGoalType.strength,
@@ -502,7 +514,29 @@ void main() {
       );
       final fallback = generate(incompatible);
       expect(fallback.family.isGym, isTrue);
-      expect(fallback.warnings.any((w) => w.contains('does not support')), isTrue);
+      expect(fallback.warnings.any((w) => w.code == ProgrammeWarningCode.familyGoalMismatch), isTrue);
+    });
+
+    test('generation IDs and warning codes are locale-independent', () {
+      final setup = runSetup(
+        ProgrammeGoalType.running,
+        'research-80-20',
+        runGoal: RunDistanceGoal.marathon,
+        maxSessionMinutes: 30,
+      );
+      final enResult = generate(setup);
+      setAppLanguage('es');
+      final esResult = generate(setup);
+      expect(esResult.programme.id, enResult.programme.id);
+      expect(esResult.routines.map((r) => r.id), enResult.routines.map((r) => r.id));
+      expect(esResult.runSessions.map((r) => r.id), enResult.runSessions.map((r) => r.id));
+      expect(esResult.warnings.map((w) => w.code), enResult.warnings.map((w) => w.code));
+      final capped = esResult.warnings.firstWhere((w) => w.code == ProgrammeWarningCode.sessionMinutesCapped);
+      expect(t.programmeWarning(capped), 'La duración de las sesiones se limitó a 30 minutos.');
+      expect(esResult.programme.name, contains('semanas'));
+      expect(t.programmeFamilySummary('research-80-20'),
+          'Ideal para ganar volumen aeróbico con carreras fáciles en su mayoría.');
+      expect(t.programmeFamilyDescription('research-80-20'), isNot(contains('sessions. plus')));
     });
   });
 

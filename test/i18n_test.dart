@@ -8,6 +8,8 @@ import 'package:gymmane/l10n/catalog_es.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/runs/programmes/programme_catalogue.dart';
+import 'package:gymmane/runs/programmes/programme_warnings.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -361,6 +363,71 @@ void main() {
       }
     }
     expect(offenders, isEmpty, reason: 'literales sin pasar por T');
+  });
+
+  test('no programme copy bypasses l10n in the generator or catalogue', () {
+    final offenders = <String>[];
+    final patterns = [
+      RegExp(r"""warnings\.add\(\s*['"]"""),
+      RegExp(r"""(?:summary|description|sourceNote):\s*['"]"""),
+      RegExp(r'_gymSummaries'),
+      RegExp(r"'[^']*sessions\. plus"),
+    ];
+    final files = Directory('lib/runs/programmes')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'));
+    for (final f in files) {
+      final src = f.readAsStringSync();
+      for (final pattern in patterns) {
+        if (pattern.hasMatch(src)) offenders.add('${f.path}: ${pattern.pattern}');
+      }
+    }
+    expect(offenders, isEmpty, reason: 'copia de programas sin pasar por T');
+  });
+
+  test('every programme warning code has an ARB key and a resolver', () {
+    final src = File('lib/runs/programmes/programme_warnings.dart').readAsStringSync();
+    final codes = RegExp(r'enum ProgrammeWarningCode \{([^}]*)\}')
+        .firstMatch(src)!
+        .group(1)!
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    expect(codes, isNotEmpty);
+    final en = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map<String, dynamic>;
+    final es = jsonDecode(File('lib/l10n/app_es.arb').readAsStringSync()) as Map<String, dynamic>;
+    final resolverSrc = File('lib/l10n/l10n.dart').readAsStringSync();
+    for (final code in codes) {
+      final key = 'programmeWarning${code[0].toUpperCase()}${code.substring(1)}';
+      expect(en.containsKey(key), isTrue, reason: 'falta $key en app_en.arb');
+      expect(es.containsKey(key), isTrue, reason: 'falta $key en app_es.arb');
+      expect(resolverSrc, contains('ProgrammeWarningCode.$code'), reason: 'el resolver no cubre $code');
+    }
+  });
+
+  test('programme family copy and warnings render in Spanish', () {
+    final families = ProgrammeCatalogue.all;
+    setAppLanguage('en');
+    final enSummary = {for (final f in families) f.id: t.programmeFamilySummary(f.id)};
+    final enDescription = {for (final f in families) f.id: t.programmeFamilyDescription(f.id)};
+    final enSource = {for (final f in families) f.id: t.programmeFamilySourceNote(f.id)};
+    expect(t.programmeFamilyDescription('research-80-20'), contains('sessions, plus'));
+    setAppLanguage('es');
+    for (final family in families) {
+      expect(t.programmeFamilySummary(family.id).trim(), isNotEmpty, reason: family.id);
+      expect(t.programmeFamilySummary(family.id), isNot(enSummary[family.id]), reason: family.id);
+      expect(t.programmeFamilyDescription(family.id), isNot(enDescription[family.id]), reason: family.id);
+      expect(t.programmeFamilySourceNote(family.id), isNot(enSource[family.id]), reason: family.id);
+    }
+    expect(t.programmeFamilyDescription('research-80-20'), isNot(contains('sessions. plus')));
+    expect(t.programmeWarning(const ProgrammeWarning.sessionMinutesCapped(30)),
+        'La duración de las sesiones se limitó a 30 minutos.');
+    expect(t.programmeWarning(const ProgrammeWarning.exerciseNotInCatalog('Foo')),
+        'El ejercicio «Foo» no está en el catálogo y se omitió.');
+    expect(t.programmeSourceNote(const ProgrammeSourceNote.disclaimer()),
+        'Sugerencia de entrenamiento: ajústalo según cómo te sientas; esto no es consejo médico.');
   });
 
   test('no screen keeps its own English calendar', () {

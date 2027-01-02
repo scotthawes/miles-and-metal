@@ -8195,6 +8195,208 @@ class AppLocalizationsEs extends AppLocalizations {
   String get programmeTrainingSuggestion => 'Sugerencia de entrenamiento: ajústalo según cómo te sientas.';
 
   @override
+  String get programmeGymFullbodySummary => 'Tres sesiones equilibradas de cuerpo entero.';
+
+  @override
+  String get programmeGymPplSummary => 'Empuje, tirón y pierna durante la semana.';
+
+  @override
+  String get programmeGymArnoldSummary => 'Pecho/espalda, hombros/brazos y pierna.';
+
+  @override
+  String get programmeGymUpperlowerSummary => 'Días alternos de tren superior e inferior.';
+
+  @override
+  String get programmeGymAbcdSummary => 'Cuatro días de fuerza concentrados en grupos.';
+
+  @override
+  String get programmeGymAbcdeSummary => 'Un grupo muscular por sesión.';
+
+  @override
+  String get programmeGymStrongliftsSummary => 'Sentadilla, press de banca, peso muerto y press militar.';
+
+  @override
+  String get programmeGymStartingstrengthSummary => 'Progresión lineal en los levantamientos principales.';
+
+  @override
+  String get programmeGymRrSummary => 'Trabajo equilibrado de calistenia y fuerza.';
+
+  @override
+  String get programmeGymHomeSummary => 'Sesiones con peso corporal y sin equipamiento.';
+
+  @override
+  String get programmeGymGzclpSummary => 'Progresión por niveles en los levantamientos principales.';
+
+  @override
+  String get programmeGymPhulSummary => 'Potencia e hipertrofia en cuatro días.';
+
+  @override
+  String get programmeGymRedditPplSummary => 'Empuje, tirón y pierna con mucho volumen.';
+
+  @override
+  String get programmeGymIvysaurSummary => 'Progresión para principiantes en los levantamientos grandes.';
+
+  @override
+  String get programmeResearch3q2lSummary =>
+      'Ideal para semanas ocupadas: tres carreras clave más dos sesiones de fuerza.';
+
+  @override
+  String get programmeResearch8020Summary =>
+      'Ideal para ganar volumen aeróbico con carreras fáciles en su mayoría.';
+
+  @override
+  String get programmeResearch2qSummary =>
+      'Ideal para ganar velocidad en 5K–10K con dos sesiones de calidad.';
+
+  @override
+  String get programmeFamilySummaryDefault => 'Una plantilla de gimnasio equilibrada.';
+
+  @override
+  String programmeGymFamilyDescription(int count, String name) {
+    return '$count sesiones por semana basadas en la plantilla de gimnasio existente $name, envueltas en fases de acumulación, intensificación y descarga.';
+  }
+
+  @override
+  String get programmeResearch3q2lDescription =>
+      'Tres carreras clave (intervalos, tempo y carrera larga) más dos días de fuerza a la semana. Ideal para deportistas híbridos con poco tiempo.';
+
+  @override
+  String get programmeResearch8020Description =>
+      'Carrera aeróbica fácil en su mayoría, con hasta dos sesiones de calidad y sesiones de fuerza de mantenimiento programadas por el programa.';
+
+  @override
+  String get programmeResearch2qDescription =>
+      'Dos sesiones de calidad a la semana, volumen fácil y una carrera larga.';
+
+  @override
+  String get programmeFamilyDescriptionDefault =>
+      'Un plan de entrenamiento estructurado generado por las reglas de Soleus.';
+
+  @override
+  String programmeGymFamilySourceNote(String name) {
+    return 'Plantilla de gimnasio de Soleus existente «$name». Las fases las generan las reglas de Soleus.';
+  }
+
+  @override
+  String get programmeResearch3q2lSourceNote =>
+      'Inspirado en FIRST / Run Less, Run Faster (tres carreras de calidad + dos días de entrenamiento cruzado), nota de investigación §5.1 y §6. Generado por las reglas de Soleus; no es un plan copiado de un entrenador.';
+
+  @override
+  String get programmeResearch8020SourceNote =>
+      'Inspirado en 80/20 Endurance y la nota de investigación §1, §5.1 y §6. Generado por las reglas de Soleus; no es un plan copiado de un entrenador.';
+
+  @override
+  String get programmeResearch2qSourceNote =>
+      'Inspirado en la estructura 2Q de Jack Daniels\' Running Formula y la nota de investigación §5.1. Generado por las reglas de Soleus; no es un plan copiado de un entrenador.';
+
+  @override
+  String get programmeFamilySourceNoteDefault =>
+      'Generado por las reglas de Soleus; no es un plan copiado de un entrenador.';
+
+  @override
+  String get programmeSourceDisclaimer =>
+      'Sugerencia de entrenamiento: ajústalo según cómo te sientas; esto no es consejo médico.';
+
+  @override
+  String programmeGeneratedWeeks(int weeks) {
+    return '$weeks semanas';
+  }
+
+  @override
+  String programmeGoalHybridDistance(String goal) {
+    return 'Híbrido $goal';
+  }
+
+  @override
+  String get programmeTierFullGym => 'gimnasio completo';
+
+  @override
+  String get programmeTierHome => 'casa';
+
+  @override
+  String get programmeTierBodyweight => 'peso corporal';
+
+  @override
+  String programmeWarningExerciseNotInCatalog(String name) {
+    return 'El ejercicio «$name» no está en el catálogo y se omitió.';
+  }
+
+  @override
+  String programmeWarningNoEquipmentSubstitute(String equipment, String exercise) {
+    return 'Sin sustituto de $equipment para $exercise; se omitió.';
+  }
+
+  @override
+  String programmeWarningEquipmentSubstituted(String original, String substitute, String equipment) {
+    return 'Se sustituyó $original por $substitute para el nivel de equipamiento de $equipment.';
+  }
+
+  @override
+  String programmeWarningFamilyGoalMismatch(String family, String goal) {
+    return 'La familia $family no admite objetivos de $goal; se usará la mejor opción.';
+  }
+
+  @override
+  String programmeWarningUnknownFamily(String familyId) {
+    return 'Familia de programa desconocida «$familyId»; se usará la mejor opción.';
+  }
+
+  @override
+  String programmeWarningSessionMinutesCapped(int minutes) {
+    return 'La duración de las sesiones se limitó a $minutes minutos.';
+  }
+
+  @override
+  String get programmeWarningNoAvailableWeekdays =>
+      'No se seleccionó ningún día de semana disponible; se usarán los siete días.';
+
+  @override
+  String get programmeWarningEventDateGymOnly =>
+      'La fecha del evento solo se usa en planes de carrera/híbridos; se usará el valor predeterminado del bloque de gimnasio.';
+
+  @override
+  String get programmeWarningEventDateBeforeStart =>
+      'La fecha del evento es anterior a la fecha de inicio; se usará la duración predeterminada del plan.';
+
+  @override
+  String programmeWarningEventDateFitted(int weeks, int min, int max) {
+    return 'La fecha del evento se ajustó a $weeks semanas (rango seguro $min–$max).';
+  }
+
+  @override
+  String programmeWarningGymTemplateReduced(int available, int templateDays, int count) {
+    return 'Solo hay $available días disponibles para una plantilla de $templateDays días; se redujo a $count sesiones.';
+  }
+
+  @override
+  String get programmeWarningPreferredStrengthUnavailable =>
+      'Algunos días de fuerza preferidos no estaban disponibles y se sustituyeron.';
+
+  @override
+  String programmeWarningStrengthReducedFromTo(int from, int to) {
+    return 'Los días disponibles redujeron las sesiones de fuerza de $from a $to.';
+  }
+
+  @override
+  String programmeWarningRunningSessionsReduced(int count) {
+    return 'Los días disponibles redujeron las sesiones de carrera en $count.';
+  }
+
+  @override
+  String programmeWarningStrengthReducedTo(int count) {
+    return 'Los días disponibles redujeron las sesiones de fuerza a $count.';
+  }
+
+  @override
+  String programmeWarningStrengthBeforeKeyRun(String day, String nextDay) {
+    return 'La fuerza del $day queda justo antes de una carrera clave o larga del $nextDay; considera moverla.';
+  }
+
+  @override
+  String get programmeWarningPreferredLongDayUnavailable =>
+      'El día preferido para la carrera larga no estaba disponible; se usará otro día disponible.';
+
+  @override
   String programmeAdaptedRunMet(int week) {
     return 'Volumen de carrera ajustado tras la semana $week.';
   }

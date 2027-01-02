@@ -9,6 +9,7 @@ import '../intervals/interval_model.dart';
 import '../store/run_store.dart';
 import 'programme_catalogue.dart';
 import 'programme_model.dart';
+import 'programme_warnings.dart';
 
 class ProgrammeSetupSuggestion {
   const ProgrammeSetupSuggestion({
@@ -81,8 +82,8 @@ class ProgrammeGenerationResult {
   final Programme programme;
   final List<Routine> routines;
   final List<IntervalTemplate> runSessions;
-  final List<String> warnings;
-  final List<String> sourceNotes;
+  final List<ProgrammeWarning> warnings;
+  final List<ProgrammeSourceNote> sourceNotes;
   final List<GeneratedWeekPreview> weeks;
 
   int get estimatedTotalMinutes => weeks.fold(0, (sum, week) => sum + week.estimatedMinutes);
@@ -120,33 +121,35 @@ class _ExerciseBook {
   final List<Exercise> catalog;
   final EquipmentTier equipment;
   final ProgrammeLevel level;
-  final Set<String> warnings;
+  final Set<ProgrammeWarning> warnings;
 
   Exercise? resolve(String name) {
     final original = _find(name);
     if (original == null) {
-      warnings.add('Exercise "$name" is not in the catalog and was skipped.');
+      warnings.add(ProgrammeWarning.exerciseNotInCatalog(name));
       return null;
     }
     if (_equipmentAllowed(original.equipment)) return original;
     final replacement = _substitute(original);
     if (replacement == null) {
-      warnings.add(
-          'No ${_equipmentLabel(equipment)} substitute for ${original.name}; it was skipped.');
+      warnings.add(ProgrammeWarning.noEquipmentSubstitute(
+        exerciseId: original.id,
+        exerciseName: original.name,
+        equipment: equipment,
+      ));
       return null;
     }
-    warnings.add(
-        'Substituted ${original.name} with ${replacement.name} for the ${_equipmentLabel(equipment)} equipment tier.');
+    warnings.add(ProgrammeWarning.equipmentSubstituted(
+      exerciseId: original.id,
+      exerciseName: original.name,
+      substituteId: replacement.id,
+      substituteName: replacement.name,
+      equipment: equipment,
+    ));
     return replacement;
   }
 
   String _norm(String text) => text.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
-
-  String _equipmentLabel(EquipmentTier tier) => switch (tier) {
-        EquipmentTier.fullGym => 'full gym',
-        EquipmentTier.home => 'home',
-        EquipmentTier.bodyweight => 'bodyweight',
-      };
 
   Exercise? _find(String name) {
     final needle = _norm(name);
@@ -218,7 +221,7 @@ class ProgrammeGenerator {
     String Function(String id)? modeOf,
     DateTime? now,
   }) {
-    final warnings = <String>{};
+    final warnings = <ProgrammeWarning>{};
     final generatedAt = (now ?? DateTime.now()).toUtc();
     final start = _day(setup.startDate ?? now ?? DateTime.now());
     final available = _effectiveAvailable(setup, warnings);
@@ -231,11 +234,14 @@ class ProgrammeGenerator {
     ProgrammeFamily? selected =
         setup.familyId == null ? null : ProgrammeCatalogue.byId(setup.familyId!);
     if (selected != null && !selected.appliesTo(setup.goalType)) {
-      warnings.add(
-          'Family ${selected.name} does not support ${setup.goalType.name} goals; using the best match instead.');
+      warnings.add(ProgrammeWarning.familyGoalMismatch(
+        selected.name,
+        setup.goalType,
+        setup.runGoal,
+      ));
       selected = null;
     } else if (setup.familyId != null && selected == null) {
-      warnings.add('Unknown programme family "${setup.familyId}"; using the best match instead.');
+      warnings.add(ProgrammeWarning.unknownFamily(setup.familyId!));
     }
     selected ??= ranked.isEmpty ? ProgrammeCatalogue.gymFamilies.first : ranked.first;
     final family = selected;
@@ -244,10 +250,10 @@ class ProgrammeGenerator {
     final specs = family.isGym ? _gymWeeks(weeks) : _runWeeks(weeks);
     final planHash = _stableHash(_setupKey(setup, family.id, start, weeks));
     final programmeId = 'gen-${family.id}-$planHash';
-    final goalLabel = programmeGoalLabel(setup.goalType, setup.runGoal);
+    final goalLabel = t.programmeGoalLabel(setup.goalType, setup.runGoal);
     final programmeName = family.isGym
-        ? '${family.name} · $weeks weeks'
-        : '$goalLabel · ${family.name} · $weeks weeks';
+        ? '${family.name} · ${t.programmeGeneratedWeeks(weeks)}'
+        : '$goalLabel · ${family.name} · ${t.programmeGeneratedWeeks(weeks)}';
     final planGroup = family.isGym ? family.name : '$goalLabel · ${family.shortName}';
     final book = _ExerciseBook(
       catalog: catalog,
@@ -427,7 +433,7 @@ class ProgrammeGenerator {
           ));
         }
         if (capped) {
-          warnings.add('Session durations were capped at ${math.max(10, setup.maxSessionMinutes)} minutes.');
+          warnings.add(ProgrammeWarning.sessionMinutesCapped(math.max(10, setup.maxSessionMinutes)));
         }
 
         if (strengthDays.isNotEmpty) {
@@ -499,8 +505,8 @@ class ProgrammeGenerator {
     final programme = Programme(
       id: programmeId,
       name: programmeName,
-      notes: 'Training suggestion — adjust to how you feel. ${family.description}',
-      source: family.sourceNote,
+      notes: '${t.programmeTrainingSuggestion} ${t.programmeFamilyDescription(family.id)}',
+      source: t.programmeFamilySourceNote(family.id),
       licence: 'Original Soleus-generated structure',
       familyId: family.id,
       goal: '${setup.goalType.name}:${setup.runGoal.name}',
@@ -511,8 +517,8 @@ class ProgrammeGenerator {
       weeks: programmeWeeks,
     );
     final sourceNotes = [
-      family.sourceNote,
-      'Training suggestion — adjust to how you feel; this is not medical advice.',
+      ProgrammeSourceNote.family(family.id),
+      const ProgrammeSourceNote.disclaimer(),
     ];
     return ProgrammeGenerationResult(
       family: family,
@@ -582,10 +588,10 @@ class ProgrammeGenerator {
     );
   }
 
-  static Set<int> _effectiveAvailable(ProgrammeSetup setup, Set<String> warnings) {
+  static Set<int> _effectiveAvailable(ProgrammeSetup setup, Set<ProgrammeWarning> warnings) {
     final days = setup.availableWeekdays.where((d) => d >= 1 && d <= 7).toSet();
     if (days.isNotEmpty) return days;
-    warnings.add('No available weekdays were selected; using all seven days.');
+    warnings.add(const ProgrammeWarning.noAvailableWeekdays());
     return {1, 2, 3, 4, 5, 6, 7};
   }
 
@@ -593,11 +599,11 @@ class ProgrammeGenerator {
     ProgrammeFamily family,
     ProgrammeSetup setup,
     DateTime start,
-    Set<String> warnings,
+    Set<ProgrammeWarning> warnings,
   ) {
     if (family.isGym) {
       if (setup.eventDate != null) {
-        warnings.add('Event date is only used by running/hybrid plans; using the gym block default.');
+        warnings.add(const ProgrammeWarning.eventDateGymOnly());
       }
       return family.defaultWeeks.clamp(family.minWeeks, family.maxWeeks);
     }
@@ -617,11 +623,15 @@ class ProgrammeGenerator {
     if (event != null) {
       final diff = _daysBetween(start, event);
       if (diff <= 0) {
-        warnings.add('Event date is before the start date; using the default plan length.');
+        warnings.add(const ProgrammeWarning.eventDateBeforeStart());
       } else {
         final fitted = ((diff + 6) ~/ 7).clamp(family.minWeeks, family.maxWeeks);
         if (fitted != ((diff + 6) ~/ 7)) {
-          warnings.add('Event date was fitted to $fitted weeks (safe range ${family.minWeeks}–${family.maxWeeks}).');
+          warnings.add(ProgrammeWarning.eventDateFitted(
+            weeks: fitted,
+            minWeeks: family.minWeeks,
+            maxWeeks: family.maxWeeks,
+          ));
         }
         weeks = fitted;
       }
@@ -708,12 +718,16 @@ class ProgrammeGenerator {
     ProgramTemplate template,
     Set<int> available,
     Set<int> preferredStrengthDays,
-    Set<String> warnings,
+    Set<ProgrammeWarning> warnings,
   ) {
     final sortedAvailable = available.toList()..sort();
     final count = math.min(template.days.length, sortedAvailable.length);
     if (count < template.days.length) {
-      warnings.add('Only ${sortedAvailable.length} available days for a ${template.days.length}-day template; reduced to $count sessions.');
+      warnings.add(ProgrammeWarning.gymTemplateReduced(
+        availableDays: sortedAvailable.length,
+        templateDays: template.days.length,
+        count: count,
+      ));
     }
     final used = <int>{};
     final picks = <int>[];
@@ -732,7 +746,7 @@ class ProgrammeGenerator {
       if (used.add(day)) picks.add(day);
     }
     if (preferredStrengthDays.any((day) => !available.contains(day))) {
-      warnings.add('Some preferred strength days were unavailable and were replaced.');
+      warnings.add(const ProgrammeWarning.preferredStrengthUnavailable());
     }
     return picks;
   }
@@ -741,7 +755,7 @@ class ProgrammeGenerator {
     required ProgrammeSetup setup,
     required ProgrammeFamily family,
     required Set<int> available,
-    required Set<String> warnings,
+    required Set<ProgrammeWarning> warnings,
   }) {
     int runDays;
     int qualityCount;
@@ -773,7 +787,7 @@ class ProgrammeGenerator {
     if (requested > available.length) {
       final reducedStrength = math.max(0, strengthDays - (requested - available.length));
       if (reducedStrength != strengthDays) {
-        warnings.add('Limited available days reduced strength sessions from $strengthDays to $reducedStrength.');
+        warnings.add(ProgrammeWarning.strengthReducedFromTo(from: strengthDays, to: reducedStrength));
       }
       strengthDays = reducedStrength;
     }
@@ -826,7 +840,7 @@ class ProgrammeGenerator {
     if (roles.length > available.length) {
       final trimmed = roles.length - available.length;
       if (trimmed > 0) {
-        warnings.add('Limited available days reduced the running sessions by $trimmed.');
+        warnings.add(ProgrammeWarning.runningSessionsReduced(trimmed));
         roles = roles.sublist(0, math.max(1, available.length));
       }
     }
@@ -842,7 +856,7 @@ class ProgrammeGenerator {
     if (strengthDays > math.max(0, available.length - roles.length)) {
       final reduced = math.max(0, available.length - roles.length);
       if (reduced != strengthDays) {
-        warnings.add('Limited available days reduced strength sessions to $reduced.');
+        warnings.add(ProgrammeWarning.strengthReducedTo(reduced));
       }
       strengthDays = reduced;
     }
@@ -856,7 +870,7 @@ class ProgrammeGenerator {
       if (!fixedStrength.contains(day)) fixedStrength.add(day);
     }
     if (setup.preferredStrengthDays.any((day) => !available.contains(day))) {
-      warnings.add('Some preferred strength days were unavailable and were replaced.');
+      warnings.add(const ProgrammeWarning.preferredStrengthUnavailable());
     }
     final used = <int>{longDay, ...fixedStrength};
     final qualityOrder = const [2, 4, 3, 5, 1, 6, 7];
@@ -903,8 +917,7 @@ class ProgrammeGenerator {
     for (final day in strengthList) {
       final next = _nextDay(day);
       if (keyDays.contains(next)) {
-        warnings.add(
-            'Strength on ${_weekdayName(day)} sits immediately before a key run or long run on ${_weekdayName(next)}; consider moving it.');
+        warnings.add(ProgrammeWarning.strengthBeforeKeyRun(weekday: day, nextWeekday: next));
       }
     }
     final runAssignments = <(_RunRole, int)>[
@@ -939,11 +952,11 @@ class ProgrammeGenerator {
     };
   }
 
-  static int _pickLongDay(ProgrammeSetup setup, Set<int> available, Set<String> warnings) {
+  static int _pickLongDay(ProgrammeSetup setup, Set<int> available, Set<ProgrammeWarning> warnings) {
     final preferred = setup.preferredLongDay;
     if (preferred != null && available.contains(preferred)) return preferred;
     if (preferred != null) {
-      warnings.add('Preferred long-run day was unavailable; using another available day.');
+      warnings.add(const ProgrammeWarning.preferredLongDayUnavailable());
     }
     for (final day in const [6, 7, 5, 4, 3, 2, 1]) {
       if (available.contains(day)) return day;
@@ -1314,7 +1327,6 @@ class ProgrammeGenerator {
     return index < 0 ? 99 : index;
   }
 
-  static String _weekdayName(int weekday) => t.weekday(weekday);
 }
 
 class _RunSchedule {

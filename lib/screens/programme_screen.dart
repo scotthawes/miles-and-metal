@@ -652,7 +652,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 3),
-                Text(family.summary,
+                Text(t.programmeFamilySummary(family.id),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),

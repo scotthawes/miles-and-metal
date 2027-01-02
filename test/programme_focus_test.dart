@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/runs/programmes/programme_catalogue.dart';
 import 'package:gymmane/runs/programmes/programme_generator.dart';
+import 'package:gymmane/runs/programmes/programme_warnings.dart';
 import 'package:gymmane/screens/programme_wizard_sheet.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -89,7 +90,12 @@ void main() {
       setupFor(days: const {1, 3, 5, 6}),
       now: DateTime(2026, 12, 28),
     );
-    expect(r.warnings.any((w) => w.contains('strength')), isTrue, reason: '${r.warnings}');
+    const reductionCodes = {
+      ProgrammeWarningCode.strengthReducedFromTo,
+      ProgrammeWarningCode.strengthReducedTo,
+    };
+    expect(r.warnings.any((w) => reductionCodes.contains(w.code)), isTrue,
+        reason: '${r.warnings.map((w) => w.code)}');
     for (final w in r.weeks) {
       expect(w.sessions.where((s) => s.kind == 'strength').length, lessThanOrEqualTo(1));
       expect(w.sessions.length, lessThanOrEqualTo(4));
