@@ -13,9 +13,10 @@ owner hypotheses to validate, not evidenced requests; everything else is
 tied to code or tracker evidence.
 
 Verified absences (searched `lib/`, 2026-12-31): no personal-best/best-effort
-computation, no race-time predictor or pace calculator (the `RacePace` enum
-is labels only), no training-load model (CTL/ATL/TSB-style), no shoe/gear
-tracking, no explicit injury/return-from-injury state.
+computation, no training-load model (CTL/ATL/TSB-style), no shoe/gear
+tracking, no explicit injury/return-from-injury state. (Race-time
+prediction and a goal-pace calculator shipped with #68; the `RacePace`
+enum remains labels only.)
 
 ## Shared runner expectations (all segments)
 
@@ -28,7 +29,7 @@ tracking, no explicit injury/return-from-injury state.
 | Works fully offline; no account; data exportable | shipped | No `INTERNET` permission (manifest), README privacy stance; GPX/FIT/CSV export (US-E1/E2) |
 | Import history from other apps | shipped | CSV/FitNotes/OpenGym import (US-D1); GPX/TCX import (#66, US-D3) |
 | Personal bests / best efforts per distance | **shipped** | `lib/runs/analysis/best_efforts.dart`; kept on the run summary, shown in run detail + list |
-| Race predictor / pace calculator | **missing** | No predictor code; `RacePace` is an enum of labels (`lib/runs/intervals/interval_names.dart:26`) |
+| Race predictor / pace calculator | **shipped** | `lib/runs/analysis/race_prediction.dart` (Riegel predictions + goal pace), Race pace screen from the Runs list; `RacePace` remains an enum of labels |
 | Training load / fitness-freshness model | **missing** | No CTL/ATL/TSB-style code; nearest signals are sleep card + readiness ratings (US-S1/S2) |
 | Shoe/gear mileage | **missing** | No shoe/gear tracking in `lib/` |
 | Injury-aware plan adjustment | **missing** (adjacent: adaptive opt-out, below) | No injury state in programmes/progression code |
@@ -76,7 +77,8 @@ paywalled training-load charts, PBs buried in feeds.
 
 **Expected checklist.** Threshold/interval sessions with target bands and
 breach alerts [evidenced: zones `bandFor`, cue engine]; PB tracking
-[shipped]; race predictor to set a realistic goal [missing]; weekly volume
+[shipped]; race predictor to set a realistic goal [shipped: Race pace
+screen, #68]; weekly volume
 trend [evidenced-module: weekly distance in progress, US-V2]; HR zones from
 max/resting HR [evidenced: `zones.dart` Karvonen]; export to coach/platform
 [evidenced: GPX/FIT].
@@ -91,9 +93,13 @@ max/resting HR [evidenced: `zones.dart` Karvonen]; export to coach/platform
   automatically from my runs, so "am I faster?" is answered at a glance —
   AC: fastest 5k/10k across all runs head the run list as personal bests,
   and the run detail marks which of its efforts are personal bests (#67).
-- **US-10K3 (missing).** As an improver, I want a predicted finish time from
-  recent training to pick a goal race pace — AC: none today (`RacePace` is
-  labels only). Proposed issue (see Gaps).
+- **US-10K3 (shipped, #68).** As an improver, I want a predicted finish time from
+  recent training to pick a goal race pace — AC: the Race pace screen
+  (from the Runs list) predicts 5k/10k/half/marathon finish times with
+  Riegel (exponent 1.06) from the recent run closest in distance to each
+  target (90-day window, stated estimate range, basis run shown), and a
+  goal-pace calculator turns a distance + target time into per-km and
+  per-mile pace (`race_prediction.dart`, `test/run_race_prediction_test.dart`).
 - **US-10K4 (partial, = US-R3).** As an improver, I want strap HR live and
   backfilled from Health Connect when I forget the strap — AC: state machine
   + fallback tested; real-strap pass outstanding (#4).
@@ -178,7 +184,7 @@ Device-pass items (#3, #4, #8, #10, #11, #54 picker pass) gate the
 | Gap | Stories | Tracker |
 |---|---|---|
 | Best efforts / PBs per distance (5k, 10k, HM, marathon, mile) from recorded/imported runs | US-5K3, US-10K2, US-M4 | #67 shipped (`best_efforts.dart`, summary-persisted) |
-| Race predictor / goal-pace calculator from recent runs | US-10K3 | #68 (new, needs-triage) |
+| Race predictor / goal-pace calculator from recent runs | US-10K3 | #68 shipped (Riegel over recent runs, goal-pace calculator) |
 | Training load / freshness trend (weekly load, spike flag) | US-HM3, US-M4 | **proposed new issue** |
 | Injury-aware adjustment (pain/flag → volume back-off in adaptive progression) | US-HM2 | #69 (new, needs-triage; includes load trend) |
 | Shoe/gear rotation mileage | US-M3 | #70 (new, needs-triage; lowest priority, validate demand first) |

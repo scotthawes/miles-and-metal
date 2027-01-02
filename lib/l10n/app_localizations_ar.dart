@@ -2230,10 +2230,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'التطبيقات المدعومة';
+  String get importApps => 'التطبيقات والملفات المدعومة';
 
   @override
   String get importOtherCsv => 'أي ملف CSV آخر يحتوي على التاريخ والتمرين والتكرارات والوزن';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'تحتاج تطبيقًا آخر؟ اطلب إضافته';
@@ -6221,7 +6227,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importCardTitle => 'انقل تمارينك إلى هنا';
 
   @override
-  String get importCardBody => 'من Hevy وStrong وFitNotes وغيرها';
+  String get importCardBody => 'من Hevy وStrong وFitNotes وGPX/TCX وغيرها';
 
   @override
   String get checkInTitle => 'كيف كنت؟';
@@ -8032,6 +8038,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'الوتيرة: $pace /كم';
   }
+
+  @override
+  String get racePaceTitle => 'وتيرة السباق';
+
+  @override
+  String get racePacePredictor => 'وقت النهاية المتوقع';
+
+  @override
+  String get racePaceGoal => 'وتيرة الهدف';
+
+  @override
+  String get racePaceNoRuns => 'سجّل جريًا لتوقع أوقات السباق';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'بناءً على $distance في $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'تقدير $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace لكل ميل';
+  }
+
+  @override
+  String get racePaceTimeHint => 'الوقت المستهدف (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'أدخل وقتًا مثل 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'تقدير من الجري الأخير — دون ضمان';
 
   @override
   String get programmePrefilledHint => 'بعض القيم معبأة مسبقًا من سجلك. عدّلها قبل المعاينة.';

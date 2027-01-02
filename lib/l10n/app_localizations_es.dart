@@ -2241,10 +2241,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Qué apps lee';
+  String get importApps => 'Qué apps y archivos lee';
 
   @override
   String get importOtherCsv => 'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
+
+  @override
+  String get importGpxTcx => 'Archivos de carrera (.gpx, .tcx): ruta, parciales y pulsaciones';
+
+  @override
+  String get importAppsHint => 'Las exportaciones se añaden a tus datos actuales. No se reemplaza nada.';
 
   @override
   String get importAskApp => '¿Necesitas otra app? Pídemela';
@@ -6246,7 +6252,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importCardTitle => 'Trae aquí tus entrenos';
 
   @override
-  String get importCardBody => 'Desde Hevy, Strong, FitNotes y más';
+  String get importCardBody => 'Desde Hevy, Strong, FitNotes, GPX/TCX y más';
 
   @override
   String get checkInTitle => '¿Cómo llegabas?';
@@ -8048,6 +8054,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Ritmo: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Ritmo de carrera';
+
+  @override
+  String get racePacePredictor => 'Llegada prevista';
+
+  @override
+  String get racePaceGoal => 'Ritmo objetivo';
+
+  @override
+  String get racePaceNoRuns => 'Registra una carrera para predecir tus tiempos';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Según $distance en $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Estimado $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace por milla';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Tiempo objetivo (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Pon un tiempo como 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Estimación desde tus carreras recientes — sin garantía';
 
   @override
   String get programmePrefilledHint =>

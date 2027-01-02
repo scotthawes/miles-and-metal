@@ -39,6 +39,13 @@ class _RunListScreenState extends State<RunListScreen> {
             title: t.runsTitle,
             eyebrow: t.history,
             onBack: fit.popRoute,
+            actions: [
+              IconButton(
+                tooltip: t.racePaceTitle,
+                onPressed: () => fit.pushRoute('race-pace'),
+                icon: Icon(PhosphorIconsRegular.target, size: 18, color: gc.textSecondary),
+              ),
+            ],
             children: [
               if (runs.isEmpty)
                 _empty(gc)

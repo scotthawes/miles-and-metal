@@ -4090,7 +4090,7 @@ abstract class AppLocalizations {
   /// No description provided for @importApps.
   ///
   /// In en, this message translates to:
-  /// **'Which apps it reads'**
+  /// **'Which apps and files it reads'**
   String get importApps;
 
   /// No description provided for @importOtherCsv.
@@ -4098,6 +4098,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any other CSV with date, exercise, reps and weight'**
   String get importOtherCsv;
+
+  /// No description provided for @importGpxTcx.
+  ///
+  /// In en, this message translates to:
+  /// **'Run files (.gpx, .tcx): route, splits and heart rate'**
+  String get importGpxTcx;
+
+  /// No description provided for @importAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported exports are added to your existing data. Nothing is replaced.'**
+  String get importAppsHint;
 
   /// No description provided for @importAskApp.
   ///
@@ -11056,7 +11068,7 @@ abstract class AppLocalizations {
   /// No description provided for @importCardBody.
   ///
   /// In en, this message translates to:
-  /// **'From Hevy, Strong, FitNotes and more'**
+  /// **'From Hevy, Strong, FitNotes, GPX/TCX and more'**
   String get importCardBody;
 
   /// No description provided for @checkInTitle.
@@ -14118,6 +14130,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pace: {pace} /km'**
   String programmeRacePace(String pace);
+
+  /// No description provided for @racePaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Race pace'**
+  String get racePaceTitle;
+
+  /// No description provided for @racePacePredictor.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted finish'**
+  String get racePacePredictor;
+
+  /// No description provided for @racePaceGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal pace'**
+  String get racePaceGoal;
+
+  /// No description provided for @racePaceNoRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a run to predict race times'**
+  String get racePaceNoRuns;
+
+  /// No description provided for @racePaceBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {distance} in {time}'**
+  String racePaceBasis(String distance, String time);
+
+  /// No description provided for @racePaceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated {low}–{high}'**
+  String racePaceRange(String low, String high);
+
+  /// No description provided for @racePacePerMile.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} per mile'**
+  String racePacePerMile(String pace);
+
+  /// No description provided for @racePaceTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Target time (h:mm:ss)'**
+  String get racePaceTimeHint;
+
+  /// No description provided for @racePaceTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time like 1:45:00'**
+  String get racePaceTimeInvalid;
+
+  /// No description provided for @racePaceDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate from recent runs — not a guarantee'**
+  String get racePaceDisclaimer;
 
   /// No description provided for @programmePrefilledHint.
   ///

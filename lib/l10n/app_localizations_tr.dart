@@ -2250,10 +2250,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Desteklenen uygulamalar';
+  String get importApps => 'Desteklenen uygulamalar ve dosyalar';
 
   @override
   String get importOtherCsv => 'Tarih, egzersiz, tekrar ve ağırlık içeren başka herhangi bir CSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Başka bir uygulamaya mı ihtiyacın var? Eklenmesini iste';
@@ -6229,7 +6235,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importCardTitle => 'Antrenmanlarını buraya getir';
 
   @override
-  String get importCardBody => 'Hevy, Strong, FitNotes ve diğerlerinden';
+  String get importCardBody => 'Hevy, Strong, FitNotes, GPX/TCX ve diğerlerinden';
 
   @override
   String get checkInTitle => 'Nasıldın?';
@@ -8030,6 +8036,42 @@ class AppLocalizationsTr extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Tempo: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Yarış temposu';
+
+  @override
+  String get racePacePredictor => 'Tahmini bitiş süresi';
+
+  @override
+  String get racePaceGoal => 'Hedef tempo';
+
+  @override
+  String get racePaceNoRuns => 'Yarış sürelerini tahmin etmek için bir koşu kaydedin';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Dayanak: $distance, süre $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Tahmin $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return 'Mil başına $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Hedef süre (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => '1:45:00 gibi bir süre girin';
+
+  @override
+  String get racePaceDisclaimer => 'Son koşulardan tahmin — garanti yok';
 
   @override
   String get programmePrefilledHint =>

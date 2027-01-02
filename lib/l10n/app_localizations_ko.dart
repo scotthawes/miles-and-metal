@@ -2188,10 +2188,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get importApps => '지원 앱';
+  String get importApps => '지원 앱 및 파일';
 
   @override
   String get importOtherCsv => '날짜, 운동, 반복, 중량이 포함된 다른 CSV';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => '다른 앱이 필요한가요? 추가를 요청하세요';
@@ -6071,7 +6077,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get importCardTitle => '운동 기록을 여기로 가져오세요';
 
   @override
-  String get importCardBody => 'Hevy, Strong, FitNotes 등에서';
+  String get importCardBody => 'Hevy, Strong, FitNotes, GPX/TCX 등에서';
 
   @override
   String get checkInTitle => '컨디션은 어땠나요?';
@@ -7828,6 +7834,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String programmeRacePace(String pace) {
     return '페이스: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => '레이스 페이스';
+
+  @override
+  String get racePacePredictor => '예상 완주 시간';
+
+  @override
+  String get racePaceGoal => '목표 페이스';
+
+  @override
+  String get racePaceNoRuns => '레이스 시간을 예측하려면 달리기를 기록하세요';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return '$distance를 $time에 달린 기록 기준';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return '추정 $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '마일당 $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => '목표 시간(h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => '1:45:00처럼 입력하세요';
+
+  @override
+  String get racePaceDisclaimer => '최근 러닝 기준 추정치이며 보장하지 않습니다';
 
   @override
   String get programmePrefilledHint => '일부 값이 기록에서 미리 채워졌습니다. 미리 보기 전에 수정할 수 있습니다.';

@@ -2252,10 +2252,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Applications prises en charge';
+  String get importApps => 'Applications et fichiers pris en charge';
 
   @override
   String get importOtherCsv => 'Tout autre CSV contenant date, exercice, répétitions et poids';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Besoin d’une autre application ? Demande son ajout';
@@ -6253,7 +6259,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get importCardTitle => 'Ramène tes séances ici';
 
   @override
-  String get importCardBody => 'Depuis Hevy, Strong, FitNotes et plus';
+  String get importCardBody => 'Depuis Hevy, Strong, FitNotes, GPX/TCX et plus';
 
   @override
   String get checkInTitle => 'Comment tu étais ?';
@@ -8065,6 +8071,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Allure : $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Allure de course';
+
+  @override
+  String get racePacePredictor => 'Arrivée prévue';
+
+  @override
+  String get racePaceGoal => 'Allure cible';
+
+  @override
+  String get racePaceNoRuns => 'Enregistre une course pour prédire tes temps';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'D’après $distance en $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Estimé $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace par mile';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Temps cible (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Saisis un temps comme 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Estimation d’après tes courses récentes — sans garantie';
 
   @override
   String get programmePrefilledHint =>

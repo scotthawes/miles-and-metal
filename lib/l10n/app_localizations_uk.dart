@@ -2241,10 +2241,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Підтримувані застосунки';
+  String get importApps => 'Підтримувані застосунки та файли';
 
   @override
   String get importOtherCsv => 'Будь-який інший CSV з датою, вправою, повтореннями та вагою';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Потрібен інший застосунок? Попроси додати його';
@@ -6275,7 +6281,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importCardTitle => 'Перенесіть сюди свої тренування';
 
   @override
-  String get importCardBody => 'З Hevy, Strong, FitNotes та інших';
+  String get importCardBody => 'З Hevy, Strong, FitNotes, GPX/TCX та інших';
 
   @override
   String get checkInTitle => 'Як ти почувався?';
@@ -8135,6 +8141,42 @@ class AppLocalizationsUk extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Темп: $pace /км';
   }
+
+  @override
+  String get racePaceTitle => 'Гоночний темп';
+
+  @override
+  String get racePacePredictor => 'Прогнозований час фінішу';
+
+  @override
+  String get racePaceGoal => 'Цільовий темп';
+
+  @override
+  String get racePaceNoRuns => 'Запишіть пробіжку, щоб передбачити час гонки';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'На основі $distance за $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Оцінка $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace за милю';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Цільовий час (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Введіть час, наприклад 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Оцінка за останніми пробіжками — без гарантії';
 
   @override
   String get programmePrefilledHint => 'Деякі значення заповнені з історії. Змініть їх перед переглядом.';

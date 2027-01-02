@@ -1317,22 +1317,23 @@ class SettingsScreen extends StatelessWidget {
                 child: ColoredBox(
                   color: gc.bgRaised2,
                   child: Column(children: [
-                    for (final (i, (name, what)) in const [
+                    for (final (i, (name, what)) in [
                       ('Hevy', 'workout_data.csv'),
                       ('Strong', 'strong.csv'),
                       ('Lyfta', 'LyftaExport.csv'),
                       ('FitNotes', '.fitnotes'),
                       ('openGym', 'opengym-backup.json'),
-                      ('CSV', ''),
+                      ('CSV', t.importOtherCsv),
+                      ('GPX/TCX', t.importGpxTcx),
                     ].indexed) ...[
                       if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-                      _appRow(gc, name, what.isEmpty ? t.importOtherCsv : what),
+                      _appRow(gc, name, what),
                     ],
                   ]),
                 ),
               ),
               const SizedBox(height: 12),
-              Text(t.importHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+              Text(t.importAppsHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
               const SizedBox(height: 18),
               PrimaryButton(
                 label: t.chooseFile,

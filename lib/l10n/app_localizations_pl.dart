@@ -2243,10 +2243,16 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Obsługiwane aplikacje';
+  String get importApps => 'Obsługiwane aplikacje i pliki';
 
   @override
   String get importOtherCsv => 'Każdy inny CSV z datą, ćwiczeniem, powtórzeniami i ciężarem';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Potrzebujesz innej aplikacji? Poproś o jej dodanie';
@@ -6284,7 +6290,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get importCardTitle => 'Przenieś tu swoje treningi';
 
   @override
-  String get importCardBody => 'Z Hevy, Strong, FitNotes i innych';
+  String get importCardBody => 'Z Hevy, Strong, FitNotes, GPX/TCX i innych';
 
   @override
   String get checkInTitle => 'Jak się czułeś?';
@@ -8138,6 +8144,42 @@ class AppLocalizationsPl extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Tempo: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Tempo wyścigu';
+
+  @override
+  String get racePacePredictor => 'Przewidywany czas na mecie';
+
+  @override
+  String get racePaceGoal => 'Tempo docelowe';
+
+  @override
+  String get racePaceNoRuns => 'Zapisz bieg, aby przewidzieć czasy wyścigów';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Na podstawie $distance w $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Szacunek $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace /milę';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Czas docelowy (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Wpisz czas, np. 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Szacunek na podstawie ostatnich biegów — bez gwarancji';
 
   @override
   String get programmePrefilledHint =>

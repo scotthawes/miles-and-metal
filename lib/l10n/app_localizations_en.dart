@@ -2240,10 +2240,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Which apps it reads';
+  String get importApps => 'Which apps and files it reads';
 
   @override
   String get importOtherCsv => 'Any other CSV with date, exercise, reps and weight';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Need another app? Ask for it';
@@ -6205,7 +6211,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importCardTitle => 'Bring your workouts here';
 
   @override
-  String get importCardBody => 'From Hevy, Strong, FitNotes and more';
+  String get importCardBody => 'From Hevy, Strong, FitNotes, GPX/TCX and more';
 
   @override
   String get checkInTitle => 'How did you show up?';
@@ -8000,6 +8006,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Pace: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Race pace';
+
+  @override
+  String get racePacePredictor => 'Predicted finish';
+
+  @override
+  String get racePaceGoal => 'Goal pace';
+
+  @override
+  String get racePaceNoRuns => 'Log a run to predict race times';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Based on $distance in $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Estimated $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace per mile';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Target time (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Enter a time like 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Estimate from recent runs — not a guarantee';
 
   @override
   String get programmePrefilledHint =>

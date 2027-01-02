@@ -2318,10 +2318,16 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Какие приложения читает';
+  String get importApps => 'Какие приложения и файлы читает';
 
   @override
   String get importOtherCsv => 'Любой другой CSV с датой, упражнением, повторениями и весом';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Нужно другое приложение? Попроси';
@@ -6411,7 +6417,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importCardTitle => 'Перенесите сюда свои тренировки';
 
   @override
-  String get importCardBody => 'Из Hevy, Strong, FitNotes и других';
+  String get importCardBody => 'Из Hevy, Strong, FitNotes, GPX/TCX и других';
 
   @override
   String get checkInTitle => 'Как ты себя чувствовал?';
@@ -8274,6 +8280,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Темп: $pace /км';
   }
+
+  @override
+  String get racePaceTitle => 'Гоночный темп';
+
+  @override
+  String get racePacePredictor => 'Прогнозируемое время финиша';
+
+  @override
+  String get racePaceGoal => 'Целевой темп';
+
+  @override
+  String get racePaceNoRuns => 'Записать пробежку, чтобы предсказать время гонки';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'На основе $distance за $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Оценка $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace за милю';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Целевое время (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Введите время, например 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Оценка по недавним пробежкам — без гарантии';
 
   @override
   String get programmePrefilledHint =>

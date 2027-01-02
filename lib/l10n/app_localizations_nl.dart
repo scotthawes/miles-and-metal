@@ -2248,10 +2248,16 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Ondersteunde apps';
+  String get importApps => 'Ondersteunde apps en bestanden';
 
   @override
   String get importOtherCsv => 'Elke andere CSV met datum, oefening, herhalingen en gewicht';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Heb je een andere app nodig? Vraag om ondersteuning';
@@ -6239,7 +6245,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get importCardTitle => 'Haal je workouts hierheen';
 
   @override
-  String get importCardBody => 'Uit Hevy, Strong, FitNotes en meer';
+  String get importCardBody => 'Uit Hevy, Strong, FitNotes, GPX/TCX en meer';
 
   @override
   String get checkInTitle => 'Hoe was je erbij?';
@@ -8042,6 +8048,42 @@ class AppLocalizationsNl extends AppLocalizations {
   String programmeRacePace(String pace) {
     return 'Tempo: $pace /km';
   }
+
+  @override
+  String get racePaceTitle => 'Racetempo';
+
+  @override
+  String get racePacePredictor => 'Voorspelde finishtijd';
+
+  @override
+  String get racePaceGoal => 'Doeltempo';
+
+  @override
+  String get racePaceNoRuns => 'Log een run om racetijden te voorspellen';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Gebaseerd op $distance in $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Geschat $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace per mijl';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Doeltijd (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Voer een tijd in zoals 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Schatting op basis van recente runs — geen garantie';
 
   @override
   String get programmePrefilledHint =>
