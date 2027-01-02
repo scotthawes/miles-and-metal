@@ -4090,7 +4090,7 @@ abstract class AppLocalizations {
   /// No description provided for @importApps.
   ///
   /// In en, this message translates to:
-  /// **'Which apps it reads'**
+  /// **'Which apps and files it reads'**
   String get importApps;
 
   /// No description provided for @importOtherCsv.
@@ -4098,6 +4098,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any other CSV with date, exercise, reps and weight'**
   String get importOtherCsv;
+
+  /// No description provided for @importGpxTcx.
+  ///
+  /// In en, this message translates to:
+  /// **'Run files (.gpx, .tcx): route, splits and heart rate'**
+  String get importGpxTcx;
+
+  /// No description provided for @importAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported exports are added to your existing data. Nothing is replaced.'**
+  String get importAppsHint;
 
   /// No description provided for @importAskApp.
   ///
@@ -11056,7 +11068,7 @@ abstract class AppLocalizations {
   /// No description provided for @importCardBody.
   ///
   /// In en, this message translates to:
-  /// **'From Hevy, Strong, FitNotes and more'**
+  /// **'From Hevy, Strong, FitNotes, GPX/TCX and more'**
   String get importCardBody;
 
   /// No description provided for @checkInTitle.

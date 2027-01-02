@@ -602,8 +602,10 @@
   "aiRoutine": "用 AI 生成计划",
   "aiIntro": "Soleus 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。",
   "aiMissing": "有 {n} 个名称不在你的动作库里",
-  "importApps": "支持哪些 app",
+  "importApps": "支持哪些 app 和文件",
   "importOtherCsv": "任何含日期、动作、次数和重量的 CSV",
+  "importGpxTcx": "Run files (.gpx, .tcx): route, splits and heart rate",
+  "importAppsHint": "Imported exports are added to your existing data. Nothing is replaced.",
   "importAskApp": "需要其他 app？告诉我",
   "awardFirstStepName": "第一步",
   "awardFirstStepLine": "欢迎来到 Soleus，这枚是送你的。",
@@ -1679,7 +1681,7 @@
   "settingsLook": "外观",
 
   "importCardTitle": "把你的训练记录搬过来",
-  "importCardBody": "支持 Hevy、Strong、FitNotes 等",
+  "importCardBody": "支持 Hevy、Strong、FitNotes、GPX/TCX 等",
 
   "homeCardsTitle": "首页卡片",
   "homeCardsHint": "开启的内容会显示在首页",

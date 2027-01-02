@@ -2239,10 +2239,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Quali app legge';
+  String get importApps => 'Quali app e file legge';
 
   @override
   String get importOtherCsv => 'Qualsiasi altro CSV con data, esercizio, ripetizioni e peso';
+
+  @override
+  String get importGpxTcx => 'Run files (.gpx, .tcx): route, splits and heart rate';
+
+  @override
+  String get importAppsHint => 'Imported exports are added to your existing data. Nothing is replaced.';
 
   @override
   String get importAskApp => 'Ti serve un\'altra app? Chiedila';
@@ -6240,7 +6246,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get importCardTitle => 'Porta qui i tuoi allenamenti';
 
   @override
-  String get importCardBody => 'Da Hevy, Strong, FitNotes e altre';
+  String get importCardBody => 'Da Hevy, Strong, FitNotes, GPX/TCX e altre';
 
   @override
   String get checkInTitle => 'Come stavi?';

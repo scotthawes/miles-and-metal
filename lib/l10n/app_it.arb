@@ -602,8 +602,10 @@
   "aiRoutine": "Scheda con l'IA",
   "aiIntro": "Soleus non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.",
   "aiMissing": "{n, plural, =1{1 nome non era nella tua libreria} other{{n} nomi non erano nella tua libreria}}",
-  "importApps": "Quali app legge",
+  "importApps": "Quali app e file legge",
   "importOtherCsv": "Qualsiasi altro CSV con data, esercizio, ripetizioni e peso",
+  "importGpxTcx": "Run files (.gpx, .tcx): route, splits and heart rate",
+  "importAppsHint": "Imported exports are added to your existing data. Nothing is replaced.",
   "importAskApp": "Ti serve un'altra app? Chiedila",
   "awardFirstStepName": "Primo passo",
   "awardFirstStepLine": "Benvenuto in Soleus. Questa te la regala la casa.",
@@ -1679,7 +1681,7 @@
   "settingsLook": "Aspetto",
 
   "importCardTitle": "Porta qui i tuoi allenamenti",
-  "importCardBody": "Da Hevy, Strong, FitNotes e altre",
+  "importCardBody": "Da Hevy, Strong, FitNotes, GPX/TCX e altre",
 
   "homeCardsTitle": "Schede della Home",
   "homeCardsHint": "Ciò che attivi appare nella Home",

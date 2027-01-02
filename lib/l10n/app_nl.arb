@@ -602,8 +602,10 @@
   "aiRoutine": "Routine met AI",
   "aiIntro": "Soleus communiceert nooit rechtstreeks met AI. Je exporteert je oefeningenlijst, plakt die in de assistent die je al gebruikt en importeert daarna het antwoord. Niets verlaat je telefoon vanzelf.",
   "aiMissing": "{n, plural, =1{1 naam stond niet in je bibliotheek} other{{n} namen stonden niet in je bibliotheek}}",
-  "importApps": "Ondersteunde apps",
+  "importApps": "Ondersteunde apps en bestanden",
   "importOtherCsv": "Elke andere CSV met datum, oefening, herhalingen en gewicht",
+  "importGpxTcx": "Run files (.gpx, .tcx): route, splits and heart rate",
+  "importAppsHint": "Imported exports are added to your existing data. Nothing is replaced.",
   "importAskApp": "Heb je een andere app nodig? Vraag om ondersteuning",
   "awardFirstStepName": "Eerste stap",
   "awardFirstStepLine": "Welkom bij Soleus. Deze krijg je cadeau.",
@@ -1679,7 +1681,7 @@
   "settingsLook": "Weergave",
 
   "importCardTitle": "Haal je workouts hierheen",
-  "importCardBody": "Uit Hevy, Strong, FitNotes en meer",
+  "importCardBody": "Uit Hevy, Strong, FitNotes, GPX/TCX en meer",
 
   "homeCardsTitle": "Kaarten op Start",
   "homeCardsHint": "Wat je aanzet, verschijnt op Start",
