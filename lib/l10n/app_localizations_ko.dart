@@ -7821,6 +7821,42 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => '레이스 페이스';
+
+  @override
+  String get racePacePredictor => '예상 완주 시간';
+
+  @override
+  String get racePaceGoal => '목표 페이스';
+
+  @override
+  String get racePaceNoRuns => '레이스 시간을 예측하려면 달리기를 기록하세요';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return '$distance를 $time에 달린 기록 기준';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return '추정 $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '마일당 $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => '목표 시간(h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => '1:45:00처럼 입력하세요';
+
+  @override
+  String get racePaceDisclaimer => '최근 러닝 기준 추정치이며 보장하지 않습니다';
+
+  @override
   String get programmePrefilledHint => '일부 값이 기록에서 미리 채워졌습니다. 미리 보기 전에 수정할 수 있습니다.';
 
   @override

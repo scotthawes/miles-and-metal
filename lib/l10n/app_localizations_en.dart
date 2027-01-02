@@ -7993,6 +7993,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'Race pace';
+
+  @override
+  String get racePacePredictor => 'Predicted finish';
+
+  @override
+  String get racePaceGoal => 'Goal pace';
+
+  @override
+  String get racePaceNoRuns => 'Log a run to predict race times';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Based on $distance in $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Estimated $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace per mile';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Target time (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Enter a time like 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Estimate from recent runs — not a guarantee';
+
+  @override
   String get programmePrefilledHint =>
       'Some values are prefilled from your history. Edit anything before previewing.';
 
