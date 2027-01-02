@@ -602,7 +602,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kindLabel => 'TÜR';
 
   @override
-  String get kindStrength => 'Güç';
+  String get kindStrength => 'Kuvvet';
 
   @override
   String get kindCalisthenics => 'Kalistenik';

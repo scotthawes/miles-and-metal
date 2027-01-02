@@ -597,7 +597,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kindLabel => 'النوع';
 
   @override
-  String get kindStrength => 'القوة';
+  String get kindStrength => 'قوة';
 
   @override
   String get kindCalisthenics => 'كاليستينكس';

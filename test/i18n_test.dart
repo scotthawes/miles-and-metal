@@ -44,6 +44,43 @@ void main() {
     }
   });
 
+  test('no ARB file repeats a top-level key', () {
+    final keyLine = RegExp(r'^  "([^"]+)":');
+    final duplicates = <String>[];
+    final files = <File>[];
+    for (final entity in Directory('lib/l10n').listSync()) {
+      if (entity is! File) continue;
+      final name = entity.uri.pathSegments.last;
+      if (name.startsWith('app_') && name.endsWith('.arb')) files.add(entity);
+    }
+    files.sort((a, b) => a.path.compareTo(b.path));
+    for (final file in files) {
+      final seen = <String, List<int>>{};
+      final lines = file.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        final match = keyLine.firstMatch(lines[i]);
+        if (match != null) (seen[match.group(1)!] ??= []).add(i + 1);
+      }
+      seen.forEach((key, at) {
+        if (at.length > 1) duplicates.add('${file.path}: "$key" at lines ${at.join(', ')}');
+      });
+    }
+    expect(duplicates, isEmpty, reason: 'duplicate ARB keys:\n${duplicates.join('\n')}');
+  });
+
+  test('resolved duplicate keys keep their intended values', () {
+    expect(lookupAppLocalizations(localeOf('de')).kindCardio, 'Kardio');
+    expect(lookupAppLocalizations(localeOf('ar')).kindStrength, 'قوة');
+    expect(lookupAppLocalizations(localeOf('fa')).kindStrength, 'قدرتی');
+    expect(lookupAppLocalizations(localeOf('ru')).kindStrength, 'Силовые');
+    expect(lookupAppLocalizations(localeOf('tr')).kindStrength, 'Kuvvet');
+    expect(lookupAppLocalizations(localeOf('uk')).kindStrength, 'Силові');
+    final en = File('lib/l10n/app_en.arb').readAsStringSync();
+    expect(en, contains('"programmeWeekOf": "Week {n} of {total}"'));
+    expect(en, isNot(contains('"programmeWeekOf": "Week {week}')));
+    expect(lookupAppLocalizations(localeOf('en')).programmeWeekOf(2, 3), 'Week 2 of 3');
+  });
+
   test('the screens that show an exercise ask the catalogue for its name', () {
     setAppLanguage('es');
     final logged = kExercises.take(30).where((e) => kExerciseNameEs.containsKey(e.id)).toList();

@@ -602,7 +602,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get kindLabel => 'ТИП';
 
   @override
-  String get kindStrength => 'Сила';
+  String get kindStrength => 'Силові';
 
   @override
   String get kindCalisthenics => 'Калістеніка';

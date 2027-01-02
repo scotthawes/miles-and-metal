@@ -1933,8 +1933,6 @@
 
   "runsTitle": "الجري",
   "kindAll": "الكل",
-  "kindStrength": "القوة",
-  "kindCardio": "كارديو",
   "runDeleted": "تم حذف الجري",
   "runsEmpty": "لا توجد جولات بعد",
   "runMissing": "تعذر قراءة هذه الجولة",

@@ -1933,8 +1933,6 @@
 
   "runsTitle": "Läufe",
   "kindAll": "Alle",
-  "kindStrength": "Kraft",
-  "kindCardio": "Cardio",
   "runDeleted": "Lauf gelöscht",
   "runsEmpty": "Noch keine Läufe",
   "runMissing": "Dieser Lauf lässt sich nicht lesen",

@@ -1933,8 +1933,6 @@
 
   "runsTitle": "러닝",
   "kindAll": "전체",
-  "kindStrength": "근력",
-  "kindCardio": "유산소",
   "runDeleted": "러닝이 삭제되었습니다",
   "runsEmpty": "아직 러닝이 없습니다",
   "runMissing": "이 러닝을 읽을 수 없습니다",

@@ -1933,8 +1933,6 @@
 
   "runsTitle": "Koşular",
   "kindAll": "Tümü",
-  "kindStrength": "Güç",
-  "kindCardio": "Kardiyo",
   "runDeleted": "Koşu silindi",
   "runsEmpty": "Henüz koşu yok",
   "runMissing": "Bu koşu okunamadı",
