@@ -624,7 +624,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kindLabel => 'ТИП';
 
   @override
-  String get kindStrength => 'Сила';
+  String get kindStrength => 'Силовые';
 
   @override
   String get kindCalisthenics => 'Калистеника';

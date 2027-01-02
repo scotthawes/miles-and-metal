@@ -597,7 +597,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get kindLabel => 'نوع';
 
   @override
-  String get kindStrength => 'قدرت';
+  String get kindStrength => 'قدرتی';
 
   @override
   String get kindCalisthenics => 'کالیستنیکس';

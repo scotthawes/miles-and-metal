@@ -608,7 +608,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get kindCalisthenics => 'Calisthenics';
 
   @override
-  String get kindCardio => 'Cardio';
+  String get kindCardio => 'Kardio';
 
   @override
   String get kindStretch => 'Dehnen';

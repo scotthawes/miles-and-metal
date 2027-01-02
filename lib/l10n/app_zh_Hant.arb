@@ -1933,8 +1933,6 @@
 
   "runsTitle": "跑步",
   "kindAll": "全部",
-  "kindStrength": "力量",
-  "kindCardio": "有氧",
   "runDeleted": "跑步已刪除",
   "runsEmpty": "尚無跑步",
   "runMissing": "無法讀取此跑步",

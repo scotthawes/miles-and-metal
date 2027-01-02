@@ -1933,8 +1933,6 @@
 
   "runsTitle": "Courses",
   "kindAll": "Tout",
-  "kindStrength": "Force",
-  "kindCardio": "Cardio",
   "runDeleted": "Course supprimée",
   "runsEmpty": "Aucune course pour l'instant",
   "runMissing": "Cette course est illisible",

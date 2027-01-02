@@ -1933,8 +1933,6 @@
 
   "runsTitle": "ラン",
   "kindAll": "すべて",
-  "kindStrength": "筋力",
-  "kindCardio": "有酸素",
   "runDeleted": "ランを削除しました",
   "runsEmpty": "まだランがありません",
   "runMissing": "このランを読み込めません",
