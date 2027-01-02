@@ -7742,6 +7742,42 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => '比赛配速';
+
+  @override
+  String get racePacePredictor => '预计完赛时间';
+
+  @override
+  String get racePaceGoal => '目标配速';
+
+  @override
+  String get racePaceNoRuns => '记录一次跑步即可预测比赛时间';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return '基于 $distance，用时 $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return '预计 $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '每英里 $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => '目标时间（h:mm:ss）';
+
+  @override
+  String get racePaceTimeInvalid => '请输入如 1:45:00 的时间';
+
+  @override
+  String get racePaceDisclaimer => '根据近期跑步的估算，不构成保证';
+
+  @override
   String get programmePrefilledHint => '部分数值已根据历史记录预填。预览前可随意修改。';
 
   @override
@@ -14701,6 +14737,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String programmeRacePace(String pace) {
     return '配速：$pace /km';
   }
+
+  @override
+  String get racePaceTitle => '比賽配速';
+
+  @override
+  String get racePacePredictor => '預計完賽時間';
+
+  @override
+  String get racePaceGoal => '目標配速';
+
+  @override
+  String get racePaceNoRuns => '記錄一次跑步即可預測比賽時間';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return '基於 $distance，用時 $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return '預計 $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '每英里 $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => '目標時間（h:mm:ss）';
+
+  @override
+  String get racePaceTimeInvalid => '請輸入如 1:45:00 的時間';
+
+  @override
+  String get racePaceDisclaimer => '根據近期跑步的估算，不構成保證';
 
   @override
   String get programmePrefilledHint => '部分數值已依歷史紀錄預填。預覽前可自由修改。';

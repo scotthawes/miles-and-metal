@@ -7953,6 +7953,42 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'آهنگ مسابقه';
+
+  @override
+  String get racePacePredictor => 'زمان پایان پیش‌بینی‌شده';
+
+  @override
+  String get racePaceGoal => 'آهنگ هدف';
+
+  @override
+  String get racePaceNoRuns => 'برای پیش‌بینی زمان مسابقه یک دویدن ثبت کنید';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'بر اساس $distance در $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'تخمین $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace برای هر مایل';
+  }
+
+  @override
+  String get racePaceTimeHint => 'زمان هدف (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'زمانی مانند 1:45:00 وارد کنید';
+
+  @override
+  String get racePaceDisclaimer => 'تخمین بر اساس دویدن‌های اخیر — بدون تضمین';
+
+  @override
   String get programmePrefilledHint => 'برخی مقادیر از سابقه شما پر شده‌اند. پیش از پیش‌نمایش ویرایش کنید.';
 
   @override

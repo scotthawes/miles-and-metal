@@ -8040,6 +8040,42 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'Ritmo gara';
+
+  @override
+  String get racePacePredictor => 'Arrivo previsto';
+
+  @override
+  String get racePaceGoal => 'Ritmo obiettivo';
+
+  @override
+  String get racePaceNoRuns => 'Registra una corsa per prevedere i tempi';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'In base a $distance in $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Stima $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace per miglio';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Tempo obiettivo (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Inserisci un tempo come 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Stima dalle corse recenti — nessuna garanzia';
+
+  @override
   String get programmePrefilledHint =>
       'Alcuni valori sono precompilati dallo storico. Modificali prima dell’anteprima.';
 

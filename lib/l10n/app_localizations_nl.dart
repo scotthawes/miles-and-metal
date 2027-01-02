@@ -8029,6 +8029,42 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'Racetempo';
+
+  @override
+  String get racePacePredictor => 'Voorspelde finishtijd';
+
+  @override
+  String get racePaceGoal => 'Doeltempo';
+
+  @override
+  String get racePaceNoRuns => 'Log een run om racetijden te voorspellen';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Gebaseerd op $distance in $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Geschat $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace per mijl';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Doeltijd (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Voer een tijd in zoals 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Schatting op basis van recente runs — geen garantie';
+
+  @override
   String get programmePrefilledHint =>
       'Sommige waarden zijn vooraf ingevuld uit je geschiedenis. Pas ze aan vóór de voorbeeldweergave.';
 

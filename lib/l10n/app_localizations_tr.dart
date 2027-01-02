@@ -8017,6 +8017,42 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'Yarış temposu';
+
+  @override
+  String get racePacePredictor => 'Tahmini bitiş süresi';
+
+  @override
+  String get racePaceGoal => 'Hedef tempo';
+
+  @override
+  String get racePaceNoRuns => 'Yarış sürelerini tahmin etmek için bir koşu kaydedin';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'Dayanak: $distance, süre $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Tahmin $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return 'Mil başına $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Hedef süre (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => '1:45:00 gibi bir süre girin';
+
+  @override
+  String get racePaceDisclaimer => 'Son koşulardan tahmin — garanti yok';
+
+  @override
   String get programmePrefilledHint =>
       'Bazı değerler geçmişinden dolduruldu. Önizlemeden önce düzenleyebilirsin.';
 

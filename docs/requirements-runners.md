@@ -89,9 +89,9 @@ owner decision (Open Q4).
 | ID | Requirement | Priority | Status | Acceptance |
 |---|---|---|---|---|
 | FR-RUN-21 | User can set a goal (finish-only / PB / target time) per programme or race | must (10k/HM/marathon), should (5k) | partial | Programme setup carries goal distance (`RunDistanceGoal`) and recent pace; explicit target-time goal field not found — partial |
-| FR-RUN-22 | Goal-pace calculator: distance + target time → per-km/per-mile pace | should (10k/HM/marathon) | **missing** | No calculator in `lib/`. Tracker: #68 (calculator slice) |
-| FR-RUN-23 | Race predictor from recent best efforts/performance, with stated uncertainty | should (10k/HM/marathon) | **missing** | No predictor model in `lib/`. Tracker: #68 (predictor slice; model choice = Open Q1) |
-| FR-RUN-24 | Race-day pacing plan (even/negative split targets per km) usable during recording | could **[inferred]** (HM/marathon) | **missing** | Interval targets carry pace bands per step; no race-plan pacing surface found. Depends on #68 output shape |
+| FR-RUN-22 | Goal-pace calculator: distance + target time → per-km/per-mile pace | should (10k/HM/marathon) | shipped | `goalPaceFor` + `parseGoalTimeSec` in `race_prediction.dart`, Race pace screen; #68 |
+| FR-RUN-23 | Race predictor from recent best efforts/performance, with stated uncertainty | should (10k/HM/marathon) | shipped | Riegel (exponent 1.06) in `race_prediction.dart`: per target, the eligible run (run sport, ≥1 km, 2:00–25:00/km) from the last 90 days closest in distance is the basis (ties → faster pace, then newer); the estimate range widens with extrapolation — ±2% at the basis distance plus 3% per doubling of the distance ratio, capped at ±20% — and the screen shows range and basis run; #68. Best-effort inputs remain #67's (not shipped), so whole-run performances stand in |
+| FR-RUN-24 | Race-day pacing plan (even/negative split targets per km) usable during recording | could **[inferred]** (HM/marathon) | **missing** | Interval targets carry pace bands per step; no race-plan pacing surface found. #68 output shape (per-distance predicted/goal pace) now exists to build on |
 | FR-RUN-25 | Example presets (for validation conversations only): sub-25:00 5k, sub-50:00 10k, sub-2:00 HM, sub-4:00 / 3:30 marathon | — (examples) | n/a | Labelled examples; must not ship as defaults (Open Q4) |
 
 ## 4. Segment requirement roll-up
@@ -99,13 +99,13 @@ owner decision (Open Q4).
 - **5k (a):** must — FR-RUN-01/02/06/09/10/15; shipped core is FR-RUN-01,
   02, 09, 10 (via US-5K1/2/4). Gaps: walk-run progression model (FR-RUN-06
   partial), PBs (FR-RUN-15 → #67).
-- **10k (b):** must — FR-RUN-01, 12, 15, 21; shipped FR-RUN-12 (US-10K1).
-  Gaps: PBs (#67), predictor/calculator (#68).
+- **10k (b):** must — FR-RUN-01, 12, 15, 21; shipped FR-RUN-12 (US-10K1),
+  FR-RUN-22/23 (#68). Gap: PBs (#67).
 - **Half-marathon (c):** must — FR-RUN-02/03/04/07/12/14/17/18; shipped
   02/03/04/07/12/14. Gaps: load (#69), injury-aware (#69), PBs (#67).
 - **Marathon (d):** must — as HM plus FR-RUN-19/20; shipped plan skeleton
-  (FR-RUN-01–04, 07). Gaps: load/injury (#69), shoes (#70), PBs/predictor
-  (#67/#68), fuel cues (unvalidated, US-HM4).
+  (FR-RUN-01–04, 07) and predictor/calculator (FR-RUN-22/23, #68). Gaps:
+  load/injury (#69), shoes (#70), PBs (#67), fuel cues (unvalidated, US-HM4).
 
 ## 5. Non-goals and open questions
 
@@ -120,9 +120,9 @@ owner decision (Open Q4).
 
 **Open questions for the owner:**
 
-1. **Predictor model (#68):** Riegel (exponent ~1.06) vs a simpler
-   percentage-of-recent-pace rule — and which inputs (best efforts only, or
-   recent long-run pace)? Blocks FR-RUN-23 design.
+1. **Predictor model (#68):** resolved — Riegel (exponent 1.06) from the
+   recent run closest in distance to each target (90-day window); see
+   FR-RUN-23. Revisit best-effort inputs when #67 ships.
 2. **5k progression model (FR-RUN-06):** is a dedicated walk→run ratio
    ramp wanted inside the generator, or are generic interval templates
    enough for beginners?

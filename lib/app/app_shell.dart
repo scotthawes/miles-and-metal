@@ -35,6 +35,7 @@ import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
 import '../runs/ui/hr_settings_screen.dart';
+import '../runs/ui/race_pace_screen.dart';
 import '../runs/ui/run_detail_screen.dart';
 import '../runs/ui/run_list_screen.dart';
 import '../runs/ui/run_screen.dart';
@@ -611,6 +612,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'run' => t.runStartTitle,
         'runs' => t.runsTitle,
         'run-detail' => t.runsTitle,
+        'race-pace' => t.racePaceTitle,
         'hr-settings' => t.hrTitle,
         'nutrition' => t.nutrition,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
@@ -679,6 +681,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const RunListScreen();
       case 'run-detail':
         return const RunDetailScreen();
+      case 'race-pace':
+        return const RacePaceScreen();
       case 'hr-settings':
         return const HrSettingsScreen();
       case 'note-edit':

@@ -8122,6 +8122,42 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'Гоночний темп';
+
+  @override
+  String get racePacePredictor => 'Прогнозований час фінішу';
+
+  @override
+  String get racePaceGoal => 'Цільовий темп';
+
+  @override
+  String get racePaceNoRuns => 'Запишіть пробіжку, щоб передбачити час гонки';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return 'На основі $distance за $time';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return 'Оцінка $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '$pace за милю';
+  }
+
+  @override
+  String get racePaceTimeHint => 'Цільовий час (h:mm:ss)';
+
+  @override
+  String get racePaceTimeInvalid => 'Введіть час, наприклад 1:45:00';
+
+  @override
+  String get racePaceDisclaimer => 'Оцінка за останніми пробіжками — без гарантії';
+
+  @override
   String get programmePrefilledHint => 'Деякі значення заповнені з історії. Змініть їх перед переглядом.';
 
   @override

@@ -7804,6 +7804,42 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get racePaceTitle => 'レースペース';
+
+  @override
+  String get racePacePredictor => '予想フィニッシュタイム';
+
+  @override
+  String get racePaceGoal => '目標ペース';
+
+  @override
+  String get racePaceNoRuns => 'レースタイムを予測するにはランを記録してください';
+
+  @override
+  String racePaceBasis(String distance, String time) {
+    return '$distanceを$timeで走った記録から';
+  }
+
+  @override
+  String racePaceRange(String low, String high) {
+    return '推定 $low–$high';
+  }
+
+  @override
+  String racePacePerMile(String pace) {
+    return '1マイル $pace';
+  }
+
+  @override
+  String get racePaceTimeHint => '目標タイム（h:mm:ss）';
+
+  @override
+  String get racePaceTimeInvalid => '1:45:00 のように入力してください';
+
+  @override
+  String get racePaceDisclaimer => '最近のランからの推定です。保証はありません';
+
+  @override
   String get programmePrefilledHint => '一部の値は履歴から入力されています。プレビュー前に編集できます。';
 
   @override
